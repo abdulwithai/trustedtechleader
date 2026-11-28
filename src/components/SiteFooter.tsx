@@ -8,6 +8,7 @@ const COMPANY = [
   { href: '/#pricing', label: 'Pricing' },
   { href: '/#how', label: 'How it works' },
   { href: '/about', label: 'About' },
+  { href: '/case-studies', label: 'Case studies' },
   { href: '/work', label: 'Samples' },
   { href: '/#faq', label: 'FAQ' },
 ];

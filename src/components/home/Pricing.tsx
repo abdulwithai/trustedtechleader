@@ -187,61 +187,61 @@ export default function Pricing() {
             <span>Compare plans</span>
           </h3>
           <div className="hb-table-wrap" tabIndex={0} role="region" aria-label="Plan comparison">
-            <table className="hb-tbl">
-              <thead>
-                <tr>
-                  <th scope="col">
+            <table className="hb-tbl" role="table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col">
                     <span className="hb-visually-hidden">Feature</span>
                   </th>
-                  <th scope="col">Social</th>
-                  <th scope="col" className="hb-col-dark">
-                    Growth (Recommended)
+                  <th role="columnheader" scope="col">Social</th>
+                  <th role="columnheader" scope="col" className="hb-col-dark">
+                    Growth <span className="hb-rec">(Recommended)</span>
                   </th>
-                  <th scope="col">Full-Stack</th>
+                  <th role="columnheader" scope="col">Full-Stack</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Founding / regular price</th>
-                  <td>$550 / $750</td>
-                  <td className="hb-col-hi hb-b">$1,000 / $1,400</td>
-                  <td>$1,600 / $2,200</td>
+              <tbody role="rowgroup">
+                <tr role="row">
+                  <th role="rowheader" scope="row">Founding / regular price</th>
+                  <td role="cell">$550 / $750</td>
+                  <td role="cell" className="hb-col-hi hb-b">$1,000 / $1,400</td>
+                  <td role="cell">$1,600 / $2,200</td>
                 </tr>
-                <tr>
-                  <th scope="row">Posts or carousels</th>
-                  <td>12</td>
-                  <td className="hb-col-hi">12</td>
-                  <td>16</td>
+                <tr role="row">
+                  <th role="rowheader" scope="row">Posts or carousels</th>
+                  <td role="cell">12</td>
+                  <td role="cell" className="hb-col-hi">12</td>
+                  <td role="cell">16</td>
                 </tr>
-                <tr>
-                  <th scope="row">Short videos</th>
-                  <td>8</td>
-                  <td className="hb-col-hi">8</td>
-                  <td>12</td>
+                <tr role="row">
+                  <th role="rowheader" scope="row">Short videos</th>
+                  <td role="cell">8</td>
+                  <td role="cell" className="hb-col-hi">8</td>
+                  <td role="cell">12</td>
                 </tr>
-                <tr>
-                  <th scope="row">Ad platforms</th>
-                  <td>None</td>
-                  <td className="hb-col-hi hb-b">One (Meta or Google Search)</td>
-                  <td className="hb-b">Both (Meta and Google)</td>
+                <tr role="row">
+                  <th role="rowheader" scope="row">Ad platforms</th>
+                  <td role="cell">None</td>
+                  <td role="cell" className="hb-col-hi hb-b">One (Meta or Google Search)</td>
+                  <td role="cell" className="hb-b">Both (Meta and Google)</td>
                 </tr>
-                <tr>
-                  <th scope="row">CRM</th>
-                  <td className="hb-muted">Not included</td>
-                  <td className="hb-col-hi">Upkeep</td>
-                  <td>Management</td>
+                <tr role="row">
+                  <th role="rowheader" scope="row">CRM</th>
+                  <td role="cell" className="hb-muted">Not included</td>
+                  <td role="cell" className="hb-col-hi">Upkeep</td>
+                  <td role="cell">Management</td>
                 </tr>
-                <tr>
-                  <th scope="row">Automations per month</th>
-                  <td className="hb-muted">Not included</td>
-                  <td className="hb-col-hi">Up to 2</td>
-                  <td>Up to 4</td>
+                <tr role="row">
+                  <th role="rowheader" scope="row">Automations per month</th>
+                  <td role="cell" className="hb-muted">Not included</td>
+                  <td role="cell" className="hb-col-hi">Up to 2</td>
+                  <td role="cell">Up to 4</td>
                 </tr>
-                <tr>
-                  <th scope="row">Check-ins</th>
-                  <td className="hb-muted">Not included</td>
-                  <td className="hb-col-hi">30-min monthly review call</td>
-                  <td>Twice-monthly</td>
+                <tr role="row">
+                  <th role="rowheader" scope="row">Check-ins</th>
+                  <td role="cell" className="hb-muted">Not included</td>
+                  <td role="cell" className="hb-col-hi">30-min monthly review call</td>
+                  <td role="cell">Twice-monthly</td>
                 </tr>
               </tbody>
             </table>

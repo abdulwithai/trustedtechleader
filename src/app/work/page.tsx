@@ -39,6 +39,9 @@ export default function WorkPage() {
           These are demonstrations, not client work. The businesses are fictional and no results are claimed. They show what I set up and
           what gets produced.
         </p>
+        <p>
+          Looking for real projects? See the <Link href="/case-studies/">case studies</Link>, described from the code or the public site.
+        </p>
       </Section>
       <Section tone="tint">
         <ul className="work-grid">

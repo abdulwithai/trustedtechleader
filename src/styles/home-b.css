@@ -540,7 +540,7 @@
 
 .hb-tbl {
   width: 100%;
-  min-width: 720px;
+  min-width: 640px;
   border-collapse: collapse;
   font-size: 16px;
   text-align: left;
@@ -579,6 +579,46 @@
 }
 .hb-tbl td.hb-b {
   font-weight: 700;
+}
+
+/* Phones: no sideways scroll. Each row becomes a full-width feature label with the
+   three plan values side by side underneath; plan names stick below the site header.
+   ARIA roles in the markup keep table semantics when display changes. */
+@media (max-width: 760px) {
+  .hb-table-wrap { overflow: visible; }
+  .hb-tbl { display: block; min-width: 0; font-size: 14px; line-height: 1.4; }
+  .hb-tbl thead,
+  .hb-tbl tbody { display: block; }
+  .hb-tbl tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid #D6D3CB; }
+  .hb-tbl tbody tr:last-child { border-bottom: 0; }
+  .hb-tbl th,
+  .hb-tbl td { padding: 4px 10px 12px; border-bottom: 0; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+  .hb-tbl .hb-rec { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
+}
+@media (max-width: 360px) {
+  .hb-tbl th,
+  .hb-tbl td,
+  .hb-tbl thead th { padding-inline: 7px; }
+  .hb-tbl td { font-size: 13px; }
+  .hb-tbl thead {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 2;
+    border-radius: 11px 11px 0 0;
+    overflow: hidden;
+    box-shadow: 0 1px 0 var(--ink, #0E1530);
+  }
+  .hb-tbl thead th:first-child { display: none; }
+  .hb-tbl thead th,
+  .hb-tbl thead td { padding: 12px 10px; font-size: 14px; line-height: 1.25; }
+  .hb-tbl tbody th[scope='row'] {
+    grid-column: 1 / -1;
+    padding: 12px 10px 6px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4A5070;
+  }
 }
 
 .hb-starter-block {
