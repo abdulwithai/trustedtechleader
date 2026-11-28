@@ -13,7 +13,7 @@ const HEADER_NAV = [
   { href: '/#how', label: 'How it works' },
   { href: '/#faq', label: 'FAQ' },
   { href: '/about', label: 'About' },
-  { href: '/work', label: 'Samples' },
+  { href: '/case-studies', label: 'Case studies' },
 ] as const;
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';

@@ -402,7 +402,7 @@
   overflow: hidden;
 }
 .ha-reels-head {
-  max-width: 1200px;
+  max-width: calc(1200px + 2 * clamp(20px, 4vw, 40px)); /* padding sits inside, so add it to match the 1200px content edge of other sections */
   margin: 0 auto;
   padding: 0 clamp(20px, 4vw, 40px) clamp(28px, 3vw, 40px);
   display: flex;
@@ -1206,6 +1206,13 @@
   .ha-tablist { display: grid; grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 1010px) {
+  /* Hero: left column (kicker + headline + copy) and right column (console) share one row, so both sides stay level. */
+  .ha-hero-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 64px); row-gap: 28px; align-items: center; }
+  .ha-hero-grid { display: contents; }
+  .ha-hero-head { grid-column: 1; grid-row: 1; align-self: end; }
+  .ha-hero-copy { grid-column: 1; grid-row: 2; align-self: start; padding-top: 0; }
+  .ha-hero-grid > .ha-rise3 { grid-column: 2; grid-row: 1 / 3; }
+  .ha-hero .ha-h1 { font-size: clamp(44px, 4.6vw, 64px); }
   .ha-ce-wall { opacity: 0.34; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.14) 22%, rgba(0, 0, 0, 0.14) 45%, #000 66%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.14) 22%, rgba(0, 0, 0, 0.14) 45%, #000 66%); }
   .ha-wall-in { transform: rotate(-7deg) scale(1.08); }
 }
