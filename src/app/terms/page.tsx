@@ -1,12 +1,17 @@
 import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
-import { SITE } from '@/lib/site';
+import { OG_IMAGE, SITE } from '@/lib/site';
+
+const title = 'Terms of Service';
+const description =
+  'The terms that apply when you use TrustedTechLeader services and our website.';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service',
-  description: `The terms that apply when you use TrustedTechLeader services and our website.`,
+  title,
+  description,
   alternates: { canonical: '/terms' },
+  openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/terms', images: [OG_IMAGE] },
 };
 
 const LAST_UPDATED = 'November 28, 2026';

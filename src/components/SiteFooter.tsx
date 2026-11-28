@@ -2,51 +2,91 @@ import Link from 'next/link';
 import { Logo } from './SiteHeader';
 import { SITE } from '@/lib/site';
 
+const SERVICES = ['Social content', 'Paid ads (Meta & Google)', 'CRM setup & management', 'Automation (follow-ups)'];
+
+const COMPANY = [
+  { href: '/#pricing', label: 'Pricing' },
+  { href: '/#how', label: 'How it works' },
+  { href: '/about', label: 'About' },
+  { href: '/work', label: 'Samples' },
+  { href: '/#faq', label: 'FAQ' },
+];
+
+const ArrowIcon = () => (
+  <svg className="ftr__arr" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+
 export default function SiteFooter() {
   const social: { href: string; label: string }[] = [];
   if (SITE.instagram) social.push({ href: SITE.instagram, label: 'Instagram' });
   if (SITE.linkedin) social.push({ href: SITE.linkedin, label: 'LinkedIn' });
+  const year = new Date().getFullYear();
 
   return (
     <footer className="site-footer">
-      <div className="container">
-        <div className="site-footer__grid">
-          <div>
+      <div className="container ftr">
+        <div className="ftr__grid">
+          <div className="ftr__brand">
             <Logo />
-            <p className="site-footer__tag">{SITE.tagline}</p>
-            <ul>
-              {SITE.phone ? <li><a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></li> : null}
-              <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+            <p className="ftr__tag">Marketing done for US small businesses, by the founder.</p>
+            <p className="ftr__founder">Founder: Abdul Rahman</p>
+          </div>
+
+          <nav className="ftr__col" aria-label="Footer services">
+            <h2 className="ftr__heading">Services</h2>
+            <ul className="ftr__list">
+              {SERVICES.map((s) => (
+                <li key={s}>
+                  <Link className="ftr__link" href="/services">{s}<ArrowIcon /></Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav className="ftr__col" aria-label="Footer company">
+            <h2 className="ftr__heading">Company</h2>
+            <ul className="ftr__list">
+              {COMPANY.map((c) => (
+                <li key={c.href}>
+                  <Link className="ftr__link" href={c.href}>{c.label}<ArrowIcon /></Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="ftr__col">
+            <h2 className="ftr__heading">Contact</h2>
+            <ul className="ftr__list">
+              <li><a className="ftr__email" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+              {SITE.phone ? <li><a className="ftr__link ftr__link--plain" href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></li> : null}
+              {social.map((s) => (
+                <li key={s.label}>
+                  <a className="ftr__link ftr__link--plain" href={s.href} target="_blank" rel="noopener noreferrer">{s.label}<span className="visually-hidden"> (opens in a new tab)</span></a>
+                </li>
+              ))}
+              <li className="ftr__note">Calls: US Eastern mornings and early afternoons</li>
+              <li className="ftr__note">Remote &middot; Serving US small businesses</li>
             </ul>
           </div>
-          <nav aria-label="Site">
-            <h2>Site</h2>
-            <ul>
-              <li><Link href="/work">Samples</Link></li>
-              <li><Link href="/services">Services</Link></li>
-              <li><Link href="/about">About</Link></li>
-              <li><Link href="/contact">Contact</Link></li>
-            </ul>
-          </nav>
-          {social.length ? (
-            <nav aria-label="Social">
-              <h2>Social</h2>
-              <ul>
-                {social.map((s) => (
-                  <li key={s.label}><a href={s.href} rel="noopener noreferrer" target="_blank">{s.label}<span className="visually-hidden"> (opens in a new tab)</span></a></li>
-                ))}
-              </ul>
-            </nav>
-          ) : null}
-          <nav aria-label="Legal">
-            <h2>Legal</h2>
-            <ul>
-              <li><Link href="/privacy">Privacy</Link></li>
-              <li><Link href="/terms">Terms</Link></li>
-            </ul>
-          </nav>
         </div>
-        <div className="site-footer__bar">© 2026 TrustedTechLeader</div>
+
+        <div className="ftr__ghost-wrap">
+          <div className="ftr__ghost" aria-hidden="true">Trusted<span>Tech</span>Leader</div>
+        </div>
+
+        <div className="ftr__bar">
+          <p className="ftr__copy">&copy; {year} {SITE.name}</p>
+          <div className="ftr__bar-links">
+            <Link className="ftr__link ftr__link--bar" href="/privacy">Privacy</Link>
+            <Link className="ftr__link ftr__link--bar" href="/terms">Terms</Link>
+            <a className="ftr__link ftr__link--bar" href="#">
+              Back to top
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+            </a>
+          </div>
+        </div>
       </div>
     </footer>
   );

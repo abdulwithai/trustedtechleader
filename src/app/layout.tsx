@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Fraunces, Inter, JetBrains_Mono } from 'next/font/google';
+import { DM_Sans, JetBrains_Mono, Sora } from 'next/font/google';
 import { SITE } from '@/lib/site';
 import '@/styles/tokens.css';
 import '@/styles/global.css';
+import '@/styles/chrome.css';
 
-const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap' });
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const sora = Sora({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-sora', display: 'swap' });
+const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap' });
 
 export const metadata: Metadata = {
@@ -23,16 +24,19 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', images: ['/assets/img/og-default.png'] },
   icons: {
-    icon: { url: '/favicon.svg', type: 'image/svg+xml' },
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
     apple: '/apple-touch-icon.png',
   },
 };
 
-export const viewport: Viewport = { themeColor: '#FAF8F5' };
+export const viewport: Viewport = { themeColor: '#F5F3EE' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sora.variable} ${dmSans.variable} ${mono.variable}`}>
       <body>
         {children}
       </body>

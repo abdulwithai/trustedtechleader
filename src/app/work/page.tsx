@@ -5,7 +5,7 @@ import { Section } from '@/components/Container';
 import CTABand from '@/components/CTABand';
 import SampleBanner from '@/components/work/SampleBanner';
 import { SAMPLES } from '@/lib/work/data';
-import { SITE } from '@/lib/site';
+import { OG_IMAGE, SITE } from '@/lib/site';
 
 const title = 'Sample projects';
 const description =
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/work' },
-  openGraph: { title, description, url: '/work' },
+  openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/work', images: [OG_IMAGE] },
 };
 
 const breadcrumb = {

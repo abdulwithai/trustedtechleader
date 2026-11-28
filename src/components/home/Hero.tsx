@@ -1,55 +1,60 @@
+import '@/styles/home-a.css';
 import Button from '@/components/Button';
-import { Container } from '@/components/Container';
 import { SITE } from '@/lib/site';
+import { ArrowDown, ArrowRight, Check } from './a-icons';
+import HeroConsole from './a-HeroConsole';
 
-const STAGES = [
-  { n: '01', name: 'Content', line: 'Posts and short videos, planned monthly' },
-  { n: '02', name: 'Ads', line: 'Meta and Google, tuned monthly' },
-  { n: '03', name: 'CRM', line: 'Leads tracked in one pipeline' },
-  { n: '04', name: 'Automation', line: 'Instant replies and follow-up' },
-];
+const PROOF = ['Month-to-month', 'You own everything', 'The founder does the work'];
 
 export default function Hero() {
   return (
-    <section className="hero" aria-labelledby="home-hero-title">
-      <Container>
-        <div className="hero__grid">
-          <div className="hero__copy">
-            <p className="eyebrow">Done-for-you marketing for US small businesses</p>
-            <h1 id="home-hero-title">
-              Content, ads, CRM and automation. <span className="hl">One partner, done for you.</span>
-            </h1>
-            <p className="hero__sub">
-              I create your social posts and short videos, run your ads, and set up the CRM and automations that follow up with every lead, so your marketing keeps moving while you run the business.
+    <section id="top" aria-labelledby="hero-h" className="ha-root ha-hero">
+      <div className="ha-hero-inner">
+        <div className="ha-hero-head ha-rise">
+          <p className="ha-kicker">
+            <span className="ha-dash" aria-hidden="true" />
+            <span>Founder-led marketing for US small businesses</span>
+          </p>
+          <h1 id="hero-h" className="ha-h1">
+            Marketing for your small business,{' '}
+            <span className="ha-hl">
+              <span className="ha-mark" aria-hidden="true" />
+              <span className="ha-hl-text">done for you.</span>
+            </span>
+          </h1>
+        </div>
+
+        <div className="ha-hero-grid">
+          <div className="ha-hero-copy ha-rise2">
+            <p className="ha-hero-sub">
+              I make your social content, run your ads, set up your CRM and automate your follow-ups. You talk straight to
+              the person doing the work.
             </p>
-            <div className="hero__actions">
-              <Button href={SITE.bookHref}>{SITE.bookLabel}</Button>
-              <Button href="#pricing" variant="secondary">See pricing</Button>
+            <div className="ha-hero-actions">
+              <Button href={SITE.bookHref} className="ha-cta">
+                {SITE.bookLabel}
+                <ArrowRight size={18} />
+              </Button>
+              <Button href="#pricing" variant="secondary" className="ha-cta">
+                See pricing
+                <ArrowDown size={18} />
+              </Button>
             </div>
-            <ul className="hero__proof" aria-label="Founder-led">
-              <li>Founder-led. You work directly with Abdul Rahman, the person doing the work.</li>
+            <ul className="ha-proof">
+              {PROOF.map((item) => (
+                <li key={item}>
+                  <Check size={18} color="#2F4BFF" strokeWidth={2.6} className="ha-check" />
+                  <span>{item}</span>
+                </li>
+              ))}
             </ul>
           </div>
 
-          <div className="hero__visual" role="img" aria-label="Diagram of one marketing system in four stages: Content, Ads, CRM and Automation, which together keep every lead followed up.">
-            <ol className="pipe" aria-hidden="true">
-              {STAGES.map((s) => (
-                <li key={s.n} className="pipe__stage">
-                  <span className="pipe__n">{s.n}</span>
-                  <span className="pipe__text">
-                    <span className="pipe__name">{s.name}</span>
-                    <span className="pipe__line">{s.line}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <div className="hero__ticket" aria-hidden="true">
-              <span className="hero__ticket-label">One partner</span>
-              <b>Content</b><b>Ads</b><b>CRM</b><b>Automation</b>
-            </div>
+          <div className="ha-rise3">
+            <HeroConsole />
           </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

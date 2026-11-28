@@ -5,10 +5,10 @@ import FAQ from '@/components/FAQ';
 import CTABand from '@/components/CTABand';
 import TierCard from '@/components/services/TierCard';
 import { PILLARS, TIERS, STARTERS, NOT_INCLUDED, TERMS, FAQS } from '@/components/services/data';
-import { SITE } from '@/lib/site';
+import { OG_IMAGE, SITE } from '@/lib/site';
 import '@/styles/services.css';
 
-const title = 'Services and Pricing: Social Content, Ads, CRM and Automation';
+const title = 'Services and Pricing';
 const description =
   'Fixed monthly plans and one-off starter projects for social content, Meta and Google Search ads, CRM setup and automation. Founder-led. Month to month.';
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/services' },
-  openGraph: { title: `${title} | TrustedTechLeader`, description, url: '/services' },
+  openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/services', images: [OG_IMAGE] },
 };
 
 const faqLd = {
@@ -69,6 +69,7 @@ export default function ServicesPage() {
         <div className="services-head">
           <h2 id="plans-heading">Monthly plans</h2>
           <p className="lead">Month to month. Billed monthly in advance. Cancel with 30 days&rsquo; notice.</p>
+          <p className="pricing-founding">Founding prices for my first 2 clients. After that, the regular price applies.</p>
         </div>
         <div className="tiers">
           {TIERS.map((t) => <TierCard key={t.id} tier={t} />)}
@@ -79,6 +80,7 @@ export default function ServicesPage() {
         <div className="services-head">
           <h2 id="starters-heading">Starter projects</h2>
           <p className="lead">One-off projects. 50% to start, 50% on delivery.</p>
+          <p className="pricing-founding">Founding prices for my first 2 clients. After that, the regular price applies.</p>
         </div>
         <div className="tiers">
           {STARTERS.map((t) => <TierCard key={t.id} tier={t} />)}
@@ -126,7 +128,7 @@ export default function ServicesPage() {
         primaryHref={SITE.bookHref}
         primaryLabel={SITE.bookLabel}
         secondaryHref={`mailto:${SITE.email}`}
-        secondaryLabel={`Or email ${SITE.email}`}
+        secondaryLabel="Email me instead"
       />
     </PageShell>
   );

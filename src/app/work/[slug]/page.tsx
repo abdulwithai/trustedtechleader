@@ -5,8 +5,9 @@ import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
 import CTABand from '@/components/CTABand';
 import SampleBanner from '@/components/work/SampleBanner';
+import MergeText from '@/components/work/MergeText';
 import { SAMPLES, getSample } from '@/lib/work/data';
-import { SITE } from '@/lib/site';
+import { OG_IMAGE, SITE } from '@/lib/site';
 import '@/styles/work.css';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,8 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getSample(slug);
   if (!s) return {};
   const title = `Sample: ${s.title}`;
-  const description = `A fictional example. ${s.summary} Not a real client, and no results are claimed.`;
-  return { title, description, alternates: { canonical: `/work/${s.slug}/` }, openGraph: { title, description, url: `/work/${s.slug}/` } };
+  const description = `Fictional sample: ${s.title}. A demonstration, not a real client, and no results are claimed.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/work/${s.slug}/` },
+    openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: `/work/${s.slug}/`, images: [OG_IMAGE] },
+  };
 }
 
 export default async function SamplePage({ params }: Props) {
@@ -65,7 +71,8 @@ export default async function SamplePage({ params }: Props) {
           <h2>The situation (fictional)</h2>
           <ul>{s.situation.map((item) => <li key={item}>{item}</li>)}</ul>
 
-          <h2>What gets built</h2>
+          <h2>What gets built (sample messages)</h2>
+          <p className="small muted">Highlighted fields, like <span className="merge-field">First name</span>, fill in automatically for each customer.</p>
           {s.builds.map((b, i) => (
             <div key={b.title} style={{ marginTop: 24 }}>
               <h3>{i + 1}. {b.title}</h3>
@@ -73,7 +80,7 @@ export default async function SamplePage({ params }: Props) {
               {b.messages.map((m) => (
                 <blockquote key={m.text}>
                   <p className="small muted">{m.when}</p>
-                  <p>{m.text}</p>
+                  <p><MergeText text={m.text} /></p>
                 </blockquote>
               ))}
             </div>
@@ -100,7 +107,7 @@ export default async function SamplePage({ params }: Props) {
           <h2>Weekly rhythm</h2>
           <ul>{s.weeklyRhythm.map((item) => <li key={item}>{item}</li>)}</ul>
 
-          <h2>Short video scripts</h2>
+          <h2>Short video scripts (samples)</h2>
           {s.videoScripts.map((v, i) => (
             <div key={v.hook} style={{ marginTop: 24 }}>
               <h3>Video {i + 1}</h3>
@@ -109,7 +116,7 @@ export default async function SamplePage({ params }: Props) {
               </blockquote>
               <p><strong>Shots:</strong> {v.shots}</p>
               {v.onScreen ? <p><strong>On-screen text:</strong> {v.onScreen}</p> : null}
-              <p><strong>Caption:</strong> {v.caption}</p>
+              <p><strong>Caption:</strong> <MergeText text={v.caption} /></p>
             </div>
           ))}
 

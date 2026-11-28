@@ -1,32 +1,45 @@
-/* Design tokens: Trusted Tech Leader (plan section 7). Light theme only, by design. */
+/* Design tokens: Trusted Tech Leader. Light theme only, by design.
+   Palette from the homepage design: ink, blue accent, coral highlight, paper background.
+   Legacy --ttl-* names are kept (inner pages use them); they now point at the new palette. */
 :root {
-  /* Palette */
-  --ttl-charcoal: #2a2a2a;
-  --ttl-bg: #faf8f5;
-  --ttl-terracotta: #c5603a;
-  --ttl-terracotta-dark: #a94d2b; /* hover; also passes 4.5:1 with white */
-  --ttl-forest: #2d4a3e;
-  --ttl-stone: #a8a29e;
-  --ttl-stone-text: #6b645f; /* stone darkened for AA body-size secondary text on --ttl-bg */
-  --ttl-near-black: #111111;
+  /* New palette */
+  --ink: #0e1530;
+  --blue: #2f4bff;
+  --blue-hover: #2439e0; /* white on this passes 7.6:1 */
+  --coral: #ff7a59; /* highlight on dark only; never body text on paper */
+  --paper: #f5f3ee;
+  --on-dark-muted: #aeb6d3; /* secondary text on ink (8.9:1) */
+  --dark-border: #2a3566;
+  --ink-ghost: #1b2550; /* oversized footer wordmark */
+  --ink-ghost-accent: #2a3a8a;
+
+  /* Palette (legacy names, re-themed) */
+  --ttl-charcoal: var(--ink);
+  --ttl-bg: var(--paper);
+  --ttl-terracotta: var(--blue); /* accent; white text on it passes AA (5.9:1) */
+  --ttl-terracotta-dark: var(--blue-hover); /* hover */
+  --ttl-forest: var(--ink); /* was the dark section colour */
+  --ttl-stone: var(--on-dark-muted);
+  --ttl-stone-text: #4d5680; /* secondary body text on paper (6.4:1) */
+  --ttl-near-black: var(--ink);
   --ttl-white: #ffffff;
-  --ttl-tint: #f1ece4; /* soft section shift (warm tint of bg); cards on it use --ttl-white */
-  --ttl-border: #e4ded6;
+  --ttl-tint: #ecebe6; /* soft section shift, cool neutral against paper; cards on it use --ttl-white */
+  --ttl-border: #d6d3cb;
 
   /* Semantic */
-  --color-text: var(--ttl-charcoal);
+  --color-text: var(--ink);
   --color-text-muted: var(--ttl-stone-text);
-  --color-bg: var(--ttl-bg);
-  --color-accent: var(--ttl-terracotta);
-  --color-accent-2: var(--ttl-forest);
-  --color-link: #a94d2b; /* terracotta, AA on off-white at body size */
+  --color-bg: var(--paper);
+  --color-accent: var(--blue);
+  --color-accent-2: var(--ink);
+  --color-link: var(--blue); /* 5.3:1 on paper at body size */
 
   /* Type (font vars are injected by next/font in layout.tsx) */
-  --font-display: var(--font-fraunces), Georgia, 'Times New Roman', serif;
-  --font-body: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-sora), 'Helvetica Neue', Arial, sans-serif;
+  --font-body: var(--font-dm-sans), system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, 'SF Mono', Menlo, monospace;
-  --fs-hero: clamp(2.5rem, 1.6rem + 4.2vw, 4.5rem); /* 56-72 on desktop */
-  --fs-h2: clamp(2rem, 1.4rem + 2.4vw, 3rem); /* up to 48 */
+  --fs-hero: clamp(2.5rem, 1.6rem + 4.2vw, 4.5rem); /* 40-72 */
+  --fs-h2: clamp(2.25rem, 1.5rem + 2.8vw, 3.75rem); /* up to 60 */
   --fs-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); /* up to 32 */
   --fs-body: 1.0625rem; /* 17px */
   --fs-small: 0.875rem;
@@ -35,17 +48,18 @@
   --lh-head: 1.3;
 
   /* Layout */
-  --container: 1280px;
-  --gutter: 24px;
-  --section-y: 96px;
+  --container: 1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --section-y: clamp(64px, 8vw, 112px);
   --measure: 72ch;
   --radius: 8px;
+  --radius-btn: 10px;
   --radius-pill: 999px;
 
-  /* Shadows */
-  --shadow-card: 0 1px 2px rgba(42, 42, 42, 0.06), 0 4px 12px rgba(42, 42, 42, 0.06);
-  --shadow-card-hover: 0 2px 4px rgba(42, 42, 42, 0.08), 0 10px 24px rgba(42, 42, 42, 0.12);
-  --shadow-float: 0 6px 20px rgba(42, 42, 42, 0.22);
+  /* Shadows (ink-tinted) */
+  --shadow-card: 0 1px 2px rgba(14, 21, 48, 0.06), 0 4px 12px rgba(14, 21, 48, 0.06);
+  --shadow-card-hover: 0 14px 30px rgba(14, 21, 48, 0.1);
+  --shadow-float: 0 6px 20px rgba(14, 21, 48, 0.28);
 
   /* Motion */
   --ease: ease-out;
@@ -57,8 +71,7 @@
 
 @media (max-width: 720px) {
   :root {
-    --section-y: 48px;
-    --gutter: 20px;
+    --section-y: 56px;
     --header-h: 64px;
   }
 }

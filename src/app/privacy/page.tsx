@@ -1,12 +1,17 @@
 import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
-import { SITE } from '@/lib/site';
+import { OG_IMAGE, SITE } from '@/lib/site';
+
+const title = 'Privacy Policy';
+const description =
+  'How TrustedTechLeader collects, uses and protects information when you visit our site, email us, or book a call.';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: `How TrustedTechLeader collects, uses and protects information when you visit our site, email us, or book a call.`,
+  title,
+  description,
   alternates: { canonical: '/privacy' },
+  openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/privacy', images: [OG_IMAGE] },
 };
 
 const LAST_UPDATED = 'November 28, 2026';

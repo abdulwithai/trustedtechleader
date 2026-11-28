@@ -13,7 +13,7 @@ export default function TierCard({ tier }: { tier: Tier }) {
         <span className="mono tier__amount">{tier.price}</span>
         <span className="tier__per">{tier.period === 'one-off' ? ' one-off' : tier.period}</span>
       </p>
-      <p className="tier__timeline"><strong>Founding client price (first 2 clients).</strong> Regular price {tier.regular}{tier.period === 'one-off' ? ' one-off' : tier.period}.</p>
+      <p className="tier__timeline"><strong>Founding price.</strong> Regular {tier.regular}{tier.period === 'one-off' ? ' one-off' : tier.period}.</p>
       {tier.bestFor ? (
         <>
           <h4 className="tier__sub">Best for</h4>
@@ -37,7 +37,7 @@ export function StarterCompact({ tier }: { tier: Starter }) {
       <h4 className="starter__name">{tier.name}</h4>
       <p className="starter__price">
         <span className="mono">{tier.price}</span>
-        <span className="starter__regular">Founding client price (first 2 clients). Regular price {tier.regular} one-off.</span>
+        <span className="starter__regular">Founding price. Regular {tier.regular} one-off.</span>
       </p>
       <p className="starter__summary">{tier.summary}</p>
     </article>

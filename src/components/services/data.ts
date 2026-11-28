@@ -81,7 +81,7 @@ export const TIERS: Tier[] = [
     price: '$1,000',
     regular: '$1,400',
     period: '/month',
-    flag: 'Most complete start',
+    flag: 'Recommended start',
     bestFor: 'Businesses ready to turn attention into leads.',
     includesHeading: 'Everything in Social, plus',
     includes: [
@@ -209,7 +209,7 @@ export const FAQS = [
   },
   {
     q: 'Where are you based?',
-    a: 'I work remotely and keep US Eastern mornings and early afternoons open for calls.',
+    a: 'I’m based in Pakistan and work remotely with US small businesses. I keep US Eastern mornings and early afternoons open for calls, and everything runs in accounts you own.',
   },
   {
     q: 'How do I pay?',

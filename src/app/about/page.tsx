@@ -2,14 +2,18 @@ import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
 import CTABand from '@/components/CTABand';
-import { SITE } from '@/lib/site';
+import { OG_IMAGE, SITE } from '@/lib/site';
 import '@/styles/about.css';
 
+const title = 'About';
+const description =
+  'Abdul Rahman, founder of TrustedTechLeader. I create social posts and videos, run Meta and Google ads, and set up CRM and automations for US small businesses.';
+
 export const metadata: Metadata = {
-  title: 'About',
-  description:
-    'Abdul Rahman, founder of TrustedTechLeader. I create social posts and short videos, run Meta and Google ads, and set up CRM and automations for US small businesses.',
+  title,
+  description,
   alternates: { canonical: '/about' },
+  openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/about', images: [OG_IMAGE] },
 };
 
 const values = [
@@ -31,6 +35,15 @@ export default function AboutPage() {
               the ads, and builds the CRM and automations that turn attention into customers.
             </p>
           </div>
+          <img
+            src="/assets/img/abdul-rahman.jpg"
+            alt="Abdul Rahman, founder of TrustedTechLeader"
+            width={640}
+            height={800}
+            className="founder-photo"
+            loading="eager"
+            decoding="async"
+          />
         </div>
       </Section>
 
@@ -41,7 +54,7 @@ export default function AboutPage() {
           ad campaigns and the automations that follow up with your leads.
         </p>
         <p>
-          I work remotely and keep US Eastern mornings and early afternoons open for calls. Everything I build runs in accounts you own.
+          I&rsquo;m based in Pakistan and work remotely with US clients, keeping US Eastern mornings and early afternoons open for calls. Everything I build runs in accounts you own.
         </p>
       </Section>
 
@@ -60,7 +73,7 @@ export default function AboutPage() {
         primaryHref={SITE.bookHref}
         primaryLabel="Book a 20-min call"
         secondaryHref={`mailto:${SITE.email}`}
-        secondaryLabel={`Prefer email? ${SITE.email}`}
+        secondaryLabel="Email me instead"
       />
     </PageShell>
   );

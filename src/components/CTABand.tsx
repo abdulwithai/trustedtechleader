@@ -10,27 +10,28 @@ type CTABandProps = {
   primaryLabel?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
-  tone?: 'forest' | 'tint';
 };
 
-/** Full-width closing call-to-action. Defaults to the 20-min call. */
+/**
+ * Full-width closing call-to-action (blue band, white type, ink button).
+ * Defaults to the 20-min call.
+ */
 export default function CTABand({
-  title = 'Ready to hand off your marketing?',
-  body,
+  title = "Let's talk about your marketing.",
+  body = 'Twenty minutes, no pressure. You will leave knowing what I would do and what it costs.',
   primaryHref = SITE.bookHref,
   primaryLabel = SITE.bookLabel,
   secondaryHref,
   secondaryLabel,
-  tone = 'forest',
 }: CTABandProps) {
   return (
-    <Section tone={tone} className="cta-band">
-      <div className="cta-band__inner">
-        <h2>{title}</h2>
-        {body ? <p>{body}</p> : null}
+    <Section className="cta-band">
+      <div className={`cta-band__inner${body ? '' : ' cta-band__inner--no-body'}`}>
+        <h2 className="cta-band__title">{title}</h2>
+        {body ? <p className="cta-band__body">{body}</p> : null}
         <div className="cta-band__actions">
-          <Button href={primaryHref}>{primaryLabel}</Button>
-          {secondaryHref && secondaryLabel ? <Button href={secondaryHref} variant="secondary">{secondaryLabel}</Button> : null}
+          <Button href={primaryHref} className="cta-band__btn">{primaryLabel}</Button>
+          {secondaryHref && secondaryLabel ? <Button href={secondaryHref} variant="secondary" className="cta-band__btn cta-band__btn--outline">{secondaryLabel}</Button> : null}
         </div>
       </div>
     </Section>

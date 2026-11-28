@@ -10,10 +10,12 @@ export const SITE = {
   linkedin: '',
   bookHref: 'https://calendly.com/meet_to_abdulrahman/ai-discovery-call',
   bookLabel: 'Book a 20-min call',
-  defaultTitle: 'Done-for-You Social Content, Ads, CRM & Automation | TrustedTechLeader',
+  defaultTitle: 'Social Content, Ads, CRM & Automation | TrustedTechLeader',
   defaultDescription:
-    'TrustedTechLeader is a founder-led marketing fulfillment partner for US small businesses: social posts and short videos, Meta and Google ads, CRM setup and automations. Fixed monthly prices.',
+    'Founder-led marketing fulfillment for US small businesses: social posts and short videos, Meta and Google ads, CRM setup and automations. Fixed monthly prices.',
 } as const;
+
+export const OG_IMAGE = '/assets/img/og-default.png';
 
 export const NAV = [
   { href: '/work', label: 'Samples' },
