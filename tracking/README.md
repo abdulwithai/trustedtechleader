@@ -1,6 +1,6 @@
 # Tracking setup (Google Tag Manager + GA4)
 
-How it works: the root layout renders `src/components/Tracking.tsx`. It sets Google Consent Mode v2 to "denied", shows a cookie banner, loads GTM (`GTM-MCJ562FF`), and pushes events to `dataLayer`. GA4 (`G-1CFSMGK5M4`) is configured inside GTM, so no GA code lives in the pages. The footer "Cookie settings" button (`CookieSettingsButton`) reopens the banner so visitors can change their choice. Consent is stored in `localStorage` key `ttl_consent`.
+How it works: the root layout renders `src/components/Tracking.tsx`. It sets Google Consent Mode v2 defaults before loading GTM (`GTM-MCJ562FF`) and pushes events to `dataLayer`. EEA, UK and Switzerland visitors are opt-in: analytics and ad signals are denied until they click Accept. Everyone else gets analytics on by default, with ads always denied (the site runs no ads). Global Privacy Control is honored as an opt-out. The opt-in banner shows automatically only to visitors who appear to be in Europe (timezone) with no stored choice. The footer "Your privacy choices" button (`CookieSettingsButton`) reopens the banner for anyone. GA4 (`G-1CFSMGK5M4`) is configured inside GTM, so no GA code lives in the pages. Choices are stored in `localStorage` key `ttl_consent`.
 
 ## Accounts
 - GA4 property `trustedtechleader.com` (web stream `https://trustedtechleader.com`) in the existing Analytics account.

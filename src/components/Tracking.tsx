@@ -2,11 +2,19 @@
 
 /* Google Tag Manager loader with Consent Mode v2, a consent banner and click events.
    GA4 and all tags are configured inside GTM (see tracking/README.md). */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SITE } from '@/lib/site';
 
 const GTM_ID = 'GTM-MCJ562FF';
 const KEY = 'ttl_consent';
+
+// EEA, UK and Switzerland: analytics and ads are denied until the visitor clicks Accept
+const OPT_IN_REGIONS = [
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT',
+  'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH',
+  // Territories with their own ISO codes that follow EU/UK rules
+  'GI', 'JE', 'GG', 'IM', 'GP', 'MQ', 'RE', 'YT', 'GF', 'AX',
+];
 
 type TrackingWindow = Window & { dataLayer?: unknown[]; __ttlTrackingInit?: boolean };
 type Params = Record<string, unknown>;
@@ -25,17 +33,52 @@ function push(name: string, params?: Params) {
   (w().dataLayer = w().dataLayer || []).push({ event: name, ...params });
 }
 
+// In-memory fallback so a choice still holds for this page view when storage is blocked
+let memoryChoice: string | null = null;
+
 function stored(): string | null {
-  try { return localStorage.getItem(KEY); } catch { return null; }
+  try { return localStorage.getItem(KEY) || memoryChoice; } catch { return memoryChoice; }
 }
 
 function store(v: string) {
-  try { localStorage.setItem(KEY, v); } catch { /* ignore */ }
+  memoryChoice = v;
+  try { localStorage.setItem(KEY, v); } catch { /* storage blocked: memory fallback only */ }
 }
 
+// Only analytics is ever granted. The site runs no ads, so ad_* stay denied (no sale/sharing for US state laws).
 function update(granted: boolean) {
-  const s = granted ? 'granted' : 'denied';
-  gtag('consent', 'update', { ad_storage: s, ad_user_data: s, ad_personalization: s, analytics_storage: s });
+  gtag('consent', 'update', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: granted ? 'granted' : 'denied',
+  });
+}
+
+// Global Privacy Control: a browser opt-out signal, read without relying on DOM lib typings
+function gpcOptOut(): boolean {
+  try {
+    return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+  } catch { return false; }
+}
+
+// Opt-in banner audience. Google applies the regional default by IP; the page cannot see that,
+// so it uses the timezone. UTC/unknown zones (VPNs, privacy browsers) also get the banner: fails safe.
+const EUROPE_EXTRA_ZONES = [
+  'Atlantic/Reykjavik', 'Atlantic/Canary', 'Atlantic/Madeira', 'Atlantic/Azores', 'Atlantic/Faroe',
+  'Africa/Ceuta', 'Asia/Nicosia', 'Asia/Famagusta', 'Arctic/Longyearbyen',
+];
+function appearsEurope(): boolean {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    return !tz || tz === 'UTC' || tz.indexOf('Etc/') === 0 || tz.indexOf('Europe/') === 0 || EUROPE_EXTRA_ZONES.indexOf(tz) !== -1;
+  } catch { return true; }
+}
+
+// Best guess of the visitor's current analytics state, shown when the banner is reopened
+function analyticsOn(): boolean {
+  const saved = stored();
+  if (saved) return saved === 'granted';
+  if (gpcOptOut()) return false;
+  return !appearsEurope();
 }
 
 // Runs once per page load (not per mount or strict-mode re-run)
@@ -45,12 +88,18 @@ function init() {
   win.__ttlTrackingInit = true;
   win.dataLayer = win.dataLayer || [];
 
+  // Regional default first: opt-in for EEA, UK and Switzerland
   gtag('consent', 'default', {
-    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-    analytics_storage: 'denied', wait_for_update: 500,
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+    region: OPT_IN_REGIONS, wait_for_update: 500,
+  });
+  // Global default (everywhere else): analytics on, ads off
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted',
   });
   const saved = stored();
   if (saved) update(saved === 'granted');
+  else if (gpcOptOut()) update(false);
 
   win.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   const s = document.createElement('script');
@@ -61,10 +110,19 @@ function init() {
 
 export default function Tracking() {
   const [showBanner, setShowBanner] = useState(false);
+  const [reopened, setReopened] = useState(false);
+  const bannerRef = useRef<HTMLDivElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
+
+  // Move focus into the banner when a visitor opens it from the footer (keyboard and screen-reader users)
+  useEffect(() => {
+    if (showBanner && reopened && bannerRef.current) bannerRef.current.focus();
+  }, [showBanner, reopened]);
 
   useEffect(() => {
     init();
-    if (!stored()) setShowBanner(true);
+    // Automatic banner only for European visitors with no stored choice and no GPC signal
+    if (!stored() && !gpcOptOut() && appearsEurope()) setShowBanner(true);
 
     const onClick = (e: MouseEvent) => {
       const t = e.target as Element | null;
@@ -88,7 +146,11 @@ export default function Tracking() {
         push('cta_click', base);
       }
     };
-    const reopen = () => setShowBanner(true);
+    const reopen = () => {
+      returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setReopened(true);
+      setShowBanner(true);
+    };
     document.addEventListener('click', onClick);
     window.addEventListener('ttl:cookie-settings', reopen);
     return () => {
@@ -99,18 +161,33 @@ export default function Tracking() {
 
   if (!showBanner) return null;
 
+  const close = () => {
+    setShowBanner(false);
+    if (returnFocus.current) returnFocus.current.focus();
+    returnFocus.current = null;
+  };
+
   const choose = (granted: boolean) => {
     store(granted ? 'granted' : 'denied');
     update(granted);
     push('consent_choice', { consent: granted ? 'granted' : 'denied' });
-    setShowBanner(false);
+    close();
   };
 
   return (
-    <div className="consent-banner" role="region" aria-label="Cookie consent">
-      <p>
-        We use cookies for analytics to understand how the site is used. You can accept or decline.{' '}
-        <a href="/privacy/">Privacy policy</a>
+    <div
+      ref={bannerRef}
+      className="consent-banner"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="consent-banner-text"
+      tabIndex={-1}
+      onKeyDown={(e) => { if (e.key === 'Escape' && reopened) close(); }}
+    >
+      <p id="consent-banner-text">
+        We use analytics cookies to understand how the site is used. You can accept or decline.
+        {reopened ? <> Analytics appears to be {analyticsOn() ? 'on' : 'off'} for you.</> : null}{' '}
+        <a href="/privacy/#legal-cookies">Privacy policy</a>
       </p>
       <div className="consent-actions">
         <button type="button" className="consent-btn" onClick={() => choose(false)}>Decline</button>
