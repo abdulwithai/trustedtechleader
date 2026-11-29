@@ -71,7 +71,12 @@ export default function Tracking() {
       const a = t && t.closest ? t.closest<HTMLAnchorElement>('a[href]') : null;
       if (!a) return;
       const href = a.getAttribute('href') || '';
-      const text = (a.textContent || '').trim().slice(0, 60);
+      // Drop the screen-reader-only "(opens in a new tab)" suffix before taking the text
+      const text = (a.textContent || '')
+        .replace(/\(opens in a new tab\)/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 60);
       const base = { link_text: text, link_url: href, page_path: location.pathname };
       if (href.toLowerCase().indexOf('mailto:') === 0) {
         push('generate_lead', { method: 'email', ...base });
