@@ -15,7 +15,7 @@ How it works: the root layout renders `src/components/Tracking.tsx`. It sets Goo
 | `outbound_click` | a link to another domain (other than the booking link) is clicked |
 | `consent_choice` | the visitor accepts or declines (not mapped to a GA4 tag) |
 
-All carry `link_text`, `link_url` and `page_path`. In GA4 > Admin > Events, mark `generate_lead` as a key event.
+All carry `link_text`, `link_url` and `page_path`. In GA4 > Admin > Events, mark `booking_complete` (confirmed booking) and `generate_lead` (click on a booking/email link) as key events once GA4 lists them (up to 24-48 h after the first hit).
 
 
 ## Deployment notes
