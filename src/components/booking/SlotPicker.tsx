@@ -1,0 +1,398 @@
+'use client';
+
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { errorMessage, fetchSlots } from './api';
+
+const COMMON_TIME_ZONES = [
+  'America/New_York',
+  'America/Chicago',
+  'America/Denver',
+  'America/Phoenix',
+  'America/Los_Angeles',
+  'America/Anchorage',
+  'Pacific/Honolulu',
+  'America/Toronto',
+  'America/Sao_Paulo',
+  'Europe/London',
+  'Europe/Paris',
+  'Europe/Berlin',
+  'Asia/Dubai',
+  'Asia/Karachi',
+  'Asia/Kolkata',
+  'Asia/Singapore',
+  'Asia/Tokyo',
+  'Australia/Sydney',
+  'UTC',
+];
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+/** Visitor's IANA time zone. Only call on the client (after mount). */
+export function detectTimeZone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  } catch {
+    return 'UTC';
+  }
+}
+
+/** YYYY-MM-DD for an instant, as seen in the given time zone. */
+export function dayKey(date: Date, timeZone: string): string {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(date);
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  return `${get('year')}-${get('month')}-${get('day')}`;
+}
+
+/** Adds whole days to a YYYY-MM-DD civil date key. */
+export function addDays(key: string, n: number): string {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+}
+
+/** Shifts a YYYY-MM month key by n months. */
+function shiftMonth(monthKey: string, n: number): string {
+  const [y, m] = monthKey.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7);
+}
+
+function daysInMonth(monthKey: string): number {
+  const [y, m] = monthKey.split('-').map(Number);
+  return new Date(Date.UTC(y, m, 0)).getUTCDate();
+}
+
+/** "Tuesday, December 1, 2026" for a civil date key (no time zone shift). */
+export function formatDayLabel(key: string): string {
+  return new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(`${key}T12:00:00Z`),
+  );
+}
+
+/** "9:00 AM" in the given time zone. */
+export function formatTime(iso: string, timeZone: string): string {
+  return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone }).format(new Date(iso));
+}
+
+/** "Tuesday, December 1 at 9:00 AM EST" in the given time zone. */
+export function formatDateTime(iso: string, timeZone: string): string {
+  return new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZoneName: 'short',
+    timeZone,
+  }).format(new Date(iso));
+}
+
+export function timeZoneLabel(timeZone: string): string {
+  return timeZone.replace(/_/g, ' ');
+}
+
+type Props = {
+  maxDaysAhead: number;
+  /** ISO start of the currently chosen slot, shown as pressed. */
+  selected?: string | null;
+  onSelect: (iso: string) => void;
+  /** Change this to force a reload of slots (for example after a slot was taken). */
+  refreshKey?: number;
+};
+
+type Status = 'loading' | 'ready' | 'error';
+
+/** Month calendar of open days plus a time list for the chosen day. Times display in a selectable time zone. */
+export default function SlotPicker({ maxDaysAhead, selected = null, onSelect, refreshKey = 0 }: Props) {
+  const uid = useId();
+  const [nowMs, setNowMs] = useState<number | null>(null);
+  const [displayTz, setDisplayTz] = useState('');
+  const [detectedTz, setDetectedTz] = useState('');
+  const [cursor, setCursor] = useState(''); // YYYY-MM of the visible month
+  const [day, setDay] = useState<string | null>(null); // chosen day, YYYY-MM-DD
+  const [focusKey, setFocusKey] = useState<string | null>(null); // roving tab stop
+  const [slots, setSlots] = useState<string[]>([]);
+  const [status, setStatus] = useState<Status>('loading');
+  const [errorText, setErrorText] = useState('');
+  const [reloadTick, setReloadTick] = useState(0);
+  const dayRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const pendingFocus = useRef<string | null>(null);
+
+  // Clock and time zone are read after mount so server and client markup match.
+  useEffect(() => {
+    const zone = detectTimeZone();
+    const now = Date.now();
+    setDetectedTz(zone);
+    setDisplayTz(zone);
+    setNowMs(now);
+    setCursor(dayKey(new Date(now), zone).slice(0, 7));
+  }, []);
+
+  const todayKey = nowMs !== null && displayTz ? dayKey(new Date(nowMs), displayTz) : '';
+  const maxKey = nowMs !== null && displayTz ? dayKey(new Date(nowMs + maxDaysAhead * DAY_MS), displayTz) : '';
+  const minMonth = todayKey.slice(0, 7);
+  const maxMonth = maxKey.slice(0, 7);
+
+  // Fetch one padding day either side so local-day grouping in any time zone is complete.
+  useEffect(() => {
+    if (!cursor) return;
+    let active = true;
+    const first = `${cursor}-01`;
+    const last = `${cursor}-${String(daysInMonth(cursor)).padStart(2, '0')}`;
+    setStatus('loading');
+    fetchSlots(addDays(first, -1), addDays(last, 1))
+      .then((list) => {
+        if (!active) return;
+        setSlots(list);
+        setStatus('ready');
+      })
+      .catch((err: unknown) => {
+        if (!active) return;
+        setErrorText(errorMessage(err));
+        setStatus('error');
+      });
+    return () => {
+      active = false;
+    };
+  }, [cursor, reloadTick, refreshKey]);
+
+  const byDay = useMemo(() => {
+    const map = new Map<string, string[]>();
+    if (!displayTz) return map;
+    for (const iso of slots) {
+      const key = dayKey(new Date(iso), displayTz);
+      const list = map.get(key) ?? [];
+      list.push(iso);
+      map.set(key, list);
+    }
+    return map;
+  }, [slots, displayTz]);
+
+  const isEnabled = (key: string) => Boolean(todayKey) && key >= todayKey && key <= maxKey && byDay.has(key);
+
+  // Calendar cells for the visible month, padded to whole weeks.
+  const weeks = useMemo(() => {
+    if (!cursor) return [] as (string | null)[][];
+    const lead = new Date(`${cursor}-01T12:00:00Z`).getUTCDay();
+    const cells: (string | null)[] = Array.from({ length: lead }, () => null);
+    for (let d = 1; d <= daysInMonth(cursor); d++) cells.push(`${cursor}-${String(d).padStart(2, '0')}`);
+    while (cells.length % 7 !== 0) cells.push(null);
+    const rows: (string | null)[][] = [];
+    for (let i = 0; i < cells.length; i += 7) rows.push(cells.slice(i, i + 7));
+    return rows;
+  }, [cursor]);
+
+  const firstEnabledInMonth = useMemo(() => {
+    for (const row of weeks) for (const key of row) if (key && isEnabled(key)) return key;
+    return null;
+  }, [weeks, todayKey, maxKey, byDay]);
+
+  const rovingKey =
+    (focusKey && focusKey.startsWith(cursor) ? focusKey : null) ??
+    (day && day.startsWith(cursor) ? day : null) ??
+    firstEnabledInMonth ??
+    (cursor ? `${cursor}-01` : null);
+
+  // Move DOM focus after a keyboard-driven change (possibly into another month).
+  useEffect(() => {
+    if (pendingFocus.current) {
+      dayRefs.current.get(pendingFocus.current)?.focus();
+      pendingFocus.current = null;
+    }
+  });
+
+  if (!cursor || !displayTz) {
+    return (
+      <div className="booking-picker" aria-busy="true">
+        <p className="booking-status" role="status">Loading calendar&hellip;</p>
+      </div>
+    );
+  }
+
+  const timesForDay = day ? byDay.get(day) ?? [] : [];
+  const monthLabel = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(`${cursor}-01T12:00:00Z`),
+  );
+  const tzOptions = Array.from(new Set([detectedTz, ...COMMON_TIME_ZONES, displayTz].filter(Boolean)));
+
+  const moveTo = (key: string) => {
+    if (key.slice(0, 7) !== cursor) {
+      const target = key.slice(0, 7);
+      if (target < minMonth || target > maxMonth) return;
+      setCursor(target);
+    }
+    pendingFocus.current = key;
+    setFocusKey(key);
+  };
+
+  const onDayKeyDown = (event: KeyboardEvent<HTMLButtonElement>, key: string) => {
+    const steps: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+    let next: string | null = null;
+    if (event.key in steps) next = addDays(key, steps[event.key]);
+    else if (event.key === 'Home') next = addDays(key, -new Date(`${key}T12:00:00Z`).getUTCDay());
+    else if (event.key === 'End') next = addDays(key, 6 - new Date(`${key}T12:00:00Z`).getUTCDay());
+    else if (event.key === 'PageUp' || event.key === 'PageDown') {
+      const months = event.key === 'PageUp' ? -1 : 1;
+      const target = shiftMonth(key.slice(0, 7), months);
+      if (target >= minMonth && target <= maxMonth) next = `${target}-${key.slice(8, 10)}`;
+    }
+    if (next) {
+      event.preventDefault();
+      moveTo(next);
+    }
+  };
+
+  const onChooseDay = (key: string) => {
+    if (!isEnabled(key)) return;
+    setDay(key);
+    setFocusKey(key);
+  };
+
+  const changeMonth = (n: number) => {
+    const target = shiftMonth(cursor, n);
+    if (target < minMonth || target > maxMonth) return;
+    setCursor(target);
+    setDay(null);
+    setFocusKey(null);
+  };
+
+  return (
+    <div className="booking-picker">
+      <div className="booking-cal">
+        <div className="booking-cal__head">
+          <button
+            type="button"
+            className="booking-cal__nav"
+            onClick={() => changeMonth(-1)}
+            disabled={cursor <= minMonth}
+            aria-label="Previous month"
+          >
+            <span aria-hidden="true">&lsaquo;</span>
+          </button>
+          <h3 className="booking-cal__month" id={`${uid}-month`} aria-live="polite">
+            {monthLabel}
+          </h3>
+          <button
+            type="button"
+            className="booking-cal__nav"
+            onClick={() => changeMonth(1)}
+            disabled={cursor >= maxMonth}
+            aria-label="Next month"
+          >
+            <span aria-hidden="true">&rsaquo;</span>
+          </button>
+        </div>
+
+        <div role="grid" aria-labelledby={`${uid}-month`} className="booking-cal__grid">
+          <div role="row" className="booking-cal__row booking-cal__row--head">
+            {WEEKDAYS.map((w) => (
+              <div role="columnheader" key={w} className="booking-cal__weekday">
+                {w}
+              </div>
+            ))}
+          </div>
+          {weeks.map((row, r) => (
+            <div role="row" className="booking-cal__row" key={r}>
+              {row.map((key, c) => {
+                if (!key) return <div role="gridcell" aria-hidden="true" className="booking-cal__blank" key={`b-${r}-${c}`} />;
+                const enabled = isEnabled(key);
+                const count = byDay.get(key)?.length ?? 0;
+                const isToday = key === todayKey;
+                const isSelected = key === day;
+                const classes = ['booking-cal__day'];
+                if (!enabled) classes.push('is-disabled');
+                if (isSelected) classes.push('is-selected');
+                if (isToday) classes.push('is-today');
+                return (
+                  <div role="gridcell" key={key} className="booking-cal__cell">
+                    <button
+                      type="button"
+                      ref={(el) => {
+                        if (el) dayRefs.current.set(key, el);
+                        else dayRefs.current.delete(key);
+                      }}
+                      className={classes.join(' ')}
+                      aria-pressed={isSelected}
+                      aria-disabled={!enabled}
+                      aria-label={`${formatDayLabel(key)}${enabled ? `, ${count} ${count === 1 ? 'time' : 'times'} available` : ', no times available'}`}
+                      tabIndex={key === rovingKey ? 0 : -1}
+                      onClick={() => onChooseDay(key)}
+                      onKeyDown={(e) => onDayKeyDown(e, key)}
+                    >
+                      {Number(key.slice(8, 10))}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="booking-times" aria-labelledby={`${uid}-times`}>
+        <h3 className="booking-times__title" id={`${uid}-times`}>
+          {day ? formatDayLabel(day) : 'Choose a day'}
+        </h3>
+
+        {status === 'loading' && (
+          <p className="booking-status" role="status">
+            Loading available times&hellip;
+          </p>
+        )}
+
+        {status === 'error' && (
+          <div className="booking-alert" role="alert">
+            <p>{errorText}</p>
+            <button type="button" className="btn btn--secondary btn--sm" onClick={() => setReloadTick((t) => t + 1)}>
+              Try again
+            </button>
+          </div>
+        )}
+
+        {status === 'ready' && !day && <p className="booking-status">Pick a highlighted date to see its times.</p>}
+
+        {status === 'ready' && day && timesForDay.length === 0 && (
+          <p className="booking-status">No times left on this day. Choose another date.</p>
+        )}
+
+        {status === 'ready' && timesForDay.length > 0 && (
+          <ul className="booking-times__list">
+            {timesForDay.map((iso) => (
+              <li key={iso}>
+                <button
+                  type="button"
+                  className="booking-times__btn"
+                  aria-pressed={selected === iso}
+                  onClick={() => onSelect(iso)}
+                >
+                  {formatTime(iso, displayTz)}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {status === 'ready' && !slots.length && (
+          <p className="booking-status">No open times this month. Try the next month.</p>
+        )}
+
+        <div className="booking-tz">
+          <label htmlFor={`${uid}-tz`}>Time zone</label>
+          <select id={`${uid}-tz`} value={displayTz} onChange={(e) => setDisplayTz(e.target.value)}>
+            {tzOptions.map((zone) => (
+              <option key={zone} value={zone}>
+                {timeZoneLabel(zone)}
+                {zone === detectedTz ? ' (your time)' : ''}
+              </option>
+            ))}
+          </select>
+          <p className="booking-tz__note">Times shown in {timeZoneLabel(displayTz)}.</p>
+        </div>
+      </div>
+    </div>
+  );
+}

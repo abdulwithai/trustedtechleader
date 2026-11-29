@@ -8,7 +8,7 @@ export const SITE = {
   phoneDisplay: '',
   instagram: '', // Footer hides social links while empty.
   linkedin: '',
-  bookHref: 'https://calendly.com/meet_to_abdulrahman/ai-discovery-call',
+  bookHref: '/book/',
   bookLabel: 'Book a free 20-min call',
   defaultTitle: 'Social Content, Ads, CRM & Automation | TrustedTechLeader',
   defaultDescription:

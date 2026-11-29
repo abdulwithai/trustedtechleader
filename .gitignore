@@ -13,3 +13,7 @@ social/logs/
 old/
 public/assets/img/team/
 Trusted Tech Leader — Launch Plan.md
+
+# Booking server (local secrets and dependencies)
+booking-server/.env
+booking-server/node_modules/

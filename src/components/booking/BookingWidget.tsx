@@ -1,0 +1,391 @@
+'use client';
+
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { bookSlot, BookingApiError, errorMessage, fetchConfig, type BookedSlot, type BookingConfig } from './api';
+import SlotPicker, { detectTimeZone, formatDateTime } from './SlotPicker';
+
+type Step = 'pick' | 'details' | 'done';
+
+type FormValues = {
+  name: string;
+  email: string;
+  company: string;
+  website: string;
+  need: string;
+};
+
+type FormErrors = Partial<Record<keyof FormValues, string>>;
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+export function validateBooking(values: FormValues): FormErrors {
+  const errors: FormErrors = {};
+  const name = values.name.trim();
+  const email = values.email.trim();
+  const need = values.need.trim();
+  if (!name) errors.name = 'Enter your name.';
+  else if (name.length > 100) errors.name = 'Keep your name under 100 characters.';
+  if (!email) errors.email = 'Enter your email address.';
+  else if (email.length > 200 || !EMAIL_RE.test(email)) errors.email = 'Enter a valid email address, like name@company.com.';
+  if (values.company.trim().length > 150) errors.company = 'Keep the company name under 150 characters.';
+  if (values.website.trim().length > 200) errors.website = 'Keep the website under 200 characters.';
+  if (!need) errors.need = 'Tell me briefly what you need help with.';
+  else if (need.length > 1000) errors.need = 'Keep this under 1000 characters.';
+  return errors;
+}
+
+const FIELD_ORDER: (keyof FormValues)[] = ['name', 'email', 'company', 'website', 'need'];
+
+type FieldProps = {
+  id: string;
+  label: string;
+  required?: boolean;
+  error?: string;
+  hint?: string;
+  children: (describedBy: string | undefined) => ReactNode;
+};
+
+function Field({ id, label, required, error, hint, children }: FieldProps) {
+  const hintId = hint ? `${id}-hint` : undefined;
+  const errorId = error ? `${id}-error` : undefined;
+  const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
+  return (
+    <div className={`booking-field${error ? ' has-error' : ''}`}>
+      <label htmlFor={id}>
+        {label}
+        {required ? <span aria-hidden="true"> *</span> : null}
+        {required ? <span className="visually-hidden"> (required)</span> : null}
+      </label>
+      {hint ? (
+        <p className="booking-field__hint" id={hintId}>
+          {hint}
+        </p>
+      ) : null}
+      {children(describedBy)}
+      {error ? (
+        <p className="booking-field__error" id={errorId}>
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+export default function BookingWidget() {
+  const uid = useId();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const fieldRefs = useRef<Partial<Record<keyof FormValues, HTMLInputElement | HTMLTextAreaElement | null>>>({});
+  const mounted = useRef(false);
+
+  const [config, setConfig] = useState<BookingConfig | null>(null);
+  const [configError, setConfigError] = useState('');
+  const [configTick, setConfigTick] = useState(0);
+  const [step, setStep] = useState<Step>('pick');
+  const [picked, setPicked] = useState<string | null>(null);
+  const [pickerRefresh, setPickerRefresh] = useState(0);
+  const [notice, setNotice] = useState('');
+  const [values, setValues] = useState<FormValues>({ name: '', email: '', company: '', website: '', need: '' });
+  const [honeypot, setHoneypot] = useState('');
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [formError, setFormError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [booking, setBooking] = useState<BookedSlot | null>(null);
+  const [visitorTz, setVisitorTz] = useState('UTC');
+
+  useEffect(() => {
+    let active = true;
+    setConfigError('');
+    fetchConfig()
+      .then((c) => {
+        if (active) setConfig(c);
+      })
+      .catch((err: unknown) => {
+        if (active) setConfigError(errorMessage(err));
+      });
+    return () => {
+      active = false;
+    };
+  }, [configTick]);
+
+  // Move focus to the step heading on step change, but not on first render.
+  useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
+    headingRef.current?.focus();
+  }, [step]);
+
+  const update = (field: keyof FormValues) => (event: { target: { value: string } }) => {
+    const value = event.target.value;
+    setValues((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
+  };
+
+  const onPick = (iso: string) => {
+    setPicked(iso);
+    setNotice('');
+    setFormError('');
+    setStep('details');
+  };
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!picked || submitting) return;
+
+    const found = validateBooking(values);
+    setErrors(found);
+    setFormError('');
+    const firstBad = FIELD_ORDER.find((f) => found[f]);
+    if (firstBad) {
+      fieldRefs.current[firstBad]?.focus();
+      return;
+    }
+
+    setSubmitting(true);
+    const zone = detectTimeZone();
+    setVisitorTz(zone);
+    try {
+      const res = await bookSlot({
+        start: picked,
+        name: values.name.trim(),
+        email: values.email.trim(),
+        company: values.company.trim() || undefined,
+        website: values.website.trim() || undefined,
+        need: values.need.trim(),
+        timezone: zone,
+        hp: honeypot,
+      });
+      setBooking(res.booking);
+      setStep('done');
+      const w = window as unknown as { dataLayer?: { push?: (item: unknown) => unknown } };
+      if (w.dataLayer && typeof w.dataLayer.push === 'function') w.dataLayer.push({ event: 'booking_complete' });
+    } catch (err) {
+      if (err instanceof BookingApiError && err.code === 'slot_taken') {
+        setNotice(errorMessage(err));
+        setPicked(null);
+        setPickerRefresh((n) => n + 1);
+        setStep('pick');
+      } else {
+        setFormError(errorMessage(err));
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const headingProps = { ref: headingRef, tabIndex: -1 } as const;
+
+  if (configError) {
+    return (
+      <div className="booking-widget">
+        <div className="booking-alert" role="alert">
+          <p>{configError}</p>
+          <button type="button" className="btn btn--secondary btn--sm" onClick={() => setConfigTick((t) => t + 1)}>
+            Try again
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="booking-widget" id={`${uid}-widget`}>
+      {step === 'pick' && (
+        <section aria-labelledby={`${uid}-h-pick`} className="booking-step">
+          <h2 className="booking-step__title" id={`${uid}-h-pick`} {...headingProps}>
+            1. Choose a time
+          </h2>
+          {notice ? (
+            <div className="booking-alert" role="alert">
+              <p>{notice}</p>
+            </div>
+          ) : null}
+          {config ? (
+            <SlotPicker maxDaysAhead={config.maxDaysAhead} selected={picked} onSelect={onPick} refreshKey={pickerRefresh} />
+          ) : (
+            <p className="booking-status" role="status">
+              Loading calendar&hellip;
+            </p>
+          )}
+        </section>
+      )}
+
+      {step === 'details' && picked && (
+        <section aria-labelledby={`${uid}-h-details`} className="booking-step">
+          <h2 className="booking-step__title" id={`${uid}-h-details`} {...headingProps}>
+            2. Your details
+          </h2>
+          <div className="booking-summary">
+            <p>
+              <strong>Selected time:</strong> {formatDateTime(picked, detectTimeZone())}
+            </p>
+            <button type="button" className="btn btn--secondary btn--sm" onClick={() => setStep('pick')}>
+              Change time
+            </button>
+          </div>
+
+          <form className="booking-form" onSubmit={onSubmit} noValidate>
+            <Field id={`${uid}-name`} label="Name" required error={errors.name}>
+              {(describedBy) => (
+                <input
+                  id={`${uid}-name`}
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  maxLength={100}
+                  required
+                  aria-required="true"
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={describedBy}
+                  value={values.name}
+                  onChange={update('name')}
+                  ref={(el) => {
+                    fieldRefs.current.name = el;
+                  }}
+                />
+              )}
+            </Field>
+
+            <Field id={`${uid}-email`} label="Email" required error={errors.email}>
+              {(describedBy) => (
+                <input
+                  id={`${uid}-email`}
+                  name="email"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  maxLength={200}
+                  required
+                  aria-required="true"
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={describedBy}
+                  value={values.email}
+                  onChange={update('email')}
+                  ref={(el) => {
+                    fieldRefs.current.email = el;
+                  }}
+                />
+              )}
+            </Field>
+
+            <Field id={`${uid}-company`} label="Company" error={errors.company}>
+              {(describedBy) => (
+                <input
+                  id={`${uid}-company`}
+                  name="company"
+                  type="text"
+                  autoComplete="organization"
+                  maxLength={150}
+                  aria-invalid={Boolean(errors.company)}
+                  aria-describedby={describedBy}
+                  value={values.company}
+                  onChange={update('company')}
+                  ref={(el) => {
+                    fieldRefs.current.company = el;
+                  }}
+                />
+              )}
+            </Field>
+
+            <Field id={`${uid}-website`} label="Website" hint="Optional" error={errors.website}>
+              {(describedBy) => (
+                <input
+                  id={`${uid}-website`}
+                  name="website"
+                  type="text"
+                  inputMode="url"
+                  autoComplete="url"
+                  maxLength={200}
+                  placeholder="yourcompany.com"
+                  aria-invalid={Boolean(errors.website)}
+                  aria-describedby={describedBy}
+                  value={values.website}
+                  onChange={update('website')}
+                  ref={(el) => {
+                    fieldRefs.current.website = el;
+                  }}
+                />
+              )}
+            </Field>
+
+            <Field id={`${uid}-need`} label="What do you need help with?" required error={errors.need}>
+              {(describedBy) => (
+                <textarea
+                  id={`${uid}-need`}
+                  name="need"
+                  rows={4}
+                  maxLength={1000}
+                  required
+                  aria-required="true"
+                  aria-invalid={Boolean(errors.need)}
+                  aria-describedby={describedBy}
+                  value={values.need}
+                  onChange={update('need')}
+                  ref={(el) => {
+                    fieldRefs.current.need = el;
+                  }}
+                />
+              )}
+            </Field>
+
+            {/* Honeypot: hidden from people and screen readers, bots tend to fill it in. */}
+            <div className="booking-honeypot" aria-hidden="true">
+              <label htmlFor={`${uid}-hp`}>Leave this field empty</label>
+              <input
+                id={`${uid}-hp`}
+                name="hp"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
+
+            {formError ? (
+              <div className="booking-alert" role="alert">
+                <p>{formError}</p>
+              </div>
+            ) : null}
+
+            <div className="booking-form__actions">
+              <button type="submit" className="btn btn--primary" disabled={submitting} aria-busy={submitting}>
+                {submitting ? 'Booking your call…' : 'Book this time'}
+              </button>
+              <p className="booking-form__note">
+                You will get a calendar invite by email. Your details go only to me, to prepare for the call.
+              </p>
+            </div>
+          </form>
+        </section>
+      )}
+
+      {step === 'done' && booking && (
+        <section aria-labelledby={`${uid}-h-done`} className="booking-step booking-confirm">
+          <h2 className="booking-step__title" id={`${uid}-h-done`} {...headingProps}>
+            3. You&rsquo;re booked
+          </h2>
+          <p>
+            Your call is set for <strong>{formatDateTime(booking.start, visitorTz)}</strong>.
+          </p>
+          <p>
+            Check your email for the calendar invite
+            {values.email.trim() ? ` at ${values.email.trim()}` : ''}. If it is not there in a few minutes, look in your spam folder.
+          </p>
+          {booking.meetLink ? (
+            <p>
+              <a className="btn btn--primary" href={booking.meetLink} target="_blank" rel="noopener noreferrer">
+                Join Google Meet
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </p>
+          ) : null}
+          <p className="booking-confirm__manage">
+            Need to move or cancel? <a href={booking.manageUrl}>Manage your booking</a>.
+          </p>
+        </section>
+      )}
+    </div>
+  );
+}
