@@ -30,6 +30,7 @@ export function createReminderJob({ config, store, email, slack, log, now = () =
   const intervalMs = config.reminders.intervalMinutes * 60_000;
   const ownerEmail = config.owner.email;
   const ownerTimezone = config.owner.timezone;
+  const ownerLocalTimezone = config.owner.localTimezone;
   const ownerName = config.owner.name;
   let timer = null;
   let running = false;
@@ -47,7 +48,7 @@ export function createReminderJob({ config, store, email, slack, log, now = () =
     if (!Number.isFinite(startMs) || startMs <= nowMs) return;
     const remaining = startMs - nowMs;
     const flags = booking.flags ?? {};
-    const data = notificationData(booking, { ownerTimezone, ownerName });
+    const data = notificationData(booking, { ownerTimezone, ownerLocalTimezone, ownerName });
     /** @type {Record<string, string>} */
     const changes = {};
 

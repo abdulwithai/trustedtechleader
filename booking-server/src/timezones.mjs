@@ -96,23 +96,55 @@ export function formatVisitorWhen(ms, timezone) {
   return `${dt.toFormat('cccc, LLLL d, yyyy')} at ${dt.toFormat('h:mm a')} ${friendlyZoneName(zone, ms)} (${abbreviation(zone, ms)})`;
 }
 
+/** Wall-clock text in a zone: "Tuesday, December 1, 2026 at 9:00 AM EST" (no zone name). */
+function plainWhen(zone, ms) {
+  const dt = DateTime.fromMillis(ms, { zone }).setLocale('en-US');
+  return `${dt.toFormat('cccc, LLLL d, yyyy')} at ${dt.toFormat('h:mm a')} ${abbreviation(zone, ms)}`;
+}
+
+/** UTC offset in minutes for a zone at an instant. */
+function offsetOf(zone, ms) {
+  return DateTime.fromMillis(ms, { zone }).offset;
+}
+
 /**
- * Owner-facing times. The customer's local time always comes first. The owner's own zone is added
- * as a second value only when its UTC offset differs from the customer's at that instant (so
- * America/Detroit and America/New_York are the same time and get one line).
- * Labels ("When (customer's time)", "Your time") are added by the templates, not here.
+ * Short owner label: the friendly zone name without its "Time" suffix ("Eastern", "Pakistan").
+ * @param {string} zone
+ * @param {number} ms
+ */
+export function shortZoneName(zone, ms) {
+  return friendlyZoneName(zone, ms).replace(/\s+(?:(?:Standard|Daylight)\s+)?Time$/, '');
+}
+
+/**
+ * Owner-facing times for one instant. Each value is { label, text } or null. Labels are plain text;
+ * the templates bold them in Slack and put them on their own line in email.
+ *   customer: always present, in the visitor's zone with its friendly name.
+ *   owner:    OWNER_TIMEZONE, only when its UTC offset differs from the customer's at that instant.
+ *   local:    OWNER_LOCAL_TIMEZONE (owner only), only when its offset differs from both of the above.
+ * Owner-only: never call this for visitor emails, ICS or any public response.
  * @param {number} ms
  * @param {unknown} visitorTimezone
  * @param {string} ownerTimezone IANA zone of OWNER_TIMEZONE
- * @returns {{ customer: string, owner: string | null }}
+ * @param {string | null} [localTimezone] IANA zone of OWNER_LOCAL_TIMEZONE, already validated, or null
+ * @returns {{ customer: { label: string, text: string }, owner: { label: string, text: string } | null, local: { label: string, text: string } | null }}
  */
-export function formatOwnerWhen(ms, visitorTimezone, ownerTimezone) {
+export function formatOwnerTimes(ms, visitorTimezone, ownerTimezone, localTimezone = null) {
   const zone = visitorZone(visitorTimezone);
-  const dt = DateTime.fromMillis(ms, { zone }).setLocale('en-US');
-  const customer = `${dt.toFormat('cccc, LLLL d, yyyy')} at ${dt.toFormat('h:mm a')} ${abbreviation(zone, ms)}`;
-  if (!ownerTimezone || !isValidTimezone(ownerTimezone)) return { customer, owner: null };
-  const odt = DateTime.fromMillis(ms, { zone: ownerTimezone }).setLocale('en-US');
-  if (odt.offset === dt.offset) return { customer, owner: null };
-  const owner = `${odt.toFormat('cccc, LLLL d, yyyy')} at ${odt.toFormat('h:mm a')} ${abbreviation(ownerTimezone, ms)} (${friendlyZoneName(ownerTimezone, ms)})`;
-  return { customer, owner };
+  const customerOffset = offsetOf(zone, ms);
+  const customer = { label: 'Customer', text: `${plainWhen(zone, ms)} (${friendlyZoneName(zone, ms)})` };
+
+  const ownerValid = typeof ownerTimezone === 'string' && isValidTimezone(ownerTimezone);
+  const ownerOffset = ownerValid ? offsetOf(ownerTimezone, ms) : customerOffset;
+  const owner = ownerValid && ownerOffset !== customerOffset
+    ? { label: `${shortZoneName(ownerTimezone, ms)} (your hours)`, text: plainWhen(ownerTimezone, ms) }
+    : null;
+
+  const localValid = typeof localTimezone === 'string' && isValidTimezone(localTimezone);
+  const localOffset = localValid ? offsetOf(localTimezone, ms) : null;
+  const local = localValid && localOffset !== customerOffset && localOffset !== ownerOffset
+    ? { label: 'Your local time', text: plainWhen(localTimezone, ms) }
+    : null;
+
+  return { customer, owner, local };
 }

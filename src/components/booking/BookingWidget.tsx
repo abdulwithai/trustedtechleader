@@ -7,6 +7,8 @@ import {
   BookingApiError,
   errorMessage,
   fetchConfig,
+  googleCalendarUrl,
+  isEmailEnabled,
   isStaleSlotError,
   isValidEmail,
   type BookedSlot,
@@ -210,6 +212,9 @@ export default function BookingWidget() {
 
   const confirmedStart = validInstant(booking?.start) ? booking.start : null;
   const manageUrl = booking?.manageUrl && /^(https?:\/\/|\/)/.test(booking.manageUrl) ? booking.manageUrl : null;
+  const emailOn = isEmailEnabled(config);
+  const calendarUrl =
+    booking && confirmedStart ? googleCalendarUrl(confirmedStart, booking.end, config?.meetingMinutes ?? 30, booking.meetLink) : null;
 
   return (
     <div className="booking-widget" id={`${uid}-widget`}>
@@ -379,8 +384,8 @@ export default function BookingWidget() {
               <div className="booking-alert" role="alert">
                 {formErrorCode === 'booking_limit' ? (
                   <p>
-                    You already have upcoming calls booked with this email. Use the link in your confirmation email to reschedule,
-                    or <a href={`mailto:${SITE.email}`}>email us</a>.
+                    You already have upcoming calls booked with this email. Use your &lsquo;Manage your booking&rsquo; link to
+                    reschedule, or <a href={`mailto:${SITE.email}`}>email us at {SITE.email}</a>.
                   </p>
                 ) : (
                   <p>{formError}</p>
@@ -393,7 +398,9 @@ export default function BookingWidget() {
                 {submitting ? 'Booking your call…' : 'Book this time'}
               </button>
               <p className="booking-form__note">
-                You will get a calendar invite by email. Your details go only to me, to prepare for the call.
+                {emailOn
+                  ? 'You will get a calendar invite by email. Your details go only to me, to prepare for the call.'
+                  : 'Your details go only to me, to prepare for the call.'}
               </p>
             </div>
           </form>
@@ -410,10 +417,12 @@ export default function BookingWidget() {
               Your call is set for <strong>{formatDateTime(confirmedStart, zone, hour12)}</strong>.
             </p>
           ) : null}
-          <p>
-            Check your email for the calendar invite
-            {values.email.trim() ? ` at ${values.email.trim()}` : ''}. If it is not there in a few minutes, look in your spam folder.
-          </p>
+          {emailOn ? (
+            <p>
+              Check your email for the calendar invite
+              {values.email.trim() ? ` at ${values.email.trim()}` : ''}. If it is not there in a few minutes, look in your spam folder.
+            </p>
+          ) : null}
           {booking.meetLink ? (
             <p>
               <a className="btn btn--primary" href={booking.meetLink} target="_blank" rel="noopener noreferrer">
@@ -422,9 +431,20 @@ export default function BookingWidget() {
               </a>
             </p>
           ) : null}
+          {!emailOn && manageUrl ? <p>Save this page or the link below to reschedule or cancel.</p> : null}
           {manageUrl ? (
             <p className="booking-confirm__manage">
-              Need to move or cancel? <a href={manageUrl}>Manage your booking</a>.
+              {emailOn ? 'Need to move or cancel? ' : null}
+              <a href={manageUrl}>Manage your booking</a>
+              {emailOn ? '.' : null}
+            </p>
+          ) : null}
+          {!emailOn && calendarUrl ? (
+            <p>
+              <a className="btn btn--secondary" href={calendarUrl} target="_blank" rel="noopener noreferrer">
+                Add to calendar
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
             </p>
           ) : null}
         </section>

@@ -1,4 +1,4 @@
-import { formatOwnerWhen, formatVisitorWhen } from './timezones.mjs';
+import { formatOwnerTimes, formatVisitorWhen } from './timezones.mjs';
 
 /**
  * Email and Slack message rendering. Every user-supplied value is escaped for its target.
@@ -14,6 +14,29 @@ export function escapeHtml(value) {
 /** Slack mrkdwn requires &, <, > to be escaped. @param {unknown} value */
 export function escapeSlack(value) {
   return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/** Slack limits: section text 3000 chars, field text 2000, plain `text` fallback 40000. Kept with headroom. */
+export const SLACK_SECTION_MAX = 2900;
+export const SLACK_FIELD_MAX = 1900;
+export const SLACK_TEXT_MAX = 2900;
+
+/**
+ * Escapes for Slack mrkdwn, then clips to at most `max` characters (the result always fits).
+ * Clipping happens after escaping, so an entity such as "&amp;" is never cut in half; a clipped
+ * value ends with "…". Use only for plain user text, never for text that already has mrkdwn.
+ * @param {unknown} value
+ * @param {number} max
+ */
+export function slackText(value, max) {
+  const escaped = escapeSlack(value);
+  if (escaped.length <= max) return escaped;
+  let cut = max - 1; // leave room for the ellipsis
+  const head = escaped.slice(0, cut);
+  const amp = head.lastIndexOf('&');
+  // An entity that starts before the cut and has no ";" yet would be split: drop it entirely.
+  if (amp !== -1 && !head.slice(amp).includes(';')) cut = amp;
+  return `${escaped.slice(0, cut)}…`;
 }
 
 /** Collapses line breaks so a value can be used in an email subject or header. @param {unknown} value */
@@ -124,6 +147,39 @@ export function renderVisitorEmail(kind, d, extra = {}) {
   };
 }
 
+/** Owner-facing headlines. Cancellations and reschedules carry the visitor's details too. */
+const HEADLINE = {
+  booked: (who, company) => `New discovery call booked: ${who}${company ? ` (${company})` : ''}`,
+  rescheduled: (who) => `Discovery call rescheduled: ${who}`,
+  cancelled: (who) => `Discovery call cancelled: ${who}`,
+  reminder1: (who) => `Call in 1 hour: ${who}`,
+};
+
+/** Visitor details for owner messages. Empty values are left out entirely (no "-" placeholders). */
+function ownerDetails(d) {
+  return [
+    ['Name', oneLine(d.name)],
+    ['Email', oneLine(d.email)],
+    ['Company', oneLine(d.company)],
+    ['Website', oneLine(d.website)],
+  ].filter(([, value]) => value);
+}
+
+/**
+ * Labelled owner time lines, in display order: Customer, OWNER_TIMEZONE (only when it differs),
+ * OWNER_LOCAL_TIMEZONE (only when it differs from both). Owner-only: never used for visitor messages.
+ * @param {number} ms
+ * @param {ReturnType<typeof import('./events.mjs').eventToData>} d
+ * @param {string} [prefix] e.g. "Previously, " for the old time on a reschedule
+ * @returns {{ label: string, text: string }[]}
+ */
+function ownerTimeLines(ms, d, prefix = '') {
+  const times = formatOwnerTimes(ms, d.timezone, d.ownerTimezone, d.ownerLocalTimezone);
+  return [times.customer, times.owner, times.local]
+    .filter(Boolean)
+    .map(({ label, text }) => ({ label: `${prefix}${label}`, text }));
+}
+
 /**
  * Email to the owner (new / rescheduled / cancelled), with all intake answers.
  * @param {'booked' | 'rescheduled' | 'cancelled' | 'reminder1'} kind
@@ -131,52 +187,43 @@ export function renderVisitorEmail(kind, d, extra = {}) {
  */
 export function renderOwnerEmail(kind, d) {
   const who = oneLine(d.name) || 'Visitor';
-  const company = oneLine(d.company);
-  const headline = {
-    booked: `New discovery call booked: ${who}${company ? ` (${company})` : ''}`,
-    rescheduled: `Discovery call rescheduled: ${who}`,
-    cancelled: `Discovery call cancelled: ${who}`,
-    reminder1: `Call in 1 hour: ${who}`,
-  }[kind];
-  const times = formatOwnerWhen(d.startMs, d.timezone, d.ownerTimezone);
-  const previous = d.previousStartMs ? formatOwnerWhen(d.previousStartMs, d.timezone, d.ownerTimezone) : null;
-  const meet = safeHttpUrl(d.meetLink);
-  const website = safeHttpUrl(d.website);
-  const intake = [
-    ['Name', d.name],
-    ['Email', d.email],
-    ['Company', d.company],
-    ['Website', d.website],
-    ['Visitor timezone', d.timezone],
+  const headline = HEADLINE[kind](who, oneLine(d.company));
+  const times = [
+    ...ownerTimeLines(d.startMs, d),
+    ...(d.previousStartMs ? ownerTimeLines(d.previousStartMs, d, 'Previously, ') : []),
   ];
+  const meet = safeHttpUrl(d.meetLink);
+  const need = kind === 'booked' || kind === 'rescheduled' ? String(d.need ?? '').trim() : '';
+  const reason = oneLine(d.reason);
+  const details = ownerDetails(d);
+
   const textLines = [
     headline,
     '',
-    `When (customer's time): ${times.customer}`,
-    ...(times.owner ? [`Your time: ${times.owner}`] : []),
-    ...(previous ? [`Previously: ${previous.customer}`] : []),
-    ...(previous?.owner ? [`Previously (your time): ${previous.owner}`] : []),
+    ...times.map(({ label, text }) => `${label}: ${text}`),
     ...(kind !== 'cancelled' && meet ? [`Meeting link: ${meet}`] : []),
-    ...(d.reason ? ['', `Reason given: ${d.reason}`] : []),
-    ...(kind !== 'cancelled' ? ['', ...intake.map(([k, v]) => `${k}: ${v || '-'}`), '', 'What they need help with:', d.need || '-'] : []),
+    ...(reason ? [`Reason given: ${reason}`] : []),
+    '',
+    ...details.map(([label, value]) => `${label}: ${value}`),
+    ...(need ? ['', 'What they need help with:', need] : []),
   ];
+
+  const detailHtml = details.map(([label, value]) => {
+    const website = label === 'Website' ? safeHttpUrl(value) : null;
+    return website
+      ? `<p style="margin:0 0 8px;"><strong>Website:</strong> <a href="${escapeHtml(website)}">${escapeHtml(value)}</a></p>`
+      : row(label, value);
+  });
   const htmlInner = [
     `<h2 style="margin:0 0 12px;font-size:18px;">${escapeHtml(headline)}</h2>`,
-    row("When (customer's time)", times.customer),
-    times.owner ? row('Your time', times.owner) : '',
-    previous ? row('Previously', previous.customer) : '',
-    previous?.owner ? row('Previously (your time)', previous.owner) : '',
+    ...times.map(({ label, text }) => row(label, text)),
     kind !== 'cancelled' && meet ? button(meet, 'Open meeting link') : '',
-    d.reason ? row('Reason given', d.reason) : '',
-    kind !== 'cancelled'
+    reason ? row('Reason given', reason) : '',
+    ...detailHtml,
+    need
       ? [
-          row('Name', d.name),
-          row('Email', d.email),
-          row('Company', d.company || '-'),
-          website ? `<p style="margin:0 0 8px;"><strong>Website:</strong> <a href="${escapeHtml(website)}">${escapeHtml(d.website)}</a></p>` : row('Website', d.website || '-'),
-          row('Visitor timezone', d.timezone),
           `<p style="margin:12px 0 4px;"><strong>What they need help with:</strong></p>`,
-          `<p style="margin:0;white-space:pre-wrap;">${escapeHtml(d.need || '-')}</p>`,
+          `<p style="margin:0;white-space:pre-wrap;">${escapeHtml(need)}</p>`,
         ].join('\n')
       : '',
   ].join('\n');
@@ -189,17 +236,14 @@ export function renderOwnerEmail(kind, d) {
 }
 
 /**
- * Slack payload ({ text, blocks }) for the owner channel.
+ * Slack payload ({ text, blocks }) for the owner channel. Each time or detail is a bold label on its own line.
  * @param {'booked' | 'rescheduled' | 'cancelled' | 'reminder1'} kind
  * @param {ReturnType<typeof import('./events.mjs').eventToData>} d
  */
 export function renderSlack(kind, d) {
-  const who = escapeSlack(oneLine(d.name) || 'Visitor');
-  const company = escapeSlack(oneLine(d.company));
-  const times = formatOwnerWhen(d.startMs, d.timezone, d.ownerTimezone);
-  const previous = d.previousStartMs ? formatOwnerWhen(d.previousStartMs, d.timezone, d.ownerTimezone) : null;
+  const who = slackText(oneLine(d.name) || 'Visitor', 300);
+  const company = slackText(oneLine(d.company), 300);
   const meet = safeHttpUrl(d.meetLink);
-  const website = safeHttpUrl(d.website);
   const headline = {
     booked: `:calendar: New discovery call: *${who}*${company ? ` (${company})` : ''}`,
     rescheduled: `:arrows_counterclockwise: Rescheduled: *${who}*`,
@@ -207,28 +251,30 @@ export function renderSlack(kind, d) {
     reminder1: `:bell: Call in 1 hour with *${who}*`,
   }[kind];
 
-  const fields = [
-    `*When (customer's time):*\n${escapeSlack(times.customer)}${times.owner ? `\n${escapeSlack(times.owner)}` : ''}`,
-    ...(previous ? [`*Previously:*\n${escapeSlack(previous.customer)}${previous.owner ? `\n${escapeSlack(previous.owner)}` : ''}`] : []),
-  ];
-  if (kind !== 'cancelled' && kind !== 'reminder1') {
-    fields.push(`*Email:*\n${escapeSlack(d.email) || '-'}`);
-    fields.push(`*Company:*\n${company || '-'}`);
-    fields.push(`*Website:*\n${website ? escapeSlack(website) : escapeSlack(d.website) || '-'}`);
-    fields.push(`*Visitor timezone:*\n${escapeSlack(d.timezone)}`);
+  /** @param {{ label: string, text: string }[]} lines */
+  const slackLines = (lines) => lines.map(({ label, text }) => `*${escapeSlack(label)}:* ${escapeSlack(text)}`).join('\n');
+  const fields = [`*When:*\n${slackLines(ownerTimeLines(d.startMs, d))}`];
+  if (d.previousStartMs) fields.push(`*Previously:*\n${slackLines(ownerTimeLines(d.previousStartMs, d))}`);
+  if (kind !== 'reminder1') {
+    // The name is already in the headline, so it is not repeated as a field.
+    for (const [label, value] of ownerDetails(d)) {
+      if (label !== 'Name') fields.push(`*${label}:*\n${slackText(value, SLACK_FIELD_MAX - 40)}`);
+    }
   }
 
   const blocks = [
     { type: 'section', text: { type: 'mrkdwn', text: headline } },
     { type: 'section', fields: fields.slice(0, 10).map((text) => ({ type: 'mrkdwn', text })) },
   ];
-  if (kind !== 'cancelled' && kind !== 'reminder1') {
-    blocks.push({ type: 'section', text: { type: 'mrkdwn', text: `*Needs help with:*\n${escapeSlack(d.need) || '-'}` } });
+  const need = kind === 'booked' || kind === 'rescheduled' ? String(d.need ?? '').trim() : '';
+  if (need) {
+    blocks.push({ type: 'section', text: { type: 'mrkdwn', text: `*Needs help with:*\n${slackText(need, SLACK_SECTION_MAX - 40)}` } });
   }
-  if (d.reason) {
-    blocks.push({ type: 'section', text: { type: 'mrkdwn', text: `*Reason given:*\n${escapeSlack(d.reason)}` } });
+  const reason = oneLine(d.reason);
+  if (reason) {
+    blocks.push({ type: 'section', text: { type: 'mrkdwn', text: `*Reason given:*\n${slackText(reason, SLACK_SECTION_MAX - 40)}` } });
   }
-  if (meet) {
+  if (meet && kind !== 'cancelled') {
     blocks.push({ type: 'section', text: { type: 'mrkdwn', text: `<${escapeSlack(meet)}|Join meeting>` } });
   }
 
@@ -238,5 +284,5 @@ export function renderSlack(kind, d) {
     cancelled: 'Cancelled',
     reminder1: 'Call in 1 hour',
   }[kind];
-  return { text: escapeSlack(oneLine(`${plainLabel}: ${d.name || 'Visitor'}`)), blocks };
+  return { text: slackText(oneLine(`${plainLabel}: ${d.name || 'Visitor'}`), SLACK_TEXT_MAX), blocks };
 }

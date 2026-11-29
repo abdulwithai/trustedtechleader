@@ -148,7 +148,7 @@ async function readJsonBody(req) {
  */
 export function createHandler({ config, service, log, now = () => Date.now(), googleAuth = () => 'unknown', limits = {} }) {
   const readLimit = limits.reads ?? { max: 30, windowMs: MINUTE_MS };
-  const writeLimit = limits.writes ?? { max: 5, windowMs: 10 * MINUTE_MS };
+  const writeLimit = limits.writes ?? { max: 10, windowMs: 10 * MINUTE_MS };
   const manageLimit = limits.manage ?? { max: 30, windowMs: MINUTE_MS };
   const reads = createRateLimiter({ ...readLimit, now });
   const writes = createRateLimiter({ ...writeLimit, now });
@@ -187,6 +187,8 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
           meetingMinutes: config.availability.meetingMinutes,
           ownerName: config.owner.name,
           maxDaysAhead: config.availability.maxDaysAhead,
+          // True when Resend is configured. The page only promises an emailed invite when this is true.
+          emailEnabled: config.email.configured,
         },
       }),
     },
@@ -373,6 +375,7 @@ export async function main() {
   const authMonitor = createAuthMonitor({ google, slack, log });
 
   log.info('Booking server configuration', describeConfig(config));
+  for (const warning of config.warnings ?? []) log.warn(warning);
   if (!config.envFileLoaded) log.info('No booking-server/.env file loaded; using process environment only');
   if (google) {
     log.info('Storage mode: google (Google Calendar is the source of truth)');

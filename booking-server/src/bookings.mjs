@@ -54,9 +54,9 @@ const iso = (/** @type {number} */ ms) => new Date(ms).toISOString();
 /**
  * Data used by email, Slack and ICS for one booking (normalized booking from any store).
  * @param {any} b
- * @param {{ ownerTimezone: string, ownerName: string, previousStartMs?: number, reason?: string }} ctx
+ * @param {{ ownerTimezone: string, ownerLocalTimezone?: string | null, ownerName: string, previousStartMs?: number, reason?: string }} ctx
  */
-export function notificationData(b, { ownerTimezone, ownerName, previousStartMs, reason }) {
+export function notificationData(b, { ownerTimezone, ownerLocalTimezone = null, ownerName, previousStartMs, reason }) {
   return {
     id: b.id,
     sequence: b.sequence ?? 0,
@@ -69,6 +69,7 @@ export function notificationData(b, { ownerTimezone, ownerName, previousStartMs,
     need: b.need ?? '',
     timezone: visitorZone(b.timezone),
     ownerTimezone,
+    ownerLocalTimezone,
     ownerName,
     meetLink: b.meetLink ?? null,
     previousStartMs,
@@ -101,6 +102,7 @@ export function createBookingService({
 }) {
   const av = config.availability;
   const tz = config.owner.timezone;
+  const localTz = config.owner.localTimezone;
   const ownerName = config.owner.name;
   const runExclusive = createMutex();
   const cacheable = store.kind === 'google';
@@ -348,7 +350,7 @@ export function createBookingService({
         });
       });
 
-      const data = notificationData(booking, { ownerTimezone: tz, ownerName });
+      const data = notificationData(booking, { ownerTimezone: tz, ownerLocalTimezone: localTz, ownerName });
       await notify('booked', { ...data, manageUrl });
 
       return {
@@ -385,7 +387,7 @@ export function createBookingService({
         await store.update(booking.id, { status: 'cancelled', cancelReason: reason || '', sequence }, { notify: true });
         return { booking, sequence };
       });
-      const data = notificationData(result.booking, { ownerTimezone: tz, ownerName, reason });
+      const data = notificationData(result.booking, { ownerTimezone: tz, ownerLocalTimezone: localTz, ownerName, reason });
       await notify('cancelled', { ...data, sequence: result.sequence });
       return { ok: true };
     },
@@ -416,6 +418,7 @@ export function createBookingService({
       const manageUrl = manageUrlFor(token);
       const data = notificationData(result.updated, {
         ownerTimezone: tz,
+        ownerLocalTimezone: localTz,
         ownerName,
         previousStartMs: result.before.startMs,
       });

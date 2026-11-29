@@ -1,5 +1,7 @@
 /** Typed client for the booking service (see booking-server). All calls are client-side fetches. */
 
+import { SITE } from '@/lib/site';
+
 export const API_BASE = process.env.NEXT_PUBLIC_BOOKING_API ?? '/api/booking';
 
 export type BookingConfig = {
@@ -8,6 +10,8 @@ export type BookingConfig = {
   /** May be absent. Not used: visitors only ever see their own chosen zone. */
   ownerTimezone?: string;
   maxDaysAhead: number;
+  /** Whether the service sends invite and reschedule emails. Missing or false means OFF: do not promise email. */
+  emailEnabled?: boolean;
 };
 
 /** Fields can be null for the honeypot's fake success response. */
@@ -43,11 +47,10 @@ const MESSAGES: Record<string, string> = {
   slot_taken: 'That time was just booked. Please pick another time.',
   rate_limited: 'Too many attempts. Please wait a few minutes and try again.',
   not_configured: 'Online booking is temporarily unavailable. Please email us instead.',
-  not_found: 'We could not find that booking. Check the link in your email.',
+  not_found: 'We could not find that booking. Check that you opened the full link you saved when booking.',
   too_late: 'This call is about to start or has already passed, so it can no longer be changed. Email us if you need help.',
   already_cancelled: 'This call was already cancelled.',
-  booking_limit:
-    'You already have upcoming calls booked with this email. Use the link in your confirmation email to reschedule, or email us.',
+  booking_limit: `You already have upcoming calls booked with this email. Use your 'Manage your booking' link to reschedule, or email us at ${SITE.email}.`,
   network: 'We could not reach the booking service. Check your connection and try again.',
 };
 
@@ -139,6 +142,42 @@ function addDayKey(key: string, n: number): string {
 
 export function fetchConfig(): Promise<BookingConfig> {
   return request<BookingConfig>('/config');
+}
+
+/** Only email-enabled configs promise an invite by email. Missing or false counts as off. */
+export function isEmailEnabled(config: BookingConfig | null | undefined): boolean {
+  return config?.emailEnabled === true;
+}
+
+const CALENDAR_TITLE = 'Discovery call with TrustedTechLeader';
+
+/** Compact UTC stamp for Google Calendar, e.g. 20260105T143000Z. */
+function calendarStamp(ms: number): string {
+  return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+}
+
+/**
+ * Google Calendar "add event" link for a booking. Takes UTC instants; the end falls back to
+ * start plus the meeting length when missing. Details carry the meeting link only, never the manage token.
+ * Returns null when the start is not a real instant.
+ */
+export function googleCalendarUrl(
+  start: string | null | undefined,
+  end: string | null | undefined,
+  meetingMinutes: number,
+  meetLink: string | null | undefined,
+): string | null {
+  const startMs = start ? new Date(start).getTime() : NaN;
+  if (!Number.isFinite(startMs) || startMs <= Date.UTC(2000, 0, 1)) return null;
+  const parsedEnd = end ? new Date(end).getTime() : NaN;
+  const endMs = Number.isFinite(parsedEnd) && parsedEnd > startMs ? parsedEnd : startMs + meetingMinutes * 60_000;
+  const parts = [
+    'action=TEMPLATE',
+    `text=${encodeURIComponent(CALENDAR_TITLE)}`,
+    `dates=${calendarStamp(startMs)}/${calendarStamp(endMs)}`,
+  ];
+  if (meetLink) parts.push(`details=${encodeURIComponent(`Join the video call: ${meetLink}`)}`);
+  return `https://calendar.google.com/calendar/render?${parts.join('&')}`;
 }
 
 /**
