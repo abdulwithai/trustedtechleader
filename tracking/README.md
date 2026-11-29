@@ -1,34 +1,24 @@
 # Tracking setup (Google Tag Manager + GA4)
 
-How it works: the root layout renders `src/components/Tracking.tsx`. It sets Google Consent Mode v2 to "denied", shows a cookie banner, loads GTM, and pushes events to `dataLayer`. GA4 itself is configured inside GTM, so no GA code lives in the pages.
+How it works: the root layout renders `src/components/Tracking.tsx`. It sets Google Consent Mode v2 to "denied", shows a cookie banner, loads GTM (`GTM-MCJ562FF`), and pushes events to `dataLayer`. GA4 (`G-1CFSMGK5M4`) is configured inside GTM, so no GA code lives in the pages. The footer "Cookie settings" button (`CookieSettingsButton`) reopens the banner so visitors can change their choice. Consent is stored in `localStorage` key `ttl_consent`.
 
-## 1. Create the accounts (about 10 minutes)
-1. GA4: analytics.google.com, create a property and a Web data stream for `https://trustedtechleader.com`. Copy the Measurement ID (`G-...`).
-2. GTM: tagmanager.google.com, create a Web container. Copy the container ID (`GTM-...`).
-3. Search Console: search.google.com/search-console, add the domain property and verify by DNS TXT record (works on GitHub Pages; no file or meta tag needed). Submit `https://trustedtechleader.com/sitemap.xml`.
+## Accounts
+- GA4 property `trustedtechleader.com` (web stream `https://trustedtechleader.com`) in the existing Analytics account.
+- GTM account "Trusted Tech Leader", web container `trustedtechleader.com`. `gtm-container.json` was imported with Merge; it already contains the real GA4 ID.
+- Search Console: the domain's DNS TXT verification belongs to a different Google account. Add a property from the account that should own it and submit `https://trustedtechleader.com/sitemap.xml`.
 
-## 2. Wire the site
-- In `src/components/Tracking.tsx` replace `GTM-XXXXXXX` with your container ID. Nothing loads until you do.
-
-## 3. Import the GTM container
-GTM > Admin > Import Container > choose `tracking/gtm-container.json` > pick "Merge" with "Rename conflicting". Then:
-- Edit the constant variable `GA4 Measurement ID` and paste your `G-...` ID.
-- Preview with Tag Assistant, then Submit/Publish.
-
-Tags created: Google tag (GA4) on all pages, plus GA4 events with their triggers and data-layer variables.
-
+## Events pushed by the site
 | Event | Fires when |
 |---|---|
-| `generate_lead` | a link to the Calendly booking page (`BOOKING_URL` in `src/lib/booking.ts`) is clicked; carries a `funnel` param |
-| `audit_start` / `audit_complete` | the free AI audit is run / its result appears |
-| `cta_click` | any `.btn` link is clicked; carries a `funnel` param |
-| `outbound_click` | a link to another domain is clicked |
-| `consent_choice` | the visitor accepts or declines cookies (not mapped to a GA4 tag) |
+| `generate_lead` | a `mailto:` link or a link starting with `SITE.bookHref` (Calendly, `src/lib/site.ts`) is clicked; `method` is `email` or `booking` |
+| `cta_click` | a `.btn` link to the same site is clicked |
+| `outbound_click` | a link to another domain (other than the booking link) is clicked |
+| `consent_choice` | the visitor accepts or declines (not mapped to a GA4 tag) |
 
-In GA4 > Admin > Events, mark `generate_lead` (and optionally `audit_complete`) as key events.
+All carry `link_text`, `link_url` and `page_path`. In GA4 > Admin > Events, mark `generate_lead` as a key event.
 
-## 4. Known limits
-- `_headers` (CSP with the Google domains allowed) is ignored by GitHub Pages. Nothing blocks GTM there. It takes effect on Cloudflare Pages or Netlify.
-- There is no privacy policy page yet. Add one and link it from the banner and footer before launch; the banner text is in `Tracking.tsx`.
-- GTM's `<noscript>` iframe fallback is not included (the CSP has no `frame-src`).
-- Consent is stored in `localStorage` key `ttl_consent`. Clear it to see the banner again.
+`gtm-container.json` also holds `audit_start`, `audit_complete` and a `funnel` parameter from an earlier version of the site. Nothing pushes them now; delete them in GTM if unwanted.
+
+## Deployment notes
+- `public/_headers` carries a CSP that allows GTM and GA4. The live server is nginx and returns the same CSP, but how the header is produced lives in the server's `deploy.sh`, which is not in this repo. After deploying, confirm the live CSP includes `https://www.googletagmanager.com`, otherwise GTM is blocked.
+- `frame-src 'none'` also blocks GTM Preview (Tag Assistant). Temporarily add `frame-src https://www.googletagmanager.com` to preview on the live site.

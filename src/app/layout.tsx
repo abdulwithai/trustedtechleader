@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { DM_Sans, JetBrains_Mono, Sora } from 'next/font/google';
 import { SITE } from '@/lib/site';
+import Tracking from '@/components/Tracking';
 import '@/styles/tokens.css';
 import '@/styles/global.css';
 import '@/styles/chrome.css';
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" data-scroll-behavior="smooth" className={`${sora.variable} ${dmSans.variable} ${mono.variable}`}>
       <body>
         {children}
+        <Tracking />
       </body>
     </html>
   );
