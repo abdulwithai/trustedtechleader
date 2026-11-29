@@ -45,7 +45,7 @@ const sections: LegalBlockGroup[] = [
     heading: 'Information collected automatically',
     blocks: [
       {
-        p: 'If you accept analytics cookies in the banner, we use Google Tag Manager and Google Analytics 4 to count visits and see which pages and buttons are used (for example clicks on the booking link). Google receives data such as your IP address, device and browser details, the pages you view and the links you click. If you decline, analytics cookies are not set; Google Analytics may still receive limited, cookieless signals through Google Consent Mode. Our web server may also keep basic access logs, such as the IP address, pages requested and browser type, which help us keep the site secure and working.',
+        p: 'We use Google Tag Manager and Google Analytics 4 to measure visits and clicks (for example clicks on the booking link). Google acts as our service provider for this and receives your IP address (Google Analytics 4 does not store it), device and browser details, the pages you view and the links you click. We do not use Google Analytics for advertising or ad targeting: Google signals and advertising features are turned off, and we do not sell or share personal information for cross-context behavioral advertising. Visitors in the US and most other regions: analytics cookies are on by default, and you can opt out at any time with “Your privacy choices” in the site footer. We honor Global Privacy Control (GPC) browser signals as an opt-out; a choice you make on this site takes priority. Visitors in the EU/EEA, UK and Switzerland: analytics cookies are set only after you click Accept. Whenever analytics is off (you opted out, sent a GPC signal, or have not accepted), no analytics cookies are set, but Google may still receive limited cookieless signals without identifiers through Google Consent Mode. Our web server may also keep basic access logs, such as the IP address, pages requested and browser type, which help us keep the site secure and working.',
       },
     ],
   },
@@ -61,7 +61,7 @@ const sections: LegalBlockGroup[] = [
     heading: 'Cookies',
     blocks: [
       {
-        p: 'Analytics cookies (such as _ga and _ga_*) are set by Google Analytics only after you click Accept. We store your choice in your browser’s local storage under the key ttl_consent. You can change your mind at any time with the “Cookie settings” link in the site footer, or by deleting site data in your browser.',
+        p: 'Analytics cookies (_ga and _ga_*) are set by Google Analytics. For visitors in the US and most other regions they are on by default, and you can opt out at any time with “Your privacy choices” in the site footer. For visitors in the EU/EEA, UK and Switzerland they are set only after you click Accept. Opting out stops new analytics cookies from being read or written; cookies already set stay until they expire or you delete them in your browser. Your choice is stored in your browser’s local storage under the key ttl_consent; clearing site data in your browser resets it.',
       },
     ],
   },
@@ -74,7 +74,7 @@ const sections: LegalBlockGroup[] = [
       {
         ul: [
           'Contabo: hosts this website on a server we run, in an EU data center.',
-          'Google (Tag Manager and Analytics): website analytics, only with your consent.',
+          'Google (Tag Manager and Google Analytics 4): measures visits and clicks on this website. Not used for advertising, and we do not sell or share personal information for cross-context behavioral advertising.',
           'Google Workspace (Google Calendar and Meet): if connected, stores booked calls as calendar events and creates the meeting link.',
           'Resend: sends booking confirmation and reminder emails.',
           'Slack: our private workspace receives a notification for each new booking.',
@@ -97,6 +97,9 @@ const sections: LegalBlockGroup[] = [
     blocks: [
       {
         p: `You can ask us to see, correct or delete the personal information we hold about you by emailing ${SITE.email}. We will respond within a reasonable time.`,
+      },
+      {
+        p: 'To opt out of analytics, use “Your privacy choices” in the site footer or turn on Global Privacy Control in your browser. Opting out does not affect your access to any part of the site.',
       },
     ],
   },
