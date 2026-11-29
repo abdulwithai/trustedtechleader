@@ -45,7 +45,7 @@ const sections: LegalBlockGroup[] = [
     heading: 'Information collected automatically',
     blocks: [
       {
-        p: 'This website does not currently use analytics tools. Our web server may keep basic access logs, such as the IP address, pages requested and browser type, which help us keep the site secure and working.',
+        p: 'If you accept analytics cookies in the banner, we use Google Tag Manager and Google Analytics 4 to count visits and see which pages and buttons are used (for example clicks on the booking link). Google receives data such as your IP address, device and browser details, the pages you view and the links you click. If you decline, analytics cookies are not set; Google Analytics may still receive limited, cookieless signals through Google Consent Mode. Our web server may also keep basic access logs, such as the IP address, pages requested and browser type, which help us keep the site secure and working.',
       },
     ],
   },
@@ -61,7 +61,7 @@ const sections: LegalBlockGroup[] = [
     heading: 'Cookies',
     blocks: [
       {
-        p: 'This website does not set cookies of its own. If you open the Calendly booking page, Calendly may set cookies under its own cookie policy. You can block or delete cookies in your browser settings.',
+        p: 'Analytics cookies (such as _ga and _ga_*) are set by Google Analytics only after you click Accept. We store your choice in your browser’s local storage under the key ttl_consent. You can change your mind at any time with the “Cookie settings” link in the site footer, or by deleting site data in your browser. If you open the Calendly booking page, Calendly may set cookies under its own cookie policy.',
       },
     ],
   },
@@ -74,6 +74,7 @@ const sections: LegalBlockGroup[] = [
       {
         ul: [
           'Contabo: hosts this website on a server we run, in an EU data center.',
+          'Google (Tag Manager and Analytics): website analytics, only with your consent.',
           'Calendly: call booking and calendar scheduling.',
           'Email: messages sent to us are handled by our own mail server.',
         ],
