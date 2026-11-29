@@ -8,9 +8,9 @@ export function createEmailNotifier({ apiKey, from, fetchImpl = fetch, timeoutMs
   const configured = Boolean(apiKey && from);
 
   /**
-   * @param {{ to: string, subject: string, html: string, text: string, replyTo?: string }} message
+   * @param {{ to: string, subject: string, html: string, text: string, replyTo?: string, attachments?: { filename: string, content: string, content_type?: string }[] }} message
    */
-  async function send({ to, subject, html, text, replyTo }) {
+  async function send({ to, subject, html, text, replyTo, attachments }) {
     if (!configured) return { skipped: true };
     const res = await fetchImpl(RESEND_URL, {
       method: 'POST',
@@ -25,6 +25,8 @@ export function createEmailNotifier({ apiKey, from, fetchImpl = fetch, timeoutMs
         html,
         text,
         ...(replyTo ? { reply_to: replyTo } : {}),
+        // Resend attachments: base64 content, filename, optional content_type (calendar invites).
+        ...(attachments?.length ? { attachments } : {}),
       }),
       signal: AbortSignal.timeout(timeoutMs),
     });

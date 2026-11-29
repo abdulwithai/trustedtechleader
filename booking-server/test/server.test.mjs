@@ -1,62 +1,122 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtemp, rm, readFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { createServer, clientIp, createRateLimiter } from '../src/server.mjs';
 import { parseConfig } from '../src/config.mjs';
 import { createBookingService } from '../src/bookings.mjs';
+import { createFileStore } from '../src/store-file.mjs';
 import { createLogger } from '../src/logger.mjs';
 
-// No Google, Resend or Slack configured: everything runs locally with no network calls.
-const config = parseConfig({ ALLOWED_ORIGINS: 'https://trustedtechleader.com,http://localhost:9100' });
+// No .env, no Google, Resend or Slack: file storage in a temp dir, nothing leaves the machine.
+const dataDir = await mkdtemp(join(tmpdir(), 'ttl-server-test-'));
+const config = parseConfig({ ALLOWED_ORIGINS: 'https://trustedtechleader.com,http://localhost:9100', DATA_DIR: dataDir });
 const silent = createLogger({ level: 'error', write: () => {} });
 const calls = { notify: 0 };
 const email = { configured: false, send: async () => { calls.notify += 1; } };
 const slack = { configured: false, send: async () => { calls.notify += 1; } };
-const service = createBookingService({ config, google: null, email, slack, log: silent });
+const store = await createFileStore({ dataDir });
+const service = createBookingService({ config, store, email, slack, log: silent });
+
+// Generous limits for the shared server; the rate-limit test below uses its own tight limits.
+const generous = {
+  reads: { max: 1000, windowMs: 60_000 },
+  writes: { max: 1000, windowMs: 60_000 },
+  manage: { max: 1000, windowMs: 60_000 },
+};
 
 let server;
 let base;
 
-// Generous limits here: the rate-limit test below uses its own server with tight limits.
-const generous = { reads: { max: 1000, windowMs: 60_000 }, writes: { max: 1000, windowMs: 60_000 } };
-
 before(async () => {
-  server = createServer({ config, service, log: silent, limits: generous });
+  server = createServer({ config, service, log: silent, limits: generous, googleAuth: () => 'unknown' });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   base = `http://127.0.0.1:${server.address().port}/api/booking`;
 });
 
 after(async () => {
   await new Promise((resolve) => server.close(resolve));
+  await rm(dataDir, { recursive: true, force: true });
 });
 
-const json = (body) => ({ method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+const json = (body, method = 'POST') => ({ method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 
-test('health works without any integration configured', async () => {
+/** Next few days, as YYYY-MM-DD (UTC). Always includes at least two weekdays. */
+function dayRange() {
+  const from = new Date();
+  const to = new Date(Date.now() + 3 * 86_400_000);
+  return { from: from.toISOString().slice(0, 10), to: to.toISOString().slice(0, 10) };
+}
+
+test('health reports file storage and needs no Google', async () => {
   const res = await fetch(`${base}/health`);
   assert.equal(res.status, 200);
-  assert.deepEqual(await res.json(), { ok: true, google: false, email: false, slack: false });
+  assert.deepEqual(await res.json(), {
+    ok: true, google: false, email: false, slack: false, storage: 'file', googleAuth: 'unknown',
+  });
 });
 
-test('slots returns 503 not_configured when Google is missing', async () => {
-  const res = await fetch(`${base}/slots?from=2026-12-01&to=2026-12-02`);
-  assert.equal(res.status, 503);
+test('GET /slots returns 200 with slots when Google is not configured', async () => {
+  const { from, to } = dayRange();
+  const res = await fetch(`${base}/slots?from=${from}&to=${to}`);
+  assert.equal(res.status, 200);
   const body = await res.json();
-  assert.equal(body.error, 'not_configured');
-  assert.equal(typeof body.message, 'string');
+  assert.ok(Array.isArray(body.slots));
+  assert.ok(body.slots.length > 0, 'expected at least one slot in the next few days');
 });
 
-test('book, manage, cancel and reschedule return 503 when Google is missing', async () => {
-  const bookBody = {
-    start: '2026-12-07T10:00:00Z',
-    name: 'Jane',
-    email: 'jane@example.com',
-    need: 'Help',
+test('full flow without Google: book (201, persisted), manage, cancel, then manage shows cancelled', async () => {
+  const { from, to } = dayRange();
+  const slots = (await (await fetch(`${base}/slots?from=${from}&to=${to}`)).json()).slots;
+  const booked = await fetch(`${base}/book`, json({
+    start: slots[0],
+    name: 'Flow Test',
+    email: 'flow@example.com',
+    need: 'Testing the file mode flow',
     timezone: 'Europe/Berlin',
-  };
-  assert.equal((await fetch(`${base}/book`, json(bookBody))).status, 503);
-  assert.equal((await fetch(`${base}/manage?token=${'a'.repeat(43)}`)).status, 503);
-  assert.equal((await fetch(`${base}/cancel`, json({ token: 'a'.repeat(43) }))).status, 503);
-  assert.equal((await fetch(`${base}/reschedule`, json({ token: 'a'.repeat(43), start: '2026-12-07T10:00:00Z' }))).status, 503);
+  }));
+  assert.equal(booked.status, 201);
+  const { booking } = await booked.json();
+  assert.equal(booking.start, slots[0]);
+  assert.equal(booking.meetLink, null);
+  const token = new URL(booking.manageUrl.replace('/#token=', '/?token=')).searchParams.get('token');
+
+  const persisted = JSON.parse(await readFile(join(dataDir, 'bookings.json'), 'utf8'));
+  const record = persisted.bookings.find((r) => r.emailLower === 'flow@example.com');
+  assert.ok(record, 'booking persisted to bookings.json');
+  assert.equal(record.status, 'confirmed');
+  assert.equal(record.tokenHash.length, 64);
+  assert.ok(!JSON.stringify(persisted).includes(token), 'raw token is never stored');
+
+  const manage = await fetch(`${base}/manage`, json({ token }));
+  assert.equal(manage.status, 200);
+  assert.equal((await manage.json()).booking.status, 'confirmed');
+
+  const cancelled = await fetch(`${base}/cancel`, json({ token, reason: 'testing' }));
+  assert.equal(cancelled.status, 200);
+  assert.deepEqual(await cancelled.json(), { ok: true });
+
+  const after = await (await fetch(`${base}/manage`, json({ token }))).json();
+  assert.equal(after.booking.status, 'cancelled');
+  assert.equal(after.booking.start, slots[0]);
+});
+
+test('GET /manage is gone: the token is no longer accepted in the query string', async () => {
+  const res = await fetch(`${base}/manage?token=${'a'.repeat(43)}`);
+  assert.equal(res.status, 405);
+});
+
+test('manage with an unknown token is 404 not_found', async () => {
+  const res = await fetch(`${base}/manage`, json({ token: 'a'.repeat(43) }));
+  assert.equal(res.status, 404);
+  assert.equal((await res.json()).error, 'not_found');
+});
+
+test('manage requires a token in the JSON body', async () => {
+  const res = await fetch(`${base}/manage`, json({}));
+  assert.equal(res.status, 400);
+  assert.equal((await res.json()).error, 'invalid_input');
 });
 
 test('config endpoint exposes only public settings', async () => {
@@ -64,11 +124,23 @@ test('config endpoint exposes only public settings', async () => {
   assert.deepEqual(Object.keys(body).sort(), ['maxDaysAhead', 'meetingMinutes', 'ownerName', 'ownerTimezone']);
 });
 
-test('honeypot returns a fake 200 and never touches the service', async () => {
-  const res = await fetch(`${base}/book`, json({ hp: 'spam', name: 'x' }));
+test('honeypot returns a plausible fake success and never touches the service', async () => {
+  const res = await fetch(`${base}/book`, json({ hp: 'spam', name: 'x', start: '2026-12-07T10:00:00Z' }));
   assert.equal(res.status, 200);
-  assert.equal((await res.json()).ok, true);
+  const body = await res.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.booking.start, '2026-12-07T10:00:00.000Z');
+  assert.equal(body.booking.end, '2026-12-07T10:20:00.000Z');
+  assert.equal(body.booking.meetLink, null);
+  assert.equal(body.booking.manageUrl, 'https://trustedtechleader.com/book/');
   assert.equal(calls.notify, 0);
+});
+
+test('honeypot with no usable start uses now for start', async () => {
+  const before = Date.now();
+  const body = await (await fetch(`${base}/book`, json({ hp: 'spam', start: 'not a date' }))).json();
+  const start = Date.parse(body.booking.start);
+  assert.ok(start >= before - 1000 && start <= Date.now() + 1000);
 });
 
 test('validation errors are JSON with error and message', async () => {
@@ -101,17 +173,18 @@ test('unknown paths are 404 and wrong methods are 405', async () => {
   assert.equal((await fetch(`http://127.0.0.1:${server.address().port}/other`)).status, 404);
 });
 
-test('CORS echoes only allowed origins and answers preflight', async () => {
+test('CORS echoes only allowed origins, allows the X-Booking-Token header, and answers preflight', async () => {
   const allowed = await fetch(`${base}/health`, { headers: { origin: 'https://trustedtechleader.com' } });
   assert.equal(allowed.headers.get('access-control-allow-origin'), 'https://trustedtechleader.com');
   const denied = await fetch(`${base}/health`, { headers: { origin: 'https://evil.example' } });
   assert.equal(denied.headers.get('access-control-allow-origin'), null);
-  const preflight = await fetch(`${base}/book`, {
+  const preflight = await fetch(`${base}/slots`, {
     method: 'OPTIONS',
-    headers: { origin: 'http://localhost:9100', 'access-control-request-method': 'POST' },
+    headers: { origin: 'http://localhost:9100', 'access-control-request-method': 'GET' },
   });
   assert.equal(preflight.status, 204);
   assert.equal(preflight.headers.get('access-control-allow-origin'), 'http://localhost:9100');
+  assert.match(preflight.headers.get('access-control-allow-headers'), /X-Booking-Token/);
 });
 
 test('clientIp trusts X-Forwarded-For only from loopback, first hop', () => {
@@ -131,10 +204,11 @@ test('rate limiter allows max hits per window and recovers after the window', ()
   assert.equal(limiter.take('other'), true);
   t = 1000;
   assert.equal(limiter.take('ip'), true);
+  limiter.prune();
 });
 
 test('rate limit returns 429 rate_limited for the write bucket after 5 posts', async () => {
-  // Separate server so the shared write bucket of the tests above does not interfere.
+  // Separate server so the shared buckets above do not interfere.
   const limited = createServer({ config, service, log: silent, limits: { writes: { max: 5, windowMs: 600_000 } } });
   await new Promise((resolve) => limited.listen(0, '127.0.0.1', resolve));
   try {
@@ -143,6 +217,7 @@ test('rate limit returns 429 rate_limited for the write bucket after 5 posts', a
     for (let i = 0; i < 6; i++) last = await fetch(url, json({ token: '' }));
     assert.equal(last.status, 429);
     assert.equal((await last.json()).error, 'rate_limited');
+    assert.equal(last.headers.get('retry-after'), '600');
   } finally {
     await new Promise((resolve) => limited.close(resolve));
   }

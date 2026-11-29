@@ -9,7 +9,7 @@ import {
   parseInstant,
   validateBookInput,
   validateCancelInput,
-  validateManageQuery,
+  validateManageInput,
   validateRescheduleInput,
   validateSlotsQuery,
 } from '../src/validate.mjs';
@@ -124,9 +124,6 @@ test('validateSlotsQuery: inclusive day range, exclusive end, max 31 days', () =
 });
 
 test('manage and cancel/reschedule input validation', () => {
-  assert.equal(validateManageQuery(new URLSearchParams('token=abc')), 'abc');
-  assert.throws(() => validateManageQuery(new URLSearchParams('')), /token is required/);
-  assert.throws(() => validateManageQuery(new URLSearchParams(`token=${'x'.repeat(201)}`)), /token is invalid/);
 
   assert.deepEqual(validateCancelInput({ token: 't', reason: '  busy ' }), { token: 't', reason: 'busy' });
   assert.deepEqual(validateCancelInput({ token: 't' }), { token: 't', reason: '' });
@@ -136,6 +133,21 @@ test('manage and cancel/reschedule input validation', () => {
   const r = validateRescheduleInput({ token: 't', start: '2026-12-08T09:00:00Z' });
   assert.equal(r.startMs, Date.parse('2026-12-08T09:00:00Z'));
   assert.throws(() => validateRescheduleInput({ token: 't', start: 'soon' }), ValidationError);
+});
+
+test('single-line fields collapse line breaks so they cannot inject headers or blocks', () => {
+  const out = validateBookInput({ ...validBody(), name: 'Jane\r\nBcc: attacker@example.com', company: 'Acme\nInc', website: 'https://a.example\t/x' });
+  assert.equal(out.name, 'Jane Bcc: attacker@example.com');
+  assert.equal(out.company, 'Acme Inc');
+  assert.equal(out.website, 'https://a.example /x');
+  // The free-text need keeps its line breaks.
+  assert.equal(validateBookInput({ ...validBody(), need: 'line one\nline two' }).need, 'line one\nline two');
+});
+
+test('validateManageInput requires a token in the body', () => {
+  assert.deepEqual(validateManageInput({ token: ' abc ' }), { token: 'abc' });
+  assert.throws(() => validateManageInput({}), /token is required/);
+  assert.throws(() => validateManageInput('abc'), ValidationError);
 });
 
 test('cleanText strips control characters but keeps newlines and tabs', () => {

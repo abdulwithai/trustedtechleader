@@ -1,7 +1,17 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { bookSlot, BookingApiError, errorMessage, fetchConfig, type BookedSlot, type BookingConfig } from './api';
+import { SITE } from '@/lib/site';
+import {
+  bookSlot,
+  BookingApiError,
+  errorMessage,
+  fetchConfig,
+  isStaleSlotError,
+  isValidEmail,
+  type BookedSlot,
+  type BookingConfig,
+} from './api';
 import SlotPicker, { detectTimeZone, formatDateTime } from './SlotPicker';
 
 type Step = 'pick' | 'details' | 'done';
@@ -16,8 +26,6 @@ type FormValues = {
 
 type FormErrors = Partial<Record<keyof FormValues, string>>;
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
 export function validateBooking(values: FormValues): FormErrors {
   const errors: FormErrors = {};
   const name = values.name.trim();
@@ -26,7 +34,7 @@ export function validateBooking(values: FormValues): FormErrors {
   if (!name) errors.name = 'Enter your name.';
   else if (name.length > 100) errors.name = 'Keep your name under 100 characters.';
   if (!email) errors.email = 'Enter your email address.';
-  else if (email.length > 200 || !EMAIL_RE.test(email)) errors.email = 'Enter a valid email address, like name@company.com.';
+  else if (!isValidEmail(email)) errors.email = 'Enter a valid email address, like name@company.com.';
   if (values.company.trim().length > 150) errors.company = 'Keep the company name under 150 characters.';
   if (values.website.trim().length > 200) errors.website = 'Keep the website under 200 characters.';
   if (!need) errors.need = 'Tell me briefly what you need help with.';
@@ -35,6 +43,13 @@ export function validateBooking(values: FormValues): FormErrors {
 }
 
 const FIELD_ORDER: (keyof FormValues)[] = ['name', 'email', 'company', 'website', 'need'];
+
+/** Confirmation values are only trusted when they parse as a real instant (the honeypot reply has nulls). */
+function validInstant(iso: string | null | undefined): iso is string {
+  if (!iso) return false;
+  const t = new Date(iso).getTime();
+  return Number.isFinite(t) && t > Date.UTC(2000, 0, 1);
+}
 
 type FieldProps = {
   id: string;
@@ -80,6 +95,9 @@ export default function BookingWidget() {
   const [config, setConfig] = useState<BookingConfig | null>(null);
   const [configError, setConfigError] = useState('');
   const [configTick, setConfigTick] = useState(0);
+  // Visitor's zone and the display zone the visitor picks in the slot picker. Shared by every step.
+  const [detectedZone, setDetectedZone] = useState('');
+  const [zone, setZone] = useState('');
   const [step, setStep] = useState<Step>('pick');
   const [picked, setPicked] = useState<string | null>(null);
   const [pickerRefresh, setPickerRefresh] = useState(0);
@@ -88,9 +106,16 @@ export default function BookingWidget() {
   const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [formError, setFormError] = useState('');
+  const [formErrorCode, setFormErrorCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [booking, setBooking] = useState<BookedSlot | null>(null);
-  const [visitorTz, setVisitorTz] = useState('UTC');
+
+  // Zone is read after mount so the prerendered markup matches the first client render.
+  useEffect(() => {
+    const detected = detectTimeZone();
+    setDetectedZone(detected);
+    setZone(detected);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -126,16 +151,18 @@ export default function BookingWidget() {
     setPicked(iso);
     setNotice('');
     setFormError('');
+    setFormErrorCode('');
     setStep('details');
   };
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!picked || submitting) return;
+    if (!picked || submitting || !zone) return;
 
     const found = validateBooking(values);
     setErrors(found);
     setFormError('');
+    setFormErrorCode('');
     const firstBad = FIELD_ORDER.find((f) => found[f]);
     if (firstBad) {
       fieldRefs.current[firstBad]?.focus();
@@ -143,8 +170,6 @@ export default function BookingWidget() {
     }
 
     setSubmitting(true);
-    const zone = detectTimeZone();
-    setVisitorTz(zone);
     try {
       const res = await bookSlot({
         start: picked,
@@ -161,13 +186,14 @@ export default function BookingWidget() {
       const w = window as unknown as { dataLayer?: { push?: (item: unknown) => unknown } };
       if (w.dataLayer && typeof w.dataLayer.push === 'function') w.dataLayer.push({ event: 'booking_complete' });
     } catch (err) {
-      if (err instanceof BookingApiError && err.code === 'slot_taken') {
+      if (isStaleSlotError(err)) {
         setNotice(errorMessage(err));
         setPicked(null);
         setPickerRefresh((n) => n + 1);
         setStep('pick');
       } else {
         setFormError(errorMessage(err));
+        setFormErrorCode(err instanceof BookingApiError ? err.code : '');
       }
     } finally {
       setSubmitting(false);
@@ -189,6 +215,9 @@ export default function BookingWidget() {
     );
   }
 
+  const confirmedStart = validInstant(booking?.start) ? booking.start : null;
+  const manageUrl = booking?.manageUrl && /^(https?:\/\/|\/)/.test(booking.manageUrl) ? booking.manageUrl : null;
+
   return (
     <div className="booking-widget" id={`${uid}-widget`}>
       {step === 'pick' && (
@@ -201,8 +230,16 @@ export default function BookingWidget() {
               <p>{notice}</p>
             </div>
           ) : null}
-          {config ? (
-            <SlotPicker maxDaysAhead={config.maxDaysAhead} selected={picked} onSelect={onPick} refreshKey={pickerRefresh} />
+          {config && zone ? (
+            <SlotPicker
+              maxDaysAhead={config.maxDaysAhead}
+              selected={picked}
+              onSelect={onPick}
+              refreshKey={pickerRefresh}
+              timeZone={zone}
+              onTimeZoneChange={setZone}
+              detectedTimeZone={detectedZone}
+            />
           ) : (
             <p className="booking-status" role="status">
               Loading calendar&hellip;
@@ -218,7 +255,7 @@ export default function BookingWidget() {
           </h2>
           <div className="booking-summary">
             <p>
-              <strong>Selected time:</strong> {formatDateTime(picked, detectTimeZone())}
+              <strong>Selected time:</strong> {formatDateTime(picked, zone)}
             </p>
             <button type="button" className="btn btn--secondary btn--sm" onClick={() => setStep('pick')}>
               Change time
@@ -345,7 +382,14 @@ export default function BookingWidget() {
 
             {formError ? (
               <div className="booking-alert" role="alert">
-                <p>{formError}</p>
+                {formErrorCode === 'booking_limit' ? (
+                  <p>
+                    You already have upcoming calls booked with this email. Use the link in your confirmation email to reschedule,
+                    or <a href={`mailto:${SITE.email}`}>email us</a>.
+                  </p>
+                ) : (
+                  <p>{formError}</p>
+                )}
               </div>
             ) : null}
 
@@ -366,9 +410,11 @@ export default function BookingWidget() {
           <h2 className="booking-step__title" id={`${uid}-h-done`} {...headingProps}>
             3. You&rsquo;re booked
           </h2>
-          <p>
-            Your call is set for <strong>{formatDateTime(booking.start, visitorTz)}</strong>.
-          </p>
+          {confirmedStart ? (
+            <p>
+              Your call is set for <strong>{formatDateTime(confirmedStart, zone)}</strong>.
+            </p>
+          ) : null}
           <p>
             Check your email for the calendar invite
             {values.email.trim() ? ` at ${values.email.trim()}` : ''}. If it is not there in a few minutes, look in your spam folder.
@@ -376,14 +422,16 @@ export default function BookingWidget() {
           {booking.meetLink ? (
             <p>
               <a className="btn btn--primary" href={booking.meetLink} target="_blank" rel="noopener noreferrer">
-                Join Google Meet
+                Join the call
                 <span className="visually-hidden"> (opens in a new tab)</span>
               </a>
             </p>
           ) : null}
-          <p className="booking-confirm__manage">
-            Need to move or cancel? <a href={booking.manageUrl}>Manage your booking</a>.
-          </p>
+          {manageUrl ? (
+            <p className="booking-confirm__manage">
+              Need to move or cancel? <a href={manageUrl}>Manage your booking</a>.
+            </p>
+          ) : null}
         </section>
       )}
     </div>

@@ -109,7 +109,7 @@ export function renderVisitorEmail(kind, d, extra = {}) {
     copy.intro,
     '',
     ...(showTimes ? [`When: ${when}`, `${d.ownerName || 'Owner'} time: ${ownerWhen}`] : [`Was scheduled for: ${when}`]),
-    ...(meet && kind !== 'cancelled' ? ['', `Google Meet: ${meet}`] : []),
+    ...(meet && kind !== 'cancelled' ? ['', `Meeting link: ${meet}`] : []),
     ...(manage && (kind === 'confirmed' || kind === 'rescheduled') ? ['', `Need to change it? ${manage}`] : []),
     '',
     `See you there,`,
@@ -121,7 +121,7 @@ export function renderVisitorEmail(kind, d, extra = {}) {
     `<p>${escapeHtml(copy.intro)}</p>`,
     showTimes ? row('When', when) : row('Was scheduled for', when),
     showTimes ? row(`${d.ownerName || 'Owner'} time`, ownerWhen) : '',
-    meet && kind !== 'cancelled' ? button(meet, 'Join Google Meet') : '',
+    meet && kind !== 'cancelled' ? button(meet, 'Join meeting') : '',
     manage && (kind === 'confirmed' || kind === 'rescheduled')
       ? `<p style="margin:16px 0 0;font-size:14px;">Need to change it? <a href="${escapeHtml(manage)}">Reschedule or cancel</a>.</p>`
       : '',
@@ -137,7 +137,7 @@ export function renderVisitorEmail(kind, d, extra = {}) {
 
 /**
  * Email to the owner (new / rescheduled / cancelled), with all intake answers.
- * @param {'booked' | 'rescheduled' | 'cancelled'} kind
+ * @param {'booked' | 'rescheduled' | 'cancelled' | 'reminder1'} kind
  * @param {ReturnType<typeof import('./events.mjs').eventToData>} d
  */
 export function renderOwnerEmail(kind, d) {
@@ -147,6 +147,7 @@ export function renderOwnerEmail(kind, d) {
     booked: `New discovery call booked: ${who}${company ? ` (${company})` : ''}`,
     rescheduled: `Discovery call rescheduled: ${who}`,
     cancelled: `Discovery call cancelled: ${who}`,
+    reminder1: `Call in 1 hour: ${who}`,
   }[kind];
   const when = formatWhen(d.startMs, d.ownerTimezone);
   const meet = safeHttpUrl(d.meetLink);
@@ -163,7 +164,7 @@ export function renderOwnerEmail(kind, d) {
     '',
     `When (owner time): ${when}`,
     ...(d.previousStartMs ? [`Previously: ${formatWhen(d.previousStartMs, d.ownerTimezone)}`] : []),
-    ...(kind !== 'cancelled' && meet ? [`Google Meet: ${meet}`] : []),
+    ...(kind !== 'cancelled' && meet ? [`Meeting link: ${meet}`] : []),
     ...(d.reason ? ['', `Reason given: ${d.reason}`] : []),
     ...(kind !== 'cancelled' ? ['', ...intake.map(([k, v]) => `${k}: ${v || '-'}`), '', 'What they need help with:', d.need || '-'] : []),
   ];
@@ -171,7 +172,7 @@ export function renderOwnerEmail(kind, d) {
     `<h2 style="margin:0 0 12px;font-size:18px;">${escapeHtml(headline)}</h2>`,
     row('When (owner time)', when),
     d.previousStartMs ? row('Previously', formatWhen(d.previousStartMs, d.ownerTimezone)) : '',
-    kind !== 'cancelled' && meet ? button(meet, 'Open Google Meet') : '',
+    kind !== 'cancelled' && meet ? button(meet, 'Open meeting link') : '',
     d.reason ? row('Reason given', d.reason) : '',
     kind !== 'cancelled'
       ? [
@@ -233,7 +234,7 @@ export function renderSlack(kind, d) {
     blocks.push({ type: 'section', text: { type: 'mrkdwn', text: `*Reason given:*\n${escapeSlack(d.reason)}` } });
   }
   if (meet) {
-    blocks.push({ type: 'section', text: { type: 'mrkdwn', text: `<${escapeSlack(meet)}|Join Google Meet>` } });
+    blocks.push({ type: 'section', text: { type: 'mrkdwn', text: `<${escapeSlack(meet)}|Join meeting>` } });
   }
 
   const plainLabel = {

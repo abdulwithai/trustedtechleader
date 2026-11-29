@@ -52,7 +52,7 @@ test('visitor email HTML escapes user-supplied values', () => {
   const mail = renderVisitorEmail('confirmed', data, { manageUrl: data.manageUrl });
   assert.ok(!mail.html.includes('<img'));
   assert.ok(mail.html.includes('&lt;img'));
-  assert.match(mail.text, /Google Meet: https:\/\/meet\.google\.com/);
+  assert.match(mail.text, /Meeting link: https:\/\/meet\.google\.com/);
   assert.match(mail.subject, /confirmed/);
 });
 
@@ -75,7 +75,7 @@ test('slack payload escapes & < > and wraps the Meet link safely', () => {
   assert.ok(!serialized.includes('<img'));
   assert.ok(serialized.includes('&lt;img'));
   assert.ok(serialized.includes('Acme &amp; &lt;Co&gt;'));
-  assert.ok(serialized.includes('<https://meet.google.com/abc-defg-hij|Join Google Meet>'));
+  assert.ok(serialized.includes('<https://meet.google.com/abc-defg-hij|Join meeting>'));
   assert.ok(Array.isArray(msg.blocks) && msg.blocks.length >= 2);
 });
 

@@ -3,7 +3,7 @@ export const SITE = {
   name: 'TrustedTechLeader',
   url: 'https://trustedtechleader.com',
   tagline: 'Content, ads, CRM and automation. Done for you.',
-  email: 'abdul@trustedtechleader.com',
+  email: 'hello@trustedtechleader.com',
   phone: '', // No phone number yet. Phone links stay hidden while empty.
   phoneDisplay: '',
   instagram: '', // Footer hides social links while empty.

@@ -7,12 +7,17 @@ import { createGoogleClient } from './google.mjs';
 import { createEmailNotifier } from './notify-email.mjs';
 import { createSlackNotifier } from './notify-slack.mjs';
 import { createBookingService } from './bookings.mjs';
+import { createGoogleStore } from './store-google.mjs';
+import { createFileStore } from './store-file.mjs';
 import { createReminderJob } from './reminders.mjs';
+import { resolveCalendarIds } from './calendars.mjs';
+import { createAuthMonitor } from './auth-monitor.mjs';
 import {
   isHoneypotTripped,
+  parseInstant,
   validateBookInput,
   validateCancelInput,
-  validateManageQuery,
+  validateManageInput,
   validateRescheduleInput,
   validateSlotsQuery,
 } from './validate.mjs';
@@ -22,6 +27,7 @@ export const MAX_BODY_BYTES = 16 * 1024;
 const MINUTE_MS = 60_000;
 const LOOPBACK_ADDRESSES = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 const SHUTDOWN_GRACE_MS = 10_000;
+const TOKEN_HEADER = 'x-booking-token';
 
 /**
  * Fixed-window rate limiter keyed by string (IP).
@@ -136,18 +142,27 @@ async function readJsonBody(req) {
  *   service: ReturnType<typeof createBookingService>,
  *   log: ReturnType<typeof createLogger>,
  *   now?: () => number,
- *   limits?: { reads?: { max: number, windowMs: number }, writes?: { max: number, windowMs: number } }
+ *   googleAuth?: () => string,
+ *   limits?: Record<'reads' | 'writes' | 'manage', { max: number, windowMs: number }>
  * }} deps
  */
-export function createHandler({ config, service, log, now = () => Date.now(), limits = {} }) {
+export function createHandler({ config, service, log, now = () => Date.now(), googleAuth = () => 'unknown', limits = {} }) {
   const readLimit = limits.reads ?? { max: 30, windowMs: MINUTE_MS };
   const writeLimit = limits.writes ?? { max: 5, windowMs: 10 * MINUTE_MS };
+  const manageLimit = limits.manage ?? { max: 30, windowMs: MINUTE_MS };
   const reads = createRateLimiter({ ...readLimit, now });
   const writes = createRateLimiter({ ...writeLimit, now });
+  const manages = createRateLimiter({ ...manageLimit, now });
   const allowed = new Set(config.allowedOrigins);
+  const pruner = setInterval(() => {
+    reads.prune();
+    writes.prune();
+    manages.prune();
+  }, MINUTE_MS);
+  pruner.unref();
 
   /**
-   * @typedef {{ url: URL, body: Record<string, unknown> }} Ctx
+   * @typedef {{ url: URL, body: Record<string, unknown>, headers: http.IncomingHttpHeaders }} Ctx
    * @typedef {{ limiter: ReturnType<typeof createRateLimiter> | null, body?: boolean, run: (ctx: Ctx) => Promise<{ status?: number, body: unknown }> }} Route
    */
   /** @type {Record<string, Route>} */
@@ -160,6 +175,8 @@ export function createHandler({ config, service, log, now = () => Date.now(), li
           google: config.google.configured,
           email: config.email.configured,
           slack: config.slack.configured,
+          storage: config.storage.mode,
+          googleAuth: config.google.configured ? googleAuth() : 'unknown',
         },
       }),
     },
@@ -176,15 +193,18 @@ export function createHandler({ config, service, log, now = () => Date.now(), li
     },
     'GET /slots': {
       limiter: reads,
-      run: async ({ url }) => {
+      run: async ({ url, headers }) => {
         const { fromMs, toMs } = validateSlotsQuery(url.searchParams);
-        return { body: { slots: await service.freeSlots(fromMs, toMs) } };
+        const header = headers[TOKEN_HEADER];
+        const token = typeof header === 'string' ? header.trim() : undefined;
+        return { body: { slots: await service.freeSlots(fromMs, toMs, { token }) } };
       },
     },
-    'GET /manage': {
-      limiter: reads,
-      run: async ({ url }) => {
-        const token = validateManageQuery(url.searchParams);
+    'POST /manage': {
+      limiter: manages,
+      body: true,
+      run: async ({ body }) => {
+        const { token } = validateManageInput(body);
         return { body: await service.manage(token) };
       },
     },
@@ -192,9 +212,23 @@ export function createHandler({ config, service, log, now = () => Date.now(), li
       limiter: writes,
       body: true,
       run: async ({ body }) => {
-        // Honeypot: pretend success, do nothing.
+        // Honeypot: a plausible fake success with no side effects.
         if (isHoneypotTripped(body)) {
-          return { status: 200, body: { ok: true, booking: { start: null, end: null, meetLink: null, manageUrl: null } } };
+          const submitted = typeof body.start === 'string' ? safeInstant(body.start) : null;
+          const startMs = submitted ?? now();
+          const meetingMs = config.availability.meetingMinutes * 60_000;
+          return {
+            status: 200,
+            body: {
+              ok: true,
+              booking: {
+                start: new Date(startMs).toISOString(),
+                end: new Date(startMs + meetingMs).toISOString(),
+                meetLink: null,
+                manageUrl: `${config.publicSiteUrl}/book/`,
+              },
+            },
+          };
         }
         const input = validateBookInput(body);
         const result = await service.book(input);
@@ -227,7 +261,7 @@ export function createHandler({ config, service, log, now = () => Date.now(), li
     if (origin && allowed.has(origin)) {
       res.setHeader('Access-Control-Allow-Origin', origin);
       res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Booking-Token');
       res.setHeader('Access-Control-Max-Age', '600');
     }
 
@@ -254,7 +288,8 @@ export function createHandler({ config, service, log, now = () => Date.now(), li
       }
 
       if (def.limiter && !def.limiter.take(clientIp(req))) {
-        const windowSeconds = Math.ceil((def.limiter === writes ? writeLimit : readLimit).windowMs / 1000);
+        const limit = def.limiter === writes ? writeLimit : def.limiter === manages ? manageLimit : readLimit;
+        const windowSeconds = Math.ceil(limit.windowMs / 1000);
         return sendError(
           res,
           429,
@@ -265,7 +300,7 @@ export function createHandler({ config, service, log, now = () => Date.now(), li
       }
 
       const body = def.body ? await readJsonBody(req) : {};
-      const result = await def.run({ url, body });
+      const result = await def.run({ url, body, headers: req.headers });
       return sendJson(res, result.status ?? 200, result.body);
     } catch (err) {
       if (res.headersSent) return res.end();
@@ -281,13 +316,21 @@ export function createHandler({ config, service, log, now = () => Date.now(), li
   };
 }
 
+/** @param {string} value */
+function safeInstant(value) {
+  try {
+    return parseInstant(value, 'start');
+  } catch {
+    return null;
+  }
+}
+
 /**
  * HTTP server around the handler.
  * @param {Parameters<typeof createHandler>[0]} deps
  */
 export function createServer(deps) {
   const handler = createHandler(deps);
-  // Each Server instance gets its own limiter state, so tests can use separate servers.
   return http.createServer((req, res) => {
     handler(req, res).catch((err) => {
       deps.log.error('Unhandled request error', errorText(err));
@@ -296,7 +339,7 @@ export function createServer(deps) {
   });
 }
 
-/** Starts the service: config, integrations, reminder job, graceful shutdown. */
+/** Starts the service: config, integrations, calendar resolution, auth check, reminders, graceful shutdown. */
 export async function main() {
   const log = createLogger({ level: process.env.LOG_LEVEL ?? 'info' });
   const config = loadConfig();
@@ -310,35 +353,61 @@ export async function main() {
     : null;
   const email = createEmailNotifier({ apiKey: config.email.apiKey, from: config.email.from });
   const slack = createSlackNotifier({ webhookUrl: config.slack.webhookUrl });
-  const service = createBookingService({ config, google, email, slack, log });
+
+  if (google) {
+    const resolved = await resolveCalendarIds({
+      google,
+      bookingCalendarId: config.google.bookingCalendarId,
+      busyCalendarIds: config.google.busyCalendarIds,
+      log,
+    });
+    config.google.bookingCalendarId = resolved.bookingCalendarId;
+    config.google.busyCalendarIds = resolved.busyCalendarIds;
+  }
+
+  // Storage: Google Calendar when configured, otherwise the local JSON file (no external calendar needed).
+  // A corrupt file throws here, so the server refuses to start instead of overwriting it.
+  const store = google
+    ? createGoogleStore({ google, config, log })
+    : await createFileStore({ dataDir: config.storage.dataDir });
+  const service = createBookingService({ config, store, email, slack, log });
+  const authMonitor = createAuthMonitor({ google, slack, log });
 
   log.info('Booking server configuration', describeConfig(config));
   if (!config.envFileLoaded) log.info('No booking-server/.env file loaded; using process environment only');
-  if (!google) log.warn('Google Calendar is not configured; booking endpoints return 503 not_configured');
+  if (google) {
+    log.info('Storage mode: google (Google Calendar is the source of truth)');
+  } else {
+    log.info('Storage mode: file (Google not configured). Bookings are stored in ' + store.file + '; no calendar sync.');
+    if (!config.storage.meetingLink) log.warn('MEETING_LINK is not set; confirmation emails will have no meeting link');
+  }
   if (!email.configured) log.warn('Email (RESEND_API_KEY / EMAIL_FROM) is not configured; emails are skipped');
   if (!slack.configured) log.warn('Slack (SLACK_WEBHOOK_URL) is not configured; Slack messages are skipped');
   if (!config.owner.email) log.warn('OWNER_EMAIL is not set; owner emails are skipped');
   if (config.owner.timezone === 'UTC') log.warn('OWNER_TIMEZONE is UTC (default); set it to the owner timezone');
 
-  const reminders = google && email.configured
-    ? createReminderJob({ config, google, email, slack, log })
-    : null;
-  if (!reminders) log.warn('Reminder job disabled (needs Google and email configured)');
+  const reminders = createReminderJob({ config, store, email, slack, log });
 
-  const server = createServer({ config, service, log });
+  const server = createServer({ config, service, log, googleAuth: () => authMonitor.status() });
   await new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(config.port, config.host, () => resolve(undefined));
   });
   log.info(`Listening on http://${config.host}:${config.port}${API_PREFIX}`);
-  reminders?.start();
+  reminders.start();
+  // Verified in the background so a slow Google response never delays startup.
+  if (google) {
+    void authMonitor.check();
+    authMonitor.start();
+  }
 
   let shuttingDown = false;
   const shutdown = (signal) => {
     if (shuttingDown) return;
     shuttingDown = true;
     log.info(`${signal} received, shutting down`);
-    reminders?.stop();
+    reminders.stop();
+    authMonitor.stop();
     server.close(() => process.exit(0));
     server.closeIdleConnections?.();
     setTimeout(() => process.exit(0), SHUTDOWN_GRACE_MS).unref();

@@ -16,6 +16,11 @@ test('defaults boot without any variables and report integrations as not configu
   assert.deepEqual(config.allowedOrigins, ['https://trustedtechleader.com']);
 });
 
+test('an empty OWNER_TIMEZONE falls back to UTC (the server logs a warning)', () => {
+  assert.equal(parseConfig({ OWNER_TIMEZONE: '' }).owner.timezone, 'UTC');
+  assert.equal(parseConfig({ OWNER_TIMEZONE: '  ' }).owner.timezone, 'UTC');
+});
+
 test('google is configured only when all three OAuth values are present', () => {
   const partial = parseConfig({ GOOGLE_CLIENT_ID: 'a', GOOGLE_CLIENT_SECRET: 'b' });
   assert.equal(partial.google.configured, false);

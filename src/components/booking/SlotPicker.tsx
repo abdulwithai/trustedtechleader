@@ -102,16 +102,30 @@ type Props = {
   onSelect: (iso: string) => void;
   /** Change this to force a reload of slots (for example after a slot was taken). */
   refreshKey?: number;
+  /** Display time zone, owned by the parent so the form and confirmation use the same one. */
+  timeZone: string;
+  onTimeZoneChange: (zone: string) => void;
+  /** Visitor's detected zone, labelled in the dropdown. */
+  detectedTimeZone: string;
+  /** Manage token when rescheduling, so the booking's own slot counts as free. */
+  token?: string;
 };
 
 type Status = 'loading' | 'ready' | 'error';
 
 /** Month calendar of open days plus a time list for the chosen day. Times display in a selectable time zone. */
-export default function SlotPicker({ maxDaysAhead, selected = null, onSelect, refreshKey = 0 }: Props) {
+export default function SlotPicker({
+  maxDaysAhead,
+  selected = null,
+  onSelect,
+  refreshKey = 0,
+  timeZone: displayTz,
+  onTimeZoneChange,
+  detectedTimeZone: detectedTz,
+  token,
+}: Props) {
   const uid = useId();
   const [nowMs, setNowMs] = useState<number | null>(null);
-  const [displayTz, setDisplayTz] = useState('');
-  const [detectedTz, setDetectedTz] = useState('');
   const [cursor, setCursor] = useState(''); // YYYY-MM of the visible month
   const [day, setDay] = useState<string | null>(null); // chosen day, YYYY-MM-DD
   const [focusKey, setFocusKey] = useState<string | null>(null); // roving tab stop
@@ -122,14 +136,12 @@ export default function SlotPicker({ maxDaysAhead, selected = null, onSelect, re
   const dayRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const pendingFocus = useRef<string | null>(null);
 
-  // Clock and time zone are read after mount so server and client markup match.
+  // Clock is read after mount so server and client markup match. The parent renders this only once a zone is known.
+  // Mount-only on purpose: the visible month should not jump when the zone changes.
   useEffect(() => {
-    const zone = detectTimeZone();
     const now = Date.now();
-    setDetectedTz(zone);
-    setDisplayTz(zone);
     setNowMs(now);
-    setCursor(dayKey(new Date(now), zone).slice(0, 7));
+    setCursor(dayKey(new Date(now), displayTz).slice(0, 7));
   }, []);
 
   const todayKey = nowMs !== null && displayTz ? dayKey(new Date(nowMs), displayTz) : '';
@@ -144,7 +156,7 @@ export default function SlotPicker({ maxDaysAhead, selected = null, onSelect, re
     const first = `${cursor}-01`;
     const last = `${cursor}-${String(daysInMonth(cursor)).padStart(2, '0')}`;
     setStatus('loading');
-    fetchSlots(addDays(first, -1), addDays(last, 1))
+    fetchSlots(addDays(first, -1), addDays(last, 1), token)
       .then((list) => {
         if (!active) return;
         setSlots(list);
@@ -158,7 +170,7 @@ export default function SlotPicker({ maxDaysAhead, selected = null, onSelect, re
     return () => {
       active = false;
     };
-  }, [cursor, reloadTick, refreshKey]);
+  }, [cursor, reloadTick, refreshKey, token]);
 
   const byDay = useMemo(() => {
     const map = new Map<string, string[]>();
@@ -205,7 +217,7 @@ export default function SlotPicker({ maxDaysAhead, selected = null, onSelect, re
     }
   });
 
-  if (!cursor || !displayTz) {
+  if (!cursor) {
     return (
       <div className="booking-picker" aria-busy="true">
         <p className="booking-status" role="status">Loading calendar&hellip;</p>
@@ -382,7 +394,7 @@ export default function SlotPicker({ maxDaysAhead, selected = null, onSelect, re
 
         <div className="booking-tz">
           <label htmlFor={`${uid}-tz`}>Time zone</label>
-          <select id={`${uid}-tz`} value={displayTz} onChange={(e) => setDisplayTz(e.target.value)}>
+          <select id={`${uid}-tz`} value={displayTz} onChange={(e) => onTimeZoneChange(e.target.value)}>
             {tzOptions.map((zone) => (
               <option key={zone} value={zone}>
                 {timeZoneLabel(zone)}
