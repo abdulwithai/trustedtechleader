@@ -10,7 +10,8 @@
     "social:drafts": "node scripts/social-drafts.mjs",
     "social:images": "node scripts/social-images.mjs",
     "social:schedule": "powershell -ExecutionPolicy Bypass -File scripts/social-schedule.ps1",
-    "social:server": "node scripts/social-server.mjs"
+    "social:server": "node scripts/social-server.mjs",
+    "indexnow": "node scripts/indexnow-submit.mjs"
   },
   "dependencies": {
     "next": "^16.4.6",
