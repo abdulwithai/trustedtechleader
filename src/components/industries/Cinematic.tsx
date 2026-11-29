@@ -3,7 +3,6 @@ import { Section } from '@/components/Container';
 import { SITE } from '@/lib/site';
 import type { IndustryPage } from '@/lib/industries/types';
 import HeroMedia from './HeroMedia';
-import MediaCredit from './MediaCredit';
 import JourneyStepper from './JourneyStepper';
 import ValueCalculator from './ValueCalculator';
 import { accentClass, detailMedia, heroMedia } from './lib';
@@ -43,7 +42,6 @@ export default function Cinematic({ page }: { page: IndustryPage }) {
             <Button href="#cin-value" variant="secondary" className="ind-btn-dark">Try the lead calculator</Button>
           </div>
         </div>
-        <MediaCredit media={hero} className="ind-cin__credit" />
       </section>
 
       <Section aria-labelledby="cin-play" className="ind-reveal">
@@ -99,7 +97,6 @@ export default function Cinematic({ page }: { page: IndustryPage }) {
           {detail ? (
             <figure className="ind-cin__photo">
               <HeroMedia media={detail} priority={false} className="ind-cin__photo-frame" />
-              <MediaCredit media={detail} />
             </figure>
           ) : null}
         </div>

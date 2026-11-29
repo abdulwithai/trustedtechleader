@@ -178,8 +178,6 @@
   color: var(--ttl-white);
   overflow-wrap: anywhere;
 }
-.svc-media__credit { margin: 8px 0 0; font-size: 0.8125rem; color: var(--color-text-muted); }
-.svc-media__credit a { color: inherit; }
 
 /* Industry note under deliverables. */
 .svc-industry-note {

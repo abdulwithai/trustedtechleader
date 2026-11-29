@@ -3,7 +3,6 @@ import Button from '@/components/Button';
 import { SITE } from '@/lib/site';
 import type { IndustryPage } from '@/lib/industries/types';
 import HeroMedia from './HeroMedia';
-import MediaCredit from './MediaCredit';
 import JourneyStepper from './JourneyStepper';
 import ValueCalculator from './ValueCalculator';
 import { accentClass, detailMedia, heroMedia } from './lib';
@@ -69,7 +68,6 @@ export default function Mosaic({ page }: { page: IndustryPage }) {
     <li key="photo" className="ind-mos__bento-item ind-mos__bento-item--photo">
       <figure className="ind-mos__photo">
         <HeroMedia media={detail} priority={false} className="ind-mos__frame" />
-        <MediaCredit media={detail} />
       </figure>
     </li>
   ) : null;
@@ -96,7 +94,6 @@ export default function Mosaic({ page }: { page: IndustryPage }) {
         </div>
         <figure className="ind-mos__tile ind-mos__tile--hero">
           <HeroMedia media={hero} className="ind-mos__frame" />
-          <MediaCredit media={hero} />
         </figure>
         <div className="ind-mos__tile ind-mos__tile--schema">
           <p className="ind-mos__label">Schema</p>

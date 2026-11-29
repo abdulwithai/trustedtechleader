@@ -3,7 +3,6 @@ import Button from '@/components/Button';
 import { SITE } from '@/lib/site';
 import { GROUP_LABELS, type IndustryPage } from '@/lib/industries/types';
 import HeroMedia from './HeroMedia';
-import MediaCredit from './MediaCredit';
 import JourneyStepper from './JourneyStepper';
 import ValueCalculator from './ValueCalculator';
 import { SERVICE_LABELS, accentClass, heroMedia, serviceHref } from './lib';
@@ -39,7 +38,6 @@ export default function Spec({ page }: { page: IndustryPage }) {
         <div className="ind-spec__sheet">
           <figure className="ind-spec__plate">
             <HeroMedia media={hero} className="ind-spec__plate-frame" />
-            <MediaCredit media={hero} />
           </figure>
           <dl className="ind-spec__meta">
             {sheet.map(([k, v]) => (

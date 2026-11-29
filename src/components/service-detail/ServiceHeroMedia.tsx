@@ -10,14 +10,6 @@ type Props = {
   label: string;
 };
 
-function Credit({ kind, credit, creditUrl, license }: { kind: 'Photo' | 'Video'; credit: string; creditUrl: string; license: string }) {
-  return (
-    <figcaption className="svc-media__credit">
-      {kind}: <a href={creditUrl} target="_blank" rel="noopener noreferrer">{credit}</a> ({license})
-    </figcaption>
-  );
-}
-
 export default function ServiceHeroMedia({ video, image, label }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
 
@@ -57,7 +49,6 @@ export default function ServiceHeroMedia({ video, image, label }: Props) {
             aria-hidden="true"
           />
         </div>
-        <Credit kind="Video" credit={video.credit} creditUrl={video.creditUrl} license={video.license} />
       </figure>
     );
   }
@@ -68,7 +59,6 @@ export default function ServiceHeroMedia({ video, image, label }: Props) {
         <div className="svc-media__frame">
           <img src={image.src} alt={image.alt} width={image.width} height={image.height} />
         </div>
-        <Credit kind="Photo" credit={image.credit} creditUrl={image.creditUrl} license={image.license} />
       </figure>
     );
   }

@@ -2,7 +2,6 @@ import Button from '@/components/Button';
 import { SITE } from '@/lib/site';
 import type { IndustryPage } from '@/lib/industries/types';
 import HeroMedia from './HeroMedia';
-import MediaCredit from './MediaCredit';
 import JourneyStepper from './JourneyStepper';
 import Tabs from './Tabs';
 import ValueCalculator from './ValueCalculator';
@@ -40,7 +39,6 @@ export default function Editorial({ page }: { page: IndustryPage }) {
         </div>
         <figure className="ind-ed__plate">
           <HeroMedia media={hero} className="ind-ed__plate-frame" />
-          <MediaCredit media={hero} />
         </figure>
       </header>
 
@@ -110,7 +108,6 @@ export default function Editorial({ page }: { page: IndustryPage }) {
             {detail ? (
               <figure className="ind-ed__inset">
                 <HeroMedia media={detail} priority={false} className="ind-ed__inset-frame" />
-                <MediaCredit media={detail} />
               </figure>
             ) : null}
           </div>

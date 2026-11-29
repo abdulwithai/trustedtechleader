@@ -2,7 +2,6 @@ import Button from '@/components/Button';
 import { SITE } from '@/lib/site';
 import type { IndustryPage } from '@/lib/industries/types';
 import HeroMedia from './HeroMedia';
-import MediaCredit from './MediaCredit';
 import JourneyStepper from './JourneyStepper';
 import ValueCalculator from './ValueCalculator';
 import { accentClass, detailMedia, heroMedia } from './lib';
@@ -41,7 +40,6 @@ export default function Dashboard({ page }: { page: IndustryPage }) {
           <div className="ind-dash__media">
             <figure className="ind-dash__figure">
               <HeroMedia media={hero} className="ind-dash__frame" />
-              <MediaCredit media={hero} />
             </figure>
           </div>
           <ul className="ind-dash__kpis" aria-label="Page summary">
@@ -74,7 +72,6 @@ export default function Dashboard({ page }: { page: IndustryPage }) {
           {detail ? (
             <figure className="ind-dash__tile ind-dash__tile--photo">
               <HeroMedia media={detail} priority={false} className="ind-dash__frame" />
-              <MediaCredit media={detail} />
             </figure>
           ) : null}
         </div>

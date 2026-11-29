@@ -2,7 +2,6 @@ import Button from '@/components/Button';
 import { SITE } from '@/lib/site';
 import type { IndustryPage } from '@/lib/industries/types';
 import HeroMedia from './HeroMedia';
-import MediaCredit from './MediaCredit';
 import JourneyStepper from './JourneyStepper';
 import ScrollSpyToc from './ScrollSpyToc';
 import ValueCalculator from './ValueCalculator';
@@ -54,7 +53,6 @@ export default function Split({ page }: { page: IndustryPage }) {
         </div>
         <figure className="ind-split__photo">
           <HeroMedia media={hero} className="ind-split__frame" />
-          <MediaCredit media={hero} />
         </figure>
       </section>
 
@@ -70,7 +68,6 @@ export default function Split({ page }: { page: IndustryPage }) {
             {detail ? (
               <figure className="ind-split__detail">
                 <HeroMedia media={detail} priority={false} className="ind-split__detail-frame" />
-                <MediaCredit media={detail} />
               </figure>
             ) : null}
             <PullQuote quote={page.pullQuote} className="ind-split__quote" />

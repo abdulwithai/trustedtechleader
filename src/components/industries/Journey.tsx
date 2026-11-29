@@ -2,7 +2,6 @@ import Button from '@/components/Button';
 import { SITE } from '@/lib/site';
 import type { IndustryPage } from '@/lib/industries/types';
 import HeroMedia from './HeroMedia';
-import MediaCredit from './MediaCredit';
 import JourneyStepper from './JourneyStepper';
 import ValueCalculator from './ValueCalculator';
 import { accentClass, detailMedia, heroMedia } from './lib';
@@ -29,11 +28,9 @@ export default function Journey({ page }: { page: IndustryPage }) {
         <div className="ind-jrn__collage">
           <figure className="ind-jrn__tile ind-jrn__tile--a">
             <HeroMedia media={hero} className="ind-jrn__frame" />
-            <MediaCredit media={hero} />
           </figure>
           <figure className="ind-jrn__tile ind-jrn__tile--b">
             <HeroMedia media={detail} priority={false} className="ind-jrn__frame" />
-            <MediaCredit media={detail} />
           </figure>
           <div className="ind-jrn__tile ind-jrn__tile--c">
             <p className="ind-jrn__count">{page.journey.length}</p>

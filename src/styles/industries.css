@@ -24,8 +24,6 @@
 .ind-actions .btn { max-width: 100%; }
 .ind-btn-dark { color: #ffffff; border-color: #ffffff; background: transparent; }
 .ind-btn-dark:hover { background: #ffffff; color: var(--ink); border-color: #ffffff; }
-.ind-credit { margin: 8px 0 0; font-size: var(--fs-caption); line-height: 1.4; color: var(--color-text-muted); max-width: none; }
-.ind-credit a { color: inherit; }
 
 /* Crumbs */
 .ind-crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; padding: 0; font-size: var(--fs-small); }
