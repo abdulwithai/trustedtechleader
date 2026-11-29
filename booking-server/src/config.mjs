@@ -133,6 +133,15 @@ export function parseConfig(env = {}) {
   const timezone = strVar(env, 'OWNER_TIMEZONE', 'America/New_York');
   if (!isValidTimezone(timezone)) throw new ConfigError('OWNER_TIMEZONE must be a valid IANA timezone, e.g. Europe/Berlin');
 
+  // Optional, owner-only: a second zone shown in owner emails and Slack. Invalid values are ignored with a warning.
+  const warnings = [];
+  const localRaw = strVar(env, 'OWNER_LOCAL_TIMEZONE');
+  let localTimezone = null;
+  if (localRaw) {
+    if (isValidTimezone(localRaw)) localTimezone = localRaw;
+    else warnings.push(`OWNER_LOCAL_TIMEZONE "${localRaw}" is not a valid IANA timezone; it is ignored`);
+  }
+
   const ownerEmail = strVar(env, 'OWNER_EMAIL');
   if (ownerEmail && !isValidEmail(ownerEmail)) throw new ConfigError('OWNER_EMAIL must be a valid email address');
 
@@ -159,6 +168,7 @@ export function parseConfig(env = {}) {
       name: strVar(env, 'OWNER_NAME', 'Trusted Tech Leader'),
       email: ownerEmail,
       timezone,
+      localTimezone,
     },
     google: {
       configured: googleConfigured,
@@ -195,6 +205,8 @@ export function parseConfig(env = {}) {
       meetingLink: parseMeetingLink(strVar(env, 'MEETING_LINK')),
     },
     envFileLoaded: false,
+    /** Non-fatal configuration problems, logged as warnings at startup. */
+    warnings,
   };
 }
 
@@ -229,6 +241,7 @@ export function describeConfig(config) {
     dataDir: config.storage.mode === 'file' ? config.storage.dataDir : undefined,
     meetingLink: Boolean(config.storage.meetingLink),
     ownerTimezone: config.owner.timezone,
+    ownerLocalTimezone: config.owner.localTimezone,
     bookingCalendarId: config.google.bookingCalendarId,
     busyCalendarCount: config.google.busyCalendarIds.length,
     google: config.google.configured,

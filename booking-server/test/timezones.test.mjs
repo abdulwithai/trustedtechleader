@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { VISITOR_FALLBACK_TIMEZONE, formatOwnerWhen, formatVisitorWhen, friendlyZoneName, visitorZone } from '../src/timezones.mjs';
+import { VISITOR_FALLBACK_TIMEZONE, formatOwnerTimes, formatVisitorWhen, friendlyZoneName, shortZoneName, visitorZone } from '../src/timezones.mjs';
 
 const DEC_7_10Z = Date.parse('2026-12-07T10:00:00Z');
 
@@ -38,17 +38,49 @@ test('visitor times show the friendly name and abbreviation, in the visitor zone
   assert.equal(formatVisitorWhen(DEC_7_10Z, 'Not/AZone'), 'Monday, December 7, 2026 at 5:00 AM Eastern Time (EST)');
 });
 
-test('owner view leads with the customer time and adds the owner line only for a different zone', () => {
-  const different = formatOwnerWhen(DEC_7_10Z, 'America/New_York', 'Asia/Karachi');
-  assert.equal(different.customer, 'Monday, December 7, 2026 at 5:00 AM EST');
-  assert.equal(different.owner, 'Monday, December 7, 2026 at 3:00 PM GMT+5 (Pakistan Standard Time)');
+test('owner times: the customer line comes first, with the friendly zone name', () => {
+  const r = formatOwnerTimes(DEC_7_10Z, 'America/New_York', 'UTC');
+  assert.deepEqual(r.customer, { label: 'Customer', text: 'Monday, December 7, 2026 at 5:00 AM EST (Eastern Time)' });
+});
 
-  const same = formatOwnerWhen(DEC_7_10Z, 'America/New_York', 'America/New_York');
+test('owner line is labelled with the short owner zone name and only appears when the offset differs', () => {
+  const different = formatOwnerTimes(DEC_7_10Z, 'America/New_York', 'Asia/Karachi');
+  assert.deepEqual(different.owner, { label: 'Pakistan (your hours)', text: 'Monday, December 7, 2026 at 3:00 PM GMT+5' });
+
+  const eastern = formatOwnerTimes(DEC_7_10Z, 'America/Chicago', 'America/New_York');
+  assert.deepEqual(eastern.owner, { label: 'Eastern (your hours)', text: 'Monday, December 7, 2026 at 5:00 AM EST' });
+
+  const same = formatOwnerTimes(DEC_7_10Z, 'America/New_York', 'America/New_York');
   assert.equal(same.owner, null);
 });
 
-test('same UTC offset means one line: America/Detroit visitor with America/New_York owner', () => {
-  const r = formatOwnerWhen(DEC_7_10Z, 'America/Detroit', 'America/New_York');
+test('same UTC offset means no owner line: America/Detroit visitor with America/New_York owner', () => {
+  const r = formatOwnerTimes(DEC_7_10Z, 'America/Detroit', 'America/New_York');
   assert.equal(r.owner, null);
-  assert.equal(r.customer, 'Monday, December 7, 2026 at 5:00 AM EST');
+  assert.equal(r.customer.text, 'Monday, December 7, 2026 at 5:00 AM EST (Eastern Time)');
+});
+
+test('local line appears only when its offset differs from the customer and the owner', () => {
+  const r = formatOwnerTimes(DEC_7_10Z, 'America/Chicago', 'America/New_York', 'Asia/Karachi');
+  assert.deepEqual(r.local, { label: 'Your local time', text: 'Monday, December 7, 2026 at 3:00 PM GMT+5' });
+
+  // Local equal to the owner zone (New York) adds nothing.
+  assert.equal(formatOwnerTimes(DEC_7_10Z, 'America/Chicago', 'America/New_York', 'America/Toronto').local, null);
+  // Local equal to the customer zone adds nothing.
+  assert.equal(formatOwnerTimes(DEC_7_10Z, 'America/Chicago', 'America/New_York', 'America/Chicago').local, null);
+  // No local zone configured.
+  assert.equal(formatOwnerTimes(DEC_7_10Z, 'America/Chicago', 'America/New_York', null).local, null);
+});
+
+test('local line is compared to the customer when the owner line is omitted', () => {
+  // Owner zone has the same offset as the customer, so only the customer and local lines remain.
+  const r = formatOwnerTimes(DEC_7_10Z, 'America/New_York', 'America/Detroit', 'Asia/Karachi');
+  assert.equal(r.owner, null);
+  assert.ok(r.local);
+});
+
+test('shortZoneName drops the Time suffix', () => {
+  assert.equal(shortZoneName('America/New_York', DEC_7_10Z), 'Eastern');
+  assert.equal(shortZoneName('Asia/Karachi', DEC_7_10Z), 'Pakistan');
+  assert.equal(shortZoneName('Europe/Berlin', DEC_7_10Z), 'Central European');
 });

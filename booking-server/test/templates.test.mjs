@@ -112,7 +112,7 @@ test('visitor emails show the time only in the visitor zone with a friendly name
   assert.match(rescheduled.html, /Eastern Time \(EST\)/);
   assert.ok(!rescheduled.text.includes('Previously'), 'visitor reschedule emails have no Previously line');
   const owner = renderOwnerEmail('rescheduled', { ...eastern, previousStartMs: Date.parse('2026-12-07T15:00:00Z') });
-  assert.match(owner.text, /^Previously: Monday, December 7, 2026 at 10:00 AM EST$/m);
+  assert.match(owner.text, /^Previously, Customer: Monday, December 7, 2026 at 10:00 AM EST \(Eastern Time\)$/m);
 });
 
 test('a missing or invalid visitor zone falls back to America/New_York, never the owner zone', () => {
@@ -123,30 +123,143 @@ test('a missing or invalid visitor zone falls back to America/New_York, never th
   }
 });
 
-test('owner email leads with the customer time and adds the owner line only when the zones differ', () => {
-  const differs = renderOwnerEmail('booked', { ...data, timezone: 'America/New_York', ownerTimezone: 'Asia/Karachi' });
-  const lines = differs.text.split('\n');
-  const customerIdx = lines.findIndex((l) => l === "When (customer's time): Monday, December 7, 2026 at 5:00 AM EST");
-  assert.ok(customerIdx >= 0, 'customer time line is first');
-  assert.equal(lines[customerIdx + 1], 'Your time: Monday, December 7, 2026 at 3:00 PM GMT+5 (Pakistan Standard Time)');
-  assert.equal(lines.filter((l) => l.includes("customer's time")).length, 1, "label is not repeated");
-  assert.equal(differs.html.split('customer&#39;s time').length - 1, 1, 'customer-time label appears once in HTML');
-
-  const same = renderOwnerEmail('booked', { ...data, timezone: 'America/New_York', ownerTimezone: 'America/New_York' });
-  assert.ok(!same.text.includes('Your time:'));
+test('owner email leads with labelled customer, owner and local time lines', () => {
+  const mail = renderOwnerEmail('booked', {
+    ...data,
+    timezone: 'America/Chicago',
+    ownerTimezone: 'America/New_York',
+    ownerLocalTimezone: 'Asia/Karachi',
+  });
+  const lines = mail.text.split('\n');
+  assert.ok(lines.includes('Customer: Monday, December 7, 2026 at 4:00 AM CST (Central Time)'));
+  assert.ok(lines.includes('Eastern (your hours): Monday, December 7, 2026 at 5:00 AM EST'));
+  assert.ok(lines.includes('Your local time: Monday, December 7, 2026 at 3:00 PM GMT+5'));
+  assert.ok(!mail.text.includes("customer's time"), 'old label is gone');
+  assert.ok(!mail.text.includes('Visitor timezone'), 'visitor timezone line is replaced by the friendly name');
+  for (const label of ['Customer', 'Eastern (your hours)', 'Your local time']) {
+    assert.equal(mail.html.split(`<strong>${label}:</strong>`).length - 1, 1, `HTML label ${label}`);
+  }
 });
 
-test('slack leads with the customer time and adds the owner time only when the zones differ', () => {
+test('owner email omits the owner and local lines when their offsets match', () => {
+  const same = renderOwnerEmail('booked', { ...data, timezone: 'America/New_York', ownerTimezone: 'America/New_York' });
+  assert.ok(!same.text.includes('your hours'));
+  assert.ok(!same.text.includes('Your local time'));
+  const localSame = renderOwnerEmail('booked', {
+    ...data,
+    timezone: 'America/Chicago',
+    ownerTimezone: 'America/New_York',
+    ownerLocalTimezone: 'America/Toronto',
+  });
+  assert.ok(!localSame.text.includes('Your local time'));
+});
+
+test('owner reschedule email labels the previous times the same way', () => {
+  const mail = renderOwnerEmail('rescheduled', {
+    ...data,
+    timezone: 'America/New_York',
+    ownerTimezone: 'Asia/Karachi',
+    ownerLocalTimezone: 'Europe/Berlin',
+    previousStartMs: Date.parse('2026-12-07T15:00:00Z'),
+  });
+  assert.match(mail.text, /^Previously, Customer: Monday, December 7, 2026 at 10:00 AM EST \(Eastern Time\)$/m);
+  assert.match(mail.text, /^Previously, Pakistan \(your hours\): Monday, December 7, 2026 at 8:00 PM GMT\+5$/m);
+  assert.match(mail.text, /^Previously, Your local time: /m);
+  assert.match(mail.html, /<strong>Previously, Customer:<\/strong>/);
+});
+
+test('owner email leaves out empty optional fields instead of printing a dash', () => {
+  const sparse = { ...data, company: '', website: '', need: '', reason: '', meetLink: null };
+  const mail = renderOwnerEmail('booked', sparse);
+  assert.ok(!/: -$/m.test(mail.text), 'no dash placeholders');
+  assert.ok(!mail.text.includes('Company:'));
+  assert.ok(!mail.text.includes('Website:'));
+  assert.ok(!mail.text.includes('What they need help with'));
+  assert.ok(!mail.html.includes('Website:'));
+  assert.ok(!mail.html.includes('>-<'));
+  assert.ok(mail.text.includes('Email: jane@example.com'));
+});
+
+test('owner cancellation email includes email, company, website, the times and the reason', () => {
+  const mail = renderOwnerEmail('cancelled', {
+    ...data,
+    timezone: 'America/Chicago',
+    ownerTimezone: 'America/New_York',
+    reason: 'Budget moved to next year',
+    meetLink: 'https://meet.google.com/abc-defg-hij',
+  });
+  assert.match(mail.text, /^Customer: Monday, December 7, 2026 at 4:00 AM CST \(Central Time\)$/m);
+  assert.match(mail.text, /^Eastern \(your hours\): Monday, December 7, 2026 at 5:00 AM EST$/m);
+  assert.match(mail.text, /^Email: jane@example\.com$/m);
+  assert.match(mail.text, /^Company: Acme & <Co>$/m);
+  assert.match(mail.text, /^Website: javascript:alert\(1\)$/m);
+  assert.match(mail.text, /^Reason given: Budget moved to next year$/m);
+  assert.ok(!mail.text.includes('Meeting link'), 'no meeting link on a cancellation');
+  assert.ok(!mail.text.includes('What they need help with'), 'intake answers are not repeated on a cancellation');
+  assert.match(mail.html, /Budget moved to next year/);
+  assert.match(mail.html, /jane@example\.com/);
+  assert.match(mail.html, /Acme &amp; &lt;Co&gt;/);
+});
+
+test('slack leads with a When field with labelled lines, one per zone', () => {
   const differs = renderSlack('rescheduled', {
     ...data,
     timezone: 'America/New_York',
     ownerTimezone: 'Asia/Karachi',
+    ownerLocalTimezone: 'Europe/Berlin',
     previousStartMs: Date.parse('2026-12-07T15:00:00Z'),
   });
-  const when = differs.blocks[1].fields[0].text;
-  assert.equal(when, "*When (customer's time):*\nMonday, December 7, 2026 at 5:00 AM EST\nMonday, December 7, 2026 at 3:00 PM GMT+5 (Pakistan Standard Time)");
-  assert.match(differs.blocks[1].fields[1].text, /Previously/);
+  const [when, previous] = differs.blocks[1].fields.map((f) => f.text);
+  assert.equal(
+    when,
+    '*When:*\n*Customer:* Monday, December 7, 2026 at 5:00 AM EST (Eastern Time)\n*Pakistan (your hours):* Monday, December 7, 2026 at 3:00 PM GMT+5\n*Your local time:* Monday, December 7, 2026 at 11:00 AM GMT+1',
+  );
+  assert.match(previous, /^\*Previously:\*\n\*Customer:\* Monday, December 7, 2026 at 10:00 AM EST/);
+  assert.match(previous, /\*Pakistan \(your hours\):\*/);
 
   const same = renderSlack('booked', { ...data, timezone: 'America/New_York', ownerTimezone: 'America/New_York' });
   assert.ok(!JSON.stringify(same).includes('GMT+5'));
+  assert.ok(!JSON.stringify(same).includes('your hours'));
+});
+
+test('slack omits empty optional fields and never shows the raw visitor zone id', () => {
+  const sparse = { ...data, company: '', website: '', need: '', reason: '', meetLink: null };
+  const msg = renderSlack('booked', sparse);
+  const fieldTexts = msg.blocks[1].fields.map((f) => f.text);
+  assert.ok(fieldTexts.some((t) => t.startsWith('*Email:*')));
+  assert.ok(!fieldTexts.some((t) => t.includes('Company')));
+  assert.ok(!fieldTexts.some((t) => t.includes('Website')));
+  assert.ok(!JSON.stringify(msg).includes('Visitor timezone'));
+  assert.ok(!JSON.stringify(msg).includes('Europe/Berlin'));
+  assert.equal(msg.blocks.length, 2, 'no need, reason or link blocks');
+  assert.ok(!JSON.stringify(msg).includes('"-"'));
+});
+
+test('slack cancellation shows email, company, website, times and reason, but no link or intake', () => {
+  const msg = renderSlack('cancelled', {
+    ...data,
+    timezone: 'America/Chicago',
+    ownerTimezone: 'America/New_York',
+    reason: 'Found another vendor',
+  });
+  const fieldTexts = msg.blocks[1].fields.map((f) => f.text);
+  assert.ok(fieldTexts[0].startsWith('*When:*\n*Customer:* Monday, December 7, 2026 at 4:00 AM CST (Central Time)\n*Eastern (your hours):*'));
+  assert.ok(fieldTexts.includes('*Email:*\njane@example.com'));
+  assert.ok(!fieldTexts.some((t) => t.startsWith('*Name:*')), 'the name is in the headline only');
+  assert.ok(fieldTexts.includes('*Company:*\nAcme &amp; &lt;Co&gt;'));
+  assert.ok(fieldTexts.includes('*Website:*\njavascript:alert(1)'), 'website text is shown escaped, never linked');
+  const texts = msg.blocks.map((b) => b.text?.text ?? '');
+  assert.ok(texts.includes('*Reason given:*\nFound another vendor'));
+  assert.ok(!texts.some((t) => t.includes('Needs help with')));
+  assert.ok(!JSON.stringify(msg).includes('Join meeting'));
+});
+
+test('the owner local zone is printed only in owner messages', () => {
+  const owner = { ...data, timezone: 'America/Chicago', ownerTimezone: 'America/New_York', ownerLocalTimezone: 'Asia/Karachi' };
+  assert.ok(renderOwnerEmail('booked', owner).text.includes('Your local time'));
+  assert.ok(JSON.stringify(renderSlack('booked', owner)).includes('Your local time'));
+  for (const kind of visitorKinds) {
+    const mail = renderVisitorEmail(kind, owner, { manageUrl: data.manageUrl });
+    assert.ok(!(mail.text + mail.html + mail.subject).includes('Your local time'), kind);
+  }
 });

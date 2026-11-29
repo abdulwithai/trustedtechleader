@@ -76,7 +76,7 @@ const sections: LegalBlockGroup[] = [
     heading: 'Website and booking',
     blocks: [
       {
-        p: 'The content on our website is for general information. You may view and share it for personal and business reference, but you may not copy, resell or modify it without our written permission. You can reschedule or cancel a booked call using the link in your confirmation email.',
+        p: 'The content on our website is for general information. You may view and share it for personal and business reference, but you may not copy, resell or modify it without our written permission. You can reschedule or cancel a booked call using the \'Manage your booking\' link you get when you book.',
       },
     ],
   },

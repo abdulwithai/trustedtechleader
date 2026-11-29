@@ -121,8 +121,31 @@ test('manage requires a token in the JSON body', async () => {
 
 test('config endpoint exposes only public settings', async () => {
   const body = await (await fetch(`${base}/config`)).json();
-  assert.deepEqual(Object.keys(body).sort(), ['maxDaysAhead', 'meetingMinutes', 'ownerName']);
+  assert.deepEqual(Object.keys(body).sort(), ['emailEnabled', 'maxDaysAhead', 'meetingMinutes', 'ownerName']);
   assert.ok(!('ownerTimezone' in body), 'the owner time zone must not be public');
+  assert.ok(!('ownerLocalTimezone' in body), 'the owner local time zone must not be public');
+});
+
+async function configBody(env) {
+  const cfg = parseConfig({ DATA_DIR: dataDir, ...env });
+  const srv = createServer({ config: cfg, service, log: silent, limits: generous, googleAuth: () => 'unknown' });
+  await new Promise((resolve) => srv.listen(0, '127.0.0.1', resolve));
+  try {
+    return await (await fetch(`http://127.0.0.1:${srv.address().port}/api/booking/config`)).json();
+  } finally {
+    await new Promise((resolve) => srv.close(resolve));
+  }
+}
+
+test('config reports emailEnabled true only when Resend is configured', async () => {
+  assert.equal((await configBody({})).emailEnabled, false);
+  assert.equal((await configBody({ RESEND_API_KEY: 're_test' })).emailEnabled, false, 'an API key alone is not enough');
+  assert.equal((await configBody({ RESEND_API_KEY: 're_test', EMAIL_FROM: 'Booking <booking@example.com>' })).emailEnabled, true);
+});
+
+test('config endpoint never leaks OWNER_LOCAL_TIMEZONE', async () => {
+  const body = await configBody({ OWNER_TIMEZONE: 'America/New_York', OWNER_LOCAL_TIMEZONE: 'Asia/Karachi' });
+  assert.ok(!JSON.stringify(body).includes('Karachi'));
 });
 
 test('honeypot returns a plausible fake success and never touches the service', async () => {
@@ -208,7 +231,22 @@ test('rate limiter allows max hits per window and recovers after the window', ()
   limiter.prune();
 });
 
-test('rate limit returns 429 rate_limited for the write bucket after 5 posts', async () => {
+test('default write limit is 10 per 10 minutes per IP', async () => {
+  // No limits passed: the built-in default applies. Each post is rejected by validation, but it still counts.
+  const defaults = createServer({ config, service, log: silent });
+  await new Promise((resolve) => defaults.listen(0, '127.0.0.1', resolve));
+  try {
+    const url = `http://127.0.0.1:${defaults.address().port}/api/booking/cancel`;
+    const statuses = [];
+    for (let i = 0; i < 11; i++) statuses.push((await fetch(url, json({ token: '' }))).status);
+    assert.ok(statuses.slice(0, 10).every((status) => status !== 429), 'first 10 writes are allowed');
+    assert.equal(statuses[10], 429, 'the 11th write is limited');
+  } finally {
+    await new Promise((resolve) => defaults.close(resolve));
+  }
+});
+
+test('rate limit returns 429 rate_limited for the write bucket after the configured limit', async () => {
   // Separate server so the shared buckets above do not interfere.
   const limited = createServer({ config, service, log: silent, limits: { writes: { max: 5, windowMs: 600_000 } } });
   await new Promise((resolve) => limited.listen(0, '127.0.0.1', resolve));

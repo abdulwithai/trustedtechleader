@@ -74,9 +74,9 @@ export function parseDescription(description) {
 /**
  * Notification data for one booking event.
  * @param {any} event
- * @param {{ ownerTimezone: string, ownerName: string, previousStartMs?: number, reason?: string }} ctx
+ * @param {{ ownerTimezone: string, ownerLocalTimezone?: string | null, ownerName: string, previousStartMs?: number, reason?: string }} ctx
  */
-export function eventToData(event, { ownerTimezone, ownerName, previousStartMs, reason }) {
+export function eventToData(event, { ownerTimezone, ownerLocalTimezone = null, ownerName, previousStartMs, reason }) {
   const props = event?.extendedProperties?.private ?? {};
   const visitor = visitorOf(event);
   const intake = parseDescription(event?.description);
@@ -92,6 +92,7 @@ export function eventToData(event, { ownerTimezone, ownerName, previousStartMs, 
     need: intake.need,
     timezone,
     ownerTimezone,
+    ownerLocalTimezone,
     ownerName,
     meetLink: meetLinkFrom(event),
     previousStartMs,

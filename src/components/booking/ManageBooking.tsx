@@ -8,6 +8,8 @@ import {
   errorMessage,
   fetchBooking,
   fetchConfig,
+  googleCalendarUrl,
+  isEmailEnabled,
   isStaleSlotError,
   rescheduleBooking,
   type BookingConfig,
@@ -82,7 +84,7 @@ export default function ManageBooking() {
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
   const [retryTick, setRetryTick] = useState(0);
-  const [newBooking, setNewBooking] = useState<{ start: string; meetLink: string | null } | null>(null);
+  const [newBooking, setNewBooking] = useState<{ start: string; end: string | null; meetLink: string | null } | null>(null);
 
   // Runs after mount only, so the URL and storage are never read during prerender.
   useEffect(() => {
@@ -95,7 +97,8 @@ export default function ManageBooking() {
     if (!token) return;
     let active = true;
     setLoadState('loading');
-    Promise.all([fetchBooking(token), fetchConfig()])
+    // A failed config load does not block the booking. Email is then treated as off, and rescheduling stays unavailable.
+    Promise.all([fetchBooking(token), fetchConfig().catch(() => null)])
       .then(([res, cfg]) => {
         if (!active) return;
         setBooking(res.booking);
@@ -173,7 +176,7 @@ export default function ManageBooking() {
         setBooking((b) =>
           b ? { ...b, start: next.start as string, end: next.end as string, meetLink: next.meetLink ?? b.meetLink, status: 'confirmed' } : b,
         );
-        setNewBooking({ start: next.start, meetLink: next.meetLink });
+        setNewBooking({ start: next.start, end: next.end, meetLink: next.meetLink });
       }
       setPendingStart(null);
       setView('rescheduled');
@@ -213,7 +216,7 @@ export default function ManageBooking() {
   if (loadState === 'missing') {
     return (
       <div className="booking-alert" role="alert">
-        <p>This link is missing its booking token. Use the link from your confirmation email.</p>
+        <p>This link is missing its booking token. Open the full "Manage your booking" link you saved when booking.</p>
         <p>
           <Link href="/book/">Book a new call</Link>
         </p>
@@ -243,6 +246,10 @@ export default function ManageBooking() {
     );
   }
 
+  const emailOn = isEmailEnabled(config);
+  const rescheduleCalendarUrl = newBooking
+    ? googleCalendarUrl(newBooking.start, newBooking.end, config?.meetingMinutes ?? 30, newBooking.meetLink)
+    : null;
   const showMeet = Boolean(booking.meetLink) && !isCancelled;
   const hasDetails = Boolean(startIso || booking.name || booking.email || showMeet);
   const details = hasDetails ? (
@@ -301,7 +308,7 @@ export default function ManageBooking() {
             <p>This call has already started or passed, so it can no longer be changed. Email us if you need help.</p>
           ) : (
             <div className="booking-manage__actions">
-              <button type="button" className="btn btn--primary" onClick={openReschedule} disabled={!canChange || busy}>
+              <button type="button" className="btn btn--primary" onClick={openReschedule} disabled={!canChange || busy || !config}>
                 Reschedule
               </button>
               <button
@@ -315,6 +322,7 @@ export default function ManageBooking() {
               >
                 Cancel call
               </button>
+              {!config ? <p className="booking-field__hint">Rescheduling is temporarily unavailable. Please reload the page.</p> : null}
             </div>
           )}
         </section>
@@ -327,8 +335,8 @@ export default function ManageBooking() {
           </h2>
           <p>
             {startIso
-              ? `The call on ${formatDateTime(startIso, zone, hour12)} will be removed and both of us will be notified.`
-              : 'The call will be removed and both of us will be notified.'}
+              ? `The call on ${formatDateTime(startIso, zone, hour12)} will be removed and ${emailOn ? 'both of us will be notified' : "I'll be notified"}.`
+              : `The call will be removed and ${emailOn ? 'both of us will be notified' : "I'll be notified"}.`}
           </p>
           <div className="booking-field">
             <label htmlFor={`${uid}-reason`}>
@@ -400,10 +408,18 @@ export default function ManageBooking() {
           <h2 className="booking-step__title" id={`${uid}-h-cancelled`} {...headingProps}>
             Your call is cancelled
           </h2>
-          <p>We have let the other side know. You will get a cancellation email shortly.</p>
-          <p>
-            Want to talk later? <Link href="/book/">Book a new time</Link>.
-          </p>
+          {emailOn ? (
+            <>
+              <p>We have let the other side know. You will get a cancellation email shortly.</p>
+              <p>
+                Want to talk later? <Link href="/book/">Book a new time</Link>.
+              </p>
+            </>
+          ) : (
+            <p>
+              Your call is cancelled. You can <Link href="/book/">book a new time</Link> any time.
+            </p>
+          )}
         </section>
       )}
 
@@ -413,12 +429,21 @@ export default function ManageBooking() {
             Your call has moved
           </h2>
           <p>
-            New time: <strong>{formatDateTime(newBooking.start, zone, hour12)}</strong>. An updated invite is on its way to your email.
+            New time: <strong>{formatDateTime(newBooking.start, zone, hour12)}</strong>
+            {emailOn ? '. An updated invite is on its way to your email.' : '.'}
           </p>
           {newBooking.meetLink ? (
             <p>
               <a className="btn btn--primary" href={newBooking.meetLink} target="_blank" rel="noopener noreferrer">
                 Join the call
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </p>
+          ) : null}
+          {!emailOn && rescheduleCalendarUrl ? (
+            <p>
+              <a className="btn btn--secondary" href={rescheduleCalendarUrl} target="_blank" rel="noopener noreferrer">
+                Add to calendar
                 <span className="visually-hidden"> (opens in a new tab)</span>
               </a>
             </p>

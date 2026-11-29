@@ -57,6 +57,7 @@ Without `.env`, the defaults are: `OWNER_TIMEZONE` is America/New_York (US Easte
 Copy `.env.example` to `.env`. The variables that matter most:
 
 - `OWNER_TIMEZONE`: IANA name of the zone your `WORKING_HOURS` are written in. Default `America/New_York` (US Eastern). Set it to your own zone if you work elsewhere, for example `Asia/Karachi`. Visitors never see this zone (see Time zones below).
+- `OWNER_LOCAL_TIMEZONE`: optional IANA name of a second zone for you, for example `Asia/Karachi`. Owner emails and Slack only: it adds a "Your local time" line when its UTC offset differs from both the customer's and `OWNER_TIMEZONE`'s. Visitors never see it (not in emails, invites, `/config` or any API response). An invalid value is ignored with a startup warning.
 - `OWNER_EMAIL`, `OWNER_NAME`: owner notifications and the invite ORGANIZER.
 - `PUBLIC_SITE_URL`: builds manage links (`<PUBLIC_SITE_URL>/book/manage/#token=...`). For local frontend work, use `http://localhost:9100`.
 - `DATA_DIR`: file storage directory. A relative path is resolved against the `booking-server/` folder (not the current directory), and the absolute path is logged at startup. Files are created owner-only (directory 0700, file 0600 on POSIX systems). In production use `/var/lib/ttl-booking`. It must survive deploys, and it must be backed up.
@@ -70,7 +71,7 @@ Copy `.env.example` to `.env`. The variables that matter most:
 
 Bookings work like Calendly. Visitors only ever see times in their own time zone, with its friendly name, for example "Monday, December 7, 2026 at 5:00 AM Eastern Time (EST)". The page asks for the visitor zone when they book, and it is stored with the booking. If the zone is missing or invalid, the server falls back to America/New_York.
 
-The owner's zone (`OWNER_TIMEZONE`) only sets when `WORKING_HOURS` apply. It is never shown to visitors: not in emails, in invite files (`.ics` times are UTC, and the text has no zone), or in `GET /config` (which no longer returns `ownerTimezone`). In Google Calendar mode, event times sent to Google (and so Google's own invite, update and cancel emails) use the visitor's zone, never `OWNER_TIMEZONE`. Owner-side all-day busy blocks still use `OWNER_TIMEZONE`. Owner emails and Slack messages show the customer's time first, and add the owner's time on a second line only when the two zones differ.
+The owner's zone (`OWNER_TIMEZONE`) only sets when `WORKING_HOURS` apply. It is never shown to visitors: not in emails, in invite files (`.ics` times are UTC, and the text has no zone), or in `GET /config` (which no longer returns `ownerTimezone`). In Google Calendar mode, event times sent to Google (and so Google's own invite, update and cancel emails) use the visitor's zone, never `OWNER_TIMEZONE`. Owner-side all-day busy blocks still use `OWNER_TIMEZONE`. Owner emails and Slack messages label each time on its own line: `Customer: ... (Central Time)`, then `<Zone> (your hours): ...` for `OWNER_TIMEZONE` only when its offset differs from the customer's, then `Your local time: ...` for `OWNER_LOCAL_TIMEZONE` only when its offset differs from both. Owner messages do not repeat the visitor zone id; the customer line names the zone. Reschedules show the previous times the same way (`Previously, ...`).
 
 ### Email (Resend)
 
@@ -123,7 +124,7 @@ Prefix `/api/booking`. All responses are JSON. Errors look like `{ "error": "<co
 | Method and path | Purpose | Notes |
 | --- | --- | --- |
 | `GET /health` | `{ ok, google, email, slack, storage, googleAuth }` | Never rate limited. `storage` is `file` or `google`. `googleAuth` is `ok`, `error` or `unknown` (Google mode only) |
-| `GET /config` | Meeting length, owner name, max days ahead | |
+| `GET /config` | Meeting length, owner name, max days ahead, `emailEnabled` (true when Resend is configured, so the page only promises an emailed invite when it is true) | |
 | `GET /slots?from=YYYY-MM-DD&to=YYYY-MM-DD` | Free slot starts (UTC ISO strings) | Max 31 days. Google mode caches 60 s. Optional `X-Booking-Token` header (below) |
 | `POST /book` | Create booking (201) | Body: `start`, `name`, `email`, `company?`, `website?`, `need`, `timezone`, `hp?` |
 | `POST /manage` | Booking details, body `{ token }` | 404 `not_found` if unknown. `status` is `confirmed` or `cancelled` |
@@ -136,7 +137,7 @@ Manage links look like `https://<PUBLIC_SITE_URL>/book/manage/#token=<token>`. T
 
 **`X-Booking-Token` on `GET /slots`.** The reschedule picker sends the token. If it is valid for an upcoming, confirmed booking, that booking is ignored when computing busy time. Its own time and buffer-adjacent times stay available. Results are not cached in that case. An invalid or unknown token is silently ignored.
 
-Limits: body max 16 KB, `application/json` required for POST, 30 GET requests per minute per IP, 30 `/manage` requests per minute per IP, 5 writes per 10 minutes per IP (429 `rate_limited`). Honeypot: a non-empty `hp` returns a fake 200 (`start` as submitted, `manageUrl` = `<PUBLIC_SITE_URL>/book/`) and does nothing.
+Limits: body max 16 KB, `application/json` required for POST, 30 GET requests per minute per IP, 30 `/manage` requests per minute per IP, 10 writes per 10 minutes per IP (429 `rate_limited`). Honeypot: a non-empty `hp` returns a fake 200 (`start` as submitted, `manageUrl` = `<PUBLIC_SITE_URL>/book/`) and does nothing.
 
 ## Reminders
 
