@@ -44,17 +44,17 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <PageShell className="cs-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Local-first outreach CRM with self-describing API\",\"description\":\"A single-port outreach CRM on SQLite with a registry-driven REST API, OpenAPI spec and CSV import, designed so an AI assistant can operate it.\",\"dateModified\":\"2026-10-17\",\"articleSection\":\"Developer & content tools\",\"url\":\"https://trustedtechleader.com/case-studies/local-first-outreach-crm/\",\"mainEntityOfPage\":\"https://trustedtechleader.com/case-studies/local-first-outreach-crm/\",\"author\":{\"@type\":\"Organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com/\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com/\"}}" }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Case studies\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Local-first outreach CRM with self-describing API\",\"item\":\"https://trustedtechleader.com/case-studies/local-first-outreach-crm/\"}]}" }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Local-first outreach CRM with self-describing API\",\"description\":\"A single-port outreach CRM on SQLite with a registry-driven REST API, OpenAPI spec and CSV import, designed so an AI assistant can operate it.\",\"datePublished\":\"2026-10-25\",\"dateModified\":\"2026-11-29\",\"image\":\"https://trustedtechleader.com/case-studies/local-first-outreach-crm/screen-1-dashboard.jpg\",\"articleSection\":\"Developer & content tools\",\"url\":\"https://trustedtechleader.com/case-studies/local-first-outreach-crm/\",\"mainEntityOfPage\":\"https://trustedtechleader.com/case-studies/local-first-outreach-crm/\",\"author\":{\"@type\":\"Person\",\"@id\":\"https://trustedtechleader.com/about/#person\",\"name\":\"Abdul Rahman\",\"url\":\"https://trustedtechleader.com/about/\"},\"publisher\":{\"@type\":\"Organization\",\"@id\":\"https://trustedtechleader.com/#organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com\"}}" }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Past builds\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Local-first outreach CRM with self-describing API\",\"item\":\"https://trustedtechleader.com/case-studies/local-first-outreach-crm/\"}]}" }} />
       <nav className="container cs-crumbs" aria-label="Breadcrumb">
       <ol>
       <li><Link href="/">Home</Link></li>
-      <li><Link href="/case-studies/">Case studies</Link></li>
+      <li><Link href="/case-studies/">Past builds</Link></li>
       <li><span aria-current="page">Local-first outreach CRM with self-describing API</span></li>
       </ol>
       </nav>
       <section className="container cs-hero" aria-labelledby="cs-title">
-      <p className="eyebrow cs-cat" data-category="dev-content-tools">Case study · Developer &amp; content tools</p>
+      <p className="eyebrow cs-cat" data-category="dev-content-tools">Past build · Developer &amp; content tools</p>
       <h1 id="cs-title" className="h1-md">Local-first outreach CRM with self-describing API</h1>
       <p className="lead">A single-port outreach CRM on SQLite with a registry-driven REST API, OpenAPI spec and CSV import, designed so an AI assistant can operate it.</p>
       <dl className="cs-meta">
@@ -297,8 +297,8 @@ export default function Page() {
       </section>
       <nav className="container cs-pager" aria-labelledby="pager-title">
       <div className="cs-pager__head">
-      <h2 id="pager-title">More case studies</h2>
-      <Link href="/case-studies/">All case studies</Link>
+      <h2 id="pager-title">More past builds</h2>
+      <Link href="/case-studies/">All past builds</Link>
       </div>
       <div className="cs-pager__grid">
       <Link className="cs-pager__link" href="/case-studies/multi-platform-short-video-publisher/" rel="prev"><span className="cs-pager__dir">&larr; Previous</span><span className="cs-pager__title">Multi-platform short-video publisher with dashboard</span></Link>
@@ -307,8 +307,8 @@ export default function Page() {
       </nav>
       <section className="cs-cta" aria-labelledby="cta-title">
       <div>
-      <h2 id="cta-title">Need a system like this built?</h2>
-      <p className="body-sm">Tell us what it needs to do and we will scope it with you on a call.</p>
+      <h2 id="cta-title">Want the same care on your marketing?</h2>
+      <p className="body-sm">I put the same attention into your content, ads, CRM and automation. Tell me what you need on a 20-minute call.</p>
       </div>
       <a className="btn btn-dark btn-lg" href={SITE.bookHref} target="_blank" rel="noopener noreferrer">{SITE.bookLabel}<span className="visually-hidden"> (opens in a new tab)</span></a> 
       </section>

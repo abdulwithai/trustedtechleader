@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://trustedtechleader.com/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://trustedtechleader.com/services/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://trustedtechleader.com/work/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://trustedtechleader.com/work/sample-lead-follow-up-automation/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://trustedtechleader.com/work/sample-30-day-content-plan/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://trustedtechleader.com/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/services/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/services/social-media-content/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/services/paid-ads/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/services/crm-setup-and-management/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/services/automation/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/work/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/work/sample-lead-follow-up-automation/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/work/sample-30-day-content-plan/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://trustedtechleader.com/case-studies/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://trustedtechleader.com/case-studies/aghaz-halal-investing-mobile-app/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://trustedtechleader.com/case-studies/ai-social-carousel-content-pipeline/</loc><lastmod>2026-11-29</lastmod></url>
@@ -32,8 +36,53 @@
   <url><loc>https://trustedtechleader.com/case-studies/travel-membership-crm-tour-manifest-payments/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://trustedtechleader.com/case-studies/wade-litigation-location-pages-seo/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://trustedtechleader.com/case-studies/wellness-training-platform-apps-cms-ai/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://trustedtechleader.com/about/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://trustedtechleader.com/contact/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://trustedtechleader.com/privacy/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://trustedtechleader.com/terms/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://trustedtechleader.com/about/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/contact/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/privacy/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/terms/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/services/web-design-and-build/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/services/seo/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/services/geo/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/services/aeo/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/services/google-business-profile/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/services/ai-systems/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/roofing/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/hvac/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/plumbing/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/electricians/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/foundation-repair/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/remodeling/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/construction/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/dental/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/orthodontists/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/medical-practices/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/med-spas/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/plastic-surgery/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/chiropractic/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/healthcare/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/personal-injury-law/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/family-law/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/criminal-defense-law/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/law-firms/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/financial-services/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/professional-services/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/software/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/3d-additive-manufacturing/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/chemical-manufacturing/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/electronics-manufacturing/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/equipment-manufacturing/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/finishing-plating/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/industrial/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/job-shops/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/manufacturing/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/oem/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/tube-pipe-fabrication/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/welding-fabrication/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/diesel-oil-gas/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/distribution/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/energy-renewables/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/logistics/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/materials-handling/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://trustedtechleader.com/industries/packaging/</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>

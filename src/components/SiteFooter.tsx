@@ -1,16 +1,34 @@
 import Link from 'next/link';
 import { Logo } from './SiteHeader';
 import { SITE } from '@/lib/site';
+import { SERVICE_PAGES } from '@/lib/service-pages';
+import { INDUSTRY_INDEX } from '@/lib/industries/types';
 
-const SERVICES = ['Social content', 'Paid ads (Meta & Google)', 'CRM setup & management', 'Automation (follow-ups)'];
+const SERVICES = SERVICE_PAGES.map((s) => ({ href: `/services/${s.slug}/`, label: s.footerLabel }));
+
+/** Popular industries shown in the footer. Kept in INDUSTRY_INDEX order. */
+const POPULAR_INDUSTRY_SLUGS = new Set([
+  'roofing',
+  'hvac',
+  'plumbing',
+  'dental',
+  'personal-injury-law',
+  'law-firms',
+  'manufacturing',
+  'logistics',
+]);
+const INDUSTRIES = INDUSTRY_INDEX.filter((i) => POPULAR_INDUSTRY_SLUGS.has(i.slug)).map((i) => ({
+  href: `/industries/${i.slug}/`,
+  label: i.navLabel,
+}));
 
 const COMPANY = [
-  { href: '/#pricing', label: 'Pricing' },
-  { href: '/#how', label: 'How it works' },
-  { href: '/about', label: 'About' },
-  { href: '/case-studies', label: 'Case studies' },
-  { href: '/work', label: 'Samples' },
+  { href: '/about/', label: 'About' },
+  { href: '/case-studies/', label: 'Past builds' },
+  { href: '/work/', label: 'Samples' },
+  { href: '/#book', label: 'Free consultation' },
   { href: '/#faq', label: 'FAQ' },
+  { href: '/contact/', label: 'Contact' },
 ];
 
 const ArrowIcon = () => (
@@ -36,11 +54,25 @@ export default function SiteFooter() {
           </div>
 
           <nav className="ftr__col" aria-label="Footer services">
-            <h2 className="ftr__heading">Services</h2>
+            <h2 className="ftr__heading"><Link className="ftr__heading-link" href="/services/">Services</Link></h2>
             <ul className="ftr__list">
               {SERVICES.map((s) => (
-                <li key={s}>
-                  <Link className="ftr__link" href="/services">{s}<ArrowIcon /></Link>
+                <li key={s.href}>
+                  <Link className="ftr__link" href={s.href}>{s.label}<ArrowIcon /></Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav className="ftr__col" aria-label="Footer industries">
+            <h2 className="ftr__heading">Industries</h2>
+            <ul className="ftr__list">
+              <li>
+                <Link className="ftr__link" href="/industries/">All industries<ArrowIcon /></Link>
+              </li>
+              {INDUSTRIES.map((s) => (
+                <li key={s.href}>
+                  <Link className="ftr__link" href={s.href}>{s.label}<ArrowIcon /></Link>
                 </li>
               ))}
             </ul>
@@ -60,7 +92,7 @@ export default function SiteFooter() {
           <div className="ftr__col">
             <h2 className="ftr__heading">Contact</h2>
             <ul className="ftr__list">
-              <li><a className="ftr__email" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+              <li><a className="ftr__email" href={`mailto:${SITE.email}`}>{SITE.email.split('@')[0]}@<wbr />{SITE.email.split('@')[1]}</a></li>
               {SITE.phone ? <li><a className="ftr__link ftr__link--plain" href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></li> : null}
               {social.map((s) => (
                 <li key={s.label}>

@@ -12,9 +12,9 @@ export default function Founding() {
         </h2>
         <div className="hb-founding-col">
           <p className="hb-founding-p">
-            TrustedTechLeader is new, so I have no case studies or testimonials to show you, and I will not make any up.
-            Instead, my first 2 clients get founding prices, saving $200 to $600 a month on the monthly plans. In return, I
-            ask for two things: honest feedback, and your permission to share the results we get together.
+            TrustedTechLeader is new, so I have no marketing results or client testimonials to show you yet, and I will not make any up.
+            Instead, my first 2 clients get a founding discount on their monthly plan. In return, I ask for two things: honest
+            feedback, and your permission to share the results we get together.
           </p>
           <Link className="hb-lnk hb-founding-link" href="/work">
             See 2 sample projects

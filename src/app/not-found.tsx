@@ -7,7 +7,7 @@ export const metadata = { title: 'Page not found', robots: { index: false, follo
 
 const quickLinks = [
   { href: '/work', label: 'See the samples' },
-  { href: '/services', label: 'Services and pricing' },
+  { href: '/services', label: 'Services' },
   { href: '/contact', label: 'Contact me' },
 ];
 

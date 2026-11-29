@@ -17,6 +17,9 @@ import { cssVars, delay } from './a-util';
 
 const FLOW_ORDER: CeStepId[] = CE_STEPS.map((s) => s.id);
 
+/** Vertical 9:16 ad clip (licensed stock, Mixkit) and its poster frame, shown in the Push step. */
+const AD_VIDEO = { src: '/media/reels/ad-dental.mp4', poster: '/media/reels/ad-dental-poster.webp' };
+
 const RESPONSE_BARS = [
   { name: 'Watched', top: { w: '92%', d: '1.70s' }, avg: { w: '48%', d: '1.80s' } },
   { name: 'Saved', top: { w: '84%', d: '1.82s' }, avg: { w: '40%', d: '1.92s' } },
@@ -24,16 +27,15 @@ const RESPONSE_BARS = [
 ];
 
 /**
- * Dark "Post / Pick / Push / Leads" section. Steps rotate every 3.8 seconds.
- * Picking a step pauses rotation; the Pause/Play control (hidden under reduced motion) resumes it.
- * Rotation also pauses while hovered, while focus is inside, and while the document is hidden.
+ * Dark "Post / Pick / Push / Leads" section. Steps rotate forever, every 3.8 seconds.
+ * Picking a step jumps to it, and rotation continues from there with a fresh 3.8 second timer.
+ * Picking the step that is already active restarts its timer and progress line.
+ * Rotation pauses only while the document is hidden, and never runs under prefers-reduced-motion.
  */
 export default function ContentEngine() {
   const [flow, setFlow] = useState<CeStepId>('post');
+  const [tick, setTick] = useState(0);
   const [reduced, setReduced] = useState(false);
-  const [userPaused, setUserPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
   const [docHidden, setDocHidden] = useState(false);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -54,7 +56,7 @@ export default function ContentEngine() {
     return () => document.removeEventListener('visibilitychange', sync);
   }, []);
 
-  const running = !reduced && !userPaused && !hovered && !focused && !docHidden;
+  const running = !reduced && !docHidden;
 
   useEffect(() => {
     if (!running) return;
@@ -62,11 +64,11 @@ export default function ContentEngine() {
       setFlow(FLOW_ORDER[(FLOW_ORDER.indexOf(flow) + 1) % FLOW_ORDER.length]);
     }, 3800);
     return () => window.clearTimeout(timer);
-  }, [running, flow]);
+  }, [running, flow, tick]);
 
   const pickFlow = (step: CeStepId) => {
-    setUserPaused(true);
     setFlow(step);
+    setTick((t) => t + 1);
   };
 
   const onStepKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -97,7 +99,7 @@ export default function ContentEngine() {
 
   const lineClass = (id: CeStepId) => {
     if (id !== flow) return 'ha-step-line';
-    return reduced || userPaused ? 'ha-step-line ha-on' : 'ha-step-line ha-run';
+    return reduced ? 'ha-step-line ha-on' : 'ha-step-line ha-run';
   };
 
   return (
@@ -108,7 +110,7 @@ export default function ContentEngine() {
             {WALL_COLUMNS.map((col, ci) => (
               <div className="ha-wc" key={ci}>
                 {[...col, ...col].map((t, ti) => (
-                  <Tile key={ti} v={t.v} s={t.s} cap={t.cap} ac ts />
+                  <Tile key={ti} v={t.v} s={t.s} cap={t.cap} img={t.img} ac ts />
                 ))}
               </div>
             ))}
@@ -116,15 +118,7 @@ export default function ContentEngine() {
         </div>
       </div>
 
-      <div
-        className={running ? 'ha-ce-inner' : 'ha-ce-inner ha-is-paused'}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onFocus={() => setFocused(true)}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
-        }}
-      >
+      <div className={running ? 'ha-ce-inner' : 'ha-ce-inner ha-is-paused'}>
         <div className="ha-ce-left">
           <p className="ha-kicker ha-kicker--light">
             <span className="ha-dash" aria-hidden="true" />
@@ -162,15 +156,14 @@ export default function ContentEngine() {
                   <span className="ha-step-title">{step.title}</span>
                   <span className="ha-step-desc">{step.desc}</span>
                 </span>
-                <span aria-hidden="true" className={lineClass(step.id)} />
+                <span
+                  key={step.id === flow ? `run-${tick}` : 'idle'}
+                  aria-hidden="true"
+                  className={lineClass(step.id)}
+                />
               </button>
             ))}
           </div>
-          {reduced ? null : (
-            <button type="button" className="ha-pause" onClick={() => setUserPaused((p) => !p)}>
-              {userPaused ? 'Play' : 'Pause'}
-            </button>
-          )}
         </div>
 
         <figure className="ha-stage-fig">
@@ -192,6 +185,7 @@ export default function ContentEngine() {
                         v={t.v}
                         s={t.s}
                         cap={t.cap}
+                        img={t.img}
                         size="m"
                         className="ha-ce-pop"
                         style={delay(`${100 + i * 110}ms`)}
@@ -232,6 +226,7 @@ export default function ContentEngine() {
                         v={t.v}
                         s={t.s}
                         cap={t.cap}
+                        img={t.img}
                         size="m"
                         className={i === CE_WINNER_INDEX ? 'ha-win' : 'ha-dim'}
                       >
@@ -295,7 +290,14 @@ export default function ContentEngine() {
                     <i className="ha-ring" style={delay('2.4s')} />
                   </span>
                   <div className="ha-phone ha-ce-rise">
-                    <Tile v="bp" s="tl" cap="Watch this fix" size="xl">
+                    <Tile
+                      v="bp"
+                      s="tl"
+                      cap="Meet the team"
+                      size="xl"
+                      img={reduced ? AD_VIDEO.poster : undefined}
+                      video={reduced ? undefined : AD_VIDEO}
+                    >
                       <span className="ha-spon ha-ce-down" style={delay('0.5s')}>
                         <i />
                         <i />
@@ -367,9 +369,6 @@ export default function ContentEngine() {
               </div>
             ) : null}
           </div>
-          <figcaption className="ha-figcap">
-            <span className="ha-figcap-tag">Sample reels for illustration. Your own videos go here.</span>
-          </figcaption>
         </figure>
       </div>
     </section>

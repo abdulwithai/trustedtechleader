@@ -2,7 +2,7 @@ import '@/styles/home-a.css';
 import Button from '@/components/Button';
 import { SITE } from '@/lib/site';
 import { ArrowDown, ArrowRight, Check } from './a-icons';
-import HeroConsole from './a-HeroConsole';
+import HeroScene from './a-HeroScene';
 
 const PROOF = ['Month-to-month', 'You own everything', 'The founder does the work'];
 
@@ -35,8 +35,8 @@ export default function Hero() {
                 {SITE.bookLabel}
                 <ArrowRight size={18} />
               </Button>
-              <Button href="#pricing" variant="secondary" className="ha-cta">
-                See pricing
+              <Button href="#how" variant="secondary" className="ha-cta">
+                See how it works
                 <ArrowDown size={18} />
               </Button>
             </div>
@@ -50,8 +50,8 @@ export default function Hero() {
             </ul>
           </div>
 
-          <div className="ha-rise3">
-            <HeroConsole />
+          <div className="ha-hero-visual">
+            <HeroScene />
           </div>
         </div>
       </div>

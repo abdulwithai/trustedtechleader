@@ -8,9 +8,9 @@ import { OG_IMAGE, SITE } from '@/lib/site';
 import '@/styles/work.css';
 import '@/styles/case-studies-index.css';
 
-const title = 'Case studies';
+const title = 'Past builds';
 const description =
-  'Custom CRM, billing and operations systems, plus law-firm sites, WordPress builds and mobile apps, described from the code or the public site. No invented metrics.';
+  'Real builds by the founder of TrustedTechLeader in CRM, automation, data and web, described from the code or live site. No marketing claims or invented numbers.';
 
 export const metadata: Metadata = {
   title,
@@ -24,7 +24,7 @@ const breadcrumb = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-    { '@type': 'ListItem', position: 2, name: 'Case studies', item: `${SITE.url}/case-studies/` },
+    { '@type': 'ListItem', position: 2, name: 'Past builds', item: `${SITE.url}/case-studies/` },
   ],
 };
 
@@ -45,24 +45,25 @@ export default function CaseStudiesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collection) }} />
       <Section>
-        <p className="eyebrow">Case studies</p>
-        <h1>Case studies</h1>
+        <p className="eyebrow">Past builds</p>
+        <h1>Things I have built</h1>
         <p className="lead">
-          Custom CRM, billing and operations systems, plus law-firm sites, WordPress builds and mobile apps. Every one is written up from
+          Custom CRM, billing and operations systems, AI tools, mobile apps, law-firm sites and WordPress builds. These are not marketing
+          results. They show how I work with CRMs, automation and data, the same skills I use on your marketing. Each one is written up from
           the code or the public site, with no invented numbers.
         </p>
       </Section>
       <Section tone="tint" aria-labelledby="all-case-studies">
-        <h2 id="all-case-studies" className="visually-hidden">All case studies</h2>
+        <h2 id="all-case-studies" className="visually-hidden">All past builds</h2>
         <CaseStudyFilter studies={CASE_STUDIES} categories={CASE_STUDY_CATEGORIES} />
         <p className="csi-note">
-          Case studies are described from the codebase or the public site. No client is named for private software builds and no metrics are
+          Past builds are described from the codebase or the public site. No client is named for private software builds and no metrics are
           claimed.
         </p>
       </Section>
       <CTABand
-        title="Have a system like one of these to build?"
-        body="Book a 20-minute call and tell me what it needs to do. I will scope it with you."
+        title="Want the same care on your marketing?"
+        body="I put the same attention into your content, ads, CRM and automation. Tell me what you need."
       />
     </PageShell>
   );

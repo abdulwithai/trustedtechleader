@@ -6,14 +6,12 @@ import { useEffect, useRef, useState } from 'react';
 import Button from './Button';
 import { SITE } from '@/lib/site';
 
-/** Header + mobile menu links (design order). Hash links are never marked current. */
+/** Header + mobile menu links (design order). Shared by the desktop nav and the mobile menu. */
 const HEADER_NAV = [
-  { href: '/services', label: 'Services' },
-  { href: '/#pricing', label: 'Pricing' },
-  { href: '/#how', label: 'How it works' },
-  { href: '/#faq', label: 'FAQ' },
-  { href: '/about', label: 'About' },
-  { href: '/case-studies', label: 'Case studies' },
+  { href: '/services/', label: 'Services' },
+  { href: '/industries/', label: 'Industries' },
+  { href: '/case-studies/', label: 'Past builds' },
+  { href: '/about/', label: 'About' },
 ] as const;
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -83,17 +81,19 @@ export default function SiteHeader() {
   // Desktop breakpoint reached while the menu is open: close it so body scroll is released.
   useEffect(() => {
     if (!open) return;
-    const mq = window.matchMedia('(min-width: 1081px)');
+    const mq = window.matchMedia('(min-width: 1024px)');
     if (mq.matches) { setOpen(false); return; }
     const onChange = (e: MediaQueryListEvent) => { if (e.matches) setOpen(false); };
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, [open]);
 
-  // Hash links (e.g. /#pricing) are never the current page.
+  // Trailing-slash hrefs (e.g. /services/) match the section itself and its nested pages (/services/seo/).
+  // Hash links are never the current page.
   const current = (href: string) => {
     if (href.includes('#')) return undefined;
-    return pathname === href || pathname.startsWith(href + '/') ? 'page' : undefined;
+    const base = href.replace(/\/$/, '');
+    return pathname === href || pathname === base || pathname.startsWith(base + '/') ? 'page' : undefined;
   };
 
   const floatActive = floatVisible && !open;

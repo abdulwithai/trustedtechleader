@@ -44,17 +44,17 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <PageShell className="cs-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Innercise: iOS and Android member app for a Danish breathwork and sauna studio\",\"description\":\"A member app for a Danish breathwork and sauna studio: a class schedule, courses, prices and profile, and booking of breathwork and sauna sessions.\",\"dateModified\":\"2026-10-17\",\"articleSection\":\"Mobile apps\",\"url\":\"https://trustedtechleader.com/case-studies/innercise-breathwork-studio-booking-app/\",\"mainEntityOfPage\":\"https://trustedtechleader.com/case-studies/innercise-breathwork-studio-booking-app/\",\"author\":{\"@type\":\"Organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com/\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com/\"}}" }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Case studies\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Innercise: iOS and Android member app for a Danish breathwork and sauna studio\",\"item\":\"https://trustedtechleader.com/case-studies/innercise-breathwork-studio-booking-app/\"}]}" }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Innercise: iOS and Android member app for a Danish breathwork and sauna studio\",\"description\":\"A member app for a Danish breathwork and sauna studio: a class schedule, courses, prices and profile, and booking of breathwork and sauna sessions.\",\"datePublished\":\"2026-10-25\",\"dateModified\":\"2026-11-29\",\"image\":\"https://trustedtechleader.com/case-studies/innercise-breathwork-studio-booking-app/login.jpg\",\"articleSection\":\"Mobile apps\",\"url\":\"https://trustedtechleader.com/case-studies/innercise-breathwork-studio-booking-app/\",\"mainEntityOfPage\":\"https://trustedtechleader.com/case-studies/innercise-breathwork-studio-booking-app/\",\"author\":{\"@type\":\"Person\",\"@id\":\"https://trustedtechleader.com/about/#person\",\"name\":\"Abdul Rahman\",\"url\":\"https://trustedtechleader.com/about/\"},\"publisher\":{\"@type\":\"Organization\",\"@id\":\"https://trustedtechleader.com/#organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com\"}}" }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Past builds\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Innercise: iOS and Android member app for a Danish breathwork and sauna studio\",\"item\":\"https://trustedtechleader.com/case-studies/innercise-breathwork-studio-booking-app/\"}]}" }} />
       <nav className="container cs-crumbs" aria-label="Breadcrumb">
       <ol>
       <li><Link href="/">Home</Link></li>
-      <li><Link href="/case-studies/">Case studies</Link></li>
+      <li><Link href="/case-studies/">Past builds</Link></li>
       <li><span aria-current="page">Innercise: iOS and Android member app for a Danish breathwork and sauna studio</span></li>
       </ol>
       </nav>
       <section className="container cs-hero" aria-labelledby="cs-title">
-      <p className="eyebrow cs-cat" data-category="mobile-apps">Case study · Mobile apps</p>
+      <p className="eyebrow cs-cat" data-category="mobile-apps">Past build · Mobile apps</p>
       <h1 id="cs-title" className="h1-md">Innercise: iOS and Android member app for a Danish breathwork and sauna studio</h1>
       <p className="lead">A member app for a Danish breathwork and sauna studio: a class schedule, courses, prices and profile, and booking of breathwork and sauna sessions.</p>
       <dl className="cs-meta">
@@ -194,8 +194,8 @@ export default function Page() {
       </section>
       <nav className="container cs-pager" aria-labelledby="pager-title">
       <div className="cs-pager__head">
-      <h2 id="pager-title">More case studies</h2>
-      <Link href="/case-studies/">All case studies</Link>
+      <h2 id="pager-title">More past builds</h2>
+      <Link href="/case-studies/">All past builds</Link>
       </div>
       <div className="cs-pager__grid">
       <Link className="cs-pager__link" href="/case-studies/trading-card-tv-live-auction-marketplace-app/" rel="prev"><span className="cs-pager__dir">&larr; Previous</span><span className="cs-pager__title">Trading Card TV: live-stream auctions, marketplace and card trading app</span></Link>
@@ -204,8 +204,8 @@ export default function Page() {
       </nav>
       <section className="cs-cta" aria-labelledby="cta-title">
       <div>
-      <h2 id="cta-title">Need a member or booking app like this?</h2>
-      <p className="body-sm">Tell us what members need to do on their phone and we will scope it with you on a call.</p>
+      <h2 id="cta-title">Want the same care on your marketing?</h2>
+      <p className="body-sm">I put the same attention into your content, ads, CRM and automation. Tell me what you need on a 20-minute call.</p>
       </div>
       <a className="btn btn-dark btn-lg" href={SITE.bookHref} target="_blank" rel="noopener noreferrer">{SITE.bookLabel}<span className="visually-hidden"> (opens in a new tab)</span></a> 
       </section>

@@ -16,7 +16,7 @@ export default function CaseStudyFilter({ studies, categories }: Props) {
 
   return (
     <>
-      <div className="csi-filter" role="group" aria-label="Filter case studies by category">
+      <div className="csi-filter" role="group" aria-label="Filter past builds by category">
         {[{ id: 'all', label: 'All' }, ...categories].map((c) => (
           <button
             key={c.id}
@@ -30,7 +30,7 @@ export default function CaseStudyFilter({ studies, categories }: Props) {
         ))}
       </div>
       <p className="csi-count" role="status" aria-live="polite">
-        Showing {count} case {count === 1 ? 'study' : 'studies'}
+        Showing {count} past {count === 1 ? 'build' : 'builds'}
       </p>
       <ul className="work-grid">
         {studies.map((s) => (
@@ -47,7 +47,7 @@ export default function CaseStudyFilter({ studies, categories }: Props) {
                   {s.tech.map((t) => <li key={t}>{t}</li>)}
                 </ul>
                 <p className="csi-maturity">{s.maturity}</p>
-                <span className="work-card__more" aria-hidden="true">Read the case study →</span>
+                <span className="work-card__more" aria-hidden="true">Read about this build →</span>
               </div>
             </article>
           </li>

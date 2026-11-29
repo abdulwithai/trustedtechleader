@@ -3,9 +3,6 @@ import { SITE } from '@/lib/site';
 export type Tier = {
   id: string;
   name: string;
-  price: string; // founding client price, shown large
-  regular: string; // regular price, shown small
-  period: string; // '/month' or 'one-off'
   flag?: string;
   bestFor?: string;
   includesHeading: string;
@@ -17,52 +14,10 @@ export type Tier = {
 
 export type Starter = Tier & { summary: string };
 
-export const PILLARS = [
-  {
-    id: 'content',
-    title: 'Social media content',
-    bullets: [
-      'Posts and carousels with captions; Reels, TikToks and Shorts edited from your phone clips or made with stock and AI',
-      'Scheduled and posted to Instagram, Facebook and TikTok',
-      'You approve the content calendar before anything goes out',
-    ],
-  },
-  {
-    id: 'ads',
-    title: 'Paid ads',
-    bullets: [
-      'Meta (Facebook and Instagram) and Google Search campaigns',
-      'Audience and keyword research, ad copy and creative',
-      'Monthly tuning and a plain-English report (ad spend paid by you)',
-    ],
-  },
-  {
-    id: 'crm',
-    title: 'CRM setup and management',
-    bullets: [
-      'GoHighLevel or HubSpot, set up around how you sell',
-      'Pipelines, lead sources and routing',
-      'Kept clean and up to date every month',
-    ],
-  },
-  {
-    id: 'automation',
-    title: 'Automation',
-    bullets: [
-      'Lead capture and instant replies',
-      'Email and text follow-up, review requests, reminders',
-      'Workflows in n8n, Make or Zapier, with AI where it helps',
-    ],
-  },
-];
-
 export const TIERS: Tier[] = [
   {
     id: 'social',
     name: 'Social',
-    price: '$550',
-    regular: '$750',
-    period: '/month',
     bestFor: 'Businesses that need to show up on social consistently.',
     includesHeading: 'Includes',
     includes: [
@@ -78,9 +33,6 @@ export const TIERS: Tier[] = [
   {
     id: 'growth',
     name: 'Growth',
-    price: '$1,000',
-    regular: '$1,400',
-    period: '/month',
     flag: 'Recommended start',
     bestFor: 'Businesses ready to turn attention into leads.',
     includesHeading: 'Everything in Social, plus',
@@ -97,9 +49,6 @@ export const TIERS: Tier[] = [
   {
     id: 'full-stack',
     name: 'Full-Stack',
-    price: '$1,600',
-    regular: '$2,200',
-    period: '/month',
     bestFor: 'Businesses that want content, ads, CRM and automation fully handled.',
     includesHeading: 'Includes',
     includes: [
@@ -120,9 +69,6 @@ export const STARTERS: Starter[] = [
     id: 'content-starter',
     name: 'Content Starter Pack',
     summary: 'A month of content planned and ready to post.',
-    price: '$350',
-    regular: '$450',
-    period: 'one-off',
     includesHeading: 'Includes',
     includes: ['30-day content calendar', '12 posts with captions', '4 short videos, ready to post'],
     cta: SITE.bookLabel,
@@ -132,9 +78,6 @@ export const STARTERS: Starter[] = [
     id: 'ads-launch',
     name: 'Ads Launch',
     summary: 'One ad campaign, set up and tuned for two weeks.',
-    price: '$350',
-    regular: '$500',
-    period: 'one-off',
     includesHeading: 'Includes',
     includes: [
       'Account check and research',
@@ -150,9 +93,6 @@ export const STARTERS: Starter[] = [
     id: 'crm-automation',
     name: 'CRM & Automation Setup',
     summary: 'Your leads in one pipeline, with instant replies and follow-up.',
-    price: '$400',
-    regular: '$600',
-    period: 'one-off',
     includesHeading: 'Includes',
     includes: [
       'CRM pipeline',
@@ -165,21 +105,6 @@ export const STARTERS: Starter[] = [
     cta: SITE.bookLabel,
     href: SITE.bookHref,
   },
-];
-
-export const NOT_INCLUDED = [
-  'Website builds',
-  'On-location filming or photo shoots',
-  'TikTok ads',
-  'PR or influencer campaigns',
-  'Custom software',
-];
-
-export const TERMS = [
-  { t: 'Fixed monthly price', d: 'Each monthly plan is a flat price. Starter projects are one fixed price. Ad spend is paid by you directly to the platform.' },
-  { t: 'Month to month', d: 'Monthly plans run month to month. Cancel with 30 days’ notice.' },
-  { t: 'You own your accounts', d: 'Your social, ad, CRM and email accounts stay in your name. Software fees are paid by you directly to each provider.' },
-  { t: 'First deliverables in 7 days', d: 'First deliverables within 7 days of kickoff. You approve everything before it goes live.' },
 ];
 
 export const FAQS = [
@@ -201,7 +126,7 @@ export const FAQS = [
   },
   {
     q: 'How fast do we start?',
-    a: 'First deliverables within 7 days of kickoff. Business texting in the US needs carrier registration, which can add days.',
+    a: 'For monthly plans and starter projects, first deliverables within 7 days of kickoff. Websites, SEO and AI systems are quoted with their own timeline. Business texting in the US needs carrier registration, which can add days.',
   },
   {
     q: 'Is there a contract?',
@@ -213,6 +138,14 @@ export const FAQS = [
   },
   {
     q: 'How do I pay?',
-    a: 'By invoice. Starter projects: 50% to start, 50% on delivery. Monthly plans: billed monthly in advance.',
+    a: 'By invoice. Payment terms are set out in your written quote.',
+  },
+  {
+    q: 'Do you build websites?',
+    a: 'Yes. I design and build fast, accessible sites in Next.js, WordPress or Webflow, around the calls, forms and bookings you want. Websites are scoped and quoted per project after a free call.',
+  },
+  {
+    q: 'Do you do SEO and AI search?',
+    a: 'Yes. SEO fixes the technical problems holding your site back and writes pages for the searches buyers make. GEO makes your business facts easy for AI assistants to check, and AEO writes direct answers that search engines can lift into snippets. Each is scoped and quoted per project.',
   },
 ];
