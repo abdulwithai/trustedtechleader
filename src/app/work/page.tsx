@@ -44,6 +44,7 @@ export default function WorkPage() {
         </p>
       </Section>
       <Section tone="tint">
+        <h2 className="visually-hidden">Available samples</h2>
         <ul className="work-grid">
           {SAMPLES.map((s) => (
             <li key={s.slug}>
@@ -65,7 +66,7 @@ export default function WorkPage() {
       <SampleBanner />
       <CTABand
         title="Want a plan like this for your business?"
-        body="Book a 20-minute call and I will walk through what a first deliverable would look like for your company."
+        body="Tell me what you need and I will walk through what a first deliverable would look like for your company."
       />
     </PageShell>
   );

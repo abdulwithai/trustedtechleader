@@ -229,6 +229,6 @@
 }
 .svc-tech__item dd { margin: 0; color: var(--ttl-white); line-height: 1.55; overflow-wrap: anywhere; }
 
-/* Scoped pricing block for services with no published plans. */
+/* Scoped quote block for services with no published plans. */
 .svc-quote { max-width: 60ch; }
 .svc-quote__text { font-size: 1.125rem; margin: 0 0 24px; }

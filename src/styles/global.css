@@ -66,9 +66,8 @@ small, .small { font-size: var(--fs-small); }
 .btn--sm { min-height: 44px; padding: 0 18px; font-size: 0.9375rem; }
 .btn:focus-visible { outline-offset: 3px; }
 
-/* Founding-price and photo treatments shared by pricing blocks */
+/* Founder portrait photo treatment */
 .founder-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--blue); background: var(--ttl-tint); }
-.pricing-founding { display: inline-block; max-width: 100%; margin: 8px 0 24px; padding: 8px 14px; border-radius: var(--radius); background: var(--ttl-white); border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--blue); font-family: var(--font-mono); font-size: var(--fs-small); color: var(--ink); }
 
 /* FAQ accordion (details/summary) */
 .faq { border-top: 1px solid var(--ttl-border); max-width: var(--measure); }

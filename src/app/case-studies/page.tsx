@@ -63,7 +63,7 @@ export default function CaseStudiesPage() {
       </Section>
       <CTABand
         title="Want the same care on your marketing?"
-        body="I put the same attention into your content, ads, CRM and automation. Book a 20-minute call and tell me what you need."
+        body="I put the same attention into your content, ads, CRM and automation. Tell me what you need."
       />
     </PageShell>
   );

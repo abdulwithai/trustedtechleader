@@ -23,7 +23,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getSample(slug);
   if (!s) return {};
   const title = `Sample: ${s.title}`;
-  const description = `Fictional sample: ${s.title}. A demonstration, not a real client, and no results are claimed.`;
+  const description = s.kind === 'content'
+    ? 'A fictional fitness studio sample I made to show a 30-day content plan: four pillars, a weekly rhythm, short video scripts and approval. No client results.'
+    : 'A fictional home cleaning sample I made to show lead follow-up: missed-call text-back, form replies, quote follow-ups and review requests. No client results.';
   return {
     title,
     description,
@@ -131,7 +133,7 @@ export default async function SamplePage({ params }: Props) {
       <SampleBanner />
       <CTABand
         title="Want a plan like this for your business?"
-        body="Book a 20-minute call and I will walk through what a first deliverable would look like for your company."
+        body="Tell me what you need and I will walk through what a first deliverable would look like for your company."
       />
     </PageShell>
   );

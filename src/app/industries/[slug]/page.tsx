@@ -42,7 +42,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page) return {};
   const hero = heroMedia(page.slug);
   const image = hero ? (hero.type === 'video' ? hero.poster : hero.src) : OG_IMAGE;
-  const { metaTitle: title, metaDescription: description } = page;
+  const { metaTitle, metaDescription: description } = page;
+  // Keep the "| TrustedTechLeader" suffix when the title fits in 60 chars with it.
+  const title = metaTitle.length + 20 > 60 ? { absolute: metaTitle } : metaTitle;
   return {
     title,
     description,
@@ -50,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: 'website',
       siteName: SITE.name,
-      title: `${title} | ${SITE.name}`,
+      title: `${metaTitle} | ${SITE.name}`,
       description,
       url: `/industries/${page.slug}/`,
       images: [image],
@@ -83,7 +85,7 @@ export default async function IndustryDetailPage({ params }: Props) {
     serviceType: 'Marketing',
     url,
     description: page.metaDescription,
-    provider: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    provider: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url },
     areaServed: { '@type': 'Country', name: 'United States' },
   };
 

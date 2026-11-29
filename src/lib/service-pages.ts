@@ -22,7 +22,7 @@ export type ServicePage = {
   tools: string[];
   technical?: ServiceTechnical;
   industryNote?: string;
-  planIds: string[]; // ids from TIERS that include this service. Empty = scoped pricing.
+  planIds: string[]; // ids from TIERS that include this service. Empty = scoped, quoted after a call.
   starterId?: string; // id from STARTERS
   sample?: { href: string; label: string };
   faqs: { q: string; a: string }[];
@@ -177,18 +177,18 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: 'geo',
     footerLabel: 'GEO',
-    navLabel: 'GEO (AI answers)',
-    metaTitle: 'GEO: Get Cited by ChatGPT, Perplexity and Gemini',
+    navLabel: 'GEO (AI assistants)',
+    metaTitle: 'GEO: Accurate Facts in AI Assistants',
     metaDescription:
-      'Make your business easy for AI assistants to verify and cite, with consistent business data, third-party mentions and answer-ready pages. Checked monthly.',
-    eyebrow: 'GEO (AI answers)',
-    h1: 'Get your business named when people ask AI assistants.',
-    lead: 'More buyers ask ChatGPT, Perplexity, Gemini and Google AI Overviews before they search. I make your business clear, consistent and easy to cite, then check the answers each month.',
-    summary: 'Be cited when buyers ask ChatGPT, Perplexity, Gemini or Google AI.',
+      'Help ChatGPT, Claude, Gemini and Perplexity describe your business accurately, with consistent facts, schema and third-party mentions. Checked monthly.',
+    eyebrow: 'GEO (AI assistants)',
+    h1: 'Make AI assistants describe your business accurately.',
+    lead: 'When someone asks an AI assistant about a service like yours, the answer depends on what it can verify. I make your business facts consistent and easy to check across the web, then review what ChatGPT, Claude, Gemini and Perplexity say each month.',
+    summary: 'Accurate, checkable business facts for ChatGPT, Claude, Gemini and Perplexity.',
     problem: {
       heading: 'Sound familiar?',
       points: [
-        'Buyers ask AI assistants for a recommendation, and your business is not in the answer.',
+        'An AI assistant describes your business with old, partial or wrong details.',
         'Your name, address and services are listed differently across the web.',
         'Your site has no clear page that says what you do and where.',
         'Nobody can tell you whether AI tools mention you at all.',
@@ -246,13 +246,13 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: 'aeo',
     footerLabel: 'AEO',
     navLabel: 'AEO (answers and snippets)',
-    metaTitle: 'AEO: Answer-First Pages for Snippets and Voice',
+    metaTitle: 'AEO: Snippet-Ready Answers for Google',
     metaDescription:
-      'Question-led pages with direct answers, clean FAQ structure and tracked featured snippets, so Google and voice assistants can quote you. US small businesses.',
+      'Write answer-first pages for the questions people type into Google, with FAQ structure aimed at featured snippets, People Also Ask and voice answers.',
     eyebrow: 'AEO (answers and snippets)',
-    h1: 'Answer the questions buyers ask, in the words they use.',
-    lead: 'I find the questions your customers really ask, write a direct answer for each one and structure the pages so search engines and voice assistants can lift them.',
-    summary: 'Direct answers to real questions, for featured snippets and voice.',
+    h1: 'Lead every question-led page with the answer.',
+    lead: 'I find the questions your customers type into Google, write a direct answer under each one and structure the page so Google can lift it into a snippet, a People Also Ask box or a voice reply.',
+    summary: 'Direct answers to the searches buyers type, for snippets and People Also Ask.',
     problem: {
       heading: 'Sound familiar?',
       points: [
@@ -387,7 +387,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     navLabel: 'Paid ads (Meta and Google)',
     metaTitle: 'Meta and Google Ads Management for Small Businesses',
     metaDescription:
-      'Facebook, Instagram and Google Search ad campaigns set up and tuned every month, with a plain-English report. You pay ad spend directly. Fixed management fee.',
+      'Facebook, Instagram and Google Search ad campaigns set up and tuned every month, with a plain-English report. You pay ad spend directly. Clear monthly management.',
     eyebrow: 'Paid ads',
     h1: 'Meta and Google ads, run by someone who reports in plain English.',
     lead: 'I set up and manage your Facebook, Instagram and Google Search campaigns, tune them every month and tell you what is working in words you can use.',
@@ -437,7 +437,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     navLabel: 'Social media content',
     metaTitle: 'Social Media Content Management for Small Businesses',
     metaDescription:
-      'Posts, carousels and short videos made, scheduled and posted to Instagram, Facebook and TikTok. You approve each month. Fixed monthly price for US businesses.',
+      'Posts, carousels and short videos made, scheduled and posted to Instagram, Facebook and TikTok. You approve each month. Quoted after a free call, for US businesses.',
     eyebrow: 'Social media content',
     h1: 'Social content that shows up every week, without you doing it.',
     lead: 'I plan, make and post your posts, carousels and short videos. You approve the calendar once a month and get back to running the business.',
@@ -606,7 +606,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     navLabel: 'Marketing automation',
     metaTitle: 'Marketing Automation and Lead Follow-Up for Small Businesses',
     metaDescription:
-      'Instant lead replies, email and text follow-up, review requests and reminders, built in n8n, Make or Zapier. Fixed price, US small businesses.',
+      'Instant lead replies, email and text follow-up, review requests and reminders, built in n8n, Make or Zapier. Quoted after a free call, for US small businesses.',
     eyebrow: 'Automation',
     h1: 'Follow-ups that happen on time, every time.',
     lead: 'I build the automations that reply to new leads instantly, follow up by email and text, ask for reviews and send reminders, so nothing depends on memory.',

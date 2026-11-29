@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
 import CTABand from '@/components/CTABand';
 import GroupFilter from '@/components/industries/GroupFilter';
+import { heroMedia } from '@/components/industries/lib';
 import { GROUP_LABELS, INDUSTRY_INDEX, type IndustryGroup } from '@/lib/industries/types';
 import { OG_IMAGE, SITE } from '@/lib/site';
 import '@/styles/industries.css';
@@ -25,6 +28,24 @@ export const metadata: Metadata = {
   },
 };
 
+const CARD_W = 640;
+const CARD_H = 400;
+
+/**
+ * Card thumbnail for an industry: the same still its detail page hero uses (heroMedia), resized by
+ * scripts/build-reel-media.mjs into public/media/industry-cards/<media-slug>.webp. Undefined when that file is missing.
+ */
+function cardImage(slug: string) {
+  const media = heroMedia(slug);
+  if (!media) return undefined;
+  const path = media.type === 'video' ? media.poster : media.src;
+  const mediaSlug = path.match(/^\/media\/industry\/([^/]+)\//)?.[1];
+  if (!mediaSlug) return undefined;
+  const src = `/media/industry-cards/${mediaSlug}.webp`;
+  if (!existsSync(join(process.cwd(), 'public', src))) return undefined;
+  return { src, width: CARD_W, height: CARD_H };
+}
+
 const GROUPS = (Object.keys(GROUP_LABELS) as IndustryGroup[])
   .map((id) => ({
     id,
@@ -33,6 +54,7 @@ const GROUPS = (Object.keys(GROUP_LABELS) as IndustryGroup[])
       slug: i.slug,
       navLabel: i.navLabel,
       accent: i.accent,
+      img: cardImage(i.slug),
     })),
   }))
   .filter((g) => g.items.length > 0);
@@ -56,7 +78,7 @@ export default function IndustriesIndexPage() {
 
       <CTABand
         title="Not sure which industry fits?"
-        body="Tell me what you sell and who buys it. I will tell you how I would market it, in twenty minutes."
+        body="Tell me what you sell and who buys it. I will tell you how I would market it."
       />
     </PageShell>
   );

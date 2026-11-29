@@ -21,7 +21,7 @@ const FAQS = [
   },
   {
     q: 'Is there a contract?',
-    a: 'Monthly plans are month-to-month. Stop with 30 days’ notice. One-time projects are paid 50% upfront and 50% on delivery.',
+    a: 'Monthly plans are month-to-month. Stop with 30 days’ notice.',
   },
   {
     q: 'Where are you based, and what time zone do you work in?',
@@ -29,7 +29,7 @@ const FAQS = [
   },
   {
     q: 'How does payment work?',
-    a: 'Ad spend and software fees go directly from you to the platforms. Projects are 50% upfront and 50% on delivery.',
+    a: 'Ad spend and software fees go directly from you to the platforms. Payment terms for one-time projects are set out in your quote.',
   },
 ] as const;
 

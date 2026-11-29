@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import type { Accent } from '@/lib/industries/types';
 
-type Item = { slug: string; navLabel: string; accent: Accent };
+type Item = { slug: string; navLabel: string; accent: Accent; img?: { src: string; width: number; height: number } };
 type Group = { id: string; label: string; items: Item[] };
 
 /** Chip bar that filters the industry index by group. Hidden groups stay in the DOM for no-JS fallback. */
@@ -51,7 +51,23 @@ export default function GroupFilter({ groups }: { groups: Group[] }) {
           <ul className="ind-grid">
             {g.items.map((i) => (
               <li key={i.slug}>
-                <Link className={`ind-card ind-accent--${i.accent}`} href={`/industries/${i.slug}/`}>
+                <Link
+                  className={`ind-card ind-accent--${i.accent}${i.img ? ' ind-card--media' : ''}`}
+                  href={`/industries/${i.slug}/`}
+                >
+                  {i.img ? (
+                    <span className="ind-card__media">
+                      <img
+                        className="ind-card__img"
+                        src={i.img.src}
+                        width={i.img.width}
+                        height={i.img.height}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                  ) : null}
                   <span className="ind-card__bar" aria-hidden="true" />
                   <span className="ind-card__t">{i.navLabel}</span>
                   <span className="ind-card__go">View the page <span aria-hidden="true">&rarr;</span></span>

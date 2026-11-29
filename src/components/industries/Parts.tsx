@@ -123,9 +123,11 @@ export function IndustryCta({ serviceName }: { serviceName: string }) {
   return (
     <CTABand
       title="Let's talk about your marketing."
-      body="Twenty minutes. You will leave with what I would fix first and a rough cost for it."
+      body="Tell me about your business and where your marketing feels stuck. I will take it from there."
       secondaryHref={`mailto:${SITE.email}?subject=${encodeURIComponent(serviceName)}`}
       secondaryLabel="Email me instead"
+      textHref="/services/"
+      textLabel="See all services"
     />
   );
 }

@@ -5,7 +5,7 @@ import { OG_IMAGE, SITE } from '@/lib/site';
 
 const title = 'Privacy Policy';
 const description =
-  'How TrustedTechLeader collects, uses and protects information when you visit our site, email us, or book a call.';
+  'How I collect, use and keep information from visitors to this site, people who email me and anyone who books a call, including cookies and your choices.';
 
 export const metadata: Metadata = {
   title,

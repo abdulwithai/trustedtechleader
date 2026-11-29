@@ -163,5 +163,16 @@
 .ind-card__t { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
 .ind-card__go { margin-top: auto; font-size: var(--fs-small); font-weight: 600; color: var(--ind-accent-text); }
 .ind-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* Cards with a photo: image on top, accent bar as a strip under it, text inset 24px. */
+.ind-card--media { gap: 0; padding: 0 0 24px; }
+.ind-card--media .ind-card__bar { position: static; inset: auto; width: auto; height: 6px; flex: none; }
+.ind-card__media { position: relative; display: block; flex: none; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ind-accent-soft); }
+.ind-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ind-card--media .ind-card__t { margin-top: 18px; padding: 0 24px; }
+.ind-card--media .ind-card__go { padding: 0 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ind-card__img { transition: transform 400ms var(--ease); }
+  .ind-card--media:hover .ind-card__img { transform: scale(1.04); }
+}
 @media (max-width: 960px) { .ind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .ind-grid { grid-template-columns: 1fr; } }

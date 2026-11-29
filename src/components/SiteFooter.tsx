@@ -23,12 +23,12 @@ const INDUSTRIES = INDUSTRY_INDEX.filter((i) => POPULAR_INDUSTRY_SLUGS.has(i.slu
 }));
 
 const COMPANY = [
-  { href: '/#pricing', label: 'Pricing' },
-  { href: '/#how', label: 'How it works' },
-  { href: '/about', label: 'About' },
-  { href: '/case-studies', label: 'Past builds' },
-  { href: '/work', label: 'Samples' },
+  { href: '/about/', label: 'About' },
+  { href: '/case-studies/', label: 'Past builds' },
+  { href: '/work/', label: 'Samples' },
+  { href: '/#book', label: 'Free consultation' },
   { href: '/#faq', label: 'FAQ' },
+  { href: '/contact/', label: 'Contact' },
 ];
 
 const ArrowIcon = () => (
@@ -54,7 +54,7 @@ export default function SiteFooter() {
           </div>
 
           <nav className="ftr__col" aria-label="Footer services">
-            <h2 className="ftr__heading">Services</h2>
+            <h2 className="ftr__heading"><Link className="ftr__heading-link" href="/services/">Services</Link></h2>
             <ul className="ftr__list">
               {SERVICES.map((s) => (
                 <li key={s.href}>
@@ -92,7 +92,7 @@ export default function SiteFooter() {
           <div className="ftr__col">
             <h2 className="ftr__heading">Contact</h2>
             <ul className="ftr__list">
-              <li><a className="ftr__email" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+              <li><a className="ftr__email" href={`mailto:${SITE.email}`}>{SITE.email.split('@')[0]}@<wbr />{SITE.email.split('@')[1]}</a></li>
               {SITE.phone ? <li><a className="ftr__link ftr__link--plain" href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></li> : null}
               {social.map((s) => (
                 <li key={s.label}>

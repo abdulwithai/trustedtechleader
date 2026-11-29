@@ -27,7 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page = getServicePage(slug);
   if (!page) return {};
-  const { metaTitle: title, metaDescription: description } = page;
+  const { metaTitle, metaDescription: description } = page;
+  // Keep the "| TrustedTechLeader" suffix when the title fits in 60 chars with it.
+  const title = metaTitle.length + 20 > 60 ? { absolute: metaTitle } : metaTitle;
   return {
     title,
     description,
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: 'website',
       siteName: SITE.name,
-      title: `${title} | ${SITE.name}`,
+      title: `${metaTitle} | ${SITE.name}`,
       description,
       url: `/services/${page.slug}/`,
       images: [OG_IMAGE],
@@ -67,7 +69,7 @@ export default async function ServiceDetailPage({ params }: Props) {
     serviceType: page.navLabel,
     url,
     description: page.metaDescription,
-    provider: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    provider: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url },
     areaServed: { '@type': 'Country', name: 'United States' },
   };
 
@@ -84,7 +86,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   const plans = TIERS.filter((t) => page.planIds.includes(t.id));
   const starter = page.starterId ? STARTERS.find((s) => s.id === page.starterId) : undefined;
-  const hasPricing = plans.length > 0 || Boolean(starter);
+  const hasPlans = plans.length > 0 || Boolean(starter);
 
   const mediaKey = `service/${page.slug}/hero`;
   const video = getVideo(mediaKey);
@@ -109,7 +111,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             </p>
             <div className="svc-actions">
               <Button href={SITE.bookHref}>{SITE.bookLabel}</Button>
-              <Button href="#plans" variant="secondary">{hasPricing ? 'See plans and prices' : 'How pricing works'}</Button>
+              <Button href={hasPlans ? '#plans' : '#scoped-quote'} variant="secondary">See what&rsquo;s included</Button>
             </div>
             <p className="svc-hero-link">
               <Link href="/industries/">See industries I work with</Link>
@@ -180,7 +182,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           </ul>
         </nav>
         <p className="svc-compare">
-          <Link href="/services/">Compare all services and prices</Link>
+          <Link href="/services/">Compare all services</Link>
         </p>
       </Section>
 
@@ -222,16 +224,13 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       <Section tone="tint" id="plans" aria-labelledby="plans-heading" className="services-tiers">
         <div className="services-head">
-          <h2 id="plans-heading">{hasPricing ? 'Plans that include this' : 'Pricing'}</h2>
-          {hasPricing ? (
-            <p className="pricing-founding">Founding prices for my first 2 clients. After that, the regular price applies.</p>
-          ) : null}
+          <h2 id="plans-heading">{hasPlans ? 'Plans that include this' : 'Plans'}</h2>
         </div>
-        {hasPricing ? (
+        {hasPlans ? (
           <>
             <div className="svc-plan-group">
               <h3 className="svc-plan-group__h">Monthly plans</h3>
-              <p className="svc-plan-group__p">Month to month. Billed monthly in advance. Cancel with 30 days&rsquo; notice.</p>
+              <p className="svc-plan-group__p">Month to month. Quoted after a free call. Cancel with 30 days&rsquo; notice.</p>
               <div className="tiers">
                 {plans.map((t) => <TierCard key={t.id} tier={t} />)}
               </div>
@@ -239,7 +238,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             {starter ? (
               <div className="svc-plan-group svc-plan-group--second">
                 <h3 className="svc-plan-group__h">Or start with a one-off project</h3>
-                <p className="svc-plan-group__p">One-off. 50% to start, 50% on delivery.</p>
+                <p className="svc-plan-group__p">One-off project, quoted after a free call.</p>
                 <div className="tiers">
                   <TierCard key={starter.id} tier={starter} />
                 </div>
@@ -247,10 +246,9 @@ export default async function ServiceDetailPage({ params }: Props) {
             ) : null}
           </>
         ) : (
-          <div className="svc-quote">
+          <div className="svc-quote" id="scoped-quote">
             <p className="svc-quote__text">
-              Scoped and priced after a 20-minute call, because it depends on your site and market. You get a fixed quote before any work
-              starts.
+              Scoped and quoted after a free 20-minute call, because it depends on your site and market.
             </p>
             <Button href={SITE.bookHref}>{SITE.bookLabel}</Button>
           </div>
