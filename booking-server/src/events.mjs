@@ -1,4 +1,4 @@
-import { DateTime } from 'luxon';
+import { visitorZone } from './timezones.mjs';
 
 /**
  * Helpers that turn Google Calendar events into booking data.
@@ -80,7 +80,8 @@ export function eventToData(event, { ownerTimezone, ownerName, previousStartMs, 
   const props = event?.extendedProperties?.private ?? {};
   const visitor = visitorOf(event);
   const intake = parseDescription(event?.description);
-  const timezone = props.ttlTimezone || intake.timezone || ownerTimezone;
+  // A missing or invalid visitor zone falls back to America/New_York, never the owner's zone.
+  const timezone = visitorZone(props.ttlTimezone || intake.timezone);
   return {
     startMs: eventStartMs(event),
     endMs: eventEndMs(event),
@@ -89,7 +90,7 @@ export function eventToData(event, { ownerTimezone, ownerName, previousStartMs, 
     company: intake.company,
     website: intake.website,
     need: intake.need,
-    timezone: isZone(timezone) ? timezone : ownerTimezone,
+    timezone,
     ownerTimezone,
     ownerName,
     meetLink: meetLinkFrom(event),
@@ -98,7 +99,3 @@ export function eventToData(event, { ownerTimezone, ownerName, previousStartMs, 
   };
 }
 
-/** @param {string} zone */
-function isZone(zone) {
-  return DateTime.now().setZone(zone).isValid;
-}

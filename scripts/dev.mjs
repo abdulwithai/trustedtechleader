@@ -14,7 +14,19 @@ const helper = spawn(process.execPath, ['scripts/social-server.mjs'], { cwd: ROO
 
 let booking = null;
 if (fs.existsSync(path.join(BOOKING_DIR, 'node_modules'))) {
-  booking = spawn(process.execPath, ['src/server.mjs'], { cwd: BOOKING_DIR, stdio: 'inherit' });
+  // Local defaults so the dev site (localhost:9100) may call the booking server and manage links
+  // point at localhost. Values from the shell or booking-server/.env still win.
+  const localEnv = {
+    ALLOWED_ORIGINS: 'http://localhost:9100,http://127.0.0.1:9100',
+    PUBLIC_SITE_URL: 'http://localhost:9100',
+  };
+  const envFile = path.join(BOOKING_DIR, '.env');
+  const fileVars = fs.existsSync(envFile) ? fs.readFileSync(envFile, 'utf8') : '';
+  const bookingEnv = { ...process.env };
+  for (const [key, value] of Object.entries(localEnv)) {
+    if (!bookingEnv[key] && !new RegExp(`^\\s*${key}\\s*=\\s*\\S`, 'm').test(fileVars)) bookingEnv[key] = value;
+  }
+  booking = spawn(process.execPath, ['src/server.mjs'], { cwd: BOOKING_DIR, stdio: 'inherit', env: bookingEnv });
 } else {
   console.log('[dev] booking server skipped: run "npm install" in booking-server/ to enable /book/ locally.');
 }

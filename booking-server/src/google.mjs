@@ -132,6 +132,21 @@ export function createGoogleClient({
   const calendarPath = (calendarId) => `/calendars/${encodeURIComponent(calendarId)}/events`;
 
   return {
+    /** Forces a token refresh. Resolves true when Google accepts the refresh token. */
+    async verifyAuth() {
+      await accessToken({ force: true });
+      return true;
+    },
+
+    /**
+     * Calendar metadata. For "primary" this returns the real calendar id (the owner's email).
+     * @param {string} calendarId
+     * @returns {Promise<{ id: string }>}
+     */
+    getCalendar(calendarId) {
+      return request('calendars.get', 'GET', `/calendars/${encodeURIComponent(calendarId)}`);
+    },
+
     /**
      * Busy intervals (epoch ms) for the given calendars.
      * @param {string[]} calendarIds

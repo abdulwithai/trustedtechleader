@@ -17,3 +17,4 @@ Trusted Tech Leader — Launch Plan.md
 # Booking server (local secrets and dependencies)
 booking-server/.env
 booking-server/node_modules/
+booking-server/data/

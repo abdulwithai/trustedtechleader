@@ -1,100 +1,120 @@
 # Booking server
 
-Node service behind the `/book/` page of trustedtechleader.com. It checks availability in Google Calendar, creates discovery-call events with a Google Meet link, sends emails (Resend) and Slack messages, and runs the reminder job.
+Node service behind the `/book/` page of trustedtechleader.com. It finds free times, creates discovery calls, sends confirmation and reminder emails (with calendar invites) and Slack messages, and runs the reminder job.
 
-- No database. Google Calendar is the source of truth; each booking is an event with private extended properties (`ttlBooking`, `ttlTokenHash`, reminder flags, visitor timezone).
-- Manage links use a random token. Only its SHA-256 hash is stored on the event.
-- Only dependency: `luxon` (timezone math). Uses `node:http` and the global `fetch`. Node 22 or newer.
+**It works fully without Google.** Local file storage is the default. Google Calendar is optional and turns on only when all three `GOOGLE_*` values are set.
+
+- Node 22 or newer. Only dependency: `luxon` (timezone math). Uses `node:http` and the global `fetch`.
+- Manage links use a random token. Only its SHA-256 hash is stored.
+
+## Storage modes
+
+| Mode | When | Source of truth | Availability | Invites |
+| --- | --- | --- | --- | --- |
+| **file** (default) | `GOOGLE_*` not set | `${DATA_DIR}/bookings.json` | `WORKING_HOURS` minus confirmed bookings (with `BUFFER_MINUTES`) | `.ics` attached to visitor and owner emails |
+| **google** (optional) | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `GOOGLE_REFRESH_TOKEN` all set | Google Calendar events | Google freeBusy plus the owner's calendar | Google sends its own invites, so no `.ics` is attached |
+
+Both modes have the same reminder job, the same HTTP API, and the same email and Slack messages. `/health` shows the mode as `storage`. The startup log states it too.
 
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
-| `src/server.mjs` | HTTP routes, CORS, body limit, rate limits, graceful shutdown (entry point) |
-| `src/bookings.mjs` | Book, cancel, reschedule, manage; in-process mutex; freeBusy cache |
+| `src/server.mjs` | HTTP routes, CORS, body limit, rate limits, startup, graceful shutdown (entry point) |
+| `src/bookings.mjs` | Book, cancel, reschedule, manage. In-process mutex. Invite attachments |
+| `src/store-file.mjs` | File storage: JSON in memory, atomic writes, refuses to start on a corrupt file |
+| `src/store-google.mjs` | Google storage: events and freeBusy, Meet links, extendedProperties |
 | `src/slots.mjs` | Pure slot generation (working hours, notice, buffers, DST-safe) |
-| `src/google.mjs` | Google Calendar and OAuth token client (no SDK) |
-| `src/reminders.mjs` | 24h and 1h reminder interval job |
-| `src/notify-email.mjs`, `src/notify-slack.mjs`, `src/templates.mjs` | Notifications, all user input escaped |
+| `src/reminders.mjs` | 24h and 1h reminder job, works with either store |
+| `src/ics.mjs` | RFC 5545 calendar invites (escaping, folding, CRLF, UTC) |
+| `src/notify-email.mjs`, `src/notify-slack.mjs`, `src/templates.mjs` | Notifications. All user input is escaped |
+| `src/google.mjs`, `src/calendars.mjs`, `src/auth-monitor.mjs` | Google client, calendar id resolution, token health check (Google mode only) |
 | `src/config.mjs`, `src/validate.mjs` | Env parsing and request validation |
-| `scripts/google-auth.mjs` | One-time OAuth helper that prints the refresh token |
-| `test/` | `node:test` suite, no network access |
+| `scripts/google-auth.mjs` | One-time helper that prints a Google refresh token (Google mode only) |
+| `test/` | `node:test` suite. No network access |
 | `.env.example` | All variables with comments |
 
-## Setup
-
-### 1. Google Cloud project and OAuth client
-
-1. In the Google Cloud Console, create a project (for example `trustedtechleader-booking`).
-2. APIs & Services, Library: enable **Google Calendar API**.
-3. APIs & Services, OAuth consent screen:
-   - User type: External, app name, support email, developer email.
-   - Scopes: add `https://www.googleapis.com/auth/calendar.events` and `https://www.googleapis.com/auth/calendar.freebusy`.
-   - Test users: add the owner Google account.
-   - **Click "Publish app" and set the status to "In production".** Unverified is fine for your own account. If the app stays in "Testing", Google expires refresh tokens after 7 days and bookings stop working.
-4. APIs & Services, Credentials, Create credentials, OAuth client ID, type **Desktop app**. Copy the client ID and client secret.
-
-### 2. Refresh token
-
-Put the client ID and secret in `booking-server/.env` (see below), then run:
+## Quick start (no Google, no .env needed)
 
 ```bash
 cd booking-server
 npm install
-npm run auth
+npm start            # listens on 127.0.0.1:9300, bookings go to ./data/bookings.json
+npm test             # 143 tests, no network
 ```
 
-Open the printed URL, sign in with the owner account, and approve. The terminal prints `GOOGLE_REFRESH_TOKEN=...`. Paste it into `.env`. Treat it as a password.
+Check it:
 
-If Google returns no refresh token, remove the app at https://myaccount.google.com/permissions and run `npm run auth` again.
+```bash
+curl http://127.0.0.1:9300/api/booking/health        # {"ok":true,"google":false,...,"storage":"file",...}
+curl "http://127.0.0.1:9300/api/booking/slots?from=2026-12-01&to=2026-12-04"   # 200 with slots
+```
 
-### 3. Resend (email)
+Without `.env`, the defaults are: `OWNER_TIMEZONE` is America/New_York (US Eastern), `WORKING_HOURS` is Mon to Fri 09:00 to 17:00, `DATA_DIR` is `booking-server/data`, and email and Slack are skipped (with warnings). Set `OWNER_TIMEZONE`, `OWNER_EMAIL` and `RESEND_API_KEY`/`EMAIL_FROM` for real use.
 
-1. In Resend, add the domain (for example `trustedtechleader.com`) and create the DNS records it shows (SPF, DKIM, and the optional DMARC record). Wait until the domain shows as verified.
+## Configuration
+
+Copy `.env.example` to `.env`. The variables that matter most:
+
+- `OWNER_TIMEZONE`: IANA name of the zone your `WORKING_HOURS` are written in. Default `America/New_York` (US Eastern). Set it to your own zone if you work elsewhere, for example `Asia/Karachi`. Visitors never see this zone (see Time zones below).
+- `OWNER_EMAIL`, `OWNER_NAME`: owner notifications and the invite ORGANIZER.
+- `PUBLIC_SITE_URL`: builds manage links (`<PUBLIC_SITE_URL>/book/manage/#token=...`). For local frontend work, use `http://localhost:9100`.
+- `DATA_DIR`: file storage directory. A relative path is resolved against the `booking-server/` folder (not the current directory), and the absolute path is logged at startup. Files are created owner-only (directory 0700, file 0600 on POSIX systems). In production use `/var/lib/ttl-booking`. It must survive deploys, and it must be backed up.
+- `MEETING_LINK` (optional, file mode): a meeting URL for emails and Slack. Google mode uses its own Meet link.
+- `WORKING_HOURS`: JSON keyed `mon`..`sun`, windows like `"09:00-17:00"` in `OWNER_TIMEZONE` (US Eastern by default). Keep it on one line.
+- `RESEND_API_KEY`, `EMAIL_FROM`: email (see below). `SLACK_WEBHOOK_URL`: Slack (see below).
+
+`.env` is git-ignored. Restrict it on the server: `chmod 600 .env`.
+
+### Time zones
+
+Bookings work like Calendly. Visitors only ever see times in their own time zone, with its friendly name, for example "Monday, December 7, 2026 at 5:00 AM Eastern Time (EST)". The page asks for the visitor zone when they book, and it is stored with the booking. If the zone is missing or invalid, the server falls back to America/New_York.
+
+The owner's zone (`OWNER_TIMEZONE`) only sets when `WORKING_HOURS` apply. It is never shown to visitors: not in emails, in invite files (`.ics` times are UTC, and the text has no zone), or in `GET /config` (which no longer returns `ownerTimezone`). In Google Calendar mode, event times sent to Google (and so Google's own invite, update and cancel emails) use the visitor's zone, never `OWNER_TIMEZONE`. Owner-side all-day busy blocks still use `OWNER_TIMEZONE`. Owner emails and Slack messages show the customer's time first, and add the owner's time on a second line only when the two zones differ.
+
+### Email (Resend)
+
+1. In Resend, add the domain (for example `trustedtechleader.com`), create the DNS records it shows, and wait until it is verified.
 2. Create an API key with sending access. Put it in `RESEND_API_KEY`.
-3. Set `EMAIL_FROM` to an address on the verified domain, for example `TrustedTechLeader <booking@trustedtechleader.com>`.
+3. Set `EMAIL_FROM` to an address on that domain, for example `TrustedTechLeader <booking@trustedtechleader.com>`.
 
-Without these, bookings still work, emails are skipped, and a warning is logged.
+Without these, bookings still work and emails are skipped with a warning. File-mode invites are sent as Resend `attachments` (`filename: invite.ics`, base64 `content`, `content_type: text/calendar; charset=utf-8; method=REQUEST|CANCEL`). Check the attachment fields against the current Resend API reference, because this was not verified against the live API.
 
-### 4. Slack (optional)
+### Slack (optional)
 
 1. Create a Slack app (api.slack.com/apps), enable **Incoming Webhooks**, and add a webhook to the channel you want.
 2. Put the URL in `SLACK_WEBHOOK_URL`. Treat it as a secret.
 
-### 5. `.env`
+### Calendar invites (file mode)
+
+- Visitor copy: `METHOD:REQUEST` when booked or rescheduled, with `ATTENDEE;PARTSTAT=NEEDS-ACTION;RSVP=TRUE`. Cancelled: `METHOD:CANCEL` with `STATUS:CANCELLED`.
+- Owner copy: `METHOD:PUBLISH` with no `ATTENDEE`. Calendar clients add it as an event on the owner's calendar. Owner cancellations are `PUBLISH` with `STATUS:CANCELLED` and a higher `SEQUENCE`. `METHOD:CANCEL` is only defined for attendees, so the organizer copy uses `PUBLISH`.
+- Content type matches each method (`text/calendar; charset=utf-8; method=REQUEST|CANCEL|PUBLISH`).
+- One UID per booking (`<booking id>@<PUBLIC_SITE_URL host>`). `SEQUENCE` goes up on each reschedule and each cancel, so calendar apps update the same event.
+- Times are UTC. Text is escaped per RFC 5545. Lines are folded at 75 octets. Line endings are CRLF.
+- The visitor copy includes the manage link in the description. The owner copy includes only the intake answers.
+- ORGANIZER is `OWNER_NAME <OWNER_EMAIL>`, so `OWNER_EMAIL` must be set for invites to be attached.
+
+### Google Calendar (optional)
+
+Use Google when the owner wants bookings in their own calendar and Google Meet links. Skip this whole section otherwise.
+
+**Google Cloud setup**
+
+1. Create a project in the Google Cloud Console (for example `trustedtechleader-booking`).
+2. APIs & Services, Library: enable **Google Calendar API**.
+3. APIs & Services, OAuth consent screen: External. Add the scopes `https://www.googleapis.com/auth/calendar.events` and `https://www.googleapis.com/auth/calendar.freebusy`. Add the owner account as a test user. **Click "Publish app" and set it to "In production".** Without that, refresh tokens expire after 7 days.
+4. APIs & Services, Credentials: create an OAuth client ID of type **Desktop app**. Copy the client ID and secret into `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+
+**Refresh token**
 
 ```bash
-cp .env.example .env
+npm run auth
 ```
 
-Fill in at least `OWNER_TIMEZONE` (IANA name, e.g. `Europe/Berlin`), `OWNER_EMAIL`, the Google values, and `WORKING_HOURS`. `WORKING_HOURS` is JSON keyed `mon`..`sun`, with windows like `"09:00-17:00"` in `OWNER_TIMEZONE`. Keep it on one line.
+Open the printed URL, sign in with the owner account, and approve. Paste the printed `GOOGLE_REFRESH_TOKEN=...` line into `.env`. If Google returns no refresh token, remove the app at https://myaccount.google.com/permissions and run `npm run auth` again.
 
-`.env` is git-ignored. Restrict it on the server: `chmod 600 .env`.
-
-## Local development
-
-```bash
-cd booking-server
-npm install
-npm start            # listens on 127.0.0.1:9300
-npm test             # node --test, no network
-```
-
-Point the frontend at the local server. This is a build-time variable for the static export:
-
-```bash
-NEXT_PUBLIC_BOOKING_API=http://localhost:9300/api/booking npm run dev
-```
-
-Check the server:
-
-```bash
-curl http://127.0.0.1:9300/api/booking/health
-```
-
-Without Google variables, `health` works and reports `"google": false`. The booking endpoints return `503 {"error":"not_configured"}`.
-
-Note: the default `ALLOWED_ORIGINS` contains only the production site. Add `http://localhost:9100` (or your dev origin) to `ALLOWED_ORIGINS` in `.env` for local frontend work. The `.env.example` already lists it.
+**Calendar ids.** `BOOKING_CALENDAR_ID` receives booking events. `BUSY_CALENDAR_IDS` lists calendars whose busy time blocks slots. The booking calendar is always checked too. At startup the service looks up each id, so `primary` and the owner's email count as the same calendar. If that lookup fails, it compares ids as plain strings and logs a warning. In that case, use the same id in both variables (the full email address works).
 
 ## HTTP API
 
@@ -102,26 +122,47 @@ Prefix `/api/booking`. All responses are JSON. Errors look like `{ "error": "<co
 
 | Method and path | Purpose | Notes |
 | --- | --- | --- |
-| `GET /health` | `{ ok, google, email, slack }` | Never rate limited |
-| `GET /config` | Meeting length, owner name and timezone, max days ahead | |
-| `GET /slots?from=YYYY-MM-DD&to=YYYY-MM-DD` | Free slot starts (UTC ISO strings) | Max 31 days. Cached 60 s |
+| `GET /health` | `{ ok, google, email, slack, storage, googleAuth }` | Never rate limited. `storage` is `file` or `google`. `googleAuth` is `ok`, `error` or `unknown` (Google mode only) |
+| `GET /config` | Meeting length, owner name, max days ahead | |
+| `GET /slots?from=YYYY-MM-DD&to=YYYY-MM-DD` | Free slot starts (UTC ISO strings) | Max 31 days. Google mode caches 60 s. Optional `X-Booking-Token` header (below) |
 | `POST /book` | Create booking (201) | Body: `start`, `name`, `email`, `company?`, `website?`, `need`, `timezone`, `hp?` |
-| `GET /manage?token=...` | Booking details | 404 `not_found` if unknown |
-| `POST /cancel` | Cancel (`{ token, reason? }`) | 410 `too_late` if already started |
-| `POST /reschedule` | Move booking (`{ token, start }`) | 410 `too_late`, 409 `slot_taken` |
+| `POST /manage` | Booking details, body `{ token }` | 404 `not_found` if unknown. `status` is `confirmed` or `cancelled` |
+| `POST /cancel` | Cancel (`{ token, reason? }`) | The booking is kept with status cancelled (not deleted). 410 `too_late` if already started, 409 `already_cancelled` |
+| `POST /reschedule` | Move booking (`{ token, start }`) | 410 `too_late`, 409 `already_cancelled`, 409 `slot_taken` |
 
-Limits: body max 16 KB, `application/json` required for POST, 30 GET requests per minute per IP, 5 POST requests per 10 minutes per IP (429 `rate_limited`). Honeypot: a non-empty `hp` returns a fake 200 and does nothing.
+Errors from `/book`: 409 `slot_taken` (the slot is gone, or the start is outside the bookable window), 409 `booking_limit` (the email already has 2 upcoming calls), 400 `invalid_input` (malformed input only).
+
+Manage links look like `https://<PUBLIC_SITE_URL>/book/manage/#token=<token>`. The token is in the URL fragment, so it does not reach server or proxy logs or analytics. The frontend sends it to `POST /manage` in the body.
+
+**`X-Booking-Token` on `GET /slots`.** The reschedule picker sends the token. If it is valid for an upcoming, confirmed booking, that booking is ignored when computing busy time. Its own time and buffer-adjacent times stay available. Results are not cached in that case. An invalid or unknown token is silently ignored.
+
+Limits: body max 16 KB, `application/json` required for POST, 30 GET requests per minute per IP, 30 `/manage` requests per minute per IP, 5 writes per 10 minutes per IP (429 `rate_limited`). Honeypot: a non-empty `hp` returns a fake 200 (`start` as submitted, `manageUrl` = `<PUBLIC_SITE_URL>/book/`) and does nothing.
+
+## Reminders
+
+- Runs every `REMINDER_INTERVAL_MINUTES` (default 5) in both modes. It looks at bookings starting in the next 25 hours. Google is not required.
+- Visitor: email 24 h before (flag `ttlReminder24`), email 1 h before (flag `ttlReminder1`).
+- Owner: Slack ping 1 h before (flag `ttlSlack1`) and an email 1 h before (flag `ttlOwnerEmail1`). These are independent of the visitor email, so a bad visitor address never blocks the owner.
+- A flag is written only after its send succeeds, so failed sends retry on the next run. Each run writes only the flags it changed.
+- Visitor reminder emails are capped at 5 consecutive failures (counters `ttlFail24` and `ttlFail1`). After that the flag is set to `x` (given up), the error is logged once, and no more attempts are made.
+- A booking made less than 24 h (or 1 h) ahead has the matching reminders marked done at booking time.
+- Reminder emails do not include the manage link, because only the token hash is stored.
+
+## Google connection health (Google mode)
+
+On startup, and every 6 hours, the service refreshes the Google token. On failure it logs an error and posts a Slack alert (if Slack is configured): "Booking calendar disconnected. Re-run `npm run auth`...". The result is shown as `googleAuth` on `/health`.
 
 ## Production
 
-The service runs on the VPS under systemd and listens only on `127.0.0.1:9300`. The reverse proxy forwards `/api/booking/*` to it, so the static site and the API share one origin (the CSP in `public/_headers` requires this).
+The service runs under systemd and listens only on `127.0.0.1:9300`. The reverse proxy forwards `/api/booking/*` to it, so the static site and the API share one origin (the CSP in `public/_headers` requires this).
 
-Create the service user and directory, copy the code, and install production dependencies:
+Create the service user, the data directory and the code location:
 
 ```bash
 sudo useradd --system --home /opt/trustedtechleader --shell /usr/sbin/nologin trustedtechleader
+sudo install -d -o trustedtechleader -g trustedtechleader -m 750 /var/lib/ttl-booking
 sudo install -o trustedtechleader -g trustedtechleader -m 600 /dev/null /opt/trustedtechleader/booking-server/.env
-# then edit the .env file with the production values
+# edit the .env file with production values, including DATA_DIR=/var/lib/ttl-booking
 ```
 
 `/etc/systemd/system/ttl-booking.service`:
@@ -141,12 +182,15 @@ ExecStart=/usr/bin/node src/server.mjs
 Restart=always
 RestartSec=5
 NoNewPrivileges=true
+ReadWritePaths=/var/lib/ttl-booking
 
 [Install]
 WantedBy=multi-user.target
 ```
 
 Then: `sudo systemctl daemon-reload && sudo systemctl enable --now ttl-booking`. Logs: `journalctl -u ttl-booking -f`.
+
+**Data directory.** `DATA_DIR` must survive deploys, because deploys replace the code. Back up `bookings.json` on a schedule (for example, a daily copy of the directory). The service refuses to start on a corrupt file rather than overwrite it, so restore from backup and check the logs if startup fails with "Booking data file ... is corrupt".
 
 ### Reverse proxy
 
@@ -172,7 +216,7 @@ handle /api/booking/* {
 }
 ```
 
-The service trusts `X-Forwarded-For` only when the connection comes from loopback. That is why the proxy must overwrite the header, as shown above.
+The service trusts `X-Forwarded-For` only when the connection comes from loopback. The proxy must overwrite the header, as shown above.
 
 ### Deploy script
 
@@ -183,14 +227,23 @@ cd /opt/trustedtechleader/booking-server && npm ci --omit=dev
 sudo systemctl restart ttl-booking
 ```
 
-The user running the script needs passwordless `sudo` for `systemctl restart ttl-booking` (or a narrow sudoers rule).
+The deploy user needs passwordless `sudo` for `systemctl restart ttl-booking` (or a narrow sudoers rule). `DATA_DIR` lives outside the code directory, so the deploy does not touch bookings.
 
 Important: `deploy.sh` and the reverse-proxy configuration on the VPS were not inspected while writing this README. The snippets above are examples to adapt, not verified against the live server.
 
 ## Operations notes
 
-- Booking flow: each booking is checked with a fresh `freeBusy`/event listing inside an in-process mutex, then inserted. Reschedule excludes its own event. Emails and Slack are sent after the booking is saved; failures are logged and never fail the booking.
-- Reminders: every `REMINDER_INTERVAL_MINUTES` (default 5), the job looks at bookings starting in the next 25 hours. Flags are written only after a successful send, so a failed send is retried on the next run. Bookings made less than 24 h (or 1 h) ahead have the matching reminder marked as done at booking time.
-- Restarting the service is safe: state lives in Google Calendar.
-- The mutex is per process. Run exactly one instance.
+- Booking flow: each booking is checked with a fresh availability read (no cache) inside an in-process mutex, then stored. Reschedule excludes its own booking. Emails and Slack are sent after the booking is saved; failures are logged and never fail the booking.
+- Restarting is safe. File mode keeps everything in `DATA_DIR`. Google mode keeps everything in Google Calendar.
+- The mutex is per process. Run exactly one instance, because file mode keeps bookings in memory.
 - Logs never include tokens, the refresh token, the Slack URL or the Resend key.
+
+## Go-live checklist
+
+1. `.env` on the server is filled in, including `OWNER_TIMEZONE` (default US Eastern; set it if `WORKING_HOURS` are in another zone), `OWNER_EMAIL`, `OWNER_NAME`, `WORKING_HOURS`, `PUBLIC_SITE_URL=https://trustedtechleader.com`, `DATA_DIR=/var/lib/ttl-booking`, and `MEETING_LINK` if you want one in emails.
+2. Email is ready: the Resend domain is verified, `RESEND_API_KEY` and `EMAIL_FROM` use that domain, and `OWNER_EMAIL` is set (invites need it).
+3. Slack (optional): `SLACK_WEBHOOK_URL` is set and a test message reaches the channel.
+4. Google (optional): if you use it, `npm run auth` has been run, `GOOGLE_REFRESH_TOKEN` is set, and the OAuth consent screen is **In production**. Otherwise leave the `GOOGLE_*` values empty.
+5. Systemd and the proxy: the unit is running and the reverse proxy forwards `/api/booking/*` (see Production). The data directory is backed up.
+6. `curl https://trustedtechleader.com/api/booking/health` shows `"ok": true`, `"storage": "file"` or `"google"`, and `"email": true` and `"slack": true` if you configured them. In Google mode, `"googleAuth": "ok"` as well.
+7. Test the full flow with a real booking: book a slot, check the invite arrives, reschedule it, cancel it, then reopen the manage link from the email. The page should show the booking as cancelled.

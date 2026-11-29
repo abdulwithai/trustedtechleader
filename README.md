@@ -22,6 +22,7 @@ Adding a niche funnel: write a `FunnelContent` in `src/lib/funnel-content/<id>.t
 npm install
 npm run dev      # http://localhost:9100
 npm run build    # static export to out/
+npm start        # serve out/ on http://localhost:9100 with the booking server, like production
 npm run lint     # type check
 ```
 
