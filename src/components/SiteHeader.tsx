@@ -9,11 +9,12 @@ import { SITE } from '@/lib/site';
 /** Header + mobile menu links (design order). Hash links are never marked current. */
 const HEADER_NAV = [
   { href: '/services', label: 'Services' },
+  { href: '/industries', label: 'Industries' },
   { href: '/#pricing', label: 'Pricing' },
   { href: '/#how', label: 'How it works' },
   { href: '/#faq', label: 'FAQ' },
   { href: '/about', label: 'About' },
-  { href: '/case-studies', label: 'Case studies' },
+  { href: '/case-studies', label: 'Past builds' },
 ] as const;
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -83,7 +84,7 @@ export default function SiteHeader() {
   // Desktop breakpoint reached while the menu is open: close it so body scroll is released.
   useEffect(() => {
     if (!open) return;
-    const mq = window.matchMedia('(min-width: 1081px)');
+    const mq = window.matchMedia('(min-width: 1024px)');
     if (mq.matches) { setOpen(false); return; }
     const onChange = (e: MediaQueryListEvent) => { if (e.matches) setOpen(false); };
     mq.addEventListener('change', onChange);

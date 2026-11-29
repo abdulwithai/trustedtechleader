@@ -45,16 +45,16 @@ export default function Page() {
   return (
     <PageShell className="cs-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Awarded Attorneys: WordPress and technical SEO for a civil litigation brand\",\"description\":\"A California civil litigation brand on WordPress and Elementor: what is in place for SEO, plus an audit of the gaps in its public pages.\",\"dateModified\":\"2026-10-17\",\"articleSection\":\"Law firms\",\"url\":\"https://trustedtechleader.com/case-studies/awarded-attorneys-civil-litigation-seo/\",\"mainEntityOfPage\":\"https://trustedtechleader.com/case-studies/awarded-attorneys-civil-litigation-seo/\",\"author\":{\"@type\":\"Organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com/\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com/\"}}" }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Case studies\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Awarded Attorneys: WordPress and technical SEO for a civil litigation brand\",\"item\":\"https://trustedtechleader.com/case-studies/awarded-attorneys-civil-litigation-seo/\"}]}" }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Past builds\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Awarded Attorneys: WordPress and technical SEO for a civil litigation brand\",\"item\":\"https://trustedtechleader.com/case-studies/awarded-attorneys-civil-litigation-seo/\"}]}" }} />
       <nav className="container cs-crumbs" aria-label="Breadcrumb">
       <ol>
       <li><Link href="/">Home</Link></li>
-      <li><Link href="/case-studies/">Case studies</Link></li>
+      <li><Link href="/case-studies/">Past builds</Link></li>
       <li><span aria-current="page">Awarded Attorneys: WordPress and technical SEO for a civil litigation brand</span></li>
       </ol>
       </nav>
       <section className="container cs-hero" aria-labelledby="cs-title">
-      <p className="eyebrow cs-cat" data-category="law-firms">Case study · Law firms</p>
+      <p className="eyebrow cs-cat" data-category="law-firms">Past build · Law firms</p>
       <h1 id="cs-title" className="h1-md">Awarded Attorneys: WordPress and technical SEO for a civil litigation brand</h1>
       <p className="lead">A California civil litigation brand covering family, probate, business and real estate disputes. This page describes how the site is built, what technical SEO is in place, and what a review of its public pages found.</p>
       <dl className="cs-meta">
@@ -207,7 +207,7 @@ export default function Page() {
       <section className="cs-section" id="network" aria-labelledby="network-title">
       <div className="container">
       <div className="cs-sec-head"><h2 id="network-title">Part of the same site network</h2></div>
-      <p className="body-sm">Awarded Attorneys links to four other California law-firm sites that share design and content patterns; each is described in its own case study. This site's footer reads &quot;Recognized Legal Experts owns and operates California Legal Professionals&quot; and &quot;©2023, Wade Litigation&quot;; this page draws no conclusion about who owns the other sites.</p>
+      <p className="body-sm">Awarded Attorneys links to four other California law-firm sites that share design and content patterns; each is written up as its own past build. This site's footer reads &quot;Recognized Legal Experts owns and operates California Legal Professionals&quot; and &quot;©2023, Wade Litigation&quot;; this page draws no conclusion about who owns the other sites.</p>
       <ul className="cs-notes">
       <li><div><h3><Link href="/case-studies/legal-cali-multi-practice-law-firm-seo/">Legal Cali</Link></h3><p>WordPress and technical SEO for a multi-practice California law firm.</p></div></li>
       <li><div><h3><Link href="/case-studies/wade-litigation-location-pages-seo/">Wade Litigation</Link></h3><p>Location-page SEO and intake for a California litigation firm.</p></div></li>
@@ -218,8 +218,8 @@ export default function Page() {
       </section>
       <nav className="container cs-pager" aria-labelledby="pager-title">
       <div className="cs-pager__head">
-      <h2 id="pager-title">More case studies</h2>
-      <Link href="/case-studies/">All case studies</Link>
+      <h2 id="pager-title">More past builds</h2>
+      <Link href="/case-studies/">All past builds</Link>
       </div>
       <div className="cs-pager__grid">
       <Link className="cs-pager__link" href="/case-studies/legal-cali-multi-practice-law-firm-seo/" rel="prev"><span className="cs-pager__dir">&larr; Previous</span><span className="cs-pager__title">Legal Cali: WordPress and technical SEO for a multi-practice California law firm</span></Link>
@@ -228,8 +228,8 @@ export default function Page() {
       </nav>
       <section className="cs-cta" aria-labelledby="cta-title">
       <div>
-      <h2 id="cta-title">Need SEO and WordPress work like this?</h2>
-      <p className="body-sm">Tell us what the site needs to do and we will scope it with you on a call.</p>
+      <h2 id="cta-title">Want the same care on your marketing?</h2>
+      <p className="body-sm">I put the same attention into your content, ads, CRM and automation. Tell me what you need on a 20-minute call.</p>
       </div>
       <a className="btn btn-dark btn-lg" href={SITE.bookHref} target="_blank" rel="noopener noreferrer">{SITE.bookLabel}<span className="visually-hidden"> (opens in a new tab)</span></a> 
       </section>

@@ -45,16 +45,16 @@ export default function Page() {
   return (
     <PageShell className="cs-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Wade Litigation: location-page SEO and intake for a California litigation firm\",\"description\":\"A California litigation firm site built on city pages: 20 city hubs and over 200 city-and-practice pages on WordPress, plus an audit.\",\"dateModified\":\"2026-10-17\",\"articleSection\":\"Law firms\",\"url\":\"https://trustedtechleader.com/case-studies/wade-litigation-location-pages-seo/\",\"mainEntityOfPage\":\"https://trustedtechleader.com/case-studies/wade-litigation-location-pages-seo/\",\"author\":{\"@type\":\"Organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com/\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com/\"}}" }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Case studies\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Wade Litigation: location-page SEO and intake for a California litigation firm\",\"item\":\"https://trustedtechleader.com/case-studies/wade-litigation-location-pages-seo/\"}]}" }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Past builds\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Wade Litigation: location-page SEO and intake for a California litigation firm\",\"item\":\"https://trustedtechleader.com/case-studies/wade-litigation-location-pages-seo/\"}]}" }} />
       <nav className="container cs-crumbs" aria-label="Breadcrumb">
       <ol>
       <li><Link href="/">Home</Link></li>
-      <li><Link href="/case-studies/">Case studies</Link></li>
+      <li><Link href="/case-studies/">Past builds</Link></li>
       <li><span aria-current="page">Wade Litigation: location-page SEO and intake for a California litigation firm</span></li>
       </ol>
       </nav>
       <section className="container cs-hero" aria-labelledby="cs-title">
-      <p className="eyebrow cs-cat" data-category="law-firms">Case study · Law firms</p>
+      <p className="eyebrow cs-cat" data-category="law-firms">Past build · Law firms</p>
       <h1 id="cs-title" className="h1-md">Wade Litigation: location-page SEO and intake for a California litigation firm</h1>
       <p className="lead">A statewide litigation firm site organised around cities: 20 city hub pages, more than 200 city-and-practice pages, one shared intake form, and an audit of how the structure holds up.</p>
       <dl className="cs-meta">
@@ -218,8 +218,8 @@ export default function Page() {
       </section>
       <nav className="container cs-pager" aria-labelledby="pager-title">
       <div className="cs-pager__head">
-      <h2 id="pager-title">More case studies</h2>
-      <Link href="/case-studies/">All case studies</Link>
+      <h2 id="pager-title">More past builds</h2>
+      <Link href="/case-studies/">All past builds</Link>
       </div>
       <div className="cs-pager__grid">
       <Link className="cs-pager__link" href="/case-studies/awarded-attorneys-civil-litigation-seo/" rel="prev"><span className="cs-pager__dir">&larr; Previous</span><span className="cs-pager__title">Awarded Attorneys: WordPress and technical SEO for a civil litigation brand</span></Link>
@@ -228,8 +228,8 @@ export default function Page() {
       </nav>
       <section className="cs-cta" aria-labelledby="cta-title">
       <div>
-      <h2 id="cta-title">Need SEO and WordPress work like this?</h2>
-      <p className="body-sm">Tell us what the site needs to do and we will scope it with you on a call.</p>
+      <h2 id="cta-title">Want the same care on your marketing?</h2>
+      <p className="body-sm">I put the same attention into your content, ads, CRM and automation. Tell me what you need on a 20-minute call.</p>
       </div>
       <a className="btn btn-dark btn-lg" href={SITE.bookHref} target="_blank" rel="noopener noreferrer">{SITE.bookLabel}<span className="visually-hidden"> (opens in a new tab)</span></a> 
       </section>

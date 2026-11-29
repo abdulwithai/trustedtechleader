@@ -1,0 +1,1038 @@
+{
+  "industry/3d-additive-manufacturing/detail": {
+    "type": "image",
+    "src": "/media/industry/3d-additive-manufacturing/detail.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A close-up of a white 3D printed part with curved channels",
+    "credit": "Spencer Liao",
+    "creditUrl": "https://unsplash.com/photos/white-3d-printed-part-with-channels-e2g_IfbTHbI",
+    "license": "Unsplash License"
+  },
+  "industry/3d-additive-manufacturing/hero": {
+    "type": "image",
+    "src": "/media/industry/3d-additive-manufacturing/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A close up of a machine with a blue light on it",
+    "credit": "Osman Talha Dikyar",
+    "creditUrl": "https://unsplash.com/photos/a-close-up-of-a-machine-with-a-blue-light-on-it-NMCABEhN0RE",
+    "license": "Unsplash License"
+  },
+  "industry/chemical-manufacturing/detail": {
+    "type": "image",
+    "src": "/media/industry/chemical-manufacturing/detail.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Factories with smoke under cloudy sky",
+    "credit": "Patrick Hendry",
+    "creditUrl": "https://unsplash.com/photos/factories-with-smoke-under-cloudy-sky-6xeDIZgoPaw",
+    "license": "Unsplash License"
+  },
+  "industry/chemical-manufacturing/hero": {
+    "type": "image",
+    "src": "/media/industry/chemical-manufacturing/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Industrial refinery with storage tanks and metal pipes under a warm golden sky",
+    "credit": "Red Shuheart",
+    "creditUrl": "https://unsplash.com/photos/industrial-refinery-with-storage-tanks-Wb4vcBqyGT8",
+    "license": "Unsplash License"
+  },
+  "industry/chiropractic/detail": {
+    "type": "image",
+    "src": "/media/industry/chiropractic/detail.webp",
+    "width": 1600,
+    "height": 1137,
+    "alt": "Woman holding a human spine model",
+    "credit": "Navy Medicine",
+    "creditUrl": "https://unsplash.com/photos/woman-holding-a-human-spine-model-acCLLl50B6Y",
+    "license": "Unsplash License"
+  },
+  "industry/chiropractic/hero": {
+    "type": "image",
+    "src": "/media/industry/chiropractic/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A woman getting a back massage from a man",
+    "credit": "Marc Zeman",
+    "creditUrl": "https://unsplash.com/photos/a-woman-getting-a-back-massage-from-a-man-uLWW09LLG04",
+    "license": "Unsplash License"
+  },
+  "industry/construction/detail": {
+    "type": "image",
+    "src": "/media/industry/construction/detail.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Seven construction workers standing on white field",
+    "credit": "Scott Blake",
+    "creditUrl": "https://unsplash.com/photos/seven-construction-workers-standing-on-white-field-x-ghf9LjrVg",
+    "license": "Unsplash License"
+  },
+  "industry/construction/hero": {
+    "type": "image",
+    "src": "/media/industry/construction/hero.webp",
+    "width": 1600,
+    "height": 1060,
+    "alt": "Two men working",
+    "credit": "Etienne Girardet",
+    "creditUrl": "https://unsplash.com/photos/two-men-working-sgYamIzhAhg",
+    "license": "Unsplash License"
+  },
+  "industry/construction/video": {
+    "type": "video",
+    "src": "/media/industry/construction/video.mp4",
+    "poster": "/media/industry/construction/video-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Large yellow dump truck filled with rocks driving in a",
+    "credit": "Mixkit",
+    "creditUrl": "https://mixkit.co/free-stock-video/large-yellow-dump-truck-filled-with-rocks-driving-in-a-45815/",
+    "license": "Mixkit Free License"
+  },
+  "industry/criminal-defense-law/detail": {
+    "type": "image",
+    "src": "/media/industry/criminal-defense-law/detail.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A desk with a sign on it that says defend",
+    "credit": "Wesley Tingey",
+    "creditUrl": "https://unsplash.com/photos/a-desk-with-a-sign-on-it-that-says-defend-DBTaFwnY4ig",
+    "license": "Unsplash License"
+  },
+  "industry/criminal-defense-law/hero": {
+    "type": "image",
+    "src": "/media/industry/criminal-defense-law/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Brown wooden tool on white surface",
+    "credit": "Tingey Injury Law Firm",
+    "creditUrl": "https://unsplash.com/photos/brown-wooden-tool-on-white-surface-veNb0DDegzE",
+    "license": "Unsplash License"
+  },
+  "industry/criminal-defense-law/video": {
+    "type": "video",
+    "src": "/media/industry/criminal-defense-law/video.mp4",
+    "poster": "/media/industry/criminal-defense-law/video-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Lawyer talks on phone outside courthouse",
+    "credit": "Mixkit",
+    "creditUrl": "https://mixkit.co/free-stock-video/lawyer-talks-on-phone-outside-courthouse-16107/",
+    "license": "Mixkit Free License"
+  },
+  "industry/dental/detail": {
+    "type": "image",
+    "src": "/media/industry/dental/detail.webp",
+    "width": 1600,
+    "height": 1069,
+    "alt": "Modern dental office with chair and equipment",
+    "credit": "Benyamin Bohlouli",
+    "creditUrl": "https://unsplash.com/photos/modern-dental-office-with-chair-and-equipment-e7MJLM5VGjY",
+    "license": "Unsplash License"
+  },
+  "industry/dental/hero": {
+    "type": "image",
+    "src": "/media/industry/dental/hero.webp",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Dentist talking to patient in a modern dental office",
+    "credit": "Harold Hisona",
+    "creditUrl": "https://unsplash.com/photos/dentist-talking-to-patient-in-a-modern-dental-office-Bg81yWKZlMg",
+    "license": "Unsplash License"
+  },
+  "industry/dental/video": {
+    "type": "video",
+    "src": "/media/industry/dental/video.mp4",
+    "poster": "/media/industry/dental/video-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Confident and professional female dentist",
+    "credit": "Mixkit",
+    "creditUrl": "https://mixkit.co/free-stock-video/confident-and-professional-female-dentist-33328/",
+    "license": "Mixkit Free License"
+  },
+  "industry/diesel-oil-gas/detail": {
+    "type": "image",
+    "src": "/media/industry/diesel-oil-gas/detail.webp",
+    "width": 1600,
+    "height": 868,
+    "alt": "A group of oil rigs in the ocean",
+    "credit": "Ben Wicks",
+    "creditUrl": "https://unsplash.com/photos/a-group-of-oil-rigs-in-the-ocean-Ej2FQy1W7z4",
+    "license": "Unsplash License"
+  },
+  "industry/diesel-oil-gas/hero": {
+    "type": "image",
+    "src": "/media/industry/diesel-oil-gas/hero.webp",
+    "width": 1600,
+    "height": 1094,
+    "alt": "Oil pump jack silhouette against red sunset",
+    "credit": "Zbynek Burival",
+    "creditUrl": "https://unsplash.com/photos/oil-pump-jack-silhouette-against-red-sunset-GrmwVnVSSdU",
+    "license": "Unsplash License"
+  },
+  "industry/diesel-oil-gas/video": {
+    "type": "video",
+    "src": "/media/industry/diesel-oil-gas/video.mp4",
+    "poster": "/media/industry/diesel-oil-gas/video-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Time lapse of an oil pump at an oil refinery",
+    "credit": "Mixkit",
+    "creditUrl": "https://mixkit.co/free-stock-video/time-lapse-of-an-oil-pump-at-an-oil-refinery-48884/",
+    "license": "Mixkit Free License"
+  },
+  "industry/distribution/detail": {
+    "type": "image",
+    "src": "/media/industry/distribution/detail.webp",
+    "width": 1600,
+    "height": 1068,
+    "alt": "Man carrying box using fork liftr",
+    "credit": "Elevate",
+    "creditUrl": "https://unsplash.com/photos/man-carrying-box-using-fork-liftr-GAdkOpqbTfo",
+    "license": "Unsplash License"
+  },
+  "industry/distribution/hero": {
+    "type": "image",
+    "src": "/media/industry/distribution/hero.webp",
+    "width": 1600,
+    "height": 1065,
+    "alt": "Brown cardboard boxes on white metal rack",
+    "credit": "CHUTTERSNAP",
+    "creditUrl": "https://unsplash.com/photos/brown-cardboard-boxes-on-white-metal-rack-BNBA1h-NgdY",
+    "license": "Unsplash License"
+  },
+  "industry/electricians/detail": {
+    "type": "image",
+    "src": "/media/industry/electricians/detail.webp",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Electrician testing electrical panel with multimeter",
+    "credit": "Toolmash Expo",
+    "creditUrl": "https://unsplash.com/photos/electrician-testing-electrical-panel-with-multimeter-PkHf7BUWbtk",
+    "license": "Unsplash License"
+  },
+  "industry/electricians/hero": {
+    "type": "image",
+    "src": "/media/industry/electricians/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A person holding a pair of wires in their hands",
+    "credit": "Jimmy Nilsson Masth",
+    "creditUrl": "https://unsplash.com/photos/a-person-holding-a-pair-of-wires-in-their-hands-U3GiK1u5j24",
+    "license": "Unsplash License"
+  },
+  "industry/electronics-manufacturing/detail": {
+    "type": "image",
+    "src": "/media/industry/electronics-manufacturing/detail.webp",
+    "width": 1600,
+    "height": 1124,
+    "alt": "A man wearing a blindfold working on a circuit board",
+    "credit": "Bermix Studio",
+    "creditUrl": "https://unsplash.com/photos/a-man-wearing-a-blindfold-working-on-a-circuit-board-y9RGeKyVpM8",
+    "license": "Unsplash License"
+  },
+  "industry/electronics-manufacturing/hero": {
+    "type": "image",
+    "src": "/media/industry/electronics-manufacturing/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Macro photography of black circuit board",
+    "credit": "Alexandre Debiève",
+    "creditUrl": "https://unsplash.com/photos/macro-photography-of-black-circuit-board-FO7JIlwjOtU",
+    "license": "Unsplash License"
+  },
+  "industry/energy-renewables/detail": {
+    "type": "image",
+    "src": "/media/industry/energy-renewables/detail.webp",
+    "width": 1600,
+    "height": 1065,
+    "alt": "Man in yellow helmet and black jacket",
+    "credit": "Yang Dawei",
+    "creditUrl": "https://unsplash.com/photos/man-in-yellow-helmet-and-black-jacket-j9BBsVcDd-E",
+    "license": "Unsplash License"
+  },
+  "industry/energy-renewables/hero": {
+    "type": "image",
+    "src": "/media/industry/energy-renewables/hero.webp",
+    "width": 1600,
+    "height": 1065,
+    "alt": "Solar panels on green field",
+    "credit": "American Public Power Association",
+    "creditUrl": "https://unsplash.com/photos/solar-panels-on-green-field-513dBrMJ_5w",
+    "license": "Unsplash License"
+  },
+  "industry/energy-renewables/video": {
+    "type": "video",
+    "src": "/media/industry/energy-renewables/video.mp4",
+    "poster": "/media/industry/energy-renewables/video-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Aerial shot of solar panels in a field",
+    "credit": "Mixkit",
+    "creditUrl": "https://mixkit.co/free-stock-video/aerial-shot-of-solar-panels-in-a-field-46501/",
+    "license": "Mixkit Free License"
+  },
+  "industry/equipment-manufacturing/detail": {
+    "type": "image",
+    "src": "/media/industry/equipment-manufacturing/detail.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A man in a grey and red shirt operating industrial machinery in a factory",
+    "credit": "Sam Moghadam",
+    "creditUrl": "https://unsplash.com/photos/man-operating-industrial-factory-machinery-bN_aaTKfwM0",
+    "license": "Unsplash License"
+  },
+  "industry/equipment-manufacturing/hero": {
+    "type": "image",
+    "src": "/media/industry/equipment-manufacturing/hero.webp",
+    "width": 1600,
+    "height": 1068,
+    "alt": "A large machine in a large building",
+    "credit": "Homa Appliances",
+    "creditUrl": "https://unsplash.com/photos/a-large-machine-in-a-large-building-pWUyHVJgLhg",
+    "license": "Unsplash License"
+  },
+  "industry/equipment-manufacturing/video": {
+    "type": "video",
+    "src": "/media/industry/equipment-manufacturing/video.mp4",
+    "poster": "/media/industry/equipment-manufacturing/video-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Close up to industrial gears",
+    "credit": "Mixkit",
+    "creditUrl": "https://mixkit.co/free-stock-video/close-up-to-industrial-gears-12342/",
+    "license": "Mixkit Free License"
+  },
+  "industry/family-law/detail": {
+    "type": "image",
+    "src": "/media/industry/family-law/detail.webp",
+    "width": 1600,
+    "height": 1088,
+    "alt": "Laptop, papers, calculator, and coffee on blanket",
+    "credit": "Kelly Sikkema",
+    "creditUrl": "https://unsplash.com/photos/laptop-papers-calculator-and-coffee-on-blanket-kpcGHrYiYKg",
+    "license": "Unsplash License"
+  },
+  "industry/family-law/hero": {
+    "type": "image",
+    "src": "/media/industry/family-law/hero.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "A group of people sitting around a table",
+    "credit": "Vitaly Gariev",
+    "creditUrl": "https://unsplash.com/photos/a-group-of-people-sitting-around-a-table-omGSZqBXkqY",
+    "license": "Unsplash License"
+  },
+  "industry/financial-services/detail": {
+    "type": "image",
+    "src": "/media/industry/financial-services/detail.webp",
+    "width": 1600,
+    "height": 1068,
+    "alt": "Person in black suit jacket holding white tablet computer",
+    "credit": "Towfiqu barbhuiya",
+    "creditUrl": "https://unsplash.com/photos/person-in-black-suit-jacket-holding-white-tablet-computer-nApaSgkzaxg",
+    "license": "Unsplash License"
+  },
+  "industry/financial-services/hero": {
+    "type": "image",
+    "src": "/media/industry/financial-services/hero.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Diverse business team collaborating in a modern office",
+    "credit": "Vitaly Gariev",
+    "creditUrl": "https://unsplash.com/photos/diverse-business-team-collaborating-in-a-modern-office-_4tpElFQemQ",
+    "license": "Unsplash License"
+  },
+  "industry/finishing-plating/detail": {
+    "type": "image",
+    "src": "/media/industry/finishing-plating/detail.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A person wearing a welding helmet grinding a metal beam with sparks flying",
+    "credit": "Josh Beech",
+    "creditUrl": "https://unsplash.com/photos/person-grinding-metal-beam-with-sparks-tXJhAFVOHVk",
+    "license": "Unsplash License"
+  },
+  "industry/finishing-plating/hero": {
+    "type": "image",
+    "src": "/media/industry/finishing-plating/hero.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "A close up of a metal object on a black background",
+    "credit": "Logan Voss",
+    "creditUrl": "https://unsplash.com/photos/a-close-up-of-a-metal-object-on-a-black-background-Pu8TpkTVJzI",
+    "license": "Unsplash License"
+  },
+  "industry/foundation-repair/detail": {
+    "type": "image",
+    "src": "/media/industry/foundation-repair/detail.webp",
+    "width": 1600,
+    "height": 1200,
+    "alt": "A group of men standing on top of a construction site",
+    "credit": "Glenov Brankovic",
+    "creditUrl": "https://unsplash.com/photos/a-group-of-men-standing-on-top-of-a-construction-site-DWp5nUqTn6E",
+    "license": "Unsplash License"
+  },
+  "industry/foundation-repair/hero": {
+    "type": "image",
+    "src": "/media/industry/foundation-repair/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A group of construction workers working on a construction site",
+    "credit": "shraga kopstein",
+    "creditUrl": "https://unsplash.com/photos/a-group-of-construction-workers-working-on-a-construction-site-YoQjyA44DL4",
+    "license": "Unsplash License"
+  },
+  "industry/healthcare/detail": {
+    "type": "image",
+    "src": "/media/industry/healthcare/detail.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Person walking on hallway in blue scrub suit near incubator",
+    "credit": "Hush Naidoo Jade Photography",
+    "creditUrl": "https://unsplash.com/photos/person-walking-on-hallway-in-blue-scrub-suit-near-incubator-ZCO_5Y29s8k",
+    "license": "Unsplash License"
+  },
+  "industry/healthcare/hero": {
+    "type": "image",
+    "src": "/media/industry/healthcare/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Medical professionals working",
+    "credit": "Piron Guillaume",
+    "creditUrl": "https://unsplash.com/photos/medical-professionals-working-U4FyCp3-KzY",
+    "license": "Unsplash License"
+  },
+  "industry/hvac/detail": {
+    "type": "image",
+    "src": "/media/industry/hvac/detail.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A white air conditioner sitting on top of a brick wall",
+    "credit": "Everett Pachmann",
+    "creditUrl": "https://unsplash.com/photos/a-white-air-conditioner-sitting-on-top-of-a-brick-wall-JsPkVrHMQoo",
+    "license": "Unsplash License"
+  },
+  "industry/hvac/hero": {
+    "type": "image",
+    "src": "/media/industry/hvac/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A air conditioner sitting on the side of a building",
+    "credit": "alpha innotec",
+    "creditUrl": "https://unsplash.com/photos/a-air-conditioner-sitting-on-the-side-of-a-building--nbWCvUiFJA",
+    "license": "Unsplash License"
+  },
+  "industry/hvac/video": {
+    "type": "video",
+    "src": "/media/industry/hvac/video.mp4",
+    "poster": "/media/industry/hvac/video-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Aerial view of a buildings air conditioning system",
+    "credit": "Mixkit",
+    "creditUrl": "https://mixkit.co/free-stock-video/aerial-view-of-a-buildings-air-conditioning-system-49185/",
+    "license": "Mixkit Free License"
+  },
+  "industry/industrial/detail": {
+    "type": "image",
+    "src": "/media/industry/industrial/detail.webp",
+    "width": 1600,
+    "height": 793,
+    "alt": "Large industrial facility with a red cable-stayed bridge",
+    "credit": "Heming paper",
+    "creditUrl": "https://unsplash.com/photos/large-industrial-facility-with-a-red-cable-stayed-bridge-49G_4fXpIIg",
+    "license": "Unsplash License"
+  },
+  "industry/industrial/hero": {
+    "type": "image",
+    "src": "/media/industry/industrial/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A man in a hard hat and safety gear working on a piece of metal",
+    "credit": "MRC Témiscamingue",
+    "creditUrl": "https://unsplash.com/photos/a-man-in-a-hard-hat-and-safety-gear-working-on-a-piece-of-metal-lKqGI7IyBCw",
+    "license": "Unsplash License"
+  },
+  "industry/job-shops/detail": {
+    "type": "image",
+    "src": "/media/industry/job-shops/detail.webp",
+    "width": 1600,
+    "height": 1200,
+    "alt": "CNC machines and metalworking tools in a bright industrial manufacturing workshop",
+    "credit": "Orbitol Intelligence",
+    "creditUrl": "https://unsplash.com/photos/cnc-machines-in-industrial-manufacturing-workshop-O6YIDLs4AZE",
+    "license": "Unsplash License"
+  },
+  "industry/job-shops/hero": {
+    "type": "image",
+    "src": "/media/industry/job-shops/hero.webp",
+    "width": 1600,
+    "height": 1068,
+    "alt": "A machine that is cutting a piece of metal",
+    "credit": "aluminum Zheng ji",
+    "creditUrl": "https://unsplash.com/photos/a-machine-that-is-cutting-a-piece-of-metal-sxtClAGwRck",
+    "license": "Unsplash License"
+  },
+  "industry/law-firms/detail": {
+    "type": "image",
+    "src": "/media/industry/law-firms/detail.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Woman holding sword statue during daytime",
+    "credit": "Tingey Injury Law Firm",
+    "creditUrl": "https://unsplash.com/photos/woman-holding-sword-statue-during-daytime-DZpc4UY8ZtY",
+    "license": "Unsplash License"
+  },
+  "industry/law-firms/hero": {
+    "type": "image",
+    "src": "/media/industry/law-firms/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Five black rolling chars front of desk",
+    "credit": "Brusk Dede",
+    "creditUrl": "https://unsplash.com/photos/five-black-rolling-chars-front-of-desk-tjd5CfdDPRA",
+    "license": "Unsplash License"
+  },
+  "industry/logistics/detail": {
+    "type": "image",
+    "src": "/media/industry/logistics/detail.webp",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Photo of cargo cru ship",
+    "credit": "Rinson Chory",
+    "creditUrl": "https://unsplash.com/photos/photo-of-cargo-cru-ship-2vPGGOU-wLA",
+    "license": "Unsplash License"
+  },
+  "industry/logistics/hero": {
+    "type": "image",
+    "src": "/media/industry/logistics/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A black semi-truck drives down a rural road",
+    "credit": "ftodne",
+    "creditUrl": "https://unsplash.com/photos/a-black-semi-truck-drives-down-a-rural-road-3FuQylRWQeg",
+    "license": "Unsplash License"
+  },
+  "industry/logistics/video": {
+    "type": "video",
+    "src": "/media/industry/logistics/video.mp4",
+    "poster": "/media/industry/logistics/video-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Freight truck arriving at the warehouse",
+    "credit": "Mixkit",
+    "creditUrl": "https://mixkit.co/free-stock-video/freight-truck-arriving-at-the-warehouse-23011/",
+    "license": "Mixkit Free License"
+  },
+  "industry/manufacturing/detail": {
+    "type": "image",
+    "src": "/media/industry/manufacturing/detail.webp",
+    "width": 1600,
+    "height": 1068,
+    "alt": "Workers inspect a large, empty industrial warehouse space",
+    "credit": "Craftsman Concrete Floors",
+    "creditUrl": "https://unsplash.com/photos/workers-inspect-a-large-empty-industrial-warehouse-space-68E-dFpOF0g",
+    "license": "Unsplash License"
+  },
+  "industry/manufacturing/hero": {
+    "type": "image",
+    "src": "/media/industry/manufacturing/hero.webp",
+    "width": 1600,
+    "height": 1068,
+    "alt": "Group of person on stairs",
+    "credit": "sol",
+    "creditUrl": "https://unsplash.com/photos/group-of-person-on-stairs-tZw3fcjUIpM",
+    "license": "Unsplash License"
+  },
+  "industry/manufacturing/video": {
+    "type": "video",
+    "src": "/media/industry/manufacturing/video.mp4",
+    "poster": "/media/industry/manufacturing/video-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Aerial view of a factory",
+    "credit": "Mixkit",
+    "creditUrl": "https://mixkit.co/free-stock-video/aerial-view-of-a-factory-1947/",
+    "license": "Mixkit Free License"
+  },
+  "industry/materials-handling/detail": {
+    "type": "image",
+    "src": "/media/industry/materials-handling/detail.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Yellow and black fork lift",
+    "credit": "Pickawood",
+    "creditUrl": "https://unsplash.com/photos/yellow-and-black-fork-lift-6tAIO3pxde4",
+    "license": "Unsplash License"
+  },
+  "industry/materials-handling/hero": {
+    "type": "image",
+    "src": "/media/industry/materials-handling/hero.webp",
+    "width": 1600,
+    "height": 1200,
+    "alt": "A large warehouse filled with lots of machines",
+    "credit": "Duc LE",
+    "creditUrl": "https://unsplash.com/photos/a-large-warehouse-filled-with-lots-of-machines-p0VP_TOAd5E",
+    "license": "Unsplash License"
+  },
+  "industry/materials-handling/video": {
+    "type": "video",
+    "src": "/media/industry/materials-handling/video.mp4",
+    "poster": "/media/industry/materials-handling/video-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "View of a forklift driver operating in a warehouse",
+    "credit": "Mixkit",
+    "creditUrl": "https://mixkit.co/free-stock-video/view-of-a-forklift-driver-operating-in-a-warehouse-45848/",
+    "license": "Mixkit Free License"
+  },
+  "industry/med-spas/detail": {
+    "type": "image",
+    "src": "/media/industry/med-spas/detail.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Woman receiving facial mask treatment at spa",
+    "credit": "Rosa Rafael",
+    "creditUrl": "https://unsplash.com/photos/woman-receiving-facial-mask-treatment-at-spa-Pe9IXUuC6QU",
+    "license": "Unsplash License"
+  },
+  "industry/med-spas/hero": {
+    "type": "image",
+    "src": "/media/industry/med-spas/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Woman lying on blue towel with white cream on face",
+    "credit": "engin akyurt",
+    "creditUrl": "https://unsplash.com/photos/woman-lying-on-blue-towel-with-white-cream-on-face-g-m8EDc4X6Q",
+    "license": "Unsplash License"
+  },
+  "industry/med-spas/video": {
+    "type": "video",
+    "src": "/media/industry/med-spas/video.mp4",
+    "poster": "/media/industry/med-spas/video-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "A skilled masseuse gently uses a beauty device with led",
+    "credit": "Mixkit",
+    "creditUrl": "https://mixkit.co/free-stock-video/a-skilled-masseuse-gently-uses-a-beauty-device-with-led-52154/",
+    "license": "Mixkit Free License"
+  },
+  "industry/medical-practices/detail": {
+    "type": "image",
+    "src": "/media/industry/medical-practices/detail.webp",
+    "width": 1600,
+    "height": 1089,
+    "alt": "Hospital lobby reception with signage",
+    "credit": "Martha Dominguez de Gouveia",
+    "creditUrl": "https://unsplash.com/photos/hospital-lobby-reception-with-signage-nMyM7fxpokE",
+    "license": "Unsplash License"
+  },
+  "industry/medical-practices/hero": {
+    "type": "image",
+    "src": "/media/industry/medical-practices/hero.webp",
+    "width": 1600,
+    "height": 1043,
+    "alt": "A smiling doctor in a white coat talking to a patient in a clinic",
+    "credit": "National Cancer Institute",
+    "creditUrl": "https://unsplash.com/photos/doctor-talking-to-patient-in-clinic-tl447mekwuQ",
+    "license": "Unsplash License"
+  },
+  "industry/oem/detail": {
+    "type": "image",
+    "src": "/media/industry/oem/detail.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "A group of people working in a factory",
+    "credit": "TruckRun",
+    "creditUrl": "https://unsplash.com/photos/a-group-of-people-working-in-a-factory-XBWF6_TEsFM",
+    "license": "Unsplash License"
+  },
+  "industry/oem/hero": {
+    "type": "image",
+    "src": "/media/industry/oem/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Workers in a laboratory with testing equipment",
+    "credit": "xing bowen",
+    "creditUrl": "https://unsplash.com/photos/workers-in-a-laboratory-with-testing-equipment-lD_jCagLrys",
+    "license": "Unsplash License"
+  },
+  "industry/orthodontists/detail": {
+    "type": "image",
+    "src": "/media/industry/orthodontists/detail.webp",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Dental model with metal braces on teeth",
+    "credit": "Harold Hisona",
+    "creditUrl": "https://unsplash.com/photos/dental-model-with-metal-braces-on-teeth-cx3JCL5PDew",
+    "license": "Unsplash License"
+  },
+  "industry/orthodontists/hero": {
+    "type": "image",
+    "src": "/media/industry/orthodontists/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A person inserting a clear plastic dental aligner over their teeth against a yellow background",
+    "credit": "Diana Polekhina",
+    "creditUrl": "https://unsplash.com/photos/person-inserting-clear-dental-aligner-fmB7IdFjhTM",
+    "license": "Unsplash License"
+  },
+  "industry/packaging/detail": {
+    "type": "image",
+    "src": "/media/industry/packaging/detail.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Pile of open boxes with numbers 17, 21, 22",
+    "credit": "Donna Brown",
+    "creditUrl": "https://unsplash.com/photos/pile-of-open-boxes-with-numbers-17-21-22-CKZwEox1L_I",
+    "license": "Unsplash License"
+  },
+  "industry/packaging/hero": {
+    "type": "image",
+    "src": "/media/industry/packaging/hero.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "A cluttered industrial facility with numerous boxes and machinery",
+    "credit": "Daniel Miksha",
+    "creditUrl": "https://unsplash.com/photos/a-cluttered-industrial-facility-with-numerous-boxes-and-machinery-r0dO40eK7hg",
+    "license": "Unsplash License"
+  },
+  "industry/packaging/video": {
+    "type": "video",
+    "src": "/media/industry/packaging/video.mp4",
+    "poster": "/media/industry/packaging/video-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Capsule packing machine in a factory",
+    "credit": "Mixkit",
+    "creditUrl": "https://mixkit.co/free-stock-video/capsule-packing-machine-in-a-factory-4750/",
+    "license": "Mixkit Free License"
+  },
+  "industry/personal-injury-law/detail": {
+    "type": "image",
+    "src": "/media/industry/personal-injury-law/detail.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Woman signing on white printer paper beside woman about to touch the documents",
+    "credit": "Gabrielle Henderson",
+    "creditUrl": "https://unsplash.com/photos/woman-signing-on-white-printer-paper-beside-woman-about-to-touch-the-documents-HJckKnwCXxQ",
+    "license": "Unsplash License"
+  },
+  "industry/personal-injury-law/hero": {
+    "type": "image",
+    "src": "/media/industry/personal-injury-law/hero.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Business people signing a contract at a table",
+    "credit": "Vitaly Gariev",
+    "creditUrl": "https://unsplash.com/photos/business-people-signing-a-contract-at-a-table-iPheGw7_UaI",
+    "license": "Unsplash License"
+  },
+  "industry/personal-injury-law/video": {
+    "type": "video",
+    "src": "/media/industry/personal-injury-law/video.mp4",
+    "poster": "/media/industry/personal-injury-law/video-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Female lawyer starts working with her laptop",
+    "credit": "Mixkit",
+    "creditUrl": "https://mixkit.co/free-stock-video/female-lawyer-starts-working-with-her-laptop-9236/",
+    "license": "Mixkit Free License"
+  },
+  "industry/plastic-surgery/detail": {
+    "type": "image",
+    "src": "/media/industry/plastic-surgery/detail.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Doctor holding red stethoscope",
+    "credit": "Online Marketing",
+    "creditUrl": "https://unsplash.com/photos/doctor-holding-red-stethoscope-hIgeoQjS_iE",
+    "license": "Unsplash License"
+  },
+  "industry/plastic-surgery/hero": {
+    "type": "image",
+    "src": "/media/industry/plastic-surgery/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A person in a surgical gown is holding a pair of scissors",
+    "credit": "César Badilla Miranda",
+    "creditUrl": "https://unsplash.com/photos/a-person-in-a-surgical-gown-is-holding-a-pair-of-scissors-9shWSkeYjlQ",
+    "license": "Unsplash License"
+  },
+  "industry/plumbing/detail": {
+    "type": "image",
+    "src": "/media/industry/plumbing/detail.webp",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Black and gray metal pipe",
+    "credit": "Compagnons",
+    "creditUrl": "https://unsplash.com/photos/black-and-gray-metal-pipe-4CNNH2KEjhc",
+    "license": "Unsplash License"
+  },
+  "industry/plumbing/hero": {
+    "type": "image",
+    "src": "/media/industry/plumbing/hero.webp",
+    "width": 1600,
+    "height": 1200,
+    "alt": "A man working on a pipe in a wall",
+    "credit": "Timur Shakerzianov",
+    "creditUrl": "https://unsplash.com/photos/a-man-working-on-a-pipe-in-a-wall-c314Gh8dXAo",
+    "license": "Unsplash License"
+  },
+  "industry/professional-services/detail": {
+    "type": "image",
+    "src": "/media/industry/professional-services/detail.webp",
+    "width": 1600,
+    "height": 1068,
+    "alt": "People working at desks in open office",
+    "credit": "Arlington Research",
+    "creditUrl": "https://unsplash.com/photos/people-working-at-desks-in-open-office-kN_kViDchA0",
+    "license": "Unsplash License"
+  },
+  "industry/professional-services/hero": {
+    "type": "image",
+    "src": "/media/industry/professional-services/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "People sitting on chair in front of table while holding pens during daytime",
+    "credit": "Dylan Gillis",
+    "creditUrl": "https://unsplash.com/photos/people-sitting-on-chair-in-front-of-table-while-holding-pens-during-daytime-KdeqA3aTnBY",
+    "license": "Unsplash License"
+  },
+  "industry/remodeling/detail": {
+    "type": "image",
+    "src": "/media/industry/remodeling/detail.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A kitchen under renovation with white cabinets covered in plastic and brown paper",
+    "credit": "immo RENOVATION",
+    "creditUrl": "https://unsplash.com/photos/kitchen-renovation-with-white-cabinets-UqNEbyRQ660",
+    "license": "Unsplash License"
+  },
+  "industry/remodeling/hero": {
+    "type": "image",
+    "src": "/media/industry/remodeling/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "White wooden kitchen cabinet with white pendant lamp",
+    "credit": "Clay Elliot",
+    "creditUrl": "https://unsplash.com/photos/white-wooden-kitchen-cabinet-with-white-pendant-lamp-1by_GbwEMwc",
+    "license": "Unsplash License"
+  },
+  "industry/roofing/detail": {
+    "type": "image",
+    "src": "/media/industry/roofing/detail.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A couple of people that are on a roof",
+    "credit": "Raze Solar",
+    "creditUrl": "https://unsplash.com/photos/a-couple-of-people-that-are-on-a-roof-MyBBMM317A4",
+    "license": "Unsplash License"
+  },
+  "industry/roofing/hero": {
+    "type": "image",
+    "src": "/media/industry/roofing/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A man working on a roof with a power drill",
+    "credit": "Raze Solar",
+    "creditUrl": "https://unsplash.com/photos/a-man-working-on-a-roof-with-a-power-drill-Scaj0T40nFI",
+    "license": "Unsplash License"
+  },
+  "industry/software/detail": {
+    "type": "image",
+    "src": "/media/industry/software/detail.webp",
+    "width": 1600,
+    "height": 1065,
+    "alt": "A MacBook with lines of code on its screen on a busy desk",
+    "credit": "Christopher Gower",
+    "creditUrl": "https://unsplash.com/photos/a-macbook-with-lines-of-code-on-its-screen-on-a-busy-desk-m_HRfLhgABo",
+    "license": "Unsplash License"
+  },
+  "industry/software/hero": {
+    "type": "image",
+    "src": "/media/industry/software/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "People sitting on chair in front of computer",
+    "credit": "Israel Andrade",
+    "creditUrl": "https://unsplash.com/photos/people-sitting-on-chair-in-front-of-computer-YI_9SivVt_s",
+    "license": "Unsplash License"
+  },
+  "industry/software/video": {
+    "type": "video",
+    "src": "/media/industry/software/video.mp4",
+    "poster": "/media/industry/software/video-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Experienced programmer working on a computer",
+    "credit": "Mixkit",
+    "creditUrl": "https://mixkit.co/free-stock-video/experienced-programmer-working-on-a-computer-41643/",
+    "license": "Mixkit Free License"
+  },
+  "industry/tube-pipe-fabrication/detail": {
+    "type": "image",
+    "src": "/media/industry/tube-pipe-fabrication/detail.webp",
+    "width": 1600,
+    "height": 1200,
+    "alt": "A large stack of pipes stacked on top of each other",
+    "credit": "engin akyurt",
+    "creditUrl": "https://unsplash.com/photos/a-large-stack-of-pipes-stacked-on-top-of-each-other-F4nEetWGt0A",
+    "license": "Unsplash License"
+  },
+  "industry/tube-pipe-fabrication/hero": {
+    "type": "image",
+    "src": "/media/industry/tube-pipe-fabrication/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Grayscale photography of metal pipes",
+    "credit": "Samuel  Sianipar",
+    "creditUrl": "https://unsplash.com/photos/grayscale-photography-of-metal-pipes-scUBcasSvbE",
+    "license": "Unsplash License"
+  },
+  "industry/tube-pipe-fabrication/video": {
+    "type": "video",
+    "src": "/media/industry/tube-pipe-fabrication/video.mp4",
+    "poster": "/media/industry/tube-pipe-fabrication/video-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Sparks flying out of a metal grinder",
+    "credit": "Mixkit",
+    "creditUrl": "https://mixkit.co/free-stock-video/sparks-flying-out-of-a-metal-grinder-47295/",
+    "license": "Mixkit Free License"
+  },
+  "industry/welding-fabrication/detail": {
+    "type": "image",
+    "src": "/media/industry/welding-fabrication/detail.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A welder wearing a protective helmet and gloves working on metal with sparks",
+    "credit": "Rob Lambert",
+    "creditUrl": "https://unsplash.com/photos/welder-working-on-metal-with-sparks-9Q_pLLP_jmA",
+    "license": "Unsplash License"
+  },
+  "industry/welding-fabrication/hero": {
+    "type": "image",
+    "src": "/media/industry/welding-fabrication/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Man using welding machine",
+    "credit": "Christopher Burns",
+    "creditUrl": "https://unsplash.com/photos/man-using-welding-machine-Wiu3w-99tNg",
+    "license": "Unsplash License"
+  },
+  "industry/welding-fabrication/video": {
+    "type": "video",
+    "src": "/media/industry/welding-fabrication/video.mp4",
+    "poster": "/media/industry/welding-fabrication/video-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Close up of sparks and smoke occurring during welding",
+    "credit": "Mixkit",
+    "creditUrl": "https://mixkit.co/free-stock-video/close-up-of-sparks-and-smoke-occurring-during-welding-47291/",
+    "license": "Mixkit Free License"
+  },
+  "service/aeo/hero": {
+    "type": "image",
+    "src": "/media/service/aeo/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Turned-on charcoal Google Home Mini and smartphone",
+    "credit": "BENCE BOROS",
+    "creditUrl": "https://unsplash.com/photos/turned-on-charcoal-google-home-mini-and-smartphone-anapPhJFRhM",
+    "license": "Unsplash License"
+  },
+  "service/ai-systems/hero": {
+    "type": "image",
+    "src": "/media/service/ai-systems/hero.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Abstract blue waves of glowing particles",
+    "credit": "jonakoh _",
+    "creditUrl": "https://unsplash.com/photos/abstract-blue-waves-of-glowing-particles-qY-XlCf9Zs4",
+    "license": "Unsplash License"
+  },
+  "service/automation/hero": {
+    "type": "image",
+    "src": "/media/service/automation/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Man writing on white board",
+    "credit": "Campaign Creators",
+    "creditUrl": "https://unsplash.com/photos/man-writing-on-white-board---kQ4tBklJI",
+    "license": "Unsplash License"
+  },
+  "service/crm-setup-and-management/hero": {
+    "type": "image",
+    "src": "/media/service/crm-setup-and-management/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Graphs of performance analytics on a laptop screen",
+    "credit": "Luke Chesser",
+    "creditUrl": "https://unsplash.com/photos/graphs-of-performance-analytics-on-a-laptop-screen-JKUTrJ4vK00",
+    "license": "Unsplash License"
+  },
+  "service/geo/hero": {
+    "type": "image",
+    "src": "/media/service/geo/hero.webp",
+    "width": 1600,
+    "height": 1132,
+    "alt": "Gray and black laptop computer on surface",
+    "credit": "Ales Nesetril",
+    "creditUrl": "https://unsplash.com/photos/gray-and-black-laptop-computer-on-surface-Im7lZjxeLhg",
+    "license": "Unsplash License"
+  },
+  "service/google-business-profile/hero": {
+    "type": "image",
+    "src": "/media/service/google-business-profile/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "White open signage",
+    "credit": "Tim Mossholder",
+    "creditUrl": "https://unsplash.com/photos/white-open-signage-sxb8StmTfaw",
+    "license": "Unsplash License"
+  },
+  "service/paid-ads/hero": {
+    "type": "image",
+    "src": "/media/service/paid-ads/hero.webp",
+    "width": 1600,
+    "height": 1140,
+    "alt": "Laptop computer on glass-top table",
+    "credit": "Carlos Muza",
+    "creditUrl": "https://unsplash.com/photos/laptop-computer-on-glass-top-table-hpjSkU2UYSU",
+    "license": "Unsplash License"
+  },
+  "service/seo/hero": {
+    "type": "image",
+    "src": "/media/service/seo/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Person using MacBook Pro",
+    "credit": "Campaign Creators",
+    "creditUrl": "https://unsplash.com/photos/person-using-macbook-pro-OGOWDVLbMSc",
+    "license": "Unsplash License"
+  },
+  "service/social-media-content/hero": {
+    "type": "image",
+    "src": "/media/service/social-media-content/hero.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A person typing on a keyboard next to a laptop",
+    "credit": "TheRegisti",
+    "creditUrl": "https://unsplash.com/photos/a-person-typing-on-a-keyboard-next-to-a-laptop-ziSzilQLSOM",
+    "license": "Unsplash License"
+  },
+  "service/web-design-and-build/hero": {
+    "type": "image",
+    "src": "/media/service/web-design-and-build/hero.webp",
+    "width": 1600,
+    "height": 1065,
+    "alt": "Turned on Acer laptop on table near cup",
+    "credit": "Anete Lūsiņa",
+    "creditUrl": "https://unsplash.com/photos/turned-on-acer-laptop-on-table-near-cup-zwsHjakE_iI",
+    "license": "Unsplash License"
+  }
+}

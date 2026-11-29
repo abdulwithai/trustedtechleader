@@ -18,8 +18,9 @@ export const SITE = {
 export const OG_IMAGE = '/assets/img/og-default.png';
 
 export const NAV = [
-  { href: '/case-studies', label: 'Case studies' },
+  { href: '/case-studies', label: 'Past builds' },
   { href: '/work', label: 'Samples' },
   { href: '/services', label: 'Services' },
+  { href: '/industries', label: 'Industries' },
   { href: '/about', label: 'About' },
 ] as const;

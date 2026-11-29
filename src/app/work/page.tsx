@@ -40,7 +40,7 @@ export default function WorkPage() {
           what gets produced.
         </p>
         <p>
-          Looking for real projects? See the <Link href="/case-studies/">case studies</Link>, described from the code or the public site.
+          Looking for real projects? See my <Link href="/case-studies/">past builds</Link>, described from the code or the public site.
         </p>
       </Section>
       <Section tone="tint">

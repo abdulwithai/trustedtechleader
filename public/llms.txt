@@ -6,17 +6,69 @@
 
 - [Home](https://trustedtechleader.com/): What I do, why one partner, how it works, and pricing.
 - [Services and pricing](https://trustedtechleader.com/services/): Monthly plans, starter projects, what is not included, and FAQ.
+- [Social media content](https://trustedtechleader.com/services/social-media-content/): Posts, carousels and short videos made, scheduled and posted to Instagram, Facebook and TikTok. Client approves the calendar. Fixed monthly price.
+- [Paid ads (Meta and Google)](https://trustedtechleader.com/services/paid-ads/): Facebook, Instagram and Google Search campaigns set up and tuned monthly, with a plain-English report. Ad spend is paid directly to the platform.
+- [CRM setup and management](https://trustedtechleader.com/services/crm-setup-and-management/): GoHighLevel or HubSpot set up around how the client sells, with pipelines and lead routing kept clean monthly. Accounts stay in the client's name.
+- [Marketing automation](https://trustedtechleader.com/services/automation/): Instant lead replies, email and text follow-up, review requests and reminders, built in n8n, Make or Zapier.
+- [Web design and build](https://trustedtechleader.com/services/web-design-and-build/): Fast, accessible websites built in Next.js, WordPress or Webflow to turn visitors into calls and bookings. Quoted after a short call.
+- [Local and technical SEO](https://trustedtechleader.com/services/seo/): Technical SEO, service pages and local content so the business shows up in Google for the searches buyers make. Monthly work.
+- [Generative engine optimization (GEO)](https://trustedtechleader.com/services/geo/): Consistent business data, third-party mentions and answer-ready pages so AI assistants can verify and cite the business. Checked monthly.
+- [Answer engine optimization (AEO)](https://trustedtechleader.com/services/aeo/): Question-led pages with direct answers and clean FAQ structure so Google and voice assistants can quote the business.
+- [Google Business Profile](https://trustedtechleader.com/services/google-business-profile/): Set up, verify and keep the Google Business Profile accurate, with categories, photos, posts and review replies.
+- [AI systems](https://trustedtechleader.com/services/ai-systems/): AI chat and voice receptionists, lead qualification and internal AI workflows, built with guardrails, human handoff and logs. Scoped after a short call.
 - [Sample projects](https://trustedtechleader.com/work/): Two fictional demonstrations, not client work. No results are claimed.
 - [About](https://trustedtechleader.com/about/): Who I am and how I work.
 - [Contact](https://trustedtechleader.com/contact/): Book a 20-minute call.
 - [Privacy policy](https://trustedtechleader.com/privacy/)
 - [Terms of service](https://trustedtechleader.com/terms/)
 
+## Industries
+
+- [Industries](https://trustedtechleader.com/industries/): Industry pages: done-for-you content, ads, CRM, automation and AI search visibility by vertical.
+- [Roofing](https://trustedtechleader.com/industries/roofing/)
+- [HVAC](https://trustedtechleader.com/industries/hvac/)
+- [Plumbing](https://trustedtechleader.com/industries/plumbing/)
+- [Electricians](https://trustedtechleader.com/industries/electricians/)
+- [Foundation repair](https://trustedtechleader.com/industries/foundation-repair/)
+- [Remodeling](https://trustedtechleader.com/industries/remodeling/)
+- [Construction](https://trustedtechleader.com/industries/construction/)
+- [Dental](https://trustedtechleader.com/industries/dental/)
+- [Orthodontists](https://trustedtechleader.com/industries/orthodontists/)
+- [Medical practices](https://trustedtechleader.com/industries/medical-practices/)
+- [Med spas](https://trustedtechleader.com/industries/med-spas/)
+- [Plastic surgery](https://trustedtechleader.com/industries/plastic-surgery/)
+- [Chiropractic](https://trustedtechleader.com/industries/chiropractic/)
+- [Healthcare](https://trustedtechleader.com/industries/healthcare/)
+- [Personal injury law](https://trustedtechleader.com/industries/personal-injury-law/)
+- [Family law](https://trustedtechleader.com/industries/family-law/)
+- [Criminal defense](https://trustedtechleader.com/industries/criminal-defense-law/)
+- [Law firms](https://trustedtechleader.com/industries/law-firms/)
+- [Financial services](https://trustedtechleader.com/industries/financial-services/)
+- [Professional services](https://trustedtechleader.com/industries/professional-services/)
+- [Software & SaaS](https://trustedtechleader.com/industries/software/)
+- [3D & additive manufacturing](https://trustedtechleader.com/industries/3d-additive-manufacturing/)
+- [Chemical manufacturing](https://trustedtechleader.com/industries/chemical-manufacturing/)
+- [Electronics manufacturing](https://trustedtechleader.com/industries/electronics-manufacturing/)
+- [Equipment manufacturing](https://trustedtechleader.com/industries/equipment-manufacturing/)
+- [Finishing & plating](https://trustedtechleader.com/industries/finishing-plating/)
+- [Industrial suppliers](https://trustedtechleader.com/industries/industrial/)
+- [Job shops](https://trustedtechleader.com/industries/job-shops/)
+- [Manufacturing](https://trustedtechleader.com/industries/manufacturing/)
+- [OEMs](https://trustedtechleader.com/industries/oem/)
+- [Tube & pipe fabrication](https://trustedtechleader.com/industries/tube-pipe-fabrication/)
+- [Welding & fabrication](https://trustedtechleader.com/industries/welding-fabrication/)
+- [Diesel, oil & gas](https://trustedtechleader.com/industries/diesel-oil-gas/)
+- [Distribution](https://trustedtechleader.com/industries/distribution/)
+- [Energy & renewables](https://trustedtechleader.com/industries/energy-renewables/)
+- [Logistics](https://trustedtechleader.com/industries/logistics/)
+- [Materials handling](https://trustedtechleader.com/industries/materials-handling/)
+- [Packaging](https://trustedtechleader.com/industries/packaging/)
+
 ## Key facts
 
-- Services: social content, paid ads (Meta and Google Search), CRM setup and management, automation.
+- Services: web design and build, SEO, GEO, AEO, Google Business Profile, paid ads (Meta and Google Search), social content, AI systems, CRM setup and management, marketing automation.
 - Pricing: Social $750/mo (founding $550), Growth $1,400/mo (founding $1,000), Full-Stack $2,200/mo (founding $1,600). One-off projects: Content Starter Pack $450 ($350), Ads Launch $500 ($350), CRM & Automation Setup $600 ($400). Founding prices apply to the first 2 clients only.
 - Videos are edited from short phone clips the client films, or made from stock footage, AI tools, motion graphics and voiceover. No on-location filming or photo shoots.
-- Not included: website builds, on-location filming or photo shoots, TikTok ads, PR or influencer campaigns, custom software.
+- Not included: on-location filming or photo shoots, TikTok ads, PR or influencer campaigns, custom software.
 - First deliverables within 7 days of kickoff.
 - Contact: abdul@trustedtechleader.com

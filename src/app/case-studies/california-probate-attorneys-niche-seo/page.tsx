@@ -45,16 +45,16 @@ export default function Page() {
   return (
     <PageShell className="cs-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"California Probate Attorneys: niche WordPress SEO for a probate-only site\",\"description\":\"A probate-only California law-firm site on WordPress and Elementor: what is in place for search, and what an October 2026 review found.\",\"dateModified\":\"2026-10-17\",\"articleSection\":\"Law firms\",\"url\":\"https://trustedtechleader.com/case-studies/california-probate-attorneys-niche-seo/\",\"mainEntityOfPage\":\"https://trustedtechleader.com/case-studies/california-probate-attorneys-niche-seo/\",\"author\":{\"@type\":\"Organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com/\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com/\"}}" }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Case studies\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"California Probate Attorneys: niche WordPress SEO for a probate-only site\",\"item\":\"https://trustedtechleader.com/case-studies/california-probate-attorneys-niche-seo/\"}]}" }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Past builds\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"California Probate Attorneys: niche WordPress SEO for a probate-only site\",\"item\":\"https://trustedtechleader.com/case-studies/california-probate-attorneys-niche-seo/\"}]}" }} />
       <nav className="container cs-crumbs" aria-label="Breadcrumb">
       <ol>
       <li><Link href="/">Home</Link></li>
-      <li><Link href="/case-studies/">Case studies</Link></li>
+      <li><Link href="/case-studies/">Past builds</Link></li>
       <li><span aria-current="page">California Probate Attorneys: niche WordPress SEO for a probate-only site</span></li>
       </ol>
       </nav>
       <section className="container cs-hero" aria-labelledby="cs-title">
-      <p className="eyebrow cs-cat" data-category="law-firms">Case study · Law firms</p>
+      <p className="eyebrow cs-cat" data-category="law-firms">Past build · Law firms</p>
       <h1 id="cs-title" className="h1-md">California Probate Attorneys: niche WordPress SEO for a probate-only site</h1>
       <p className="lead">A probate-only California law-firm site on WordPress and Elementor: what is in place for search, and what an October 2026 review found.</p>
       <dl className="cs-meta">
@@ -214,8 +214,8 @@ export default function Page() {
       </section>
       <nav className="container cs-pager" aria-labelledby="pager-title">
       <div className="cs-pager__head">
-      <h2 id="pager-title">More case studies</h2>
-      <Link href="/case-studies/">All case studies</Link>
+      <h2 id="pager-title">More past builds</h2>
+      <Link href="/case-studies/">All past builds</Link>
       </div>
       <div className="cs-pager__grid">
       <Link className="cs-pager__link" href="/case-studies/wade-litigation-location-pages-seo/" rel="prev"><span className="cs-pager__dir">&larr; Previous</span><span className="cs-pager__title">Wade Litigation: location-page SEO and intake for a California litigation firm</span></Link>
@@ -224,8 +224,8 @@ export default function Page() {
       </nav>
       <section className="cs-cta" aria-labelledby="cta-title">
       <div>
-      <h2 id="cta-title">Need SEO and WordPress work like this?</h2>
-      <p className="body-sm">Tell us what the site needs to do and we will scope it with you on a call.</p>
+      <h2 id="cta-title">Want the same care on your marketing?</h2>
+      <p className="body-sm">I put the same attention into your content, ads, CRM and automation. Tell me what you need on a 20-minute call.</p>
       </div>
       <a className="btn btn-dark btn-lg" href={SITE.bookHref} target="_blank" rel="noopener noreferrer">{SITE.bookLabel}<span className="visually-hidden"> (opens in a new tab)</span></a> 
       </section>

@@ -45,16 +45,16 @@ export default function Page() {
   return (
     <PageShell className="cs-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Legal Cali: WordPress and technical SEO for a multi-practice California law firm\",\"description\":\"A multi-practice California firm site on WordPress and Elementor: 15 service pages, an AIOSEO baseline, and an audit of what still needs work.\",\"dateModified\":\"2026-10-17\",\"articleSection\":\"Law firms\",\"url\":\"https://trustedtechleader.com/case-studies/legal-cali-multi-practice-law-firm-seo/\",\"mainEntityOfPage\":\"https://trustedtechleader.com/case-studies/legal-cali-multi-practice-law-firm-seo/\",\"author\":{\"@type\":\"Organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com/\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com/\"}}" }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Case studies\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Legal Cali: WordPress and technical SEO for a multi-practice California law firm\",\"item\":\"https://trustedtechleader.com/case-studies/legal-cali-multi-practice-law-firm-seo/\"}]}" }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Past builds\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Legal Cali: WordPress and technical SEO for a multi-practice California law firm\",\"item\":\"https://trustedtechleader.com/case-studies/legal-cali-multi-practice-law-firm-seo/\"}]}" }} />
       <nav className="container cs-crumbs" aria-label="Breadcrumb">
       <ol>
       <li><Link href="/">Home</Link></li>
-      <li><Link href="/case-studies/">Case studies</Link></li>
+      <li><Link href="/case-studies/">Past builds</Link></li>
       <li><span aria-current="page">Legal Cali: WordPress and technical SEO for a multi-practice California law firm</span></li>
       </ol>
       </nav>
       <section className="container cs-hero" aria-labelledby="cs-title">
-      <p className="eyebrow cs-cat" data-category="law-firms">Case study · Law firms</p>
+      <p className="eyebrow cs-cat" data-category="law-firms">Past build · Law firms</p>
       <h1 id="cs-title" className="h1-md">Legal Cali: WordPress and technical SEO for a multi-practice California law firm</h1>
       <p className="lead">A multi-practice California firm site on WordPress and Elementor: 15 service pages, an AIOSEO baseline, and an audit of what still needs work.</p>
       <dl className="cs-meta">
@@ -205,8 +205,8 @@ export default function Page() {
       </section>
       <nav className="container cs-pager" aria-labelledby="pager-title">
       <div className="cs-pager__head">
-      <h2 id="pager-title">More case studies</h2>
-      <Link href="/case-studies/">All case studies</Link>
+      <h2 id="pager-title">More past builds</h2>
+      <Link href="/case-studies/">All past builds</Link>
       </div>
       <div className="cs-pager__grid">
       <Link className="cs-pager__link" href="/case-studies/aghaz-halal-investing-mobile-app/" rel="prev"><span className="cs-pager__dir">&larr; Previous</span><span className="cs-pager__title">Aghaz: halal goal-based investing mobile app for US investors</span></Link>
@@ -215,8 +215,8 @@ export default function Page() {
       </nav>
       <section className="cs-cta" aria-labelledby="cta-title">
       <div>
-      <h2 id="cta-title">Need SEO and WordPress work like this?</h2>
-      <p className="body-sm">Tell us what the site needs to do and we will scope it with you on a call.</p>
+      <h2 id="cta-title">Want the same care on your marketing?</h2>
+      <p className="body-sm">I put the same attention into your content, ads, CRM and automation. Tell me what you need on a 20-minute call.</p>
       </div>
       <a className="btn btn-dark btn-lg" href={SITE.bookHref} target="_blank" rel="noopener noreferrer">{SITE.bookLabel}<span className="visually-hidden"> (opens in a new tab)</span></a> 
       </section>

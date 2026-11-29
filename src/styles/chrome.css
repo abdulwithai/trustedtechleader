@@ -24,7 +24,12 @@
 .nav-toggle svg { width: 28px; height: 28px; }
 
 .mobile-menu { display: none; }
-@media (max-width: 1080px) {
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .nav { column-gap: 16px; }
+  .nav .btn { margin-left: 0; }
+  .site-header__inner { gap: 16px; }
+}
+@media (max-width: 1023px) {
   .nav__link { display: none; }
   .site-header__inner { gap: 12px; }
   .nav { margin-left: auto; }
@@ -98,3 +103,6 @@
 .cta-band .cta-band__btn--outline:hover { background: #ffffff; color: var(--ink); border-color: #ffffff; }
 .cta-band a:not(.btn) { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
 .cta-band :focus-visible { outline-color: #ffffff; }
+
+/* Footer grid with the extra Industries column (appended; desktop only). */
+@media (min-width: 1100px) { .ftr__grid { grid-template-columns: 1.25fr repeat(4, minmax(0, 1fr)); gap: 32px; } }

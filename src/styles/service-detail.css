@@ -1,0 +1,236 @@
+/* Service detail pages (/services/[slug]). Only svc-* classes live here; shared
+   classes (services-hero, tiers, guarantees, card, eyebrow, lead) come from
+   services.css and global.css. */
+
+
+.svc-hero .lead { margin-bottom: 0; }
+.svc-pillar-note { margin: 16px 0 0; font-size: var(--fs-small); color: var(--color-text-muted); max-width: 60ch; }
+.svc-pillar-note a { color: var(--ttl-terracotta-dark); font-weight: 600; }
+.svc-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.svc-actions .btn { max-width: 100%; }
+
+.svc-problem { max-width: 70ch; }
+.svc-problem li { margin-bottom: 8px; }
+
+.svc-steps {
+  list-style: none;
+  counter-reset: svc-step;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--gutter);
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 900px) { .svc-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .svc-steps { grid-template-columns: 1fr; } }
+.svc-steps li {
+  counter-increment: svc-step;
+  position: relative;
+  padding: 56px 0 0;
+  min-width: 0;
+  border-top: 2px solid var(--ttl-terracotta);
+}
+.svc-steps li::before {
+  content: counter(svc-step);
+  position: absolute;
+  top: 16px;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ttl-forest);
+  color: var(--ttl-white);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.svc-steps h3 { font-size: 1.25rem; color: var(--ttl-forest); margin: 0 0 8px; }
+.svc-steps p { margin: 0; }
+
+.svc-deliverables { min-width: 0; }
+.svc-deliverables li { min-width: 0; }
+.svc-deliverables .guarantee { overflow-wrap: anywhere; }
+
+.svc-tools-heading {
+  margin: 48px 0 16px;
+  font-size: 1.125rem;
+  color: var(--ttl-forest);
+}
+.svc-tools {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.svc-tools li {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1.5px solid var(--ttl-border);
+  border-radius: var(--radius-pill);
+  background: var(--ttl-white);
+  color: var(--ttl-charcoal);
+  font-weight: 500;
+  font-size: var(--fs-small);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.svc-related {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--gutter);
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 1200px) { .svc-related { grid-template-columns: repeat(5, 1fr); } }
+@media (max-width: 600px) { .svc-related { grid-template-columns: 1fr; } }
+.svc-related > li { display: flex; min-width: 0; }
+.svc-related__card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 28px 24px;
+  border: 1.5px solid var(--ttl-border);
+  overflow-wrap: anywhere;
+}
+.svc-related__card p { margin: 0 0 16px; }
+.svc-related__title { font-size: 1.25rem; margin: 0 0 8px; color: var(--ttl-forest); }
+.svc-related__link { margin-top: auto; font-weight: 600; color: var(--ttl-terracotta-dark); text-decoration: none; }
+.svc-related__link:hover { text-decoration: underline; }
+.svc-related__card--current {
+  border: 1.5px solid var(--ttl-terracotta);
+  box-shadow: inset 0 0 0 1px var(--ttl-terracotta);
+}
+.svc-related__here { margin-top: auto; font-weight: 600; color: var(--ttl-near-black); }
+
+.svc-compare { margin: 32px 0 0; }
+.svc-compare a { font-weight: 600; color: var(--ttl-terracotta-dark); }
+
+.svc-plan-group--second { margin-top: 48px; }
+.svc-plan-group__h { font-size: 1.25rem; color: var(--ttl-forest); margin: 0 0 4px; }
+.svc-plan-group__p { margin: 0 0 24px; }
+
+.svc-sample { margin: 0 0 24px; }
+.svc-sample a { font-weight: 600; color: var(--ttl-terracotta-dark); }
+
+@media (max-width: 600px) {
+  .svc-actions .btn { width: 100%; justify-content: center; text-align: center; white-space: normal; }
+}
+
+/* Plan groups hold 1-3 cards: size cards to content instead of leaving empty columns. */
+@media (min-width: 1001px) {
+  .svc-plan-group .tiers { grid-template-columns: repeat(auto-fit, minmax(280px, 380px)); }
+}
+
+/* Hero: copy and media side by side; stacks on narrow screens. */
+.svc-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 48px;
+  align-items: center;
+}
+@media (max-width: 900px) { .svc-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+.svc-hero__copy { min-width: 0; }
+.svc-hero-link { margin: 20px 0 0; }
+.svc-hero-link a { font-weight: 600; color: var(--ttl-terracotta-dark); }
+
+/* Hero media: photo or video, or a designed accent fallback while the manifest is empty. */
+.svc-media { margin: 0; min-width: 0; }
+.svc-media__frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ttl-forest);
+}
+.svc-media__video,
+.svc-media__frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Video sits above its poster. Under reduced motion the video is hidden at first paint, so the poster shows. */
+.svc-media__frame > .svc-media__poster { position: absolute; inset: 0; }
+.svc-media__video { position: relative; }
+@media (prefers-reduced-motion: reduce) { .svc-media__video { display: none; } }
+.svc-media__frame--fallback {
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+  background: linear-gradient(135deg, var(--ttl-forest) 0%, var(--ttl-terracotta) 100%);
+}
+.svc-media__frame--fallback::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.svc-media__label {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ttl-white);
+  overflow-wrap: anywhere;
+}
+.svc-media__credit { margin: 8px 0 0; font-size: 0.8125rem; color: var(--color-text-muted); }
+.svc-media__credit a { color: inherit; }
+
+/* Industry note under deliverables. */
+.svc-industry-note {
+  margin: 32px 0 0;
+  padding: 16px 20px;
+  max-width: 70ch;
+  background: var(--ttl-white);
+  border-left: 3px solid var(--ttl-terracotta);
+}
+
+/* "Under the hood" technical panel: dark ink, mono labels. */
+.svc-tech {
+  background: var(--ttl-near-black);
+  color: var(--ttl-white);
+  border-radius: 16px;
+  padding: clamp(28px, 4vw, 48px);
+}
+.svc-tech__kicker {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ttl-white);
+  opacity: 0.85;
+}
+.svc-tech__title { color: var(--ttl-white); margin: 0 0 12px; font-size: clamp(1.5rem, 3vw, 2rem); }
+.svc-tech__intro { color: var(--ttl-white); opacity: 0.8; max-width: 70ch; margin: 0 0 32px; }
+.svc-tech__list {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+}
+@media (max-width: 700px) { .svc-tech__list { grid-template-columns: minmax(0, 1fr); } }
+.svc-tech__item {
+  min-width: 0;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.svc-tech__item dt {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ttl-white);
+  opacity: 0.85;
+}
+.svc-tech__item dd { margin: 0; color: var(--ttl-white); line-height: 1.55; overflow-wrap: anywhere; }
+
+/* Scoped pricing block for services with no published plans. */
+.svc-quote { max-width: 60ch; }
+.svc-quote__text { font-size: 1.125rem; margin: 0 0 24px; }

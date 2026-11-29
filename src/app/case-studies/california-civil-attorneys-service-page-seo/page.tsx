@@ -45,16 +45,16 @@ export default function Page() {
   return (
     <PageShell className="cs-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"California Civil Attorneys: service-page SEO for a civil litigation site\",\"description\":\"A civil litigation WordPress site with six service pages, attorney profiles and a large blog: what is in place, and what an audit found.\",\"dateModified\":\"2026-10-17\",\"articleSection\":\"Law firms\",\"url\":\"https://trustedtechleader.com/case-studies/california-civil-attorneys-service-page-seo/\",\"mainEntityOfPage\":\"https://trustedtechleader.com/case-studies/california-civil-attorneys-service-page-seo/\",\"author\":{\"@type\":\"Organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com/\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com/\"}}" }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Case studies\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"California Civil Attorneys: service-page SEO for a civil litigation site\",\"item\":\"https://trustedtechleader.com/case-studies/california-civil-attorneys-service-page-seo/\"}]}" }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Past builds\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"California Civil Attorneys: service-page SEO for a civil litigation site\",\"item\":\"https://trustedtechleader.com/case-studies/california-civil-attorneys-service-page-seo/\"}]}" }} />
       <nav className="container cs-crumbs" aria-label="Breadcrumb">
       <ol>
       <li><Link href="/">Home</Link></li>
-      <li><Link href="/case-studies/">Case studies</Link></li>
+      <li><Link href="/case-studies/">Past builds</Link></li>
       <li><span aria-current="page">California Civil Attorneys: service-page SEO for a civil litigation site</span></li>
       </ol>
       </nav>
       <section className="container cs-hero" aria-labelledby="cs-title">
-      <p className="eyebrow cs-cat" data-category="law-firms">Case study · Law firms</p>
+      <p className="eyebrow cs-cat" data-category="law-firms">Past build · Law firms</p>
       <h1 id="cs-title" className="h1-md">California Civil Attorneys: service-page SEO for a civil litigation site</h1>
       <p className="lead">A civil litigation WordPress site with six service pages, attorney profiles and a large blog: what is in place, and what an audit found.</p>
       <dl className="cs-meta">
@@ -202,15 +202,15 @@ export default function Page() {
       <div className="container">
       <div className="cs-features-head">
       <div className="cs-sec-head"><span className="cs-index" aria-hidden="true">08</span><h2 id="network-title">Part of the same site network</h2></div>
-      <p className="body-sm">Four related California legal sites, each described in its own case study.</p>
+      <p className="body-sm">Four related California legal sites, each written up as its own past build.</p>
       </div>
       <ul className="grid grid-hairline cs-features"><li className="cell cs-feature"><span className="cs-feature__n">01</span><h3><Link href="/case-studies/legal-cali-multi-practice-law-firm-seo/">Legal Cali</Link></h3><p>Multi-practice firm site covering family, probate, business and real estate litigation.</p></li><li className="cell cs-feature"><span className="cs-feature__n">02</span><h3><Link href="/case-studies/awarded-attorneys-civil-litigation-seo/">Awarded Attorneys</Link></h3><p>Civil litigation brand that shares design patterns with this site.</p></li><li className="cell cs-feature"><span className="cs-feature__n">03</span><h3><Link href="/case-studies/wade-litigation-location-pages-seo/">Wade Litigation</Link></h3><p>Founder-led firm site with city and county location pages.</p></li><li className="cell cs-feature"><span className="cs-feature__n">04</span><h3><Link href="/case-studies/california-probate-attorneys-niche-seo/">California Probate Attorneys</Link></h3><p>Probate-only site: trust disputes, contested wills and estate litigation.</p></li></ul>
       </div>
       </section>
       <nav className="container cs-pager" aria-labelledby="pager-title">
       <div className="cs-pager__head">
-      <h2 id="pager-title">More case studies</h2>
-      <Link href="/case-studies/">All case studies</Link>
+      <h2 id="pager-title">More past builds</h2>
+      <Link href="/case-studies/">All past builds</Link>
       </div>
       <div className="cs-pager__grid">
       <Link className="cs-pager__link" href="/case-studies/california-probate-attorneys-niche-seo/" rel="prev"><span className="cs-pager__dir">&larr; Previous</span><span className="cs-pager__title">California Probate Attorneys: niche WordPress SEO for a probate-only site</span></Link>
@@ -219,8 +219,8 @@ export default function Page() {
       </nav>
       <section className="cs-cta" aria-labelledby="cta-title">
       <div>
-      <h2 id="cta-title">Need SEO and WordPress work like this?</h2>
-      <p className="body-sm">Tell us what the site needs to do and we will scope it with you on a call.</p>
+      <h2 id="cta-title">Want the same care on your marketing?</h2>
+      <p className="body-sm">I put the same attention into your content, ads, CRM and automation. Tell me what you need on a 20-minute call.</p>
       </div>
       <a className="btn btn-dark btn-lg" href={SITE.bookHref} target="_blank" rel="noopener noreferrer">{SITE.bookLabel}<span className="visually-hidden"> (opens in a new tab)</span></a> 
       </section>
