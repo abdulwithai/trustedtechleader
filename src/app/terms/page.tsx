@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/terms', images: [OG_IMAGE] },
 };
 
-const LAST_UPDATED = 'November 28, 2026';
+const LAST_UPDATED = 'November 29, 2026';
 
 type Block = { p: string } | { ul: string[] };
 type LegalBlockGroup = { heading: string; blocks: Block[] };
@@ -76,7 +76,7 @@ const sections: LegalBlockGroup[] = [
     heading: 'Website and booking',
     blocks: [
       {
-        p: 'The content on our website is for general information. You may view and share it for personal and business reference, but you may not copy, resell or modify it without our written permission. Booking a call through Calendly is also subject to Calendly’s own terms.',
+        p: 'The content on our website is for general information. You may view and share it for personal and business reference, but you may not copy, resell or modify it without our written permission. You can reschedule or cancel a booked call using the link in your confirmation email.',
       },
     ],
   },

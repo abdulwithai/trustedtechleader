@@ -25,9 +25,8 @@ export default function ContactPage() {
           Pick a time that suits you. I&rsquo;ll look at your current marketing and what to fix first. No pitch deck, no pressure.
         </p>
         <div className="contact-actions">
-          <a className="btn btn--primary" href={SITE.bookHref} target="_blank" rel="noopener noreferrer">
-            Book on Calendly
-            <span className="visually-hidden"> (opens in a new tab)</span>
+          <a className="btn btn--primary" href={SITE.bookHref}>
+            Pick a time
           </a>
         </div>
         <ul className="contact-links">

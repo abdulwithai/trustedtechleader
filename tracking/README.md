@@ -10,7 +10,8 @@ How it works: the root layout renders `src/components/Tracking.tsx`. It sets Goo
 ## Events pushed by the site
 | Event | Fires when |
 |---|---|
-| `generate_lead` | a `mailto:` link or a link starting with `SITE.bookHref` (Calendly, `src/lib/site.ts`) is clicked; `method` is `email` or `booking` |
+| `generate_lead` | a `mailto:` link or a link starting with `SITE.bookHref` (`src/lib/site.ts`, the on-site `/book/` page) is clicked; `method` is `email` or `booking` |
+| `booking_complete` | a booking on `/book/` succeeds. Pushed as `{ event: 'booking_complete' }` with no extra parameters |
 | `cta_click` | a `.btn` link to the same site is clicked |
 | `outbound_click` | a link to another domain (other than the booking link) is clicked |
 | `consent_choice` | the visitor accepts or declines (not mapped to a GA4 tag) |

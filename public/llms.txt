@@ -19,6 +19,7 @@
 - [Sample projects](https://trustedtechleader.com/work/): Two fictional demonstrations, not client work. No results are claimed.
 - [About](https://trustedtechleader.com/about/): Who I am and how I work.
 - [Contact](https://trustedtechleader.com/contact/): Book a 20-minute call.
+- [Book a call](https://trustedtechleader.com/book/): On-site booking page for a free 20-minute consultation. Pick a time and send a short form.
 - [Privacy policy](https://trustedtechleader.com/privacy/)
 - [Terms of service](https://trustedtechleader.com/terms/)
 

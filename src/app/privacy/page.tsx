@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/privacy', images: [OG_IMAGE] },
 };
 
-const LAST_UPDATED = 'November 28, 2026';
+const LAST_UPDATED = 'November 29, 2026';
 
 type Block = { p: string } | { ul: string[] };
 type LegalBlockGroup = { heading: string; blocks: Block[] };
@@ -36,7 +36,7 @@ const sections: LegalBlockGroup[] = [
       {
         ul: [
           'Email. If you email us, we receive your email address, your name if you include it, and whatever you write. We use it to reply and to talk about your business.',
-          'Booking a call. When you book a 20-minute call through Calendly, Calendly collects your name, email address, the time you choose and any notes you add. We see those details so we can prepare for the call. Calendly’s privacy policy applies to how it handles that data.',
+          'Booking a call. When you book a 20-minute call on our website, we collect your name, email address, company, website, the time you choose and what you need help with. We use those details to prepare for the call. The booking is stored as an event in our Google Calendar, and an invite with a Google Meet link is sent to the email address you give. Confirmation and reminder emails are sent through Resend, and a booking notification is posted to our private Slack workspace.',
         ],
       },
     ],
@@ -61,7 +61,7 @@ const sections: LegalBlockGroup[] = [
     heading: 'Cookies',
     blocks: [
       {
-        p: 'Analytics cookies (such as _ga and _ga_*) are set by Google Analytics only after you click Accept. We store your choice in your browser’s local storage under the key ttl_consent. You can change your mind at any time with the “Cookie settings” link in the site footer, or by deleting site data in your browser. If you open the Calendly booking page, Calendly may set cookies under its own cookie policy.',
+        p: 'Analytics cookies (such as _ga and _ga_*) are set by Google Analytics only after you click Accept. We store your choice in your browser’s local storage under the key ttl_consent. You can change your mind at any time with the “Cookie settings” link in the site footer, or by deleting site data in your browser.',
       },
     ],
   },
@@ -75,7 +75,9 @@ const sections: LegalBlockGroup[] = [
         ul: [
           'Contabo: hosts this website on a server we run, in an EU data center.',
           'Google (Tag Manager and Analytics): website analytics, only with your consent.',
-          'Calendly: call booking and calendar scheduling.',
+          'Google Workspace (Google Calendar and Meet): stores booked calls as calendar events and sends meeting invites with a Meet link.',
+          'Resend: sends booking confirmation and reminder emails.',
+          'Slack: our private workspace receives a notification for each new booking.',
           'Email: messages sent to us are handled by our own mail server.',
         ],
       },
