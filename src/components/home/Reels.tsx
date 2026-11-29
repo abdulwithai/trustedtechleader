@@ -3,7 +3,7 @@ import Tile from './a-ReelTile';
 import { REEL_TILES, REEL_TILT } from './a-data';
 import { cssVars } from './a-util';
 
-// The reels are CSS-drawn placeholder tiles (the design's own illustration art), not video.
+// The reels are stock-photo tiles (licensed Unsplash photos, 480px versions), not video.
 // Each card is listed twice so the track loops seamlessly.
 const CARDS = [...REEL_TILES, ...REEL_TILES];
 // Second copy is only for the seamless loop; reduced motion hides it (home-a.css).
@@ -22,7 +22,6 @@ export default function Reels() {
             Short videos, made and posted <span className="ha-coral">every week.</span>
           </h2>
         </div>
-        <p className="ha-reels-note">Sample reels for illustration. Your own videos play here.</p>
       </div>
       <div aria-hidden="true" className="ha-rl-wrap">
         <div className="ha-rl-track">
@@ -32,7 +31,7 @@ export default function Reels() {
               className={i >= DUP_FROM ? 'ha-reel ha-reel-dup' : 'ha-reel'}
               style={cssVars({ '--r': `${REEL_TILT[i % REEL_TILT.length]}deg` })}
             >
-              <Tile v={tile.v} s={tile.s} cap={tile.cap} />
+              <Tile v={tile.v} s={tile.s} cap={tile.cap} img={tile.imgLg ?? tile.img} />
             </div>
           ))}
         </div>

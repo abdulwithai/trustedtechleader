@@ -5,7 +5,7 @@ import { OG_IMAGE, SITE } from '@/lib/site';
 
 const title = 'Terms of Service';
 const description =
-  'The terms that apply when you use TrustedTechLeader services and our website.';
+  'Terms for my services and this website, covering scope, fees and billing, your responsibilities, account ownership, disclaimers and termination.';
 
 export const metadata: Metadata = {
   title,
@@ -32,7 +32,7 @@ const sections: LegalBlockGroup[] = [
     heading: 'Our services',
     blocks: [
       {
-        p: 'We create social media posts and short videos, run Meta and Google Search ads, set up and manage CRM pipelines, and build lead follow-up automations for businesses. The current plans and what each includes are listed on our Services page. The scope, prices and payment terms for each engagement are set out in the written proposal or agreement for that engagement. Where this page and a signed proposal differ, the signed proposal controls.',
+        p: 'We create social media posts and short videos, run Meta and Google Search ads, set up and manage CRM pipelines, and build lead follow-up automations for businesses. What each plan includes is listed on our Services page; fees are quoted after a free consultation. The scope, fees and payment terms for each engagement are set out in the written proposal or quote for that engagement. Where this page and a signed proposal differ, the signed proposal controls.',
       },
       {
         p: 'We perform the services with reasonable care and skill. We do not guarantee specific business results, such as booked jobs, revenue, reviews or number of leads. Platforms such as Google, Meta and mobile carriers change their rules without notice, and those changes are outside our control.',
@@ -43,10 +43,10 @@ const sections: LegalBlockGroup[] = [
     heading: 'Fees and billing',
     blocks: [
       {
-        p: 'Payments. Starter projects: 50% to start, 50% on delivery. Monthly plans: billed monthly in advance, cancel with 30 days’ notice. Details in your proposal.',
+        p: 'Payments. Payment terms for one-time projects are set out in the written quote. Monthly plans: billed monthly in advance, cancel with 30 days’ notice. Details in your proposal.',
       },
       {
-        p: 'Software, texting and ad spend are paid by you directly to the providers. If a payment fails, we may pause work until it is resolved. Monthly prices may change for future months with at least 30 days’ written notice.',
+        p: 'Software, texting and ad spend are paid by you directly to the providers. If a payment fails, we may pause work until it is resolved. Monthly fees set out in your proposal may change for future months with at least 30 days’ written notice.',
       },
     ],
   },

@@ -44,17 +44,17 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <PageShell className="cs-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Membership sales CRM, contracts and billing platform\",\"description\":\"Laravel platform covering leads, tour scheduling, e-signed contracts, payments, recurring invoicing, commissions, analytics and bulk SMS and email.\",\"dateModified\":\"2026-10-17\",\"articleSection\":\"Business systems\",\"url\":\"https://trustedtechleader.com/case-studies/membership-sales-crm-and-billing/\",\"mainEntityOfPage\":\"https://trustedtechleader.com/case-studies/membership-sales-crm-and-billing/\",\"author\":{\"@type\":\"Organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com/\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com/\"}}" }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Case studies\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Membership sales CRM, contracts and billing platform\",\"item\":\"https://trustedtechleader.com/case-studies/membership-sales-crm-and-billing/\"}]}" }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Membership sales CRM, contracts and billing platform\",\"description\":\"Laravel platform covering leads, tour scheduling, e-signed contracts, payments, recurring invoicing, commissions, analytics and bulk SMS and email.\",\"datePublished\":\"2026-10-25\",\"dateModified\":\"2026-11-29\",\"image\":\"https://trustedtechleader.com/assets/img/og-default.png\",\"articleSection\":\"Business systems\",\"url\":\"https://trustedtechleader.com/case-studies/membership-sales-crm-and-billing/\",\"mainEntityOfPage\":\"https://trustedtechleader.com/case-studies/membership-sales-crm-and-billing/\",\"author\":{\"@type\":\"Person\",\"@id\":\"https://trustedtechleader.com/about/#person\",\"name\":\"Abdul Rahman\",\"url\":\"https://trustedtechleader.com/about/\"},\"publisher\":{\"@type\":\"Organization\",\"@id\":\"https://trustedtechleader.com/#organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com\"}}" }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Past builds\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Membership sales CRM, contracts and billing platform\",\"item\":\"https://trustedtechleader.com/case-studies/membership-sales-crm-and-billing/\"}]}" }} />
       <nav className="container cs-crumbs" aria-label="Breadcrumb">
       <ol>
       <li><Link href="/">Home</Link></li>
-      <li><Link href="/case-studies/">Case studies</Link></li>
+      <li><Link href="/case-studies/">Past builds</Link></li>
       <li><span aria-current="page">Membership sales CRM, contracts and billing platform</span></li>
       </ol>
       </nav>
       <section className="container cs-hero" aria-labelledby="cs-title">
-      <p className="eyebrow cs-cat" data-category="business-systems">Case study · Business systems</p>
+      <p className="eyebrow cs-cat" data-category="business-systems">Past build · Business systems</p>
       <h1 id="cs-title" className="h1-md">Membership sales CRM, contracts and billing platform</h1>
       <p className="lead">Laravel platform covering leads, tour scheduling, e-signed contracts, payments, recurring invoicing, commissions, analytics and bulk SMS and email.</p>
       <dl className="cs-meta">
@@ -280,8 +280,8 @@ export default function Page() {
       </section>
       <nav className="container cs-pager" aria-labelledby="pager-title">
       <div className="cs-pager__head">
-      <h2 id="pager-title">More case studies</h2>
-      <Link href="/case-studies/">All case studies</Link>
+      <h2 id="pager-title">More past builds</h2>
+      <Link href="/case-studies/">All past builds</Link>
       </div>
       <div className="cs-pager__grid">
       <Link className="cs-pager__link" href="/case-studies/property-direct-mail-and-tax-payment-platform/" rel="prev"><span className="cs-pager__dir">&larr; Previous</span><span className="cs-pager__title">Property direct mail and tax payment platform</span></Link>
@@ -290,8 +290,8 @@ export default function Page() {
       </nav>
       <section className="cs-cta" aria-labelledby="cta-title">
       <div>
-      <h2 id="cta-title">Need a system like this built?</h2>
-      <p className="body-sm">Tell us what it needs to do and we will scope it with you on a call.</p>
+      <h2 id="cta-title">Want the same care on your marketing?</h2>
+      <p className="body-sm">I put the same attention into your content, ads, CRM and automation. Tell me what you need on a 20-minute call.</p>
       </div>
       <a className="btn btn-dark btn-lg" href={SITE.bookHref} target="_blank" rel="noopener noreferrer">{SITE.bookLabel}<span className="visually-hidden"> (opens in a new tab)</span></a> 
       </section>

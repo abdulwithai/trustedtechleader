@@ -1,16 +1,39 @@
 import type { Metadata } from 'next';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
-import FAQ from '@/components/FAQ';
 import CTABand from '@/components/CTABand';
-import TierCard from '@/components/services/TierCard';
-import { PILLARS, TIERS, STARTERS, NOT_INCLUDED, TERMS, FAQS } from '@/components/services/data';
+import Link from 'next/link';
+import { SERVICE_PAGES, type ServicePage } from '@/lib/service-pages';
+import { getImage } from '@/lib/media';
 import { OG_IMAGE, SITE } from '@/lib/site';
 import '@/styles/services.css';
 
-const title = 'Services and Pricing';
+const title = 'Services';
 const description =
-  'Fixed monthly plans and one-off starter projects for social content, Meta and Google Search ads, CRM setup and automation. Founder-led. Month to month.';
+  'Websites, search, ads, content, CRM, automation and AI systems for US small businesses. Monthly plans or quoted projects after a free 20-minute call.';
+
+/* Index groups. Every slug must exist in SERVICE_PAGES (single source of truth). */
+const SERVICE_GROUPS: { id: string; title: string; slugs: string[] }[] = [
+  { id: 'get-found', title: 'Get found', slugs: ['web-design-and-build', 'seo', 'geo', 'aeo', 'google-business-profile'] },
+  { id: 'win-lead', title: 'Win the lead', slugs: ['paid-ads', 'social-media-content'] },
+  { id: 'follow-up', title: 'Follow up and convert', slugs: ['crm-setup-and-management', 'automation', 'ai-systems'] },
+];
+
+/* Card image: 640x360 variant from scripts/build-reel-media.mjs, else the original hero from the media manifest. */
+function cardImage(slug: string): { src: string; width: number; height: number } | undefined {
+  const variant = `/media/service-cards/${slug}.webp`;
+  if (existsSync(join(process.cwd(), 'public', variant))) return { src: variant, width: 640, height: 360 };
+  const hero = getImage(`service/${slug}/hero`);
+  return hero ? { src: hero.src, width: hero.width, height: hero.height } : undefined;
+}
+
+function serviceFor(slug: string): ServicePage {
+  const page = SERVICE_PAGES.find((s) => s.slug === slug);
+  if (!page) throw new Error(`Unknown service slug in services index: ${slug}`);
+  return page;
+}
 
 export const metadata: Metadata = {
   title,
@@ -19,108 +42,58 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/services', images: [OG_IMAGE] },
 };
 
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: FAQS.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
-
 export default function ServicesPage() {
   return (
     <PageShell>
-      <Section className="services-hero">
+      <Section className="services-hero services-hero--index">
         <p className="eyebrow">Services</p>
-        <h1>Content, ads, CRM and automation. Fixed prices.</h1>
-        <p className="lead">Pick a monthly plan, or start with a one-off project to see how I work.</p>
-        <nav aria-label="On this page">
-          <ul className="services-nav">
-            <li><a href="#pillars">What I do</a></li>
-            <li><a href="#plans">Monthly plans</a></li>
-            <li><a href="#starters">Starter projects</a></li>
-            <li><a href="#not-included">Not included</a></li>
-            <li><a href="#terms">Terms</a></li>
-            <li><a href="#faq">FAQ</a></li>
-          </ul>
-        </nav>
+        <h1>Websites, search, ads, content, CRM and AI. One partner.</h1>
+        <p className="lead">
+          Monthly plans cover social content, paid ads, CRM and automation. Websites, SEO, GEO, AEO, Google Business Profile and AI
+          systems are scoped and quoted per project, after a free 20-minute call.
+        </p>
       </Section>
 
-      <Section id="pillars" aria-labelledby="pillars-heading">
+      <Section id="services" aria-labelledby="services-heading">
         <div className="services-head">
-          <h2 id="pillars-heading">What I do</h2>
-          <p className="lead">Four pillars, one partner. You approve the content and every campaign before it goes live.</p>
+          <h2 id="services-heading">All services</h2>
+          <p className="lead">
+            Ten services, one partner. Each has its own page with what is included and how the work runs. You approve the plan and the
+            work before it goes live.
+          </p>
         </div>
-        <ul className="pillars">
-          {PILLARS.map((p) => (
-            <li key={p.id}>
-              <article className="card card--lift pillar">
-                <h3 className="pillar__title">{p.title}</h3>
-                <ul className="tier__list tier__list--check">{p.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
-              </article>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id="plans" aria-labelledby="plans-heading" className="services-tiers">
-        <div className="services-head">
-          <h2 id="plans-heading">Monthly plans</h2>
-          <p className="lead">Month to month. Billed monthly in advance. Cancel with 30 days&rsquo; notice.</p>
-          <p className="pricing-founding">Founding prices for my first 2 clients. After that, the regular price applies.</p>
-        </div>
-        <div className="tiers">
-          {TIERS.map((t) => <TierCard key={t.id} tier={t} />)}
-        </div>
-      </Section>
-
-      <Section id="starters" tone="tint" aria-labelledby="starters-heading" className="services-tiers">
-        <div className="services-head">
-          <h2 id="starters-heading">Starter projects</h2>
-          <p className="lead">One-off projects. 50% to start, 50% on delivery.</p>
-          <p className="pricing-founding">Founding prices for my first 2 clients. After that, the regular price applies.</p>
-        </div>
-        <div className="tiers">
-          {STARTERS.map((t) => <TierCard key={t.id} tier={t} />)}
-        </div>
-      </Section>
-
-      <Section id="not-included" aria-labelledby="not-included-heading">
-        <div className="services-head">
-          <h2 id="not-included-heading">Not included</h2>
-        </div>
-        <ul className="tier__list tier__list--check">
-          {NOT_INCLUDED.map((x) => <li key={x}>{x}</li>)}
-        </ul>
-      </Section>
-
-      <Section id="terms" tone="tint" aria-labelledby="terms-heading">
-        <div className="services-head">
-          <h2 id="terms-heading">Terms</h2>
-        </div>
-        <ul className="guarantees">
-          {TERMS.map((g) => (
-            <li key={g.t}>
-              <div className="card guarantee">
-                <h3>{g.t}</h3>
-                <p>{g.d}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id="faq" aria-labelledby="faq-heading">
-        <div className="services-head">
-          <h2 id="faq-heading">Questions about services</h2>
-        </div>
-        <FAQ items={FAQS} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, '\\u003c') }}
-        />
+        {SERVICE_GROUPS.map((group) => (
+          <div className="svc-group" key={group.id}>
+            <h3 className="svc-group__title" id={`${group.id}-heading`}>{group.title}</h3>
+            <ul className="svc-grid" aria-labelledby={`${group.id}-heading`}>
+              {group.slugs.map((slug) => {
+                const s = serviceFor(slug);
+                const img = cardImage(s.slug);
+                return (
+                  <li className="svc-grid__item" key={s.slug}>
+                    <article className="card card--lift svc-card">
+                      {img ? (
+                        <div className="svc-card__media">
+                          <img src={img.src} alt="" width={img.width} height={img.height} loading="lazy" decoding="async" />
+                        </div>
+                      ) : null}
+                      <div className="svc-card__body">
+                        <h4 className="svc-card__title">{s.navLabel}</h4>
+                        <p className="svc-card__summary">{s.summary}</p>
+                        <p className="svc-card__tag">{s.planIds.length > 0 ? 'In monthly plans' : 'Scoped and quoted'}</p>
+                        <p className="svc-card__cta">
+                          <Link className="svc-card__link" href={`/services/${s.slug}/`}>
+                            See the service<span className="visually-hidden"> about {s.navLabel}</span>
+                          </Link>
+                        </p>
+                      </div>
+                    </article>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
       </Section>
 
       <CTABand

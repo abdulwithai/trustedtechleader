@@ -36,7 +36,7 @@ export const viewport: Viewport = { themeColor: '#F5F3EE' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${sora.variable} ${dmSans.variable} ${mono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${sora.variable} ${dmSans.variable} ${mono.variable}`}>
       <body>
         {children}
       </body>

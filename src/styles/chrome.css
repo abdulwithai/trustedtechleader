@@ -24,7 +24,7 @@
 .nav-toggle svg { width: 28px; height: 28px; }
 
 .mobile-menu { display: none; }
-@media (max-width: 1080px) {
+@media (max-width: 1023px) {
   .nav__link { display: none; }
   .site-header__inner { gap: 12px; }
   .nav { margin-left: auto; }
@@ -65,6 +65,8 @@
 .ftr__col { display: flex; flex-direction: column; gap: 8px; }
 .ftr__heading { margin: 0; display: flex; align-items: center; gap: 10px; font-family: var(--font-body); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.4; color: var(--on-dark-muted); }
 .ftr__heading::before { content: ''; display: inline-block; width: 16px; height: 3px; background: var(--coral); flex: none; }
+.ftr__heading-link { color: inherit; text-decoration: none; }
+.ftr__heading-link:hover { color: #ffffff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .ftr__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .ftr__list li { margin: 0; }
 .ftr__link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; color: #ffffff; text-decoration: none; }
@@ -88,13 +90,29 @@
 
 /* ---------- Closing CTA band (cta-, blue, white type, ink button) ---------- */
 .cta-band { background: var(--blue); color: #ffffff; text-align: left; padding-block: clamp(64px, 8vw, 112px); }
-.cta-band__inner { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
-.cta-band__title { margin: 0; max-width: 900px; font-family: var(--font-display); font-weight: 700; font-size: clamp(38px, 5.6vw, 76px); line-height: 1.02; letter-spacing: -0.045em; color: #ffffff; text-wrap: balance; }
-.cta-band__body { margin: 0; max-width: 640px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: #ffffff; }
-.cta-band__actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; min-width: 0; }
-.cta-band .cta-band__btn { background: var(--ink); color: #ffffff; border-color: var(--ink); max-width: 100%; white-space: normal; text-align: center; overflow-wrap: anywhere; }
+.cta-band__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
+.cta-band__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; min-width: 0; }
+.cta-band .cta-band__eyebrow { display: inline-flex; align-items: center; gap: 12px; margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #ffffff; }
+.cta-band__eyebrow::before { content: ""; display: block; width: 28px; height: 2px; background: #ffffff; }
+.cta-band .cta-band__title { margin: 0; max-width: 900px; font-family: var(--font-display); font-weight: 700; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.045em; color: #ffffff; text-wrap: balance; }
+.cta-band .cta-band__body { margin: 0; max-width: 640px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: #ffffff; }
+.cta-band__copy a:not(.btn) { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.cta-band__card { display: flex; flex-direction: column; gap: 20px; min-width: 0; background: #ffffff; color: var(--ink); border-radius: 16px; padding: clamp(24px, 3vw, 36px); box-shadow: 0 24px 60px rgba(14, 21, 48, 0.25); }
+.cta-band .cta-band__card-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
+.cta-band__checks { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.cta-band .cta-band__check { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.cta-band__check-icon { flex: 0 0 auto; margin-top: 2px; color: var(--blue); }
+.cta-band__actions { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.cta-band .cta-band__btn { width: 100%; background: var(--ink); color: #ffffff; border-color: var(--ink); max-width: 100%; white-space: normal; text-align: center; overflow-wrap: anywhere; }
 .cta-band .cta-band__btn:hover { background: #1c2654; border-color: #1c2654; color: #ffffff; filter: none; }
-.cta-band .cta-band__btn--outline { background: transparent; color: #ffffff; border-color: #ffffff; }
-.cta-band .cta-band__btn--outline:hover { background: #ffffff; color: var(--ink); border-color: #ffffff; }
-.cta-band a:not(.btn) { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
+.cta-band .cta-band__btn--outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+.cta-band .cta-band__btn--outline:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.cta-band .cta-band__text-link { display: inline-flex; align-items: center; align-self: center; min-height: 44px; font-size: 17px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .cta-band :focus-visible { outline-color: #ffffff; }
+.cta-band__card :focus-visible { outline-color: var(--ink); }
+@media (min-width: 900px) {
+  .cta-band__inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(32px, 5vw, 72px); }
+}
+
+/* Footer grid with the extra Industries column (appended; desktop only). */
+@media (min-width: 1100px) { .ftr__grid { grid-template-columns: 1.25fr repeat(4, minmax(0, 1fr)); gap: 32px; } }
