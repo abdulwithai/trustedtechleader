@@ -1,19 +1,35 @@
-// `npm run dev`: starts the Next dev server and the local social helper (admin -> Social tab) together.
+// `npm run dev`: starts the Next dev server, the local social helper (admin -> Social tab) and,
+// when its dependencies are installed, the booking server (/book/) together.
 // Usage: node scripts/dev.mjs
+import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const BOOKING_DIR = path.join(ROOT, 'booking-server');
+const BOOKING_URL = 'http://localhost:9300/api/booking';
 
 const helper = spawn(process.execPath, ['scripts/social-server.mjs'], { cwd: ROOT, stdio: 'inherit' });
+
+let booking = null;
+if (fs.existsSync(path.join(BOOKING_DIR, 'node_modules'))) {
+  booking = spawn(process.execPath, ['src/server.mjs'], { cwd: BOOKING_DIR, stdio: 'inherit' });
+} else {
+  console.log('[dev] booking server skipped: run "npm install" in booking-server/ to enable /book/ locally.');
+}
+
 const next = spawn(process.execPath, [path.join(ROOT, 'node_modules', 'next', 'dist', 'bin', 'next'), 'dev', '-p', '9100'], {
   cwd: ROOT,
   stdio: 'inherit',
+  env: { ...process.env, NEXT_PUBLIC_BOOKING_API: process.env.NEXT_PUBLIC_BOOKING_API || BOOKING_URL },
 });
 
-// Ctrl+C (or Next exiting) stops the helper too.
-const stop = () => { if (helper.exitCode === null) helper.kill(); };
+// Ctrl+C (or Next exiting) stops the helper and the booking server too.
+const stop = () => {
+  if (helper.exitCode === null) helper.kill();
+  if (booking && booking.exitCode === null) booking.kill();
+};
 next.on('exit', (code) => { stop(); process.exit(code ?? 0); });
 process.on('SIGINT', stop);
 process.on('SIGTERM', () => { stop(); next.kill(); });

@@ -141,9 +141,8 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      <a href={SITE.bookHref} target="_blank" rel="noopener noreferrer" className={`btn btn--primary float-cta${floatActive ? ' is-visible' : ''}`} tabIndex={floatActive ? 0 : -1} aria-hidden={!floatActive}>
+      <a href={SITE.bookHref} className={`btn btn--primary float-cta${floatActive ? ' is-visible' : ''}`} tabIndex={floatActive ? 0 : -1} aria-hidden={!floatActive}>
         {SITE.bookLabel}
-        <span className="visually-hidden"> (opens in a new tab)</span>
       </a>
     </>
   );

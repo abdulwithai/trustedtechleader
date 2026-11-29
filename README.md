@@ -1,6 +1,6 @@
 # trustedtechleader site
 
-Next.js (App Router, TypeScript) site, built as a fully static export (`output: 'export'`). There is no backend and no server-side code, so the `out/` folder can go to any static host.
+Next.js (App Router, TypeScript) site, built as a fully static export (`output: 'export'`). The site itself has no server-side code, so the `out/` folder can go to any static host. The one exception is the optional booking service in `booking-server/` (see Contact and booking).
 
 ## Structure
 
@@ -31,7 +31,7 @@ npm run lint     # type check
 
 ## Contact and booking
 
-The contact email (`abdul@trustedtechleader.com`) and the Calendly booking link are set in `src/lib/site.ts` (`SITE.email`, `SITE.bookHref`). Change them there; nothing else needs editing.
+Booking is on the site at `/book/` (`SITE.bookHref` in `src/lib/site.ts`; the contact email is `SITE.email` there too). The booking form posts to the Node service in `booking-server/` (see `booking-server/README.md`). In production, the web server must reverse-proxy `/api/booking/` to that service. Locally, `npm run dev` starts the booking server too when `booking-server/node_modules` exists, and sets `NEXT_PUBLIC_BOOKING_API` for the site.
 
 ## Custom domain
 
@@ -39,7 +39,7 @@ Point `trustedtechleader.com` at your host (`public/CNAME` is set for GitHub Pag
 
 ## Analytics
 
-None. The site loads no analytics or tracking scripts, and the privacy page says so. If that changes, update the privacy page too.
+Google Tag Manager and GA4, loaded only after the visitor accepts in the cookie banner (`src/components/Tracking.tsx`). Setup and events are in `tracking/README.md`. Keep the privacy page in step with any change.
 
 Add a sample or case study only with written client permission.
 

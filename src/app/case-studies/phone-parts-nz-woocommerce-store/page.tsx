@@ -216,7 +216,7 @@ export default function Page() {
       <h2 id="cta-title">Want the same care on your marketing?</h2>
       <p className="body-sm">I put the same attention into your content, ads, CRM and automation. Tell me what you need on a 20-minute call.</p>
       </div>
-      <a className="btn btn-dark btn-lg" href={SITE.bookHref} target="_blank" rel="noopener noreferrer">{SITE.bookLabel}<span className="visually-hidden"> (opens in a new tab)</span></a> 
+      <a className="btn btn-dark btn-lg" href={SITE.bookHref}>{SITE.bookLabel}</a> 
       </section>
       <p className="container cs-footnote">Public pages of the store, archived December 2025 to January 2026.</p>
     </PageShell>
