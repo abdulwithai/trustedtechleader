@@ -2,7 +2,8 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { ApiError } from './errors.mjs';
 import { bookableWindow, computeFreeSlots, isBookableStart } from './slots.mjs';
 import { renderOwnerEmail, renderSlack, renderVisitorEmail, oneLine } from './templates.mjs';
-import { isValidToken, isValidTimezone } from './validate.mjs';
+import { isValidToken } from './validate.mjs';
+import { visitorZone } from './timezones.mjs';
 import { errorText } from './logger.mjs';
 import { initialReminderFlags } from './flags.mjs';
 import { buildIcs } from './ics.mjs';
@@ -66,7 +67,7 @@ export function notificationData(b, { ownerTimezone, ownerName, previousStartMs,
     company: b.company ?? '',
     website: b.website ?? '',
     need: b.need ?? '',
-    timezone: b.timezone && isValidTimezone(b.timezone) ? b.timezone : ownerTimezone,
+    timezone: visitorZone(b.timezone),
     ownerTimezone,
     ownerName,
     meetLink: b.meetLink ?? null,
@@ -407,7 +408,7 @@ export function createBookingService({
         const sequence = (before.sequence ?? 0) + 1;
         const updated = await store.update(
           before.id,
-          { startMs, endMs, sequence, flags: initialReminderFlags(startMs, now()) },
+          { startMs, endMs, sequence, timezone: before.timezone, flags: initialReminderFlags(startMs, now()) },
           { notify: true },
         );
         return { before, updated, sequence };

@@ -50,21 +50,27 @@ curl http://127.0.0.1:9300/api/booking/health        # {"ok":true,"google":false
 curl "http://127.0.0.1:9300/api/booking/slots?from=2026-12-01&to=2026-12-04"   # 200 with slots
 ```
 
-Without `.env`, the defaults are: `OWNER_TIMEZONE` is UTC (with a warning), `WORKING_HOURS` is Mon to Fri 09:00 to 17:00, `DATA_DIR` is `booking-server/data`, and email and Slack are skipped (with warnings). Set `OWNER_TIMEZONE`, `OWNER_EMAIL` and `RESEND_API_KEY`/`EMAIL_FROM` for real use.
+Without `.env`, the defaults are: `OWNER_TIMEZONE` is America/New_York (US Eastern), `WORKING_HOURS` is Mon to Fri 09:00 to 17:00, `DATA_DIR` is `booking-server/data`, and email and Slack are skipped (with warnings). Set `OWNER_TIMEZONE`, `OWNER_EMAIL` and `RESEND_API_KEY`/`EMAIL_FROM` for real use.
 
 ## Configuration
 
 Copy `.env.example` to `.env`. The variables that matter most:
 
-- `OWNER_TIMEZONE` **required in practice**: IANA name, for example `Europe/Berlin`. Working hours are in this zone.
+- `OWNER_TIMEZONE`: IANA name of the zone your `WORKING_HOURS` are written in. Default `America/New_York` (US Eastern). Set it to your own zone if you work elsewhere, for example `Asia/Karachi`. Visitors never see this zone (see Time zones below).
 - `OWNER_EMAIL`, `OWNER_NAME`: owner notifications and the invite ORGANIZER.
 - `PUBLIC_SITE_URL`: builds manage links (`<PUBLIC_SITE_URL>/book/manage/#token=...`). For local frontend work, use `http://localhost:9100`.
 - `DATA_DIR`: file storage directory. A relative path is resolved against the `booking-server/` folder (not the current directory), and the absolute path is logged at startup. Files are created owner-only (directory 0700, file 0600 on POSIX systems). In production use `/var/lib/ttl-booking`. It must survive deploys, and it must be backed up.
 - `MEETING_LINK` (optional, file mode): a meeting URL for emails and Slack. Google mode uses its own Meet link.
-- `WORKING_HOURS`: JSON keyed `mon`..`sun`, windows like `"09:00-17:00"` in `OWNER_TIMEZONE`. Keep it on one line.
+- `WORKING_HOURS`: JSON keyed `mon`..`sun`, windows like `"09:00-17:00"` in `OWNER_TIMEZONE` (US Eastern by default). Keep it on one line.
 - `RESEND_API_KEY`, `EMAIL_FROM`: email (see below). `SLACK_WEBHOOK_URL`: Slack (see below).
 
 `.env` is git-ignored. Restrict it on the server: `chmod 600 .env`.
+
+### Time zones
+
+Bookings work like Calendly. Visitors only ever see times in their own time zone, with its friendly name, for example "Monday, December 7, 2026 at 5:00 AM Eastern Time (EST)". The page asks for the visitor zone when they book, and it is stored with the booking. If the zone is missing or invalid, the server falls back to America/New_York.
+
+The owner's zone (`OWNER_TIMEZONE`) only sets when `WORKING_HOURS` apply. It is never shown to visitors: not in emails, in invite files (`.ics` times are UTC, and the text has no zone), or in `GET /config` (which no longer returns `ownerTimezone`). In Google Calendar mode, event times sent to Google (and so Google's own invite, update and cancel emails) use the visitor's zone, never `OWNER_TIMEZONE`. Owner-side all-day busy blocks still use `OWNER_TIMEZONE`. Owner emails and Slack messages show the customer's time first, and add the owner's time on a second line only when the two zones differ.
 
 ### Email (Resend)
 
@@ -117,7 +123,7 @@ Prefix `/api/booking`. All responses are JSON. Errors look like `{ "error": "<co
 | Method and path | Purpose | Notes |
 | --- | --- | --- |
 | `GET /health` | `{ ok, google, email, slack, storage, googleAuth }` | Never rate limited. `storage` is `file` or `google`. `googleAuth` is `ok`, `error` or `unknown` (Google mode only) |
-| `GET /config` | Meeting length, owner name and timezone, max days ahead | |
+| `GET /config` | Meeting length, owner name, max days ahead | |
 | `GET /slots?from=YYYY-MM-DD&to=YYYY-MM-DD` | Free slot starts (UTC ISO strings) | Max 31 days. Google mode caches 60 s. Optional `X-Booking-Token` header (below) |
 | `POST /book` | Create booking (201) | Body: `start`, `name`, `email`, `company?`, `website?`, `need`, `timezone`, `hp?` |
 | `POST /manage` | Booking details, body `{ token }` | 404 `not_found` if unknown. `status` is `confirmed` or `cancelled` |
@@ -234,7 +240,7 @@ Important: `deploy.sh` and the reverse-proxy configuration on the VPS were not i
 
 ## Go-live checklist
 
-1. `.env` on the server is filled in, including `OWNER_TIMEZONE` (required), `OWNER_EMAIL`, `OWNER_NAME`, `WORKING_HOURS`, `PUBLIC_SITE_URL=https://trustedtechleader.com`, `DATA_DIR=/var/lib/ttl-booking`, and `MEETING_LINK` if you want one in emails.
+1. `.env` on the server is filled in, including `OWNER_TIMEZONE` (default US Eastern; set it if `WORKING_HOURS` are in another zone), `OWNER_EMAIL`, `OWNER_NAME`, `WORKING_HOURS`, `PUBLIC_SITE_URL=https://trustedtechleader.com`, `DATA_DIR=/var/lib/ttl-booking`, and `MEETING_LINK` if you want one in emails.
 2. Email is ready: the Resend domain is verified, `RESEND_API_KEY` and `EMAIL_FROM` use that domain, and `OWNER_EMAIL` is set (invites need it).
 3. Slack (optional): `SLACK_WEBHOOK_URL` is set and a test message reaches the channel.
 4. Google (optional): if you use it, `npm run auth` has been run, `GOOGLE_REFRESH_TOKEN` is set, and the OAuth consent screen is **In production**. Otherwise leave the `GOOGLE_*` values empty.

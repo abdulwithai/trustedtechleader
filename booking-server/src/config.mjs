@@ -130,7 +130,7 @@ export function parseConfig(env = {}) {
   const originsRaw = strVar(env, 'ALLOWED_ORIGINS', siteOrigin);
   const allowedOrigins = [...new Set(originsRaw.split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean))];
 
-  const timezone = strVar(env, 'OWNER_TIMEZONE', 'UTC');
+  const timezone = strVar(env, 'OWNER_TIMEZONE', 'America/New_York');
   if (!isValidTimezone(timezone)) throw new ConfigError('OWNER_TIMEZONE must be a valid IANA timezone, e.g. Europe/Berlin');
 
   const ownerEmail = strVar(env, 'OWNER_EMAIL');

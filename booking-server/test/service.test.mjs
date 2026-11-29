@@ -318,3 +318,29 @@ test('after cancel, if the lookup returns nothing: manage, cancel and reschedule
   await assertApiError(service.cancel({ token, reason: '' }), 404, 'not_found');
   await assertApiError(service.reschedule({ token, startMs: Date.parse('2026-12-07T13:00:00Z') }), 404, 'not_found');
 });
+
+test("Google event times use the visitor's zone on insert and reschedule, never OWNER_TIMEZONE", async () => {
+  const config = makeConfig({ OWNER_TIMEZONE: 'Asia/Karachi' });
+  const { service, google } = setup({ config });
+  const { booking } = await service.book({ ...input('2026-12-07T10:00:00Z'), timezone: 'America/Detroit' });
+
+  const insert = google.calls.find((c) => c.op === 'insertEvent').body;
+  assert.equal(insert.start.timeZone, 'America/Detroit');
+  assert.equal(insert.end.timeZone, 'America/Detroit');
+
+  await service.reschedule({ token: tokenFrom(booking.manageUrl), startMs: Date.parse('2026-12-07T11:00:00Z') });
+  const patch = google.calls.filter((c) => c.op === 'patchEvent').at(-1).patch;
+  assert.equal(patch.start.timeZone, 'America/Detroit');
+  assert.equal(patch.end.timeZone, 'America/Detroit');
+
+  const everything = JSON.stringify(google.calls);
+  assert.ok(!everything.includes('Asia/Karachi'), 'owner zone must not be sent to Google');
+});
+
+test('Google event times fall back to America/New_York when the visitor zone is missing', async () => {
+  const config = makeConfig({ OWNER_TIMEZONE: 'Asia/Karachi' });
+  const { service, google } = setup({ config });
+  await service.book({ ...input('2026-12-07T10:00:00Z'), timezone: undefined });
+  const insert = google.calls.find((c) => c.op === 'insertEvent').body;
+  assert.equal(insert.start.timeZone, 'America/New_York');
+});

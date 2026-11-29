@@ -77,7 +77,7 @@ test('parseDescription reads intake answers back from the event description', ()
   assert.equal(parsed.need, 'Line one\nLine two');
 });
 
-test('eventToData falls back to the owner timezone when the stored one is invalid', () => {
+test("eventToData falls back to America/New_York (never the owner's zone) when the stored visitor zone is invalid", () => {
   const event = {
     id: 'e1',
     start: { dateTime: '2026-12-07T10:00:00Z' },
@@ -87,7 +87,8 @@ test('eventToData falls back to the owner timezone when the stored one is invali
     description: '',
   };
   const d = eventToData(event, { ownerTimezone: 'Asia/Karachi', ownerName: 'Owner' });
-  assert.equal(d.timezone, 'Asia/Karachi');
+  assert.equal(d.timezone, 'America/New_York');
+  assert.equal(d.ownerTimezone, 'Asia/Karachi');
   assert.equal(d.name, 'Jane');
   assert.equal(d.email, 'jane@example.com');
   assert.equal(d.startMs, Date.parse('2026-12-07T10:00:00Z'));

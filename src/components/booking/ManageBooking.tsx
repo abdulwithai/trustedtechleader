@@ -13,7 +13,8 @@ import {
   type BookingConfig,
   type ManagedBooking,
 } from './api';
-import SlotPicker, { detectTimeZone, formatDateTime } from './SlotPicker';
+import SlotPicker, { formatDateTime } from './SlotPicker';
+import { useVisitorPrefs } from './timezones';
 
 type LoadState = 'loading' | 'ready' | 'missing' | 'not_found' | 'error';
 type View = 'details' | 'cancel' | 'reschedule' | 'cancelled' | 'rescheduled';
@@ -69,8 +70,7 @@ export default function ManageBooking() {
   const mounted = useRef(false);
 
   const [token, setToken] = useState<string | null>(null);
-  const [zone, setZone] = useState('');
-  const [detectedZone, setDetectedZone] = useState('');
+  const { detectedZone, zone, changeZone, hour12, changeHour12 } = useVisitorPrefs();
   const [loadState, setLoadState] = useState<LoadState>('loading');
   const [loadError, setLoadError] = useState('');
   const [booking, setBooking] = useState<ManagedBooking | null>(null);
@@ -86,9 +86,6 @@ export default function ManageBooking() {
 
   // Runs after mount only, so the URL and storage are never read during prerender.
   useEffect(() => {
-    const detected = detectTimeZone();
-    setDetectedZone(detected);
-    setZone(detected);
     const found = takeTokenFromLocation();
     if (found) setToken(found);
     else setLoadState('missing');
@@ -253,7 +250,7 @@ export default function ManageBooking() {
       {startIso ? (
         <div>
           <dt>When</dt>
-          <dd>{formatDateTime(startIso, zone)}</dd>
+          <dd>{formatDateTime(startIso, zone, hour12)}</dd>
         </div>
       ) : null}
       {booking.name ? (
@@ -330,7 +327,7 @@ export default function ManageBooking() {
           </h2>
           <p>
             {startIso
-              ? `The call on ${formatDateTime(startIso, zone)} will be removed and both of us will be notified.`
+              ? `The call on ${formatDateTime(startIso, zone, hour12)} will be removed and both of us will be notified.`
               : 'The call will be removed and both of us will be notified.'}
           </p>
           <div className="booking-field">
@@ -362,7 +359,7 @@ export default function ManageBooking() {
           <h2 className="booking-step__title" id={`${uid}-h-reschedule`} {...headingProps}>
             Choose a new time
           </h2>
-          {startIso ? <p className="booking-step__lead">Currently: {formatDateTime(startIso, zone)}</p> : null}
+          {startIso ? <p className="booking-step__lead">Currently: {formatDateTime(startIso, zone, hour12)}</p> : null}
           <SlotPicker
             key={pickerKey}
             maxDaysAhead={config.maxDaysAhead}
@@ -372,14 +369,16 @@ export default function ManageBooking() {
               setPendingStart(iso);
             }}
             timeZone={zone}
-            onTimeZoneChange={setZone}
+            onTimeZoneChange={changeZone}
             detectedTimeZone={detectedZone}
+            hour12={hour12}
+            onHour12Change={changeHour12}
             token={token ?? undefined}
           />
           {pendingStart ? (
             <div className="booking-confirm-bar" aria-live="polite">
               <p>
-                <strong>New time:</strong> {formatDateTime(pendingStart, zone)}
+                <strong>New time:</strong> {formatDateTime(pendingStart, zone, hour12)}
               </p>
               <div className="booking-manage__actions">
                 <button type="button" className="btn btn--primary" onClick={onConfirmReschedule} disabled={busy} aria-busy={busy}>
@@ -414,7 +413,7 @@ export default function ManageBooking() {
             Your call has moved
           </h2>
           <p>
-            New time: <strong>{formatDateTime(newBooking.start, zone)}</strong>. An updated invite is on its way to your email.
+            New time: <strong>{formatDateTime(newBooking.start, zone, hour12)}</strong>. An updated invite is on its way to your email.
           </p>
           {newBooking.meetLink ? (
             <p>

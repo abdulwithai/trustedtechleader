@@ -121,7 +121,8 @@ test('manage requires a token in the JSON body', async () => {
 
 test('config endpoint exposes only public settings', async () => {
   const body = await (await fetch(`${base}/config`)).json();
-  assert.deepEqual(Object.keys(body).sort(), ['maxDaysAhead', 'meetingMinutes', 'ownerName', 'ownerTimezone']);
+  assert.deepEqual(Object.keys(body).sort(), ['maxDaysAhead', 'meetingMinutes', 'ownerName']);
+  assert.ok(!('ownerTimezone' in body), 'the owner time zone must not be public');
 });
 
 test('honeypot returns a plausible fake success and never touches the service', async () => {

@@ -186,7 +186,6 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
         body: {
           meetingMinutes: config.availability.meetingMinutes,
           ownerName: config.owner.name,
-          ownerTimezone: config.owner.timezone,
           maxDaysAhead: config.availability.maxDaysAhead,
         },
       }),
@@ -384,7 +383,7 @@ export async function main() {
   if (!email.configured) log.warn('Email (RESEND_API_KEY / EMAIL_FROM) is not configured; emails are skipped');
   if (!slack.configured) log.warn('Slack (SLACK_WEBHOOK_URL) is not configured; Slack messages are skipped');
   if (!config.owner.email) log.warn('OWNER_EMAIL is not set; owner emails are skipped');
-  if (config.owner.timezone === 'UTC') log.warn('OWNER_TIMEZONE is UTC (default); set it to the owner timezone');
+  log.info(`Owner time zone (WORKING_HOURS are in this zone): ${config.owner.timezone}`);
 
   const reminders = createReminderJob({ config, store, email, slack, log });
 

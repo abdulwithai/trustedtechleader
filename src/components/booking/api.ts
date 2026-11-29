@@ -5,7 +5,8 @@ export const API_BASE = process.env.NEXT_PUBLIC_BOOKING_API ?? '/api/booking';
 export type BookingConfig = {
   meetingMinutes: number;
   ownerName: string;
-  ownerTimezone: string;
+  /** May be absent. Not used: visitors only ever see their own chosen zone. */
+  ownerTimezone?: string;
   maxDaysAhead: number;
 };
 

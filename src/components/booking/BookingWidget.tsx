@@ -12,7 +12,8 @@ import {
   type BookedSlot,
   type BookingConfig,
 } from './api';
-import SlotPicker, { detectTimeZone, formatDateTime } from './SlotPicker';
+import SlotPicker, { formatDateTime } from './SlotPicker';
+import { useVisitorPrefs } from './timezones';
 
 type Step = 'pick' | 'details' | 'done';
 
@@ -95,9 +96,8 @@ export default function BookingWidget() {
   const [config, setConfig] = useState<BookingConfig | null>(null);
   const [configError, setConfigError] = useState('');
   const [configTick, setConfigTick] = useState(0);
-  // Visitor's zone and the display zone the visitor picks in the slot picker. Shared by every step.
-  const [detectedZone, setDetectedZone] = useState('');
-  const [zone, setZone] = useState('');
+  // Display zone and clock format, chosen in the slot picker. Shared by every step.
+  const { detectedZone, zone, changeZone, hour12, changeHour12 } = useVisitorPrefs();
   const [step, setStep] = useState<Step>('pick');
   const [picked, setPicked] = useState<string | null>(null);
   const [pickerRefresh, setPickerRefresh] = useState(0);
@@ -109,13 +109,6 @@ export default function BookingWidget() {
   const [formErrorCode, setFormErrorCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [booking, setBooking] = useState<BookedSlot | null>(null);
-
-  // Zone is read after mount so the prerendered markup matches the first client render.
-  useEffect(() => {
-    const detected = detectTimeZone();
-    setDetectedZone(detected);
-    setZone(detected);
-  }, []);
 
   useEffect(() => {
     let active = true;
@@ -237,8 +230,10 @@ export default function BookingWidget() {
               onSelect={onPick}
               refreshKey={pickerRefresh}
               timeZone={zone}
-              onTimeZoneChange={setZone}
+              onTimeZoneChange={changeZone}
               detectedTimeZone={detectedZone}
+              hour12={hour12}
+              onHour12Change={changeHour12}
             />
           ) : (
             <p className="booking-status" role="status">
@@ -255,7 +250,7 @@ export default function BookingWidget() {
           </h2>
           <div className="booking-summary">
             <p>
-              <strong>Selected time:</strong> {formatDateTime(picked, zone)}
+              <strong>Selected time:</strong> {formatDateTime(picked, zone, hour12)}
             </p>
             <button type="button" className="btn btn--secondary btn--sm" onClick={() => setStep('pick')}>
               Change time
@@ -412,7 +407,7 @@ export default function BookingWidget() {
           </h2>
           {confirmedStart ? (
             <p>
-              Your call is set for <strong>{formatDateTime(confirmedStart, zone)}</strong>.
+              Your call is set for <strong>{formatDateTime(confirmedStart, zone, hour12)}</strong>.
             </p>
           ) : null}
           <p>

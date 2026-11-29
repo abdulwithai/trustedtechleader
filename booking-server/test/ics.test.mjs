@@ -137,3 +137,15 @@ test('emoji (surrogate pairs) are never split by folding and decode back exactly
   }
   assert.equal(physical.map((l, i) => (i ? l.slice(1) : l)).join(''), text);
 });
+
+test('invites keep DTSTART/DTEND in UTC, and visitor copies carry no owner time zone text', () => {
+  const ics = buildIcs({
+    ...base,
+    method: 'REQUEST',
+    description: 'Name: Jane Doe\nEmail: jane@example.com\n\nWhat they need help with:\nCosts',
+    stampMs: Date.parse('2026-11-29T00:00:00Z'),
+  });
+  assert.match(ics, /DTSTART:20261207T100000Z\r\n/);
+  assert.match(ics, /DTEND:20261207T102000Z\r\n/);
+  assert.ok(!/Karachi|PKT|GMT\+5|TZID/.test(ics));
+});

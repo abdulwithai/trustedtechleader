@@ -16,9 +16,11 @@ test('defaults boot without any variables and report integrations as not configu
   assert.deepEqual(config.allowedOrigins, ['https://trustedtechleader.com']);
 });
 
-test('an empty OWNER_TIMEZONE falls back to UTC (the server logs a warning)', () => {
-  assert.equal(parseConfig({ OWNER_TIMEZONE: '' }).owner.timezone, 'UTC');
-  assert.equal(parseConfig({ OWNER_TIMEZONE: '  ' }).owner.timezone, 'UTC');
+test('OWNER_TIMEZONE defaults to America/New_York (WORKING_HOURS are US Eastern unless set)', () => {
+  assert.equal(parseConfig({}).owner.timezone, 'America/New_York');
+  assert.equal(parseConfig({ OWNER_TIMEZONE: '' }).owner.timezone, 'America/New_York');
+  assert.equal(parseConfig({ OWNER_TIMEZONE: '  ' }).owner.timezone, 'America/New_York');
+  assert.equal(parseConfig({ OWNER_TIMEZONE: 'Asia/Karachi' }).owner.timezone, 'Asia/Karachi');
 });
 
 test('google is configured only when all three OAuth values are present', () => {

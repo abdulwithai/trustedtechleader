@@ -3,6 +3,7 @@ import { DateTime } from 'luxon';
 import { conferencePending, eventEndMs, eventStartMs, meetLinkFrom, parseDescription, visitorOf } from './events.mjs';
 import { FLAG_KEYS } from './flags.mjs';
 import { oneLine } from './templates.mjs';
+import { visitorZone } from './timezones.mjs';
 import { errorText } from './logger.mjs';
 
 const MEET_RETRY_WAIT_MS = 1_500;
@@ -22,6 +23,7 @@ const MEET_RETRY_WAIT_MS = 1_500;
 export function createGoogleStore({ google, config, log, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), uuid = randomUUID }) {
   const calendarId = config.google.bookingCalendarId;
   const busyIds = () => config.google.busyCalendarIds;
+  // Owner-side only: all-day busy blocks are read in the owner's zone. Event times sent to Google use the visitor's zone.
   const tz = config.owner.timezone;
   const iso = (/** @type {number} */ ms) => new Date(ms).toISOString();
   const isCancelled = (/** @type {any} */ e) => e?.status === 'cancelled';
@@ -119,8 +121,10 @@ export function createGoogleStore({ google, config, log, sleep = (ms) => new Pro
   /** @param {string} id @param {{ startMs?: number, endMs?: number, status?: string, flags?: Record<string, string> }} patch @param {{ notify?: boolean }} [opts]  */
   async function update(id, patch, { notify = false } = {}) {
     const gPatch = {};
-    if (patch.startMs !== undefined) gPatch.start = { dateTime: iso(patch.startMs), timeZone: tz };
-    if (patch.endMs !== undefined) gPatch.end = { dateTime: iso(patch.endMs), timeZone: tz };
+    // Google sends its own invite/update emails to the visitor, so the visitor's zone is used, never OWNER_TIMEZONE.
+    const zone = visitorZone(patch.timezone);
+    if (patch.startMs !== undefined) gPatch.start = { dateTime: iso(patch.startMs), timeZone: zone };
+    if (patch.endMs !== undefined) gPatch.end = { dateTime: iso(patch.endMs), timeZone: zone };
     if (patch.status !== undefined) gPatch.status = patch.status;
     const flags = Object.fromEntries(Object.entries(patch.flags ?? {}).filter(([k]) => FLAG_KEYS.includes(k)));
     if (Object.keys(flags).length) gPatch.extendedProperties = { private: flags };
@@ -157,8 +161,8 @@ export function createGoogleStore({ google, config, log, sleep = (ms) => new Pro
       const body = {
         summary: oneLine(`Discovery call: ${input.name}${input.company ? ` (${input.company})` : ''}`),
         description: description(input),
-        start: { dateTime: iso(input.startMs), timeZone: tz },
-        end: { dateTime: iso(input.endMs), timeZone: tz },
+        start: { dateTime: iso(input.startMs), timeZone: visitorZone(input.timezone) },
+        end: { dateTime: iso(input.endMs), timeZone: visitorZone(input.timezone) },
         attendees: [{ email: input.email, displayName: input.name }],
         conferenceData: {
           createRequest: {
