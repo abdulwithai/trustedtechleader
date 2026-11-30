@@ -337,8 +337,9 @@
 .ind-dash__queries { margin-top: 8px; }
 .ind--dashboard .ind-dash__queries .ind-queries__item { font-family: var(--font-mono); font-size: 13px; }
 .ind-dash__stepper .ind-tabs__panel { background: #131c42; }
-.ind--dashboard .ind-quote { margin: 0; padding: 56px var(--gutter); max-width: none; border-top: 1px solid var(--dark-border); }
+.ind--dashboard .ind-quote { margin: 0; padding: 56px max(var(--gutter), calc((100% - var(--container)) / 2)); max-width: none; border-top: 1px solid var(--dark-border); }
 .ind--dashboard .ind-dash__quote { max-width: none; }
+.ind--dashboard .ind-quote__text { margin: 0; }
 @media (max-width: 960px) {
   .ind-dash__hero-grid { grid-template-columns: 1fr; grid-template-areas: 'copy' 'media' 'kpis'; padding: 24px; }
   .ind-dash__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
