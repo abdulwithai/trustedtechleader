@@ -198,6 +198,11 @@ export function parseConfig(env = {}) {
     reminders: {
       intervalMinutes: intVar(env, 'REMINDER_INTERVAL_MINUTES', 5, { min: 1, max: 60 }),
     },
+    // Global cap on new bookings (POST /book) across all clients. See booking-cap.mjs.
+    bookingCap: {
+      maxPerHour: intVar(env, 'BOOKING_MAX_PER_HOUR', 10, { min: 1, max: 1000 }),
+      maxPerDay: intVar(env, 'BOOKING_MAX_PER_DAY', 30, { min: 1, max: 10000 }),
+    },
     storage: {
       // Google Calendar when GOOGLE_* is fully configured, otherwise the local JSON file store.
       mode: googleConfigured ? 'google' : 'file',
