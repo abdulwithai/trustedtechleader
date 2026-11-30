@@ -135,7 +135,7 @@ export default function Page() {
       <div className="cs-sec-head"><span className="cs-index" aria-hidden="true">01</span><h2>The challenge</h2></div>
       <div className="cs-prose">
       <p>A subscription wellness business needs to ship structured programs, lessons, live events and a community to members on iOS, Android and the web, while selling through app stores and a web checkout.</p>
-      <p>Content teams need to publish and schedule material without developers. Marketing needs landing pages, funnels and lifecycle emails tied to subscription data. Members also expect personalised guidance: a conversational coach with memory of prior sessions, voice interaction, periodic progress reports and reminders, all governed by usage limits and moderation controls.</p>
+      <p>Content teams need to publish and schedule material without developers. Marketing needs landing pages, funnels and lifecycle emails tied to subscription data. Members also expect personalized guidance: a conversational coach with memory of prior sessions, voice interaction, periodic progress reports and reminders, all governed by usage limits and moderation controls.</p>
       </div>
       </div>
       <div className="grid grid-split cs-row" id="solution">
@@ -205,9 +205,9 @@ export default function Page() {
       <p className="body-sm">What the system does, as built in the codebase.</p>
       </div>
       <ul className="grid grid-hairline cs-features">
-      <li className="cell cs-feature"><span className="cs-feature__n">01</span><h3>Program, lesson and event catalogue</h3><p>Tiered content, progress tracking, calendar links and live-session provisioning.</p></li>
+      <li className="cell cs-feature"><span className="cs-feature__n">01</span><h3>Program, lesson and event catalog</h3><p>Tiered content, progress tracking, calendar links and live-session provisioning.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">02</span><h3>AI coach with chat and voice</h3><p>A streaming text coach, a realtime voice session and a hosted voice-agent gateway.</p></li>
-      <li className="cell cs-feature"><span className="cs-feature__n">03</span><h3>Member memory and document context</h3><p>Stored context that personalises coach answers.</p></li>
+      <li className="cell cs-feature"><span className="cs-feature__n">03</span><h3>Member memory and document context</h3><p>Stored context that personalizes coach answers.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">04</span><h3>Admin CMS</h3><p>A React back office for content, members, orders, subscriptions, roles and permissions, banners, FAQs and AI agents.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">05</span><h3>MCP content platform with approval queue</h3><p>AI assistant tools search, draft and propose content. Writes are held for admin approval and deletes are blocked.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">06</span><h3>Subscriptions and purchase funnels</h3><p>Store purchase verification, web checkout with Stripe webhooks, redeem codes and family plans.</p></li>
@@ -403,7 +403,7 @@ export default function Page() {
       <div className="cs-sec-head"><span className="cs-index" aria-hidden="true">07</span><h2 id="value-title">Business value</h2><p className="body-sm">What the system enables. No numbers are claimed.</p></div>
       <ul className="cs-value">
       <li>Lets content teams publish and schedule programs and events without developer involvement.</li>
-      <li>Offers members personalised coaching through chat and voice, with guard rails on usage.</li>
+      <li>Offers members personalized coaching through chat and voice, with guard rails on usage.</li>
       <li>Connects purchases, access tiers and CRM so subscription state stays in sync.</li>
       <li>Lets marketing launch new funnels and automations quickly from static pages and workflows.</li>
       <li>Allows AI-drafted content while keeping a human approval step.</li>

@@ -129,9 +129,9 @@ export default function Page() {
       </figure>
       <figure className="cs-shot">
       <a className="cs-shot__link" href="/case-studies/local-first-outreach-crm/screen-2-leads.jpg" rel="noopener" target="_blank">
-      <img src="/case-studies/local-first-outreach-crm/screen-2-leads.jpg" width="1440" height="826" loading="lazy" alt="A table of sample prospects, each with a coloured stage label and a next follow-up date." />
+      <img src="/case-studies/local-first-outreach-crm/screen-2-leads.jpg" width="1440" height="826" loading="lazy" alt="A table of sample prospects, each with a colored stage label and a next follow-up date." />
       </a>
-      <figcaption><b>Real screen, sample data</b> A list of sample prospects with a coloured stage on each and the next follow-up date. All names are invented.</figcaption>
+      <figcaption><b>Real screen, sample data</b> A list of sample prospects with a colored stage on each and the next follow-up date. All names are invented.</figcaption>
       </figure>
       </div>
       </section>

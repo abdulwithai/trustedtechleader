@@ -49,7 +49,7 @@ const MESSAGES: Record<string, string> = {
   not_configured: 'Online booking is temporarily unavailable. Please email us instead.',
   not_found: 'We could not find that booking. Check that you opened the full link you saved when booking.',
   too_late: 'This call is about to start or has already passed, so it can no longer be changed. Email us if you need help.',
-  already_cancelled: 'This call was already cancelled.',
+  already_cancelled: 'This call was already canceled.',
   booking_limit: `You already have upcoming calls booked with this email. Use your 'Manage your booking' link to reschedule, or email us at ${SITE.email}.`,
   network: 'We could not reach the booking service. Check your connection and try again.',
 };

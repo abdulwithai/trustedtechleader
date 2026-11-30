@@ -70,13 +70,13 @@ small, .small { font-size: var(--fs-small); }
 .founder-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--blue); background: var(--ttl-tint); }
 
 /* FAQ accordion (details/summary) */
-.faq { border-top: 1px solid var(--ttl-border); max-width: var(--measure); }
+.faq { border-top: 1px solid var(--ttl-border); }
 .faq__item { border-bottom: 1px solid var(--ttl-border); }
 .faq__q { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--ttl-near-black); }
 .faq__q::-webkit-details-marker { display: none; }
 .faq__chev { flex: none; width: 20px; height: 20px; color: var(--blue); transition: transform var(--dur-med) var(--ease); }
 .faq__item[open] .faq__chev { transform: rotate(180deg); }
-.faq__a { overflow: hidden; padding: 0 0 20px; }
+.faq__a { overflow: hidden; padding: 0 0 20px; max-width: var(--measure); }
 .faq__a > :last-child { margin-bottom: 0; }
 
 @media (prefers-reduced-motion: reduce) {

@@ -123,7 +123,7 @@ const sections: LegalBlockGroup[] = [
     heading: 'Changes to this policy',
     blocks: [
       {
-        p: 'We may update this policy from time to time. When we do, we will change the “last updated” date below.',
+        p: 'We may update this policy from time to time. When we do, we will change the “last updated” date above.',
       },
     ],
   },

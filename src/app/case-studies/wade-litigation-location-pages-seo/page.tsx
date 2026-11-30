@@ -56,7 +56,7 @@ export default function Page() {
       <section className="container cs-hero" aria-labelledby="cs-title">
       <p className="eyebrow cs-cat" data-category="law-firms">Past build · Law firms</p>
       <h1 id="cs-title" className="h1-md">Wade Litigation: location-page SEO and intake for a California litigation firm</h1>
-      <p className="lead">A statewide litigation firm site organised around cities: 20 city hub pages, more than 200 city-and-practice pages, one shared intake form, and an audit of how the structure holds up.</p>
+      <p className="lead">A statewide litigation firm site organized around cities: 20 city hub pages, more than 200 city-and-practice pages, one shared intake form, and an audit of how the structure holds up.</p>
       <dl className="cs-meta">
       <div><dt>Sector</dt><dd>Legal services: family, civil, probate, business and real estate litigation in California</dd></div>
       <div><dt>Category</dt><dd>Law firms</dd></div>

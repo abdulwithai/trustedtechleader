@@ -127,7 +127,7 @@ const sections: LegalBlockGroup[] = [
     heading: 'Changes to these Terms',
     blocks: [
       {
-        p: 'We may update these Terms from time to time. When we do, we will change the “last updated” date below. Continued use of the site or our services after a change means you accept the updated Terms.',
+        p: 'We may update these Terms from time to time. When we do, we will change the “last updated” date above. Continued use of the site or our services after a change means you accept the updated Terms.',
       },
     ],
   },

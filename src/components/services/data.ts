@@ -35,7 +35,7 @@ export const TIERS: Tier[] = [
     name: 'Growth',
     flag: 'Recommended start',
     bestFor: 'Businesses ready to turn attention into leads.',
-    includesHeading: 'Everything in Social, plus',
+    includesHeading: 'The Social plan (posts and short videos), plus',
     includes: [
       'Ads on one platform (Meta or Google Search), managed monthly',
       'CRM pipeline upkeep',

@@ -297,7 +297,7 @@ export default function ManageBooking() {
       {view === 'details' && (
         <section aria-labelledby={`${uid}-h-details`} className="booking-step">
           <h2 className="booking-step__title" id={`${uid}-h-details`} {...headingProps}>
-            {isCancelled ? 'This call is cancelled' : 'Your booked call'}
+            {isCancelled ? 'This call is canceled' : 'Your booked call'}
           </h2>
           {details}
           {isCancelled ? (
@@ -406,7 +406,7 @@ export default function ManageBooking() {
       {view === 'cancelled' && (
         <section aria-labelledby={`${uid}-h-cancelled`} className="booking-step">
           <h2 className="booking-step__title" id={`${uid}-h-cancelled`} {...headingProps}>
-            Your call is cancelled
+            Your call is canceled
           </h2>
           {emailOn ? (
             <>
@@ -417,7 +417,7 @@ export default function ManageBooking() {
             </>
           ) : (
             <p>
-              Your call is cancelled. You can <Link href="/book/">book a new time</Link> any time.
+              Your call is canceled. You can <Link href="/book/">book a new time</Link> any time.
             </p>
           )}
         </section>

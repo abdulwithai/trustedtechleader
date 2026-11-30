@@ -9,7 +9,7 @@ export const SERVICE_LABELS: Record<ServiceSlug, string> = {
   aeo: 'AEO',
   'google-business-profile': 'Google Business Profile',
   'paid-ads': 'Paid ads',
-  'social-media-content': 'Content and video',
+  'social-media-content': 'Social media content',
   'ai-systems': 'AI systems',
   'crm-setup-and-management': 'CRM',
   automation: 'Automation',

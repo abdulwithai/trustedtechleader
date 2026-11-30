@@ -37,7 +37,7 @@ const SERVICES: {
         <path d="M15.5 14.5v5l4-2.5z" />
       </svg>
     ),
-    title: 'Social content',
+    title: 'Social media content',
     lead: 'Steady posts that keep your business visible.',
     items: [
       'Captions, posts and carousels',
@@ -80,7 +80,7 @@ const SERVICES: {
     items: [
       'Set up in GoHighLevel or HubSpot',
       'Sales pipelines that match how you work',
-      'Lead routing, so new enquiries reach the right person',
+      'Lead routing, so new inquiries reach the right person',
       'Monthly cleanup',
     ],
     note: 'CRM software fees are paid directly by you.',
@@ -95,8 +95,8 @@ const SERVICES: {
         <path d="M9.5 5.5h3a2 2 0 0 1 2 2v2M14.5 12h-2.5a2 2 0 0 0-2 2v4.5" />
       </svg>
     ),
-    title: 'Automation (follow-ups)',
-    lead: 'Every enquiry gets a fast reply, even when you are busy.',
+    title: 'Marketing automation',
+    lead: 'Every inquiry gets a fast reply, even when you are busy.',
     items: ['Lead capture', 'Instant replies', 'Email and text follow-up', 'Review requests', 'Built in n8n, Make or Zapier'],
     note: 'Software fees are paid directly by you.',
   },

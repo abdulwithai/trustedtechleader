@@ -866,7 +866,7 @@ export const LEGAL_B2B: IndustryPage[] = [
     metaDescription:
       'I build expertise pages and case studies, put ads behind pages drawing inquiries, and add CRM referral nurture. AI assistants can describe your firm accurately.',
     eyebrow: 'Accounting, consulting and engineering firms',
-    h1: 'Be the partner referrals name: expertise pages and referral follow-up',
+    h1: 'Be the name partners refer: expertise pages and referral follow-up',
     lead: 'Referrals decide who gets hired, so your site must back up the people who send buyers. Ad budget goes behind the expertise pages and case studies already drawing inquiries, while I connect every lead to a CRM with referral nurture and keep firm details consistent so ChatGPT, Claude and Gemini can describe you to buyers.',
     buyerContext:
       'B2B buyers at professional services firms often search for a specific problem, such as "outsourced bookkeeping for construction companies" or "fractional CFO for SaaS". They check the firm’s people, its work and its approach before they reach out, and many of them first hear about the firm from a referral. The site has to support both paths.',
