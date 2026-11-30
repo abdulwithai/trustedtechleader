@@ -54,7 +54,7 @@ export default function Page() {
       </ol>
       </nav>
       <section className="container cs-hero" aria-labelledby="cs-title">
-      <p className="eyebrow cs-cat" data-category="law-firms">Past build · Law firms</p>
+      <p className="eyebrow cs-cat" data-category="law-firms">Public site review · Law firms</p>
       <h1 id="cs-title" className="h1-md">California Probate Attorneys: niche WordPress SEO for a probate-only site</h1>
       <p className="lead">A probate-only California law-firm site on WordPress and Elementor: what is in place for search, and what an October 2026 review found.</p>
       <dl className="cs-meta">

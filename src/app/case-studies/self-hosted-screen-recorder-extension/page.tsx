@@ -197,7 +197,7 @@ export default function Page() {
       <li className="cell cs-feature"><span className="cs-feature__n">02</span><h3>Webcam overlay</h3><p>A floating camera bubble is shown during recording.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">03</span><h3>On-page annotation</h3><p>A content script with a canvas library for drawing.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">04</span><h3>Authenticated API</h3><p>Upload, list and manage recordings require a signed-in account; streaming uses short-lived signed playback sessions and video tokens.</p></li>
-      <li className="cell cs-feature"><span className="cs-feature__n">05</span><h3>Web library and player</h3><p>A web app to browse, play and organise recordings.</p></li>
+      <li className="cell cs-feature"><span className="cs-feature__n">05</span><h3>Web library and player</h3><p>A web app to browse, play and organize recordings.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">06</span><h3>Web editor</h3><p>Trim, crop and blur a recording in the browser.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">07</span><h3>Bring your own storage</h3><p>Keep recordings in your own bucket in the region you choose, or use managed storage.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">08</span><h3>Share controls</h3><p>Per-recording settings decide whether anyone with the link can watch or only signed-in people it is shared with.</p></li>

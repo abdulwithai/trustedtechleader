@@ -90,7 +90,7 @@ export default function Page() {
       <figure className="cs-shot">
       <a className="cs-shot__link" href="https://apps.apple.com/dk/app/innercise/id6463287972" rel="noopener" target="_blank">
       <div className="cs-screen__bar"><i></i><i></i><i></i><span>App Store listing: Innercise</span></div>
-      <img src="/case-studies/innercise-breathwork-studio-booking-app/schedule.jpg" width="600" height="1299" loading="lazy" alt="Innercise iPhone app Schedule tab in Danish: a list of upcoming classes grouped by day, each card showing a title, a room and address, a time range and a coloured bar, with a Fully booked label on one class and a 6 places free label on another, and a bottom tab bar." />
+      <img src="/case-studies/innercise-breathwork-studio-booking-app/schedule.jpg" width="600" height="1299" loading="lazy" alt="Innercise iPhone app Schedule tab in Danish: a list of upcoming classes grouped by day, each card showing a title, a room and address, a time range and a colored bar, with a Fully booked label on one class and a 6 places free label on another, and a bottom tab bar." />
       </a>
       <figcaption><b><a href="https://apps.apple.com/dk/app/innercise/id6463287972" rel="noopener" target="_blank">Schedule tab</a></b> The Schedule tab (Skema in Danish): classes grouped by day with room, address, time and a price in kroner. Some cards carry a Fully booked or places-free label.</figcaption>
       </figure>
@@ -131,7 +131,7 @@ export default function Page() {
       <div className="cs-prose">
       <p>The App Store description (in Danish, translated here) says the app is &quot;a digital extension&quot; of the Innercise experience. On opening, it gives an overview of the member's enrolled courses, memberships and other activities. A calendar shows upcoming sessions. Upcoming activities and membership renewal are reachable from the profile.</p>
       <p>It also says members can sign up for courses, view their membership details and book breathwork training or sauna sessions. The Google Play description is an English version of the same text. The studio's site links to both listings under &quot;Download the Innercise app&quot;.</p>
-      <p>The studio is unrelated to the NeuroGym &quot;Innercise&quot; mindset app. The studio itself, per its site, is a health centre for breathwork, sauna sessions and ice baths. Its classes include breathwork with ice bath and sauna with ice bath, plus longer courses such as a four-week basic course.</p>
+      <p>The studio is unrelated to the NeuroGym &quot;Innercise&quot; mindset app. The studio itself, per its site, is a health center for breathwork, sauna sessions and ice baths. Its classes include breathwork with ice bath and sauna with ice bath, plus longer courses such as a four-week basic course.</p>
       </div>
       </div>
       </div>

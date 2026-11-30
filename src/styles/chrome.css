@@ -73,7 +73,7 @@
 .ftr__link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .ftr__arr { flex: none; opacity: 0; transform: translateX(-4px); transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
 .ftr__link:hover .ftr__arr, .ftr__link:focus-visible .ftr__arr { opacity: 1; transform: translateX(0); }
-.ftr__email { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 700; color: #ffffff; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.ftr__email { display: inline-flex; white-space: nowrap; align-items: center; min-height: 44px; font-size: 16px; font-weight: 700; color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
 .ftr__note { display: flex; align-items: center; min-height: 44px; font-size: 16px; line-height: 1.5; color: var(--on-dark-muted); }
 .ftr__ghost-wrap { border-top: 1px solid var(--dark-border); padding-top: 24px; overflow: hidden; }
 .ftr__ghost { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 8vw, 120px); letter-spacing: -0.05em; line-height: 0.9; white-space: nowrap; overflow: hidden; color: var(--ink-ghost); user-select: none; }

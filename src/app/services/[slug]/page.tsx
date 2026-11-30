@@ -224,7 +224,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       <Section tone="tint" id="plans" aria-labelledby="plans-heading" className="services-tiers">
         <div className="services-head">
-          <h2 id="plans-heading">{hasPlans ? 'Plans that include this' : 'Plans'}</h2>
+          <h2 id="plans-heading">{hasPlans ? 'Plans that include this' : 'How pricing works'}</h2>
         </div>
         {hasPlans ? (
           <>

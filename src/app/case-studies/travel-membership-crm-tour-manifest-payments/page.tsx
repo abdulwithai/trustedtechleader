@@ -99,7 +99,7 @@ export default function Page() {
       <div className="cs-screen__bar"><i></i><i></i><i></i><span>tour manifest</span></div>
       <img src="/case-studies/travel-membership-crm-tour-manifest-payments/manifest.jpg" width="1440" height="900" loading="lazy" alt="Tour manifest with city tabs, upcoming day tabs and a time slot showing a maximum of six tours with bookable empty slots. Names are anonymized." />
       </div>
-      <figcaption><b>Tour manifest and booking</b> Tours by city and day, with a per-slot maximum, bookable empty slots, wave customisation and a check-in screen.</figcaption>
+      <figcaption><b>Tour manifest and booking</b> Tours by city and day, with a per-slot maximum, bookable empty slots, wave customization and a check-in screen.</figcaption>
       </figure>
       <figure className="cs-shot">
       <div className="cs-shot__link">
@@ -120,7 +120,7 @@ export default function Page() {
       <div className="cs-screen__bar"><i></i><i></i><i></i><span>hosted payments</span></div>
       <img src="/case-studies/travel-membership-crm-tour-manifest-payments/payments.jpg" width="1440" height="900" loading="lazy" alt="Hosted checkout list with status filter and a table of contract, customer, amount and status with resend and history actions. Names are anonymized." />
       </div>
-      <figcaption><b>Hosted payment links</b> SurePay checkouts with pending, cancelled and successful statuses, plus resend and history actions.</figcaption>
+      <figcaption><b>Hosted payment links</b> SurePay checkouts with pending, canceled and successful statuses, plus resend and history actions.</figcaption>
       </figure>
       <figure className="cs-shot">
       <div className="cs-shot__link">
@@ -157,13 +157,13 @@ export default function Page() {
       </div>
       <ul className="grid grid-hairline cs-features">
       <li className="cell cs-feature"><span className="cs-feature__n">01</span><h3>Household CRM</h3><p>Member records with search, portal-access and dues filters, an inactive flag and CSV export.</p></li>
-      <li className="cell cs-feature"><span className="cs-feature__n">02</span><h3>Tour manifest</h3><p>Tours booked by city and day with a maximum per time slot, wave customisation and a check-in screen. Zoom and in-person tours are both supported.</p></li>
+      <li className="cell cs-feature"><span className="cs-feature__n">02</span><h3>Tour manifest</h3><p>Tours booked by city and day with a maximum per time slot, wave customization and a check-in screen. Zoom and in-person tours are both supported.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">03</span><h3>Daily KPI dashboard</h3><p>Today and week-to-date sales, tours and sales per guest, cancellations and Zoom tour performance.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">04</span><h3>Hosted payment links</h3><p>SurePay hosted checkouts with status filter, resend and history, alongside direct payments.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">05</span><h3>Membership dues report</h3><p>Dues status per household using Stripe historical data snapshots and staff overrides, with export and SMS actions.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">06</span><h3>Commissions and payroll</h3><p>Contracts and commission calculations by role and manager.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">07</span><h3>SMS and email campaigns</h3><p>Campaign list with progress and sending from a CSV.</p></li>
-      <li className="cell cs-feature"><span className="cs-feature__n">08</span><h3>Inbound calls and tickets</h3><p>A Dialpad-powered incoming-call widget and tickets for inbound calls, colour-coded by age.</p></li>
+      <li className="cell cs-feature"><span className="cs-feature__n">08</span><h3>Inbound calls and tickets</h3><p>A Dialpad-powered incoming-call widget and tickets for inbound calls, color-coded by age.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">09</span><h3>Customer travel portal access</h3><p>Staff grant and control which households can log in to the customer-facing travel portal.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">10</span><h3>Roles and Login As</h3><p>Administrator, sales, marketing and office roles, several per user, with impersonation for administrators.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">11</span><h3>Daily closing report</h3><p>A daily report that staff can receive by email or SMS.</p></li>
