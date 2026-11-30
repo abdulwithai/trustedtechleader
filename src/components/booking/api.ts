@@ -46,6 +46,7 @@ export type ManagedBooking = {
 const MESSAGES: Record<string, string> = {
   slot_taken: 'That time was just booked. Please pick another time.',
   rate_limited: 'Too many attempts. Please wait a few minutes and try again.',
+  booking_capacity: `We are receiving a lot of bookings right now. Please try again later or email us at ${SITE.email}.`,
   not_configured: 'Online booking is temporarily unavailable. Please email us instead.',
   not_found: 'We could not find that booking. Check that you opened the full link you saved when booking.',
   too_late: 'This call is about to start or has already passed, so it can no longer be changed. Email us if you need help.',

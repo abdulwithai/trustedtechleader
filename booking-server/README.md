@@ -64,6 +64,7 @@ Copy `.env.example` to `.env`. The variables that matter most:
 - `MEETING_LINK` (optional, file mode): a meeting URL for emails and Slack. Google mode uses its own Meet link.
 - `WORKING_HOURS`: JSON keyed `mon`..`sun`, windows like `"09:00-17:00"` in `OWNER_TIMEZONE` (US Eastern by default). Keep it on one line.
 - `RESEND_API_KEY`, `EMAIL_FROM`: email (see below). `SLACK_WEBHOOK_URL`: Slack (see below).
+- `BOOKING_MAX_PER_HOUR` (default `10`, allowed 1 to 1000) and `BOOKING_MAX_PER_DAY` (default `30`, allowed 1 to 10000): a global cap on new bookings across all clients, over a rolling hour and a rolling 24 hours. Only `POST /book` is capped. Requests refused by validation, a taken slot or the honeypot do not count. When the cap is reached, `POST /book` returns `429` with code `booking_capacity` and a `Retry-After` header, and the server sends one Slack alert (no visitor data) until the cap clears. The count is in memory, so it resets when the server restarts. Under concurrent requests, a slot can be held briefly by a request that later fails, so a real visitor may see the cap a little early. Raise these values before a launch or an event.
 
 `.env` is git-ignored. Restrict it on the server: `chmod 600 .env`.
 
