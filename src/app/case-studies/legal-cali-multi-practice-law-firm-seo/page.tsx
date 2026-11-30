@@ -168,7 +168,7 @@ export default function Page() {
       <li><div><h3>Stale footer and a typo</h3><p>The footer reads &quot;©2024, WadeLitigation&quot; in October 2026 and links &quot;Privacy Policty&quot;. The privacy page lives at <code>/private-policy/</code> and its title is &quot;Private Policy&quot;.</p></div></li>
       <li><div><h3>Template content left on the site</h3><p>The <code>/case-study/</code> page shows nine case entries such as Medical Negligence, Intellectual Property and Competition and Antitrust, which are not practice areas listed on the site. The FAQ page description talks about securities lawyers and applications. Both look like leftover template text.</p></div></li>
       <li><div><h3>Roster inconsistencies</h3><p>Attorney counts differ across the homepage (11), the attorneys page (19) and the team sitemap (22). The attorneys page description says &quot;Xochitl Quezada&quot; while the heading says &quot;Xochitl Urena&quot;. Trust claims such as &quot;289+ years of combined experience&quot; and &quot;Top Rated Law Firm&quot; name no source or date.</p></div></li>
-      <li><div><h3>Sparse organisation schema</h3><p>The Organization JSON-LD holds only a name, description and URL. No logo, telephone, address or sameAs profiles (links to the business's other official pages) are present, and the type is not LegalService. No street address was found in the footer.</p></div></li>
+      <li><div><h3>Sparse organization schema</h3><p>The Organization JSON-LD holds only a name, description and URL. No logo, telephone, address or sameAs profiles (links to the business's other official pages) are present, and the type is not LegalService. No street address was found in the footer.</p></div></li>
       </ol>
       </div>
       </section>

@@ -262,7 +262,7 @@ export default function Page() {
       <ol className="cs-notes">
       <li><div><h3>Broad tool surface</h3><p>Roughly forty tools over a stdio server let any MCP-capable assistant drive the pipeline.</p></div></li>
       <li><div><h3>Layered structure</h3><p>Agents orchestrate, and services wrap each Google API and research source.</p></div></li>
-      <li><div><h3>Sheet as state machine</h3><p>Sheet row status doubles as the workflow state, with colour-coding applied by a tool.</p></div></li>
+      <li><div><h3>Sheet as state machine</h3><p>Sheet row status doubles as the workflow state, with color-coding applied by a tool.</p></div></li>
       <li><div><h3>Isolated text-to-speech</h3><p>TTS runs in a separate virtual environment through a subprocess, with a timeout, because of dependency incompatibility.</p></div></li>
       <li><div><h3>Cached research</h3><p>Research results are cached with a TTL, and Brave search falls back to a keyless search.</p></div></li>
       <li><div><h3>Per-channel auth and logging</h3><p>OAuth uses per-channel token files, with structured logging via structlog.</p></div></li>

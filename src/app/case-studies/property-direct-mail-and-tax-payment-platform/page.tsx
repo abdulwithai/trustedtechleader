@@ -151,7 +151,7 @@ export default function Page() {
       <div className="grid grid-split cs-row" id="solution">
       <div className="cs-sec-head"><span className="cs-index" aria-hidden="true">02</span><h2>The solution</h2></div>
       <div className="cs-prose">
-      <p>The platform imports mailing data from CSV files and queues it. A scheduled job drips letters out through a print-and-mail API or uploads them to a cloud storage folder. Users manage organisations, trusts, properties, closings, due diligence, sales and tax payments from one interface, with documents such as deeds generated from templates.</p>
+      <p>The platform imports mailing data from CSV files and queues it. A scheduled job drips letters out through a print-and-mail API or uploads them to a cloud storage folder. Users manage organizations, trusts, properties, closings, due diligence, sales and tax payments from one interface, with documents such as deeds generated from templates.</p>
       <p>Printed mail is billed through Stripe by a daily process, and tax-payment checks are issued through the same mail provider. Sales are pushed to Xero as manual journals. Account owners manage sub-users, permissions and EULA acceptance.</p>
       </div>
       </div>
@@ -215,10 +215,10 @@ export default function Page() {
       <ul className="grid grid-hairline cs-features">
       <li className="cell cs-feature"><span className="cs-feature__n">01</span><h3>CSV mailing import and dripping queue</h3><p>Mapped uploads become queued mailings released on a schedule, within per-user daily limits and pause settings.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">02</span><h3>Print-and-mail or cloud-folder delivery</h3><p>Letters are sent through a mail API or exported to a user's storage account.</p></li>
-      <li className="cell cs-feature"><span className="cs-feature__n">03</span><h3>Property, trust and organisation records</h3><p>Advanced list filters, comments with user tagging and activity logs.</p></li>
+      <li className="cell cs-feature"><span className="cs-feature__n">03</span><h3>Property, trust and organization records</h3><p>Advanced list filters, comments with user tagging and activity logs.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">04</span><h3>Closings, due diligence and sales</h3><p>Workflow objects that link mailings, properties and sales.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">05</span><h3>Deed document generation</h3><p>Word-based deed templates with storage and locator services.</p></li>
-      <li className="cell cs-feature"><span className="cs-feature__n">06</span><h3>Tax payment checks</h3><p>Search properties by parcel number and issue checks per organisation or trust, with test and live modes.</p></li>
+      <li className="cell cs-feature"><span className="cs-feature__n">06</span><h3>Tax payment checks</h3><p>Search properties by parcel number and issue checks per organization or trust, with test and live modes.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">07</span><h3>Accounting sync</h3><p>Sales become manual journals in Xero, with token renewal and bank balance import.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">08</span><h3>Account, subscription and permission management</h3><p>Account owners and sub-users, impersonation for support, and subscription sync from checkout and Stripe.</p></li>
       </ul>
@@ -257,7 +257,7 @@ export default function Page() {
       <li><div><h3>Daily Stripe billing job</h3><p>Mail costs are charged by class of mail and print options, with test-mode mail exempt.</p></div></li>
       <li><div><h3>Database triggers</h3><p>Triggers keep property fields in sync with mailings when mailings are deleted.</p></div></li>
       <li><div><h3>Strangler-style migration</h3><p>The legacy PHP app is autoloaded alongside the Laravel app, with legacy redirects and legacy-enabled test cases.</p></div></li>
-      <li><div><h3>Policy-based authorisation</h3><p>Per-feature permissions, such as issuing checks, with feature flags via Laravel Pennant.</p></div></li>
+      <li><div><h3>Policy-based authorization</h3><p>Per-feature permissions, such as issuing checks, with feature flags via Laravel Pennant.</p></div></li>
       <li><div><h3>Sensitive value handling</h3><p>An encryption service, a custom password hasher, session tracking and EULA gates.</p></div></li>
       <li><div><h3>Layered testing</h3><p>PHPUnit feature tests, Dusk browser tests and a Codeception acceptance suite for the legacy code, with Sentry for error reporting.</p></div></li>
       </ol>
@@ -390,7 +390,7 @@ export default function Page() {
       <li>Reduces manual mailing runs by pacing letters automatically within account limits.</li>
       <li>Keeps properties, closings and sales in one place instead of scattered spreadsheets.</li>
       <li>Reduces re-keying of sales into accounting by pushing journals automatically.</li>
-      <li>Gives account owners control over who can issue checks or access which organisation.</li>
+      <li>Gives account owners control over who can issue checks or access which organization.</li>
       <li>Provides a safe test mode before live mail or check issuing.</li>
       </ul>
       </div>

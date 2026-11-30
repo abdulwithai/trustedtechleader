@@ -38,7 +38,7 @@ function faq(q: string): { q: string; a: string } {
 export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: 'web-design-and-build',
-    footerLabel: 'Web design',
+    footerLabel: 'Web design and build',
     navLabel: 'Web design and build',
     metaTitle: 'Website Design and Build for Small Businesses',
     metaDescription:
@@ -433,7 +433,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'social-media-content',
-    footerLabel: 'Content and video',
+    footerLabel: 'Social media content',
     navLabel: 'Social media content',
     metaTitle: 'Social Media Content Management for Small Businesses',
     metaDescription:
@@ -552,7 +552,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'crm-setup-and-management',
-    footerLabel: 'CRM setup & management',
+    footerLabel: 'CRM setup and management',
     navLabel: 'CRM setup and management',
     metaTitle: 'CRM Setup and Management for Small Businesses',
     metaDescription:
@@ -602,7 +602,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'automation',
-    footerLabel: 'Automation (follow-ups)',
+    footerLabel: 'Marketing automation',
     navLabel: 'Marketing automation',
     metaTitle: 'Marketing Automation and Lead Follow-Up for Small Businesses',
     metaDescription:

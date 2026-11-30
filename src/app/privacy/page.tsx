@@ -36,7 +36,7 @@ const sections: LegalBlockGroup[] = [
       {
         ul: [
           'Email. If you email us, we receive your email address, your name if you include it, and whatever you write. We use it to reply and to talk about your business.',
-          'Booking a call. When you book a 20-minute call on our website, we collect your name, email address, company, website, the time you choose and what you need help with. We use those details to prepare for the call. The booking is stored as an event in our Google Calendar, and an invite with a Google Meet link is sent to the email address you give. Confirmation and reminder emails are sent through Resend, and a booking notification is posted to our private Slack workspace.',
+          'Booking a call. When you book a 20-minute call on our website, we collect your name, email address, company, website, the time you choose and what you need help with. We use those details to prepare for the call. We also record the time zone you pick, so the call is shown to you in your local time. The booking is stored on our own booking server (and, if we connect it, in our Google Calendar), and we may send a confirmation and calendar invite to the email address you give. Your confirmation includes a private link to reschedule or cancel the call. Please keep that link to yourself. Confirmation and reminder emails are sent through Resend, and a booking notification is posted to our private Slack workspace. Your IP address is processed briefly to prevent abuse of the booking form, and it is not stored. We keep booking details for as long as needed to manage the business relationship. To have yours deleted sooner, email ' + SITE.email + '.',
         ],
       },
     ],
@@ -75,7 +75,7 @@ const sections: LegalBlockGroup[] = [
         ul: [
           'Contabo: hosts this website on a server we run, in an EU data center.',
           'Google (Tag Manager and Google Analytics 4): measures visits and clicks on this website. Not used for advertising, and we do not sell or share personal information for cross-context behavioral advertising.',
-          'Google Workspace (Google Calendar and Meet): stores booked calls as calendar events and sends meeting invites with a Meet link.',
+          'Google Workspace (Google Calendar and Meet): if connected, stores booked calls as calendar events and creates the meeting link.',
           'Resend: sends booking confirmation and reminder emails.',
           'Slack: our private workspace receives a notification for each new booking.',
           'Email: messages sent to us are handled by our own mail server.',
@@ -123,7 +123,7 @@ const sections: LegalBlockGroup[] = [
     heading: 'Changes to this policy',
     blocks: [
       {
-        p: 'We may update this policy from time to time. When we do, we will change the “last updated” date below.',
+        p: 'We may update this policy from time to time. When we do, we will change the “last updated” date above.',
       },
     ],
   },

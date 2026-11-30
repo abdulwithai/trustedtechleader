@@ -56,8 +56,18 @@
 /* Time zone */
 .booking-tz { border-top: 1px solid var(--ttl-border); padding-top: 14px; display: grid; gap: 6px; }
 .booking-tz label { font-size: var(--fs-small); font-weight: 700; }
-.booking-tz select { min-height: 44px; width: 100%; max-width: 100%; padding: 0 10px; border: 1px solid var(--ttl-border); border-radius: var(--radius); background: var(--ttl-white); color: var(--ink); font: inherit; }
-.booking-tz__note { font-size: var(--fs-caption); color: var(--color-text-muted); margin: 0; }
+.booking-tz select { min-height: 44px; width: 100%; max-width: 100%; padding: 0 6px; text-overflow: ellipsis; border: 1px solid var(--ttl-border); border-radius: var(--radius); background: var(--ttl-white); color: var(--ink); font: inherit; font-size: 0.8125rem; }
+.booking-tz__note { font-size: var(--fs-caption); color: var(--color-text-muted); margin: 0; overflow-wrap: anywhere; }
+
+/* 12h / 24h toggle: native radios, visually a segmented control */
+.booking-fmt { border: 0; margin: 4px 0 0; padding: 0; min-width: 0; display: grid; gap: 6px; }
+.booking-fmt legend { font-size: var(--fs-small); font-weight: 700; padding: 0; margin-bottom: 6px; }
+.booking-fmt__options { display: inline-flex; flex-wrap: wrap; max-width: 100%; width: fit-content; border: 1px solid var(--ttl-border); border-radius: var(--radius); overflow: hidden; }
+.booking-fmt__options label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; cursor: pointer; font-size: var(--fs-small); font-weight: 600; background: var(--ttl-white); color: var(--ink); }
+.booking-fmt__options label + label { border-left: 1px solid var(--ttl-border); }
+.booking-fmt__options input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.booking-fmt__options label:has(input:checked) { background: var(--ink); color: #fff; }
+.booking-fmt__options label:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: -3px; }
 
 /* Summary + form */
 .booking-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 14px 16px; margin-bottom: 24px; background: var(--ttl-tint); border-radius: var(--radius); }

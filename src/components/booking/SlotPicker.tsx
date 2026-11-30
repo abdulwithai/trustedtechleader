@@ -2,40 +2,10 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { errorMessage, fetchSlots } from './api';
-
-const COMMON_TIME_ZONES = [
-  'America/New_York',
-  'America/Chicago',
-  'America/Denver',
-  'America/Phoenix',
-  'America/Los_Angeles',
-  'America/Anchorage',
-  'Pacific/Honolulu',
-  'America/Toronto',
-  'America/Sao_Paulo',
-  'Europe/London',
-  'Europe/Paris',
-  'Europe/Berlin',
-  'Asia/Dubai',
-  'Asia/Karachi',
-  'Asia/Kolkata',
-  'Asia/Singapore',
-  'Asia/Tokyo',
-  'Australia/Sydney',
-  'UTC',
-];
+import { buildZoneGroups, zoneDisplayName } from './timezones';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-
-/** Visitor's IANA time zone. Only call on the client (after mount). */
-export function detectTimeZone(): string {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-  } catch {
-    return 'UTC';
-  }
-}
 
 /** YYYY-MM-DD for an instant, as seen in the given time zone. */
 export function dayKey(date: Date, timeZone: string): string {
@@ -73,26 +43,38 @@ export function formatDayLabel(key: string): string {
   );
 }
 
-/** "9:00 AM" in the given time zone. */
-export function formatTime(iso: string, timeZone: string): string {
-  return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone }).format(new Date(iso));
+/** "9:00 AM" or "09:00" in the given time zone. */
+export function formatTime(iso: string, timeZone: string, hour12 = true): string {
+  return new Intl.DateTimeFormat('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hourCycle: hour12 ? 'h12' : 'h23',
+    timeZone,
+  })
+    .format(new Date(iso))
+    .replace(/[  ]/g, ' ');
 }
 
-/** "Tuesday, December 1 at 9:00 AM EST" in the given time zone. */
-export function formatDateTime(iso: string, timeZone: string): string {
-  return new Intl.DateTimeFormat('en-US', {
+/** "Monday, December 1, 2026, 10:00 AM EST" in the given time zone. */
+export function formatDateTime(iso: string, timeZone: string, hour12 = true): string {
+  const date = new Date(iso);
+  const day = new Intl.DateTimeFormat('en-US', {
     weekday: 'long',
     month: 'long',
     day: 'numeric',
+    year: 'numeric',
+    timeZone,
+  }).format(date);
+  const time = new Intl.DateTimeFormat('en-US', {
     hour: 'numeric',
     minute: '2-digit',
+    hourCycle: hour12 ? 'h12' : 'h23',
     timeZoneName: 'short',
     timeZone,
-  }).format(new Date(iso));
-}
-
-export function timeZoneLabel(timeZone: string): string {
-  return timeZone.replace(/_/g, ' ');
+  })
+    .format(date)
+    .replace(/[  ]/g, ' ');
+  return `${day}, ${time}`;
 }
 
 type Props = {
@@ -102,16 +84,35 @@ type Props = {
   onSelect: (iso: string) => void;
   /** Change this to force a reload of slots (for example after a slot was taken). */
   refreshKey?: number;
+  /** Display time zone, owned by the parent so the form and confirmation use the same one. */
+  timeZone: string;
+  onTimeZoneChange: (zone: string) => void;
+  /** Visitor's detected zone, always present in the dropdown. */
+  detectedTimeZone: string;
+  /** 12-hour (am/pm) when true, 24-hour when false. Owned by the parent so every step matches. */
+  hour12: boolean;
+  onHour12Change: (hour12: boolean) => void;
+  /** Manage token when rescheduling, so the booking's own slot counts as free. */
+  token?: string;
 };
 
 type Status = 'loading' | 'ready' | 'error';
 
 /** Month calendar of open days plus a time list for the chosen day. Times display in a selectable time zone. */
-export default function SlotPicker({ maxDaysAhead, selected = null, onSelect, refreshKey = 0 }: Props) {
+export default function SlotPicker({
+  maxDaysAhead,
+  selected = null,
+  onSelect,
+  refreshKey = 0,
+  timeZone: displayTz,
+  onTimeZoneChange,
+  detectedTimeZone: detectedTz,
+  hour12,
+  onHour12Change,
+  token,
+}: Props) {
   const uid = useId();
   const [nowMs, setNowMs] = useState<number | null>(null);
-  const [displayTz, setDisplayTz] = useState('');
-  const [detectedTz, setDetectedTz] = useState('');
   const [cursor, setCursor] = useState(''); // YYYY-MM of the visible month
   const [day, setDay] = useState<string | null>(null); // chosen day, YYYY-MM-DD
   const [focusKey, setFocusKey] = useState<string | null>(null); // roving tab stop
@@ -122,14 +123,18 @@ export default function SlotPicker({ maxDaysAhead, selected = null, onSelect, re
   const dayRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const pendingFocus = useRef<string | null>(null);
 
-  // Clock and time zone are read after mount so server and client markup match.
+  // Clock is read after mount so server and client markup match. The parent renders this only once a zone is known.
+  // Mount-only on purpose: the visible month should not jump when the zone changes.
   useEffect(() => {
-    const zone = detectTimeZone();
     const now = Date.now();
-    setDetectedTz(zone);
-    setDisplayTz(zone);
     setNowMs(now);
-    setCursor(dayKey(new Date(now), zone).slice(0, 7));
+    setCursor(dayKey(new Date(now), displayTz).slice(0, 7));
+  }, []);
+
+  // Refresh the clock once a minute so the local times in the zone dropdown stay current.
+  useEffect(() => {
+    const id = window.setInterval(() => setNowMs(Date.now()), 60000);
+    return () => window.clearInterval(id);
   }, []);
 
   const todayKey = nowMs !== null && displayTz ? dayKey(new Date(nowMs), displayTz) : '';
@@ -144,7 +149,7 @@ export default function SlotPicker({ maxDaysAhead, selected = null, onSelect, re
     const first = `${cursor}-01`;
     const last = `${cursor}-${String(daysInMonth(cursor)).padStart(2, '0')}`;
     setStatus('loading');
-    fetchSlots(addDays(first, -1), addDays(last, 1))
+    fetchSlots(addDays(first, -1), addDays(last, 1), token)
       .then((list) => {
         if (!active) return;
         setSlots(list);
@@ -158,7 +163,7 @@ export default function SlotPicker({ maxDaysAhead, selected = null, onSelect, re
     return () => {
       active = false;
     };
-  }, [cursor, reloadTick, refreshKey]);
+  }, [cursor, reloadTick, refreshKey, token]);
 
   const byDay = useMemo(() => {
     const map = new Map<string, string[]>();
@@ -171,6 +176,13 @@ export default function SlotPicker({ maxDaysAhead, selected = null, onSelect, re
     }
     return map;
   }, [slots, displayTz]);
+
+  const minuteStamp = Math.floor((nowMs ?? 0) / 60000);
+  // Nothing to label until the clock is read after mount, so skip the (large) build before then.
+  const zoneGroups = useMemo(
+    () => (nowMs === null ? [] : buildZoneGroups({ detected: detectedTz, selected: displayTz, now: new Date(nowMs), hour12 })),
+    [detectedTz, displayTz, hour12, minuteStamp],
+  );
 
   const isEnabled = (key: string) => Boolean(todayKey) && key >= todayKey && key <= maxKey && byDay.has(key);
 
@@ -205,7 +217,7 @@ export default function SlotPicker({ maxDaysAhead, selected = null, onSelect, re
     }
   });
 
-  if (!cursor || !displayTz) {
+  if (!cursor) {
     return (
       <div className="booking-picker" aria-busy="true">
         <p className="booking-status" role="status">Loading calendar&hellip;</p>
@@ -217,7 +229,6 @@ export default function SlotPicker({ maxDaysAhead, selected = null, onSelect, re
   const monthLabel = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
     new Date(`${cursor}-01T12:00:00Z`),
   );
-  const tzOptions = Array.from(new Set([detectedTz, ...COMMON_TIME_ZONES, displayTz].filter(Boolean)));
 
   const moveTo = (key: string) => {
     if (key.slice(0, 7) !== cursor) {
@@ -369,7 +380,7 @@ export default function SlotPicker({ maxDaysAhead, selected = null, onSelect, re
                   aria-pressed={selected === iso}
                   onClick={() => onSelect(iso)}
                 >
-                  {formatTime(iso, displayTz)}
+                  {formatTime(iso, displayTz, hour12)}
                 </button>
               </li>
             ))}
@@ -382,15 +393,43 @@ export default function SlotPicker({ maxDaysAhead, selected = null, onSelect, re
 
         <div className="booking-tz">
           <label htmlFor={`${uid}-tz`}>Time zone</label>
-          <select id={`${uid}-tz`} value={displayTz} onChange={(e) => setDisplayTz(e.target.value)}>
-            {tzOptions.map((zone) => (
-              <option key={zone} value={zone}>
-                {timeZoneLabel(zone)}
-                {zone === detectedTz ? ' (your time)' : ''}
-              </option>
+          <select
+            id={`${uid}-tz`}
+            value={displayTz}
+            onChange={(e) => {
+              // The chosen day was a civil date in the old zone, so it no longer means the same times. Drop it.
+              // The picked instant itself does not change, so the parent keeps it and shows it in the new zone.
+              setDay(null);
+              setFocusKey(null);
+              onTimeZoneChange(e.target.value);
+            }}
+          >
+            {zoneGroups.map((group) => (
+              <optgroup key={group.label} label={group.label}>
+                {group.options.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
-          <p className="booking-tz__note">Times shown in {timeZoneLabel(displayTz)}.</p>
+
+          <fieldset className="booking-fmt">
+            <legend>Time format</legend>
+            <div className="booking-fmt__options">
+              <label>
+                <input type="radio" name={`${uid}-fmt`} checked={hour12} onChange={() => onHour12Change(true)} />
+                <span>am/pm</span>
+              </label>
+              <label>
+                <input type="radio" name={`${uid}-fmt`} checked={!hour12} onChange={() => onHour12Change(false)} />
+                <span>24h</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <p className="booking-tz__note">Times are shown in {zoneDisplayName(displayTz)}.</p>
         </div>
       </div>
     </div>

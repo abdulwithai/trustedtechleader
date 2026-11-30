@@ -45,14 +45,16 @@ export function cleanText(value) {
  * @param {string} field
  * @param {{ min?: number, max: number, optional?: boolean }} rules
  */
-function readString(body, field, { min = 0, max, optional = false }) {
+function readString(body, field, { min = 0, max, optional = false, singleLine = false }) {
   const raw = body[field];
   if (raw === undefined || raw === null) {
     if (optional) return '';
     throw new ValidationError(`${field} is required`);
   }
   if (typeof raw !== 'string') throw new ValidationError(`${field} must be a string`);
-  const value = cleanText(raw);
+  let value = cleanText(raw);
+  // Single-line fields: line breaks and tabs become spaces, so they cannot inject into headers or Slack blocks.
+  if (singleLine) value = value.replace(/[\r\n\t]+/g, ' ').replace(/ {2,}/g, ' ').trim();
   if (value.length === 0 && optional) return '';
   if (value.length < min) throw new ValidationError(`${field} is required`);
   if (value.length > max) throw new ValidationError(`${field} must be at most ${max} characters`);
@@ -132,27 +134,25 @@ function requireObject(body) {
 export function validateBookInput(input) {
   const body = requireObject(input);
   const startMs = parseInstant(body.start, 'start');
-  const name = readString(body, 'name', { min: 1, max: 100 });
-  const email = readString(body, 'email', { min: 1, max: 200 });
+  const name = readString(body, 'name', { min: 1, max: 100, singleLine: true });
+  const email = readString(body, 'email', { min: 1, max: 200, singleLine: true });
   if (!isValidEmail(email)) throw new ValidationError('email must be a valid email address');
-  const company = readString(body, 'company', { max: 150, optional: true });
-  const website = readString(body, 'website', { max: 200, optional: true });
+  const company = readString(body, 'company', { max: 150, optional: true, singleLine: true });
+  const website = readString(body, 'website', { max: 200, optional: true, singleLine: true });
   const need = readString(body, 'need', { min: 1, max: 1000 });
-  const timezone = readString(body, 'timezone', { min: 1, max: 64 });
+  const timezone = readString(body, 'timezone', { min: 1, max: 64, singleLine: true });
   if (!isValidTimezone(timezone)) throw new ValidationError('timezone must be a valid IANA timezone, e.g. Europe/Berlin');
   return { startMs, name, email, company, website, need, timezone };
 }
 
 /**
- * Reads the manage token from a query string.
- * Format is checked by the service so unknown tokens always return 404.
- * @param {URLSearchParams} params
+ * Validates POST /manage. Token format is checked by the service so unknown tokens return 404.
+ * @param {unknown} input
+ * @returns {{ token: string }}
  */
-export function validateManageQuery(params) {
-  const token = params.get('token');
-  if (!token) throw new ValidationError('token is required');
-  if (token.length > 200) throw new ValidationError('token is invalid');
-  return token;
+export function validateManageInput(input) {
+  const body = requireObject(input);
+  return { token: readString(body, 'token', { min: 1, max: 200 }) };
 }
 
 /**

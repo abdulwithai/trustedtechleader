@@ -92,7 +92,7 @@ export default function Page() {
       <div className="cs-screen__bar"><i></i><i></i><i></i><span>Class 11 Biology: chapter study</span></div>
       <div className="cs-screen__body">
       <div className="m-row"><span><span className="m-h">Class 11 Biology</span></span><span><span className="m-pill">Read</span> <span className="m-pill m-pill--info">Learn</span> <span className="m-pill">Quick revise</span> <span className="m-pill">Test me</span></span></div>
-      <div className="m-card m-card--accent m-card__title"><span className="m-title">Notice shown above the questions</span>These answers were written by AI from the textbook text and have not been checked by a teacher yet. Use them to practise, and confirm important facts in the book.</div>
+      <div className="m-card m-card--accent m-card__title"><span className="m-title">Notice shown above the questions</span>These answers were written by AI from the textbook text and have not been checked by a teacher yet. Use them to practice, and confirm important facts in the book.</div>
       <div className="m-grid m-cols-2 m-card__title">
       <div className="m-grid">
       <div className="m-card">

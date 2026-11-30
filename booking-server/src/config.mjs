@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { dirname, isAbsolute, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isValidEmail, isValidTimezone } from './validate.mjs';
 
@@ -15,6 +15,34 @@ export class ConfigError extends Error {
 }
 
 const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+/** Default data directory for the file store (booking-server/data). */
+/** Booking server root directory (the folder that contains package.json). */
+export const SERVER_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+/**
+ * DATA_DIR: an absolute path is used as is. A relative path is resolved against the booking-server
+ * directory (SERVER_ROOT), not the current working directory, so systemd and manual runs agree.
+ */
+export function resolveDataDir(raw) {
+  return isAbsolute(raw) ? resolve(raw) : resolve(SERVER_ROOT, raw);
+}
+export const DEFAULT_DATA_DIR = resolve(SERVER_ROOT, 'data');
+
+/**
+ * MEETING_LINK: optional http(s) URL shown in emails and Slack in file mode.
+ * @param {string} raw
+ * @returns {string | null}
+ */
+export function parseMeetingLink(raw) {
+  if (!raw) return null;
+  let u;
+  try {
+    u = new URL(raw);
+  } catch {
+    throw new ConfigError('MEETING_LINK must be an absolute http(s) URL');
+  }
+  if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new ConfigError('MEETING_LINK must be an http(s) URL');
+  return u.href;
+}
 const WINDOW_RE = /^([01]\d|2[0-3]):([0-5]\d)-([01]\d|2[0-3]):([0-5]\d)$/;
 
 export const DEFAULT_WORKING_HOURS_JSON =
@@ -79,7 +107,7 @@ function intVar(env, name, fallback, { min, max }) {
  */
 function strVar(env, name, fallback = '') {
   const raw = env[name];
-  return raw === undefined ? fallback : raw.trim();
+  return raw === undefined || raw.trim() === '' ? fallback : raw.trim();
 }
 
 /**
@@ -102,8 +130,17 @@ export function parseConfig(env = {}) {
   const originsRaw = strVar(env, 'ALLOWED_ORIGINS', siteOrigin);
   const allowedOrigins = [...new Set(originsRaw.split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean))];
 
-  const timezone = strVar(env, 'OWNER_TIMEZONE', 'UTC');
+  const timezone = strVar(env, 'OWNER_TIMEZONE', 'America/New_York');
   if (!isValidTimezone(timezone)) throw new ConfigError('OWNER_TIMEZONE must be a valid IANA timezone, e.g. Europe/Berlin');
+
+  // Optional, owner-only: a second zone shown in owner emails and Slack. Invalid values are ignored with a warning.
+  const warnings = [];
+  const localRaw = strVar(env, 'OWNER_LOCAL_TIMEZONE');
+  let localTimezone = null;
+  if (localRaw) {
+    if (isValidTimezone(localRaw)) localTimezone = localRaw;
+    else warnings.push(`OWNER_LOCAL_TIMEZONE "${localRaw}" is not a valid IANA timezone; it is ignored`);
+  }
 
   const ownerEmail = strVar(env, 'OWNER_EMAIL');
   if (ownerEmail && !isValidEmail(ownerEmail)) throw new ConfigError('OWNER_EMAIL must be a valid email address');
@@ -111,6 +148,7 @@ export function parseConfig(env = {}) {
   const clientId = strVar(env, 'GOOGLE_CLIENT_ID');
   const clientSecret = strVar(env, 'GOOGLE_CLIENT_SECRET');
   const refreshToken = strVar(env, 'GOOGLE_REFRESH_TOKEN');
+  const googleConfigured = Boolean(clientId && clientSecret && refreshToken);
   const busyCalendarIds = [
     ...new Set(strVar(env, 'BUSY_CALENDAR_IDS', 'primary').split(',').map((s) => s.trim()).filter(Boolean)),
   ];
@@ -130,9 +168,10 @@ export function parseConfig(env = {}) {
       name: strVar(env, 'OWNER_NAME', 'Trusted Tech Leader'),
       email: ownerEmail,
       timezone,
+      localTimezone,
     },
     google: {
-      configured: Boolean(clientId && clientSecret && refreshToken),
+      configured: googleConfigured,
       clientId,
       clientSecret,
       refreshToken,
@@ -159,7 +198,15 @@ export function parseConfig(env = {}) {
     reminders: {
       intervalMinutes: intVar(env, 'REMINDER_INTERVAL_MINUTES', 5, { min: 1, max: 60 }),
     },
+    storage: {
+      // Google Calendar when GOOGLE_* is fully configured, otherwise the local JSON file store.
+      mode: googleConfigured ? 'google' : 'file',
+      dataDir: resolveDataDir(strVar(env, 'DATA_DIR', DEFAULT_DATA_DIR)),
+      meetingLink: parseMeetingLink(strVar(env, 'MEETING_LINK')),
+    },
     envFileLoaded: false,
+    /** Non-fatal configuration problems, logged as warnings at startup. */
+    warnings,
   };
 }
 
@@ -190,7 +237,11 @@ export function describeConfig(config) {
     publicSiteUrl: config.publicSiteUrl,
     allowedOrigins: config.allowedOrigins,
     envFileLoaded: config.envFileLoaded,
+    storage: config.storage.mode,
+    dataDir: config.storage.mode === 'file' ? config.storage.dataDir : undefined,
+    meetingLink: Boolean(config.storage.meetingLink),
     ownerTimezone: config.owner.timezone,
+    ownerLocalTimezone: config.owner.localTimezone,
     bookingCalendarId: config.google.bookingCalendarId,
     busyCalendarCount: config.google.busyCalendarIds.length,
     google: config.google.configured,

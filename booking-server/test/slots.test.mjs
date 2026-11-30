@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { computeFreeSlots, candidateStarts, isBookableStart, bookableWindow, isFree } from '../src/slots.mjs';
+import { parseConfig } from '../src/config.mjs';
 
 const MIN = 60_000;
 const HOUR = 3_600_000;
@@ -47,6 +48,19 @@ test('generates 16 candidates for a 09:00-17:00 day with 20 min meetings on a 30
   assert.equal(iso(starts[0]), '2026-12-07T09:00:00.000Z');
   // Last start must still fit: 16:30 + 20 min <= 17:00; 17:00 does not fit.
   assert.equal(iso(starts[starts.length - 1]), '2026-12-07T16:30:00.000Z');
+});
+
+test('working hours are read in America/New_York by default: 09:00 Eastern is 14:00Z in winter', () => {
+  const starts = candidateStarts({
+    timezone: parseConfig({}).owner.timezone,
+    workingHours: weekdays({ startMin: 540, endMin: 1020 }),
+    meetingMinutes: 20,
+    stepMinutes: 30,
+    fromMs: ms('2026-12-07T00:00:00Z'),
+    toMs: ms('2026-12-08T00:00:00Z'),
+  });
+  assert.equal(iso(starts[0]), '2026-12-07T14:00:00.000Z');
+  assert.equal(iso(starts[starts.length - 1]), '2026-12-07T21:30:00.000Z');
 });
 
 test('no candidates on days without working hours (weekend)', () => {

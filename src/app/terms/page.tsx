@@ -76,7 +76,7 @@ const sections: LegalBlockGroup[] = [
     heading: 'Website and booking',
     blocks: [
       {
-        p: 'The content on our website is for general information. You may view and share it for personal and business reference, but you may not copy, resell or modify it without our written permission. You can reschedule or cancel a booked call using the link in your confirmation email.',
+        p: 'The content on our website is for general information. You may view and share it for personal and business reference, but you may not copy, resell or modify it without our written permission. You can reschedule or cancel a booked call using the \'Manage your booking\' link you get when you book.',
       },
     ],
   },
@@ -127,7 +127,7 @@ const sections: LegalBlockGroup[] = [
     heading: 'Changes to these Terms',
     blocks: [
       {
-        p: 'We may update these Terms from time to time. When we do, we will change the “last updated” date below. Continued use of the site or our services after a change means you accept the updated Terms.',
+        p: 'We may update these Terms from time to time. When we do, we will change the “last updated” date above. Continued use of the site or our services after a change means you accept the updated Terms.',
       },
     ],
   },

@@ -1,19 +1,20 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
-import { DateTime } from 'luxon';
 import { ApiError } from './errors.mjs';
-import { conferencePending, eventEndMs, eventStartMs, eventToData, meetLinkFrom, visitorOf } from './events.mjs';
 import { bookableWindow, computeFreeSlots, isBookableStart } from './slots.mjs';
-import { renderOwnerEmail, renderSlack, renderVisitorEmail } from './templates.mjs';
+import { renderOwnerEmail, renderSlack, renderVisitorEmail, oneLine } from './templates.mjs';
 import { isValidToken } from './validate.mjs';
+import { visitorZone } from './timezones.mjs';
 import { errorText } from './logger.mjs';
+import { initialReminderFlags } from './flags.mjs';
+import { buildIcs } from './ics.mjs';
 
 const MIN_MS = 60_000;
-const HOUR_MS = 3_600_000;
 const DAY_MS = 86_400_000;
 const FREEBUSY_PAD_MS = DAY_MS;
 const CACHE_TTL_MS = 60_000;
 const CACHE_MAX_ENTRIES = 100;
-const MEET_RETRY_WAIT_MS = 1_500;
+/** Maximum upcoming, non-cancelled bookings per visitor email. */
+export const MAX_UPCOMING_PER_EMAIL = 2;
 
 /** Manage token: 32 random bytes, base64url (43 chars). The raw token is never stored. */
 export function generateManageToken() {
@@ -48,100 +49,89 @@ export function createMutex() {
 }
 
 const VISITOR_KIND = { booked: 'confirmed', rescheduled: 'rescheduled', cancelled: 'cancelled' };
+const iso = (/** @type {number} */ ms) => new Date(ms).toISOString();
 
 /**
- * Booking use cases. Google Calendar is the only store.
+ * Data used by email, Slack and ICS for one booking (normalized booking from any store).
+ * @param {any} b
+ * @param {{ ownerTimezone: string, ownerLocalTimezone?: string | null, ownerName: string, previousStartMs?: number, reason?: string }} ctx
+ */
+export function notificationData(b, { ownerTimezone, ownerLocalTimezone = null, ownerName, previousStartMs, reason }) {
+  return {
+    id: b.id,
+    sequence: b.sequence ?? 0,
+    startMs: b.startMs,
+    endMs: b.endMs,
+    name: b.name ?? '',
+    email: b.email ?? '',
+    company: b.company ?? '',
+    website: b.website ?? '',
+    need: b.need ?? '',
+    timezone: visitorZone(b.timezone),
+    ownerTimezone,
+    ownerLocalTimezone,
+    ownerName,
+    meetLink: b.meetLink ?? null,
+    previousStartMs,
+    reason: reason || '',
+  };
+}
+
+/**
+ * Booking use cases. Storage is either Google Calendar or the local file store (see store-*.mjs).
+ * Every state change (book, cancel, reschedule) re-reads the booking inside the in-process lock,
+ * so two concurrent requests cannot both succeed.
  * @param {{
  *   config: ReturnType<typeof import('./config.mjs').parseConfig>,
- *   google: ReturnType<typeof import('./google.mjs').createGoogleClient> | null,
- *   email: ReturnType<typeof import('./notify-email.mjs').createEmailNotifier>,
- *   slack: ReturnType<typeof import('./notify-slack.mjs').createSlackNotifier>,
+ *   store: any,
+ *   email: { configured: boolean, send: (msg: any) => Promise<unknown> },
+ *   slack: { configured: boolean, send: (payload: any) => Promise<unknown> },
  *   log: ReturnType<typeof import('./logger.mjs').createLogger>,
  *   now?: () => number,
- *   uuid?: () => string,
- *   sleep?: (ms: number) => Promise<void>
+ *   uuid?: () => string
  * }} deps
  */
 export function createBookingService({
   config,
-  google,
+  store,
   email,
   slack,
   log,
   now = () => Date.now(),
   uuid = randomUUID,
-  sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
 }) {
   const av = config.availability;
   const tz = config.owner.timezone;
-  const calendarId = config.google.bookingCalendarId;
+  const localTz = config.owner.localTimezone;
+  const ownerName = config.owner.name;
   const runExclusive = createMutex();
+  const cacheable = store.kind === 'google';
+  const host = new URL(config.publicSiteUrl).hostname;
   /** @type {Map<string, { at: number, busy: { start: number, end: number }[] }>} */
   const busyCache = new Map();
 
-  const iso = (/** @type {number} */ ms) => new Date(ms).toISOString();
+  const notFound = () => new ApiError(404, 'not_found', 'We could not find that booking. The link may be incorrect.');
+  const slotTaken = () => new ApiError(409, 'slot_taken', 'Sorry, that time is no longer available. Please choose another slot.');
+  const alreadyCancelled = (/** @type {string} */ text) => new ApiError(409, 'already_cancelled', text);
+  const tooLate = (/** @type {string} */ text) => new ApiError(410, 'too_late', text);
 
-  function requireGoogle() {
-    if (!google) throw new ApiError(503, 'not_configured', 'Online booking is not configured yet. Please email us instead.');
-    return google;
-  }
-
-  const notFound = () =>
-    new ApiError(404, 'not_found', 'We could not find that booking. The link may be incorrect or the booking was cancelled.');
-
-  /**
-   * Busy intervals: freeBusy for other calendars, plus every (non-cancelled, opaque) event on the
-   * booking calendar, minus `excludeEventId`. Reading the booking calendar as events (instead of
-   * freeBusy) lets a reschedule ignore its own event exactly.
-   * @param {number} fromMs
-   * @param {number} toMs
-   * @param {{ excludeEventId?: string }} [opts]
-   */
-  async function fetchBusy(fromMs, toMs, { excludeEventId } = {}) {
-    const client = requireGoogle();
-    const otherIds = config.google.busyCalendarIds.filter((id) => id !== calendarId);
-    const [ranges, events] = await Promise.all([
-      otherIds.length ? client.freeBusy(otherIds, fromMs, toMs) : Promise.resolve([]),
-      client.listEvents({
-        calendarId,
-        timeMin: iso(fromMs),
-        timeMax: iso(toMs),
-        singleEvents: true,
-      }),
-    ]);
-    const busy = [...ranges];
-    for (const event of events) {
-      if (event.id === excludeEventId || event.status === 'cancelled' || event.transparency === 'transparent') continue;
-      if (event.attendees?.some((a) => a.self && a.responseStatus === 'declined')) continue;
-      let start;
-      let end;
-      if (event.start?.dateTime) {
-        start = eventStartMs(event);
-        end = eventEndMs(event);
-      } else if (event.start?.date) {
-        start = DateTime.fromISO(event.start.date, { zone: tz }).toMillis();
-        end = DateTime.fromISO(event.end.date, { zone: tz }).toMillis();
-      }
-      if (Number.isFinite(start) && Number.isFinite(end)) busy.push({ start, end });
-    }
-    return busy;
-  }
-
-  /** Busy data for a public slot query, cached for 60 seconds per requested range. */
+  /** Busy data for a public slot query. Cached 60 s on Google only; the file store is always current. */
   async function cachedBusy(fromMs, toMs) {
+    if (!cacheable) return store.listBusy(fromMs - FREEBUSY_PAD_MS, toMs + FREEBUSY_PAD_MS);
     const key = `${fromMs}:${toMs}`;
     const hit = busyCache.get(key);
     if (hit && now() - hit.at < CACHE_TTL_MS) return hit.busy;
-    const busy = await fetchBusy(fromMs - FREEBUSY_PAD_MS, toMs + FREEBUSY_PAD_MS);
+    const busy = await store.listBusy(fromMs - FREEBUSY_PAD_MS, toMs + FREEBUSY_PAD_MS);
     if (busyCache.size >= CACHE_MAX_ENTRIES) busyCache.clear();
     busyCache.set(key, { at: now(), busy });
     return busy;
   }
 
   /**
-   * Fresh (uncached) check that one start is still bookable.
+   * Fresh (uncached) check that one start is still bookable. Any failure is a 409 slot_taken.
+   * Must run inside the lock.
    * @param {number} startMs
-   * @param {{ excludeEventId?: string }} [opts]
+   * @param {{ excludeId?: string }} [opts]
    */
   async function assertBookable(startMs, opts = {}) {
     const nowMs = now();
@@ -152,46 +142,149 @@ export function createBookingService({
       minNoticeHours: av.minNoticeHours,
       maxDaysAhead: av.maxDaysAhead,
     });
-    if (!window) {
-      throw new ApiError(400, 'invalid_start', 'That time is outside the bookable window.');
-    }
-    const busy = await fetchBusy(startMs - DAY_MS, startMs + DAY_MS + av.meetingMinutes * MIN_MS, opts);
-    if (!isBookableStart({ availability: av, timezone: tz, nowMs, startMs, busy })) {
-      throw new ApiError(409, 'slot_taken', 'Sorry, that time is no longer available. Please choose another slot.');
+    if (!window) throw slotTaken();
+    const busy = await store.listBusy(startMs - DAY_MS, startMs + DAY_MS + av.meetingMinutes * MIN_MS, opts);
+    if (!isBookableStart({ availability: av, timezone: tz, nowMs, startMs, busy })) throw slotTaken();
+  }
+
+  /** @param {string} emailLower */
+  async function assertUnderEmailLimit(emailLower) {
+    const upcoming = await store.countUpcomingByEmail(emailLower, now());
+    if (upcoming >= MAX_UPCOMING_PER_EMAIL) {
+      throw new ApiError(
+        409,
+        'booking_limit',
+        `You already have ${MAX_UPCOMING_PER_EMAIL} upcoming calls booked. Reply to our email if you need more.`,
+      );
     }
   }
 
-  /** @param {number} startMs */
-  function reminderFlags(startMs) {
-    const untilMs = startMs - now();
+  /** @param {string} token */
+  function manageUrlFor(token) {
+    return `${config.publicSiteUrl}/book/manage/#token=${token}`;
+  }
+
+  /** Finds the booking for a manage token. Cancelled bookings are returned too. @param {string} token */
+  async function findByToken(token) {
+    if (!isValidToken(token)) throw notFound();
+    const booking = await store.findByTokenHash(hashToken(token));
+    if (!booking) throw notFound();
+    return booking;
+  }
+
+  /** Re-reads a booking by id, for use inside the lock. @param {string} id */
+  async function refetch(id) {
+    const booking = await store.findById(id);
+    if (!booking) throw notFound();
+    return booking;
+  }
+
+  /**
+   * Booking id to exclude from busy time for the slot picker, when X-Booking-Token resolves to an
+   * upcoming, confirmed booking. Anything else (absent, invalid, past, cancelled) is ignored.
+   * @param {string | undefined} token
+   * @param {number} nowMs
+   */
+  async function ownIdForPicker(token, nowMs) {
+    if (!token) return undefined;
+    let booking;
+    try {
+      booking = await findByToken(token);
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 404) return undefined;
+      throw err;
+    }
+    if (booking.status === 'cancelled' || !(booking.startMs > nowMs)) return undefined;
+    return booking.id;
+  }
+
+  /**
+   * Visitor-facing view. Unknown fields (stripped Google tombstones) become null.
+   * @param {any} b
+   */
+  function publicBooking(b) {
     return {
-      // Booked less than 24h (or 1h) ahead: that reminder is pointless, mark it as done.
-      ttlReminder24: untilMs <= 24 * HOUR_MS ? '1' : '0',
-      ttlReminder1: untilMs <= HOUR_MS ? '1' : '0',
+      start: Number.isFinite(b.startMs) ? iso(b.startMs) : null,
+      end: Number.isFinite(b.endMs) ? iso(b.endMs) : null,
+      name: b.name || null,
+      email: b.email || null,
+      meetLink: b.meetLink ?? null,
+      status: b.status === 'cancelled' ? 'cancelled' : 'confirmed',
+    };
+  }
+
+  /**
+   * Calendar invite for file mode (Google sends its own invites, so none is attached there).
+   *   Visitor copy: METHOD:REQUEST (booked, rescheduled) or METHOD:CANCEL (cancelled). Has ATTENDEE and the manage link.
+   *   Owner copy:   METHOD:PUBLISH. No ATTENDEE. Cancellations are PUBLISH with STATUS:CANCELLED and a higher SEQUENCE.
+   *                 PUBLISH is what calendar clients add as an event to the owner's calendar. CANCEL is only
+   *                 defined for attendees, so an organizer copy uses PUBLISH.
+   * @param {'booked' | 'rescheduled' | 'cancelled'} kind
+   * @param {ReturnType<typeof notificationData> & { manageUrl?: string }} data
+   * @param {boolean} forVisitor
+   */
+  function inviteAttachment(kind, data, forVisitor) {
+    if (!config.owner.email) return null;
+    if (forVisitor && !data.email) return null;
+    const cancelled = kind === 'cancelled';
+    const method = forVisitor ? (cancelled ? 'CANCEL' : 'REQUEST') : 'PUBLISH';
+    const lines = [
+      `Name: ${data.name || '-'}`,
+      `Email: ${data.email || '-'}`,
+      `Company: ${data.company || '-'}`,
+      `Website: ${data.website || '-'}`,
+      '',
+      'What they need help with:',
+      data.need || '-',
+    ];
+    if (forVisitor && data.manageUrl && !cancelled) lines.push('', `Manage or reschedule: ${data.manageUrl}`);
+    const content = buildIcs({
+      method,
+      uid: `${data.id}@${host}`,
+      sequence: data.sequence,
+      startMs: data.startMs,
+      endMs: data.endMs,
+      summary: oneLine(`Discovery call: ${data.name || 'Visitor'}`),
+      description: lines.join('\n'),
+      location: data.meetLink,
+      organizer: { name: ownerName, email: config.owner.email },
+      attendee: forVisitor ? { name: data.name || 'Guest', email: data.email } : undefined,
+      cancelled,
+      stampMs: now(),
+    });
+    return {
+      filename: 'invite.ics',
+      content: Buffer.from(content, 'utf8').toString('base64'),
+      content_type: `text/calendar; charset=utf-8; method=${method}`,
     };
   }
 
   /**
    * Sends visitor + owner email and the Slack message. Never throws.
    * @param {'booked' | 'rescheduled' | 'cancelled'} kind
-   * @param {ReturnType<typeof eventToData>} data
+   * @param {ReturnType<typeof notificationData> & { manageUrl?: string }} data
    */
   async function notify(kind, data) {
     /** @type {[string, () => Promise<unknown>][]} */
     const tasks = [];
+    const attachFiles = store.kind === 'file';
     if (email.configured) {
       if (data.email) {
+        const attachments = attachFiles ? [inviteAttachment(kind, data, true)].filter(Boolean) : undefined;
         tasks.push(['email:visitor', () => email.send({
           to: data.email,
           ...renderVisitorEmail(VISITOR_KIND[kind], data, { manageUrl: data.manageUrl ?? null }),
           replyTo: config.owner.email || undefined,
+          attachments,
         })]);
       }
       if (config.owner.email) {
+        const attachments = attachFiles ? [inviteAttachment(kind, data, false)].filter(Boolean) : undefined;
         tasks.push(['email:owner', () => email.send({
           to: config.owner.email,
           ...renderOwnerEmail(kind, data),
           replyTo: data.email || undefined,
+          attachments,
         })]);
       }
     } else {
@@ -200,54 +293,29 @@ export function createBookingService({
     if (slack.configured) tasks.push(['slack', () => slack.send(renderSlack(kind, data))]);
     const results = await Promise.allSettled(tasks.map(([, fn]) => fn()));
     results.forEach((result, i) => {
-      if (result.status === 'rejected') log.error(`Notification failed (${tasks[i][0]}, ${kind})`, result.reason instanceof Error ? result.reason : errorText(result.reason));
+      if (result.status === 'rejected') {
+        log.error(`Notification failed (${tasks[i][0]}, ${kind})`, result.reason instanceof Error ? result.reason : errorText(result.reason));
+      }
     });
-  }
-
-  /** @param {string} token */
-  function manageUrlFor(token) {
-    return `${config.publicSiteUrl}/book/manage/?token=${token}`;
-  }
-
-  /** Looks up a booking by manage token. @param {string} token */
-  async function findEvent(token) {
-    const client = requireGoogle();
-    if (!isValidToken(token)) throw notFound();
-    const events = await client.listEvents({
-      calendarId,
-      privateExtendedProperty: [`ttlTokenHash=${hashToken(token)}`, 'ttlBooking=1'],
-    });
-    const event = events.find((e) => e.status !== 'cancelled');
-    if (!event) throw notFound();
-    return event;
-  }
-
-  /** @param {any} event */
-  function publicBooking(event) {
-    const visitor = visitorOf(event);
-    return {
-      start: iso(eventStartMs(event)),
-      end: iso(eventEndMs(event)),
-      name: visitor?.displayName ?? '',
-      email: visitor?.email ?? '',
-      meetLink: meetLinkFrom(event),
-      status: event.status === 'cancelled' ? 'cancelled' : 'confirmed',
-    };
   }
 
   return {
     /**
      * Free slot starts (UTC ISO strings) in [fromMs, toMs).
+     * With a valid X-Booking-Token, that booking is ignored (reschedule picker) and busy data is not cached.
      * @param {number} fromMs
      * @param {number} toMs
+     * @param {{ token?: string }} [opts]
      */
-    async freeSlots(fromMs, toMs) {
-      requireGoogle();
+    async freeSlots(fromMs, toMs, { token } = {}) {
       const nowMs = now();
       if (!bookableWindow({ nowMs, fromMs, toMs, minNoticeHours: av.minNoticeHours, maxDaysAhead: av.maxDaysAhead })) {
         return [];
       }
-      const busy = await cachedBusy(fromMs, toMs);
+      const excludeId = await ownIdForPicker(token, nowMs);
+      const busy = excludeId
+        ? await store.listBusy(fromMs - FREEBUSY_PAD_MS, toMs + FREEBUSY_PAD_MS, { excludeId })
+        : await cachedBusy(fromMs, toMs);
       return computeFreeSlots({ availability: av, timezone: tz, nowMs, fromMs, toMs, busy }).map(iso);
     },
 
@@ -255,66 +323,34 @@ export function createBookingService({
      * @param {{ startMs: number, name: string, email: string, company: string, website: string, need: string, timezone: string }} input
      */
     async book(input) {
-      const client = requireGoogle();
       const { startMs, name, email: visitorEmail, company, website, need, timezone } = input;
+      const emailLower = visitorEmail.toLowerCase();
       const token = generateManageToken();
-      const tokenHash = hashToken(token);
       const endMs = startMs + av.meetingMinutes * MIN_MS;
       const manageUrl = manageUrlFor(token);
 
-      let event = await runExclusive(async () => {
+      const booking = await runExclusive(async () => {
         await assertBookable(startMs);
-        const body = {
-          summary: `Discovery call: ${name}${company ? ` (${company})` : ''}`,
-          description: [
-            'Discovery call booked via the website.',
-            '',
-            `Name: ${name}`,
-            `Email: ${visitorEmail}`,
-            `Company: ${company || '-'}`,
-            `Website: ${website || '-'}`,
-            `Timezone (visitor): ${timezone}`,
-            '',
-            'What they need help with:',
-            need,
-            '',
-            `Manage or reschedule: ${manageUrl}`,
-          ].join('\n'),
-          start: { dateTime: iso(startMs), timeZone: tz },
-          end: { dateTime: iso(endMs), timeZone: tz },
-          attendees: [{ email: visitorEmail, displayName: name }],
-          conferenceData: {
-            createRequest: {
-              requestId: uuid(),
-              conferenceSolutionKey: { type: 'hangoutsMeet' },
-            },
-          },
-          reminders: { useDefault: true },
-          extendedProperties: {
-            private: {
-              ttlBooking: '1',
-              ttlTokenHash: tokenHash,
-              ttlTimezone: timezone,
-              ...reminderFlags(startMs),
-            },
-          },
-        };
-        return client.insertEvent(calendarId, body, { sendUpdates: 'all' });
+        await assertUnderEmailLimit(emailLower);
+        return store.create({
+          startMs,
+          endMs,
+          name,
+          email: visitorEmail,
+          emailLower,
+          company,
+          website,
+          need,
+          timezone,
+          tokenHash: hashToken(token),
+          manageUrl,
+          meetLink: config.storage.meetingLink,
+          flags: initialReminderFlags(startMs, now()),
+          uuid,
+        });
       });
 
-      if (!meetLinkFrom(event) && conferencePending(event)) {
-        await sleep(MEET_RETRY_WAIT_MS);
-        try {
-          event = await client.getEvent(calendarId, event.id);
-        } catch (err) {
-          log.warn('Could not re-read event for Meet link', err instanceof Error ? err : errorText(err));
-        }
-      }
-
-      const data = eventToData(event, {
-        ownerTimezone: tz,
-        ownerName: config.owner.name,
-      });
+      const data = notificationData(booking, { ownerTimezone: tz, ownerLocalTimezone: localTz, ownerName });
       await notify('booked', { ...data, manageUrl });
 
       return {
@@ -322,7 +358,7 @@ export function createBookingService({
         booking: {
           start: iso(startMs),
           end: iso(endMs),
-          meetLink: meetLinkFrom(event),
+          meetLink: booking.meetLink ?? null,
           manageUrl,
         },
       };
@@ -330,71 +366,72 @@ export function createBookingService({
 
     /** @param {string} token */
     async manage(token) {
-      const event = await findEvent(token);
-      return { booking: publicBooking(event) };
+      const booking = await findByToken(token);
+      return { booking: publicBooking(booking) };
     },
 
     /**
+     * Cancels. The booking is kept (status cancelled) so manage can show it. Status is re-checked
+     * under the lock, so concurrent cancels yield one success and one already_cancelled.
      * @param {{ token: string, reason?: string }} input
      */
     async cancel({ token, reason }) {
-      const event = await findEvent(token);
-      if (eventStartMs(event) <= now()) {
-        throw new ApiError(410, 'too_late', 'This call has already started or passed, so it can no longer be cancelled here.');
-      }
-      const client = requireGoogle();
-      const data = eventToData(event, { ownerTimezone: tz, ownerName: config.owner.name, reason });
-      await client.deleteEvent(calendarId, event.id, { sendUpdates: 'all' });
-      await notify('cancelled', data);
+      const snapshot = await findByToken(token);
+      const result = await runExclusive(async () => {
+        const booking = await refetch(snapshot.id);
+        if (booking.status === 'cancelled') throw alreadyCancelled('This call is already cancelled.');
+        if (booking.startMs <= now()) {
+          throw tooLate('This call has already started or passed, so it can no longer be cancelled here.');
+        }
+        const sequence = (booking.sequence ?? 0) + 1;
+        await store.update(booking.id, { status: 'cancelled', cancelReason: reason || '', sequence }, { notify: true });
+        return { booking, sequence };
+      });
+      const data = notificationData(result.booking, { ownerTimezone: tz, ownerLocalTimezone: localTz, ownerName, reason });
+      await notify('cancelled', { ...data, sequence: result.sequence });
       return { ok: true };
     },
 
     /**
+     * Moves a booking. Status, start and availability are re-checked under the lock, so a reschedule
+     * racing a cancel never notifies a cancelled booking.
      * @param {{ token: string, startMs: number }} input
      */
     async reschedule({ token, startMs }) {
-      const event = await findEvent(token);
-      const oldStartMs = eventStartMs(event);
-      if (oldStartMs <= now()) {
-        throw new ApiError(410, 'too_late', 'This call has already started or passed, so it can no longer be rescheduled here.');
-      }
-      const client = requireGoogle();
+      const snapshot = await findByToken(token);
       const endMs = startMs + av.meetingMinutes * MIN_MS;
-      const updated = await runExclusive(async () => {
-        await assertBookable(startMs, { excludeEventId: event.id });
-        return client.patchEvent(
-          calendarId,
-          event.id,
-          {
-            start: { dateTime: iso(startMs), timeZone: tz },
-            end: { dateTime: iso(endMs), timeZone: tz },
-            extendedProperties: {
-              private: { ...(event.extendedProperties?.private ?? {}), ...reminderFlags(startMs) },
-            },
-          },
-          { sendUpdates: 'all' },
+      const result = await runExclusive(async () => {
+        const before = await refetch(snapshot.id);
+        if (before.status === 'cancelled') throw alreadyCancelled('This call is cancelled and cannot be rescheduled.');
+        if (before.startMs <= now()) {
+          throw tooLate('This call has already started or passed, so it can no longer be rescheduled here.');
+        }
+        await assertBookable(startMs, { excludeId: before.id });
+        const sequence = (before.sequence ?? 0) + 1;
+        const updated = await store.update(
+          before.id,
+          { startMs, endMs, sequence, timezone: before.timezone, flags: initialReminderFlags(startMs, now()) },
+          { notify: true },
         );
+        return { before, updated, sequence };
       });
       const manageUrl = manageUrlFor(token);
-      const data = eventToData(updated, {
+      const data = notificationData(result.updated, {
         ownerTimezone: tz,
-        ownerName: config.owner.name,
-        previousStartMs: oldStartMs,
+        ownerLocalTimezone: localTz,
+        ownerName,
+        previousStartMs: result.before.startMs,
       });
-      await notify('rescheduled', { ...data, manageUrl });
+      await notify('rescheduled', { ...data, manageUrl, sequence: result.sequence });
       return {
         ok: true,
         booking: {
           start: iso(startMs),
           end: iso(endMs),
-          meetLink: meetLinkFrom(updated),
+          meetLink: result.updated.meetLink ?? result.before.meetLink ?? null,
           manageUrl,
         },
       };
     },
-
-    /** Exposed for tests and the reminder job. */
-    notify,
-    fetchBusy,
   };
 }

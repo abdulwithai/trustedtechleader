@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "next build",
-    "start": "npx serve out -l 9100",
+    "start": "node scripts/start.mjs",
     "lint": "tsc --noEmit",
     "social:drafts": "node scripts/social-drafts.mjs",
     "social:images": "node scripts/social-images.mjs",

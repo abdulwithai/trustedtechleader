@@ -21,7 +21,7 @@ export default function BookPage() {
     <PageShell>
       <Section narrow>
         <p className="eyebrow">Book a call</p>
-        <h1>Book a free 20-minute call</h1>
+        <h1>Book a free <span style={{ whiteSpace: "nowrap" }}>20-minute</span> call</h1>
         <p className="lead">
           Pick a time that suits you. I&rsquo;ll look at your current marketing and what to fix first. No pitch deck, no pressure.
         </p>

@@ -110,14 +110,14 @@ export default function Page() {
       <div className="cs-sec-head"><span className="cs-index" aria-hidden="true">01</span><h2>The challenge</h2></div>
       <div className="cs-prose">
       <p>A parts retailer has two problems at once. The range is huge and tied to exact device models, so shoppers must be able to find a part by brand and model. And the customers differ: a person fixing one phone, a repair shop buying in bulk, and a company that wants a supplier.</p>
-      <p>The store also sells repair work, not only products, and there will always be parts that are not listed. A single WooCommerce catalogue has to hold all of that without sending each audience through the same checkout.</p>
+      <p>The store also sells repair work, not only products, and there will always be parts that are not listed. A single WooCommerce catalog has to hold all of that without sending each audience through the same checkout.</p>
       </div>
       </div>
       <div className="grid grid-split cs-row" id="solution">
       <div className="cs-sec-head"><span className="cs-index" aria-hidden="true">02</span><h2>What is built</h2></div>
       <div className="cs-prose">
       <p>The public store runs on WordPress with WooCommerce. A &quot;Shop by Device&quot; menu lists 19 brands, from Apple and Samsung to Nothing and One NZ, and a &quot;More Shopping&quot; menu lists 15 wider categories, including Repair Tools, Charging &amp; Cables and Computer Accessories. The homepage shows category tiles with product counts. In the 17 January 2026 capture these read 5290 products for Apple and 9245 for Samsung.</p>
-      <p>Around that catalogue sit the other entry points: PP Business and PP Wholesale in a top strip, a Book Repair button, a Request a Part form, account login and signup, reward points, and links to the store's own iOS and Android apps.</p>
+      <p>Around that catalog sit the other entry points: PP Business and PP Wholesale in a top strip, a Book Repair button, a Request a Part form, account login and signup, reward points, and links to the store's own iOS and Android apps.</p>
       </div>
       </div>
       </div>
@@ -134,7 +134,7 @@ export default function Page() {
       <li className="cell cs-feature"><span className="cs-feature__n">03</span><h3>Delivery and rewards strip</h3><p>The homepage says overnight NZ delivery on stocked items ordered before 2pm, free shipping on orders over $150, and reward points. As archived on 17 January 2026.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">04</span><h3>Accounts, wishlist and promo codes</h3><p>Login and signup forms in the header, a wishlist and a track-order link, and a site-wide promo bar. The archive shows two: XMAS25 (15% off, to Dec 25) and NY2026 (15% off, to Jan 18).</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">05</span><h3>Business and wholesale pages</h3><p>PP Business is a company-facing page and PP Wholesale describes an application-based account for technicians, resellers and larger buyers.</p></li>
-      <li className="cell cs-feature"><span className="cs-feature__n">06</span><h3>Request a Part</h3><p>A form for parts that are not in the catalogue, with fields for part, quantity, brand, model and specifications. The page says the team will send a link if the item exists, or try to source it.</p></li>
+      <li className="cell cs-feature"><span className="cs-feature__n">06</span><h3>Request a Part</h3><p>A form for parts that are not in the catalog, with fields for part, quantity, brand, model and specifications. The page says the team will send a link if the item exists, or try to source it.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">07</span><h3>Repair service and quote form</h3><p>A repairs page lists smartphone, PC and Mac, laptop and MacBook, iPad and tablet repair and data recovery, with a form that asks for device, brand, model and the fault.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">08</span><h3>Own mobile apps and blog</h3><p>The homepage links to the store's Google Play and App Store listings and mentions app-only deals. A blog carries posts dated from September to December 2025, and the promo bar moved from XMAS25 (December 2025) to NY2026 (January 2026).</p></li>
       </ul>
@@ -162,8 +162,8 @@ export default function Page() {
       </div>
       <figure className="cs-arch">
       <div className="cs-arch__scroll">
-      <ol className="cs-flow" aria-label="5-stage flow: Device and category catalogue, Product pages and promo codes, Accounts and rewards, Business, wholesale and requests, Repairs and apps">
-      <li className="cs-node"><span className="cs-node__n" aria-hidden="true"></span><span className="cs-node__label">Catalogue</span><span className="cs-node__sub">19 brands, 15 wider categories</span></li>
+      <ol className="cs-flow" aria-label="5-stage flow: Device and category catalog, Product pages and promo codes, Accounts and rewards, Business, wholesale and requests, Repairs and apps">
+      <li className="cs-node"><span className="cs-node__n" aria-hidden="true"></span><span className="cs-node__label">Catalog</span><span className="cs-node__sub">19 brands, 15 wider categories</span></li>
       <li className="cs-node cs-node--accent"><span className="cs-node__n" aria-hidden="true"></span><span className="cs-node__label">WooCommerce checkout</span><span className="cs-node__sub">cart, promo codes, wishlist</span></li>
       <li className="cs-node"><span className="cs-node__n" aria-hidden="true"></span><span className="cs-node__label">Accounts and rewards</span><span className="cs-node__sub">login, signup, track order, points</span></li>
       <li className="cs-node"><span className="cs-node__n" aria-hidden="true"></span><span className="cs-node__label">Business and wholesale</span><span className="cs-node__sub">company page, applied-for accounts</span></li>
@@ -196,7 +196,7 @@ export default function Page() {
       <ul className="cs-value">
       <li>Lets a shopper find a part by device and model, then check out, without calling the shop.</li>
       <li>Gives repair shops and companies their own pages and a wholesale application, so trade buyers do not use the retail path.</li>
-      <li>Captures demand for parts that are not listed, through the Request a Part form, and turns it into catalogue additions.</li>
+      <li>Captures demand for parts that are not listed, through the Request a Part form, and turns it into catalog additions.</li>
       <li>Brings retail, trade and repair work into one site, one account system and one set of delivery and returns pages.</li>
       </ul>
       </div>

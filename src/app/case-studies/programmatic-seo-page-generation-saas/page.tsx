@@ -251,12 +251,12 @@ export default function Page() {
       <ul className="grid grid-hairline cs-features">
       <li className="cell cs-feature"><span className="cs-feature__n">01</span><h3>Campaign wizard with CSV mapping</h3><p>Upload data, map columns to template variables, pick a site and generate pages in bulk.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">02</span><h3>Multi-platform publishing</h3><p>Connectors for WordPress, Shopify, WooCommerce and PrestaShop, plus an Elementor page-builder engine and a Gutenberg engine.</p></li>
-      <li className="cell cs-feature"><span className="cs-feature__n">03</span><h3>AI content and SEO tooling</h3><p>AI row generation, content rewriting, translation, SEO optimisation and an analysis engine with analyzers and auto-fixers.</p></li>
+      <li className="cell cs-feature"><span className="cs-feature__n">03</span><h3>AI content and SEO tooling</h3><p>AI row generation, content rewriting, translation, SEO optimization and an analysis engine with analyzers and auto-fixers.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">04</span><h3>Template marketplace and kits</h3><p>Browsable layout templates, with template scanning and validation.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">05</span><h3>Scheduled, reversible publishing</h3><p>Queued campaigns run on a schedule, and published pages can be rolled back.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">06</span><h3>Indexing and internal linking</h3><p>Search-engine ping and indexing submission, plus automatic internal-link building.</p></li>
       <li className="cell cs-feature"><span className="cs-feature__n">07</span><h3>Subscriptions, credits and invoicing</h3><p>Plan checkout, a customer portal, usage entitlements, AI credits and PDF invoices.</p></li>
-      <li className="cell cs-feature"><span className="cs-feature__n">08</span><h3>Admin panel and referral programme</h3><p>Owner-facing user, payment and website management, with affiliate and referral pages.</p></li>
+      <li className="cell cs-feature"><span className="cs-feature__n">08</span><h3>Admin panel and referral program</h3><p>Owner-facing user, payment and website management, with affiliate and referral pages.</p></li>
       </ul>
       </div>
       </section>
@@ -294,7 +294,7 @@ export default function Page() {
       <li><div><h3>Encrypted third-party tokens</h3><p>Tokens are encrypted at rest with AES-GCM in a shared edge-function module.</p></div></li>
       <li><div><h3>Connector abstraction</h3><p>Each target platform implements a common interface, with theme adapters and asset import. New platforms plug into one factory.</p></div></li>
       <li><div><h3>Page-builder fidelity tests</h3><p>Fixtures, publish-verify and regression suites cover the Elementor engine and run in a dedicated workflow.</p></div></li>
-      <li><div><h3>Internationalisation</h3><p>Roughly thirty locale files, build-time validation scripts and an in-app auto-translate provider.</p></div></li>
+      <li><div><h3>Internationalization</h3><p>Roughly thirty locale files, build-time validation scripts and an in-app auto-translate provider.</p></div></li>
       <li><div><h3>Email queue and webhooks</h3><p>A transactional email queue handles suppression and unsubscribes, and Stripe webhooks are processed server-side.</p></div></li>
       <li><div><h3>Static prerender and sitemap</h3><p>Prerendering and sitemap generation run at build time, and the app deploys as a single-page app with rewrites.</p></div></li>
       </ol>

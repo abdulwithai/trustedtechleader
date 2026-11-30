@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
 import ManageBooking from '@/components/booking/ManageBooking';
@@ -19,15 +18,7 @@ export default function ManageBookingPage() {
       <Section narrow>
         <p className="eyebrow">Your booking</p>
         <h1>Manage your call</h1>
-        <Suspense
-          fallback={
-            <p className="booking-status" role="status">
-              Loading your booking&hellip;
-            </p>
-          }
-        >
-          <ManageBooking />
-        </Suspense>
+        <ManageBooking />
       </Section>
     </PageShell>
   );
