@@ -45,7 +45,7 @@ export default function WorkPage() {
       </Section>
       <Section tone="tint">
         <h2 className="visually-hidden">Available samples</h2>
-        <ul className="work-grid">
+        <ul className="work-grid" data-reveal-group="">
           {SAMPLES.map((s) => (
             <li key={s.slug}>
               <article className="card card--lift work-card">

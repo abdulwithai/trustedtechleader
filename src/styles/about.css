@@ -1,15 +1,20 @@
 .about-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 360px); gap: 56px; align-items: center; }
 .about-hero__actions { margin-top: 24px; }
-.steps { list-style: none; counter-reset: step; padding: 0; margin: 32px 0 0; display: grid; gap: 16px; max-width: 760px; }
-.steps li { counter-increment: step; position: relative; padding: 20px 20px 20px 72px; background: var(--ttl-white); border: 1px solid var(--ttl-border); border-radius: var(--radius); }
-.steps li::before { content: counter(step); position: absolute; left: 20px; top: 16px; width: 36px; height: 36px; border-radius: 50%; background: var(--ttl-forest); color: #fff; display: grid; place-items: center; font-family: var(--font-mono); }
-.beliefs { list-style: none; counter-reset: b; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 48px; }
-.beliefs li { counter-increment: b; }
-.beliefs li::before { content: '0' counter(b); font-family: var(--font-mono); color: var(--ttl-terracotta-dark); }
-.beliefs h3 { font-size: 1.375rem; margin: 4px 0 8px; }
-.beliefs p { margin: 0; }
+
+/* What I have built: 2 x 2 cards, then the link list. */
+.about-builds { margin: 32px 0 0; }
+.about-build { margin: 0; padding: var(--card-pad); }
+.about-build-links { list-style: none; padding: 0; margin: 24px 0 16px; display: grid; gap: 8px; }
+.about-build-links a { font-weight: 600; }
+
+/* What I stand for: 3 value cards on desktop (CardGrid cols=3). */
+.beliefs { counter-reset: b; margin-top: 32px; }
+.belief { counter-increment: b; margin: 0; padding: var(--card-pad); }
+.belief::before { content: '0' counter(b); display: block; font-family: var(--font-mono); color: var(--ttl-terracotta-dark); margin-bottom: 8px; }
+.belief h3 { font-size: var(--fs-h3); margin: 0 0 8px; }
+.belief p { margin: 0; }
+
 @media (max-width: 900px) {
-  .about-hero__grid, .beliefs { grid-template-columns: 1fr; }
-  .about-hero__grid { gap: 32px; }
+  .about-hero__grid { grid-template-columns: 1fr; gap: 32px; }
   .about-hero .founder-photo { max-width: 280px; }
 }

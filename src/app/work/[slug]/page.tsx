@@ -6,6 +6,7 @@ import { Section } from '@/components/Container';
 import CTABand from '@/components/CTABand';
 import SampleBanner from '@/components/work/SampleBanner';
 import MergeText from '@/components/work/MergeText';
+import SplitLayout from '@/components/layout/SplitLayout';
 import { SAMPLES, getSample } from '@/lib/work/data';
 import { OG_IMAGE, SITE } from '@/lib/site';
 import '@/styles/work.css';
@@ -69,65 +70,71 @@ export default async function SamplePage({ params }: Props) {
       </Section>
 
       {s.kind === 'automation' ? (
-        <Section narrow>
-          <h2>The situation (fictional)</h2>
-          <ul>{s.situation.map((item) => <li key={item}>{item}</li>)}</ul>
-
-          <h2>What gets built (sample messages)</h2>
-          <p className="small muted">Highlighted fields, like <span className="merge-field">First name</span>, fill in automatically for each customer.</p>
-          {s.builds.map((b, i) => (
-            <div key={b.title} style={{ marginTop: 24 }}>
-              <h3>{i + 1}. {b.title}</h3>
-              <p>{b.summary}</p>
-              {b.messages.map((m) => (
-                <blockquote key={m.text}>
-                  <p className="small muted">{m.when}</p>
-                  <p><MergeText text={m.text} /></p>
-                </blockquote>
+        <>
+          <Section>
+            <SplitLayout className="work-row" head={<h2>The situation (fictional)</h2>}>
+              <ul>{s.situation.map((item) => <li key={item}>{item}</li>)}</ul>
+            </SplitLayout>
+            <SplitLayout className="work-row" head={<h2>What gets built (sample messages)</h2>}>
+              <p className="small muted">Highlighted fields, like <span className="merge-field">First name</span>, fill in automatically for each customer.</p>
+              {s.builds.map((b, i) => (
+                <div key={b.title} className="sample-block">
+                  <h3>{i + 1}. {b.title}</h3>
+                  <p>{b.summary}</p>
+                  {b.messages.map((m) => (
+                    <blockquote key={m.text}>
+                      <p className="small muted">{m.when}</p>
+                      <p><MergeText text={m.text} /></p>
+                    </blockquote>
+                  ))}
+                </div>
               ))}
-            </div>
-          ))}
-
-          <h2>Pipeline stages</h2>
-          <ol>{s.pipeline.map((p) => <li key={p}>{p}</li>)}</ol>
-
-          <h2>What the owner sees</h2>
-          <p>{s.ownerView}</p>
-        </Section>
+            </SplitLayout>
+            <SplitLayout className="work-row" head={<h2>Pipeline stages</h2>}>
+              <ol>{s.pipeline.map((p) => <li key={p}>{p}</li>)}</ol>
+            </SplitLayout>
+            <SplitLayout className="work-row" head={<h2>What the owner sees</h2>}>
+              <p>{s.ownerView}</p>
+            </SplitLayout>
+          </Section>
+        </>
       ) : (
-        <Section narrow>
-          <h2>The situation (fictional)</h2>
-          <ul>{s.situation.map((item) => <li key={item}>{item}</li>)}</ul>
-
-          <h2>Content pillars</h2>
-          <ul>
-            {s.pillars.map((p) => (
-              <li key={p.title}><strong>{p.title}.</strong> {p.text}</li>
-            ))}
-          </ul>
-
-          <h2>Weekly rhythm</h2>
-          <ul>{s.weeklyRhythm.map((item) => <li key={item}>{item}</li>)}</ul>
-
-          <h2>Short video scripts (samples)</h2>
-          {s.videoScripts.map((v, i) => (
-            <div key={v.hook} style={{ marginTop: 24 }}>
-              <h3>Video {i + 1}</h3>
-              <blockquote>
-                <p><strong>Hook:</strong> {v.hook}</p>
-              </blockquote>
-              <p><strong>Shots:</strong> {v.shots}</p>
-              {v.onScreen ? <p><strong>On-screen text:</strong> {v.onScreen}</p> : null}
-              <p><strong>Caption:</strong> <MergeText text={v.caption} /></p>
-            </div>
-          ))}
-
-          <h2>Post ideas</h2>
-          <ul>{s.postIdeas.map((item) => <li key={item}>{item}</li>)}</ul>
-
-          <h2>Approval</h2>
-          <p>{s.approval}</p>
-        </Section>
+        <>
+          <Section>
+            <SplitLayout className="work-row" head={<h2>The situation (fictional)</h2>}>
+              <ul>{s.situation.map((item) => <li key={item}>{item}</li>)}</ul>
+            </SplitLayout>
+            <SplitLayout className="work-row" head={<h2>Content pillars</h2>}>
+              <ul>
+                {s.pillars.map((p) => (
+                  <li key={p.title}><strong>{p.title}.</strong> {p.text}</li>
+                ))}
+              </ul>
+            </SplitLayout>
+            <SplitLayout className="work-row" head={<h2>Weekly rhythm</h2>}>
+              <ul>{s.weeklyRhythm.map((item) => <li key={item}>{item}</li>)}</ul>
+            </SplitLayout>
+            <SplitLayout className="work-row" head={<h2>Short video scripts (samples)</h2>}>
+              {s.videoScripts.map((v, i) => (
+                <div key={v.hook} className="sample-block">
+                  <h3>Video {i + 1}</h3>
+                  <blockquote>
+                    <p><strong>Hook:</strong> {v.hook}</p>
+                  </blockquote>
+                  <p><strong>Shots:</strong> {v.shots}</p>
+                  {v.onScreen ? <p><strong>On-screen text:</strong> {v.onScreen}</p> : null}
+                  <p><strong>Caption:</strong> <MergeText text={v.caption} /></p>
+                </div>
+              ))}
+            </SplitLayout>
+            <SplitLayout className="work-row" head={<h2>Post ideas</h2>}>
+              <ul>{s.postIdeas.map((item) => <li key={item}>{item}</li>)}</ul>
+            </SplitLayout>
+            <SplitLayout className="work-row" head={<h2>Approval</h2>}>
+              <p>{s.approval}</p>
+            </SplitLayout>
+          </Section>
+        </>
       )}
 
       <SampleBanner />
