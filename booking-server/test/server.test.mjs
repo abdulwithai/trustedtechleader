@@ -121,7 +121,7 @@ test('manage requires a token in the JSON body', async () => {
 
 test('config endpoint exposes only public settings', async () => {
   const body = await (await fetch(`${base}/config`)).json();
-  assert.deepEqual(Object.keys(body).sort(), ['emailEnabled', 'maxDaysAhead', 'meetingMinutes', 'ownerName']);
+  assert.deepEqual(Object.keys(body).sort(), ['emailEnabled', 'maxDaysAhead', 'meetingMinutes', 'ownerName', 'turnstileSiteKey']);
   assert.ok(!('ownerTimezone' in body), 'the owner time zone must not be public');
   assert.ok(!('ownerLocalTimezone' in body), 'the owner local time zone must not be public');
 });

@@ -5,6 +5,7 @@ import { FLAG_KEYS } from './flags.mjs';
 import { oneLine } from './templates.mjs';
 import { visitorZone } from './timezones.mjs';
 import { errorText } from './logger.mjs';
+import { parseStoredSource, sourceToJson } from './validate.mjs';
 
 const MEET_RETRY_WAIT_MS = 1_500;
 
@@ -56,6 +57,7 @@ export function createGoogleStore({ google, config, log, sleep = (ms) => new Pro
       createdAt: null,
       updatedAt: null,
       flags,
+      source: parseStoredSource(props.ttlSource),
     };
   }
 
@@ -155,7 +157,7 @@ export function createGoogleStore({ google, config, log, sleep = (ms) => new Pro
 
     /**
      * Inserts the event with a Meet link. Re-reads once after a short wait when Meet is still pending.
-     * @param {{ startMs: number, endMs: number, name: string, email: string, emailLower: string, company: string, website: string, need: string, timezone: string, tokenHash: string, manageUrl: string, flags?: Record<string, string> }} input
+     * @param {{ startMs: number, endMs: number, name: string, email: string, emailLower: string, company: string, website: string, need: string, timezone: string, tokenHash: string, manageUrl: string, source?: any, flags?: Record<string, string> }} input
      */
     async create(input) {
       const body = {
@@ -177,6 +179,8 @@ export function createGoogleStore({ google, config, log, sleep = (ms) => new Pro
             ttlTokenHash: input.tokenHash,
             ttlEmail: input.emailLower,
             ttlTimezone: input.timezone,
+            // Owner-only attribution. Private properties are never shown to the invited visitor.
+            ...(input.source ? { ttlSource: sourceToJson(input.source) } : {}),
             ...(input.flags ?? {}),
           },
         },

@@ -64,6 +64,7 @@ Copy `.env.example` to `.env`. The variables that matter most:
 - `MEETING_LINK` (optional, file mode): a meeting URL for emails and Slack. Google mode uses its own Meet link.
 - `WORKING_HOURS`: JSON keyed `mon`..`sun`, windows like `"09:00-17:00"` in `OWNER_TIMEZONE` (US Eastern by default). Keep it on one line.
 - `RESEND_API_KEY`, `EMAIL_FROM`: email (see below). `SLACK_WEBHOOK_URL`: Slack (see below).
+- `BOOKING_MAX_PER_HOUR` (default `10`, allowed 1 to 1000) and `BOOKING_MAX_PER_DAY` (default `30`, allowed 1 to 10000): a global cap on new bookings across all clients, over a rolling hour and a rolling 24 hours. Only `POST /book` is capped. Requests refused by validation, a taken slot or the honeypot do not count. When the cap is reached, `POST /book` returns `429` with code `booking_capacity` and a `Retry-After` header, and the server sends one Slack alert (no visitor data) until the cap clears. The count is in memory, so it resets when the server restarts. Under concurrent requests, a slot can be held briefly by a request that later fails, so a real visitor may see the cap a little early. Raise these values before a launch or an event.
 
 `.env` is git-ignored. Restrict it on the server: `chmod 600 .env`.
 
@@ -85,6 +86,19 @@ Without these, bookings still work and emails are skipped with a warning. File-m
 
 1. Create a Slack app (api.slack.com/apps), enable **Incoming Webhooks**, and add a webhook to the channel you want.
 2. Put the URL in `SLACK_WEBHOOK_URL`. Treat it as a secret.
+
+### Cloudflare Turnstile (optional, anti-bot)
+
+Turnstile adds a CAPTCHA to the booking form. It turns on only when **both** variables are set:
+
+1. In the Cloudflare dashboard, go to Turnstile, choose **Add widget**, and add the hostname `trustedtechleader.com` (the widget works on that domain only). Pick the **Managed** mode.
+2. Put the **Site key** in `TURNSTILE_SITE_KEY` (public: the server sends it to the page through `GET /config`) and the **Secret key** in `TURNSTILE_SECRET_KEY` (private: never logged, never returned).
+3. Restart the service.
+
+- Unset (or both empty) means off. Behavior is exactly as before, and `/config` returns `turnstileSiteKey: null`.
+- Setting only one of the two is a startup error, so a half-configured CAPTCHA cannot go live by accident.
+- Fail closed: a missing or failed check on `POST /book` never creates a booking. A visitor who fails the check gets 400 `captcha_failed`. If Cloudflare cannot be reached (or the secret is wrong), they get 503 `captcha_unavailable` with the email fallback. A failed check does not use up the booking cap. Cancel, reschedule and manage are not affected.
+- Local testing only: Cloudflare publishes dummy keys that always pass (site `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`). Never use them in production.
 
 ### Calendar invites (file mode)
 
@@ -124,20 +138,48 @@ Prefix `/api/booking`. All responses are JSON. Errors look like `{ "error": "<co
 | Method and path | Purpose | Notes |
 | --- | --- | --- |
 | `GET /health` | `{ ok, google, email, slack, storage, googleAuth }` | Never rate limited. `storage` is `file` or `google`. `googleAuth` is `ok`, `error` or `unknown` (Google mode only) |
-| `GET /config` | Meeting length, owner name, max days ahead, `emailEnabled` (true when Resend is configured, so the page only promises an emailed invite when it is true) | |
+| `GET /config` | Meeting length, owner name, max days ahead, `emailEnabled` (true when Resend is configured, so the page only promises an emailed invite when it is true), `turnstileSiteKey` (public key when Turnstile is on, else null) | |
 | `GET /slots?from=YYYY-MM-DD&to=YYYY-MM-DD` | Free slot starts (UTC ISO strings) | Max 31 days. Google mode caches 60 s. Optional `X-Booking-Token` header (below) |
-| `POST /book` | Create booking (201) | Body: `start`, `name`, `email`, `company?`, `website?`, `need`, `timezone`, `hp?` |
+| `POST /book` | Create booking (201) | Body: `start`, `name`, `email`, `company?`, `website?`, `need`, `timezone`, `hp?`, `source?` (visitor attribution, see below), and `turnstileToken` when Turnstile is on |
 | `POST /manage` | Booking details, body `{ token }` | 404 `not_found` if unknown. `status` is `confirmed` or `cancelled` |
 | `POST /cancel` | Cancel (`{ token, reason? }`) | The booking is kept with status cancelled (not deleted). 410 `too_late` if already started, 409 `already_cancelled` |
 | `POST /reschedule` | Move booking (`{ token, start }`) | 410 `too_late`, 409 `already_cancelled`, 409 `slot_taken` |
 
-Errors from `/book`: 409 `slot_taken` (the slot is gone, or the start is outside the bookable window), 409 `booking_limit` (the email already has 2 upcoming calls), 400 `invalid_input` (malformed input only).
+Errors from `/book`: 400 `captcha_failed` (Turnstile on, token missing or rejected), 503 `captcha_unavailable` (Turnstile on, Cloudflare check unavailable; fail closed), 409 `slot_taken` (the slot is gone, or the start is outside the bookable window), 409 `booking_limit` (the email already has 2 upcoming calls), 400 `invalid_input` (malformed input only).
 
 Manage links look like `https://<PUBLIC_SITE_URL>/book/manage/#token=<token>`. The token is in the URL fragment, so it does not reach server or proxy logs or analytics. The frontend sends it to `POST /manage` in the body.
 
 **`X-Booking-Token` on `GET /slots`.** The reschedule picker sends the token. If it is valid for an upcoming, confirmed booking, that booking is ignored when computing busy time. Its own time and buffer-adjacent times stay available. Results are not cached in that case. An invalid or unknown token is silently ignored.
 
 Limits: body max 16 KB, `application/json` required for POST, 30 GET requests per minute per IP, 30 `/manage` requests per minute per IP, 10 writes per 10 minutes per IP (429 `rate_limited`). Honeypot: a non-empty `hp` returns a fake 200 (`start` as submitted, `manageUrl` = `<PUBLIC_SITE_URL>/book/`) and does nothing.
+
+## Visitor attribution (owner only)
+
+The booking form sends an optional `source` object: where the visitor came from and which pages they viewed in that browser session. It is only there to show the owner how visitors find the site.
+
+Payload (every key optional; unknown keys are ignored):
+
+```json
+{
+  "landing": "/services/seo/",
+  "referrer": "https://www.google.com/search",
+  "bookFrom": "/industries/hvac/",
+  "utm": { "source": "newsletter", "medium": "email", "campaign": "spring", "term": "", "content": "" },
+  "clickId": "gclid",
+  "pages": ["/services/seo/", "/industries/hvac/", "/book/"]
+}
+```
+
+- `landing`, `referrer`, `bookFrom` and each `pages` entry: strings, max 200 characters. `utm` values: max 100 characters each. Control characters and line breaks are removed.
+- `clickId`: only `gclid`, `fbclid` or `msclkid` (the name of the ad click id, never its value). Any other value is dropped.
+- `pages`: at most 10 entries, the most recent pages of the session, ending with the booking page.
+- Anything malformed is dropped silently. Attribution never rejects a booking, and `source` is never required.
+
+Storage: in the Google event's private extended property `ttlSource` (compact JSON, kept under 900 characters; the oldest pages are dropped first if needed) or, in file mode, in the booking record's `source` field. Reschedules and cancellations keep it.
+
+Where it shows: the owner Slack message (an "Origin" section) and the owner email (an "Origin:" block) for booked, rescheduled and cancelled bookings. Not in reminders. Not in visitor emails, the visitor calendar invite (ICS), the Google event description, or any API response. When there is no source, owner messages are unchanged.
+
+Privacy: the frontend (`src/lib/attribution.ts`) records and sends nothing when the visitor has opted out of analytics (`ttl_consent` is `denied`, Global Privacy Control is on, or the visitor is in an opt-in region with no saved choice). The record is kept in `sessionStorage` under `ttl_attr` for the browser session only. Values are escaped for Slack and HTML and cut to length before they are shown.
 
 ## Reminders
 

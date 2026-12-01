@@ -2,6 +2,7 @@ import { promises as fs } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { FLAG_KEYS } from './flags.mjs';
+import { parseStoredSource } from './validate.mjs';
 
 /**
  * Local storage: all bookings in one JSON file, kept in memory and written atomically.
@@ -9,7 +10,7 @@ import { FLAG_KEYS } from './flags.mjs';
  *
  * Normalized booking shape (shared with the Google store):
  *   { id, tokenHash, startMs, endMs, name, email, emailLower, company, website, need, timezone,
- *     status, meetLink, sequence, cancelReason, createdAt, updatedAt, flags }
+ *     status, meetLink, sequence, cancelReason, createdAt, updatedAt, flags, source }
  */
 
 export const FILE_NAME = 'bookings.json';
@@ -100,6 +101,7 @@ function toBooking(r) {
     createdAt: r.createdAt ?? null,
     updatedAt: r.updatedAt ?? null,
     flags: Object.fromEntries(FLAG_KEYS.filter((k) => r[k] !== undefined).map((k) => [k, r[k]])),
+    source: parseStoredSource(r.source),
   };
 }
 
@@ -227,6 +229,7 @@ export async function createFileStore({ dataDir, now = () => Date.now(), uuid = 
           cancelReason: '',
           createdAt: stamp,
           updatedAt: stamp,
+          ...(input.source ? { source: input.source } : {}),
           ...pickFlags(input.flags),
         };
         list.push(record);
