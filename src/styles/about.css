@@ -1,6 +1,8 @@
 /* What we have built: 2 x 2 cards (CardGrid cols=2). */
 .about-builds { margin: 32px 0 0; }
 .about-build { margin: 0; padding: var(--card-pad); }
+.about-build-links { list-style: none; padding: 0; margin: 24px 0 16px; display: grid; gap: 8px; }
+.about-build-links a { font-weight: 600; }
 
 /* What we stand for: 3 value cards on desktop (CardGrid cols=3). */
 .beliefs { counter-reset: b; margin-top: 32px; }

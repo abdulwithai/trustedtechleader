@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import SplitLayout from '@/components/layout/SplitLayout';
 import '@/styles/home-b.css';
 
@@ -19,6 +20,9 @@ export default function Founding() {
               Instead, our first 2 clients get a founding discount on their monthly plan. In return, we ask for two things: honest
               feedback, and your permission to share the results we get together.
             </p>
+            <Link className="hb-founding-link" href="/case-studies/">
+              See our past builds
+            </Link>
           </div>
         </SplitLayout>
       </div>

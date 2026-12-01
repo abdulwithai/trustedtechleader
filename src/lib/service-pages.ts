@@ -24,6 +24,7 @@ export type ServicePage = {
   industryNote?: string;
   planIds: string[]; // ids from TIERS that include this service. Empty = scoped, quoted after a call.
   starterId?: string; // id from STARTERS
+  relatedBuilds?: string[]; // case-study slugs from CASE_STUDIES that demonstrate this service. Max 3.
   faqs: { q: string; a: string }[];
 };
 
@@ -37,12 +38,12 @@ function faq(q: string): { q: string; a: string } {
 export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: 'web-design-and-build',
-    footerLabel: 'Web design and build',
-    navLabel: 'Web design and build',
-    metaTitle: 'Website Design and Build for Small Businesses',
+    footerLabel: 'Website design',
+    navLabel: 'Website design',
+    metaTitle: 'Website Design for Small Businesses',
     metaDescription:
       'Fast, accessible websites built in Next.js, WordPress or Webflow to turn visitors into calls and bookings. Quoted after a short call. US small businesses.',
-    eyebrow: 'Web design and build',
+    eyebrow: 'Website design',
     h1: 'A website that loads fast and makes it easy to call you.',
     lead: 'We design and build your site around the calls, forms and bookings you want. It works well on a phone, and it is set up so you can see what it brings in.',
     summary: 'A fast, accessible site built to turn visits into calls and bookings.',
@@ -86,6 +87,11 @@ export const SERVICE_PAGES: ServicePage[] = [
     industryNote:
       'Trade and professional sites need the phone number and booking path visible on every screen, plus service-area pages with real local detail instead of copies of one page.',
     planIds: [],
+    relatedBuilds: [
+      'spa-fleet-rental-wordpress-woocommerce-seo',
+      'sendit-shipping-comparison-wordpress-seo',
+      'phone-parts-nz-woocommerce-store',
+    ],
     faqs: [
       {
         q: 'How long does a website take?',
@@ -154,6 +160,11 @@ export const SERVICE_PAGES: ServicePage[] = [
       ],
     },
     planIds: [],
+    relatedBuilds: [
+      'awarded-attorneys-civil-litigation-seo',
+      'california-civil-attorneys-service-page-seo',
+      'wade-litigation-location-pages-seo',
+    ],
     faqs: [
       {
         q: 'How long until SEO shows results?',
@@ -222,6 +233,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       ],
     },
     planIds: [],
+    relatedBuilds: ['legal-cali-multi-practice-law-firm-seo', 'california-probate-attorneys-niche-seo'],
     faqs: [
       {
         q: 'Can you guarantee ChatGPT or Perplexity will recommend my business?',
@@ -290,6 +302,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       ],
     },
     planIds: [],
+    relatedBuilds: ['california-civil-attorneys-service-page-seo', 'legal-cali-multi-practice-law-firm-seo'],
     faqs: [
       {
         q: 'What is answer engine optimization?',
@@ -468,6 +481,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     tools: ['Instagram', 'Facebook', 'TikTok', 'Stock footage and AI tools'],
     planIds: ['social', 'growth', 'full-stack'],
     starterId: 'content-starter',
+    relatedBuilds: ['ai-social-carousel-content-pipeline', 'multi-platform-short-video-publisher'],
     faqs: [
       faq('Who films the videos?'),
       faq('Do you post for us?'),
@@ -586,6 +600,11 @@ export const SERVICE_PAGES: ServicePage[] = [
     tools: ['GoHighLevel', 'HubSpot'],
     planIds: ['growth', 'full-stack'],
     starterId: 'crm-automation',
+    relatedBuilds: [
+      'membership-sales-crm-and-billing',
+      'local-first-outreach-crm',
+      'travel-membership-crm-tour-manifest-payments',
+    ],
     faqs: [
       faq('Which CRM do you use?'),
       {
@@ -636,6 +655,11 @@ export const SERVICE_PAGES: ServicePage[] = [
     tools: ['n8n', 'Make', 'Zapier', 'GoHighLevel', 'HubSpot'],
     planIds: ['growth', 'full-stack'],
     starterId: 'crm-automation',
+    relatedBuilds: [
+      'supplier-catalog-sync-platform',
+      'ai-social-carousel-content-pipeline',
+      'ai-video-content-workflow-mcp-server',
+    ],
     faqs: [
       faq('How fast do we start?'),
       {

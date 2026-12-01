@@ -388,6 +388,23 @@
   color: #D5DAEC;
 }
 
+.hb-founding-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 18px;
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.hb-founding-link:hover { color: #FFFFFF; }
+.hb-founding-link:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 /* ---------- Motion (only when the user has not asked for reduced motion) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {

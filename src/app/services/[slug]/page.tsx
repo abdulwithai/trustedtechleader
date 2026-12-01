@@ -12,6 +12,7 @@ import TierCard from '@/components/services/TierCard';
 import ServiceHeroMedia from '@/components/service-detail/ServiceHeroMedia';
 import { TIERS, STARTERS } from '@/components/services/data';
 import { SERVICE_PAGES, getServicePage } from '@/lib/service-pages';
+import { CASE_STUDIES, type CaseStudy } from '@/lib/case-studies';
 import { getImage, getVideo } from '@/lib/media';
 import { OG_IMAGE, SITE } from '@/lib/site';
 import '@/styles/services.css';
@@ -89,6 +90,10 @@ export default async function ServiceDetailPage({ params }: Props) {
   const plans = TIERS.filter((t) => page.planIds.includes(t.id));
   const starter = page.starterId ? STARTERS.find((s) => s.id === page.starterId) : undefined;
   const hasPlans = plans.length > 0 || Boolean(starter);
+
+  const relatedBuilds = (page.relatedBuilds ?? [])
+    .map((slug) => CASE_STUDIES.find((c) => c.slug === slug))
+    .filter((c): c is CaseStudy => Boolean(c));
 
   const mediaKey = `service/${page.slug}/hero`;
   const video = getVideo(mediaKey);
@@ -220,6 +225,32 @@ export default async function ServiceDetailPage({ params }: Props) {
               ))}
             </dl>
           </div>
+        </Section>
+      ) : null}
+
+      {relatedBuilds.length > 0 ? (
+        <Section aria-labelledby="builds-heading" className="svc-builds">
+          <div className="services-head">
+            <h2 id="builds-heading">Related past builds</h2>
+            <p className="svc-builds__intro">
+              Past builds that show this kind of work. Each is described from the code or the public site, with no invented numbers.
+            </p>
+          </div>
+          <CardGrid cols={3} as="ul" className="svc-builds__grid">
+            {relatedBuilds.map((b) => (
+              <li key={b.slug}>
+                <article className="card svc-builds__card">
+                  <h3 className="svc-builds__title">
+                    <Link href={`/case-studies/${b.slug}/`}>{b.title}</Link>
+                  </h3>
+                  <p>{b.summary}</p>
+                </article>
+              </li>
+            ))}
+          </CardGrid>
+          <p className="svc-builds__all">
+            <Link href="/case-studies/">See all past builds</Link>
+          </p>
         </Section>
       ) : null}
 

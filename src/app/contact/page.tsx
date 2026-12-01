@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
-import BookingWidget from '@/components/booking/BookingWidget';
+import ContactForm from '@/components/contact/ContactForm';
 import { OG_IMAGE, SITE } from '@/lib/site';
-import '@/styles/booking.css';
 import '@/styles/contact.css';
 
 const title = 'Contact';
 const description =
-  'Book a 20-minute call to look at your current marketing and what to fix first. Content, ads, CRM and automation for US small businesses. No pitch deck.';
+  'Tell us about your business and where your marketing feels stuck. Content, ads, CRM and automation for US small businesses. We reply by email.';
 
 export const metadata: Metadata = {
   title,
@@ -39,13 +39,13 @@ export default function ContactPage() {
         <div className="contact-split">
           <div className="contact-intro">
             <p className="eyebrow">Contact</p>
-            <h1>Book a <span className="contact-nowrap">20-minute</span> call</h1>
+            <h1>Contact us</h1>
             <p className="lead">
-              Pick a time that suits you. We&rsquo;ll look at your current marketing and what to fix first. No pitch deck, no pressure.
+              Tell us about your business and where your marketing feels stuck. We will reply by email.
             </p>
 
             <section className="contact-agenda" aria-labelledby="contact-agenda-title">
-              <h2 className="contact-agenda__title" id="contact-agenda-title">What we&rsquo;ll cover on the call</h2>
+              <h2 className="contact-agenda__title" id="contact-agenda-title">What to expect</h2>
               <ol className="contact-agenda__list">
                 {agenda.map((step, i) => (
                   <li className="contact-agenda__item" key={i}>
@@ -58,6 +58,11 @@ export default function ContactPage() {
                   </li>
                 ))}
               </ol>
+              <p className="contact-agenda__cta">
+                <Link className="btn btn--secondary" href={SITE.bookHref}>
+                  Or book a free 20-minute call
+                </Link>
+              </p>
             </section>
 
             <ul className="contact-links">
@@ -67,10 +72,9 @@ export default function ContactPage() {
             </ul>
           </div>
 
-          <div className="contact-booking booking-card">
-            <div className="booking-card__main">
-              <BookingWidget />
-            </div>
+          <div className="contact-panel card">
+            <h2 className="contact-panel__title">Send us a message</h2>
+            <ContactForm />
           </div>
         </div>
       </Section>

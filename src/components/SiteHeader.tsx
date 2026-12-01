@@ -8,6 +8,7 @@ import { SITE } from '@/lib/site';
 
 /** Header + mobile menu links (design order). Shared by the desktop nav and the mobile menu. */
 const HEADER_NAV = [
+  { href: '/', label: 'Home' },
   { href: '/services/', label: 'Services' },
   { href: '/industries/', label: 'Industries' },
   { href: '/about/', label: 'About' },
@@ -91,6 +92,7 @@ export default function SiteHeader() {
   // Hash links are never the current page.
   const current = (href: string) => {
     if (href.includes('#')) return undefined;
+    if (href === '/') return pathname === '/' ? 'page' : undefined; // Home matches only the homepage
     const base = href.replace(/\/$/, '');
     return pathname === href || pathname === base || pathname.startsWith(base + '/') ? 'page' : undefined;
   };

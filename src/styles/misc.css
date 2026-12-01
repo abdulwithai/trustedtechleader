@@ -28,6 +28,7 @@
 .legal-layout { display: grid; gap: 32px; }
 .legal-body { min-width: 0; max-width: 840px; }
 .legal-section { margin-top: 32px; }
+.legal-section h2 { scroll-margin-top: calc(var(--header-h) + 24px); }
 .legal-index { display: none; }
 .legal-index ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .legal-index a { color: var(--color-text-muted); text-decoration: none; font-size: var(--fs-small); }

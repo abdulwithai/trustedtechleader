@@ -6,7 +6,7 @@ import '@/styles/misc.css';
 
 const title = 'Privacy Policy';
 const description =
-  'How we collect, use and keep information from visitors to this site, people who email us and anyone who books a call, including cookies and your choices.';
+  'How we collect, use and share information from visitors to this site, people who email us or use the contact form, and anyone who books a call, including cookies and your choices.';
 
 export const metadata: Metadata = {
   title,
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/privacy', images: [OG_IMAGE] },
 };
 
-const LAST_UPDATED = 'November 29, 2026';
+const LAST_UPDATED = 'December 2, 2026';
 
 type Block = { p: string } | { ul: string[] };
 type LegalBlockGroup = { heading: string; blocks: Block[] };
@@ -25,20 +25,25 @@ const sections: LegalBlockGroup[] = [
     heading: 'Who we are',
     blocks: [
       {
-        p: `TrustedTechLeader is a business that serves small businesses in the United States. We create social media content, run paid ads and set up CRM and automations for US small businesses. This policy explains what information we collect through ${SITE.url} and how we use it.`,
+        p: `TrustedTechLeader (“we,” “us” or “our”) provides marketing and business systems for small businesses in the United States. We create social media content, run paid ads, provide search and AI visibility work, set up CRM systems and build lead follow-up automations. This policy explains what information we collect when you visit ${SITE.url}, email us, use our contact form or book a call, and how we use and share it.`,
       },
-      { p: `Questions about this policy? Email us at ${SITE.email}.` },
+      { p: `Questions or requests about this policy? Email us at ${SITE.email}.` },
     ],
   },
   {
     heading: 'Information you give us',
     blocks: [
-      { p: 'We collect only what we need to reply to you and to run our services.' },
+      { p: 'We collect the information you choose to give us. We only ask for what we need to reply to you and to provide our services.' },
       {
         ul: [
-          'Email. If you email us, we receive your email address, your name if you include it, and whatever you write. We use it to reply and to talk about your business.',
-          'Booking a call. When you book a 20-minute call on our website, we collect your name, email address, company, website, the time you choose and what you need help with. We use those details to prepare for the call. We also record the time zone you pick, so the call is shown to you in your local time. The booking is stored on our own booking server (and, if we connect it, in our Google Calendar), and we may send a confirmation and calendar invite to the email address you give. Your confirmation includes a private link to reschedule or cancel the call. Please keep that link to yourself. Confirmation and reminder emails are sent through Resend, and a booking notification is posted to our private Slack workspace. Your IP address is processed briefly to prevent abuse of the booking form, and it is not stored. We keep booking details for as long as needed to manage the business relationship. To have yours deleted sooner, email ' + SITE.email + '.',
+          'Email. If you email us, we receive your email address, your name if you include it, and the content of your message. We use it to reply and to talk about your business.',
+          'Contact form. If you use the contact form on this site, we receive the details you enter, such as your name, email address, phone number, company and message. Phone number and company are optional. We use these details to reply to you. Your message is delivered to us through a private team messaging workspace (Slack).',
+          'Booking a call. When you book a free 20-minute call, we collect your name, email address, company (optional), website (optional), the time you choose, your time zone and what you need help with. We use these details to prepare for the call and to show it to you in your local time.',
+          'Client information. When we set up systems for a client, such as a CRM, lead forms or follow-up messages, we handle the contact details of that client’s customers on the client’s behalf and under our agreement with the client.',
         ],
+      },
+      {
+        p: `Booking details are stored in our booking system, or in Google Calendar when it is connected. We send a confirmation and, where available, a calendar invite to the email address you give us. Each confirmation includes a private link to reschedule or cancel your call, so please keep that link to yourself. Our booking system also posts a notification about each new booking to our private Slack workspace.`,
       },
     ],
   },
@@ -46,50 +51,70 @@ const sections: LegalBlockGroup[] = [
     heading: 'Information collected automatically',
     blocks: [
       {
-        p: 'We use Google Tag Manager and Google Analytics 4 to measure visits and clicks (for example clicks on the booking link). Google acts as our service provider for this and receives your IP address (Google Analytics 4 does not store it), device and browser details, the pages you view and the links you click. We do not use Google Analytics for advertising or ad targeting: Google signals and advertising features are turned off, and we do not sell or share personal information for cross-context behavioral advertising. Visitors in the US and most other regions: analytics cookies are on by default, and you can opt out at any time with “Your privacy choices” in the site footer. We honor Global Privacy Control (GPC) browser signals as an opt-out; a choice you make on this site takes priority. Visitors in the EU/EEA, UK and Switzerland: analytics cookies are set only after you click Accept. Whenever analytics is off (you opted out, sent a GPC signal, or have not accepted), no analytics cookies are set, but Google may still receive limited cookieless signals without identifiers through Google Consent Mode. Our web server may also keep basic access logs, such as the IP address, pages requested and browser type, which help us keep the site secure and working.',
+        p: 'When you visit our website, our hosting provider and web server may automatically record standard technical information, such as your IP address, the pages you request and your browser type. This helps us keep the site secure and working. Our booking system also uses your IP address to limit repeated requests and to prevent abuse of the booking and contact forms.',
+      },
+      {
+        p: 'We use Google Tag Manager and Google Analytics 4 to measure how the site is used, such as which pages are viewed and which links are clicked, including clicks on the booking link. When analytics is allowed (see Cookies below), Google receives information such as your IP address, device and browser details, the pages you view and the links you click, and processes it under Google’s terms. Advertising consent on this site is set to denied.',
       },
     ],
   },
   {
     heading: 'How we use information',
     blocks: [
+      { p: 'We use the information we collect to:' },
       {
-        p: 'We use the information you give us to reply to your messages, schedule and prepare calls, begin and run the services you agree to, and keep this website working. We do not sell your personal information.',
+        ul: [
+          'Reply to your emails and contact form messages.',
+          'Schedule, prepare for and follow up on the calls you book.',
+          'Begin and run the services you agree to.',
+          'Operate, secure and measure this website.',
+          'Meet our legal obligations and protect our rights.',
+        ],
       },
+      { p: 'We do not sell your personal information.' },
     ],
   },
   {
     heading: 'Cookies',
     blocks: [
       {
-        p: 'Analytics cookies (_ga and _ga_*) are set by Google Analytics. For visitors in the US and most other regions they are on by default, and you can opt out at any time with “Your privacy choices” in the site footer. For visitors in the EU/EEA, UK and Switzerland they are set only after you click Accept. Opting out stops new analytics cookies from being read or written; cookies already set stay until they expire or you delete them in your browser. Your choice is stored in your browser’s local storage under the key ttl_consent; clearing site data in your browser resets it.',
+        p: 'Cookies are small files that a website stores in your browser. Analytics cookies are set by Google Analytics, and their names typically begin with _ga. We show a consent banner to visitors who appear to be in the European Economic Area, the United Kingdom or Switzerland, and analytics cookies are set for them only after they click Accept.',
+      },
+      {
+        p: 'For visitors in other regions, analytics is on by default. You can turn it off at any time with “Your privacy choices” in the site footer. Turning analytics off stops new analytics cookies from being set. Cookies that were already set remain until they expire or you delete them in your browser. Google may still receive limited, cookieless measurement signals under Google Consent Mode.',
+      },
+      {
+        p: 'Your choice is saved in your browser’s local storage under the key ttl_consent. Clearing site data in your browser resets it. Your choice applies to the browser and device you use.',
+      },
+      {
+        p: 'Global Privacy Control. Our site reads the Global Privacy Control (GPC) signal sent by your browser. If the signal is on and you have not made a choice on this site, we treat it as an opt-out of analytics. If you later make a choice on this site, your choice applies. We do not currently respond to the Do Not Track browser setting.',
       },
     ],
   },
   {
-    heading: 'Third parties we work with',
+    heading: 'How we share information',
     blocks: [
-      {
-        p: 'We share information only with the service providers needed to run this website and our services. Each one handles data under its own terms:',
-      },
+      { p: 'We share information only as described here:' },
       {
         ul: [
-          'Contabo: hosts this website on a server we run, in an EU data center.',
-          'Google (Tag Manager and Google Analytics 4): measures visits and clicks on this website. Not used for advertising, and we do not sell or share personal information for cross-context behavioral advertising.',
-          'Google Workspace (Google Calendar and Meet): if connected, stores booked calls as calendar events and creates the meeting link.',
-          'Resend: sends booking confirmation and reminder emails.',
-          'Slack: our private workspace receives a notification for each new booking.',
-          'Email: messages sent to us are handled by our own mail server.',
+          'Service providers. We share information with service providers that help us run this website and our business. They may process information only to provide their services to us. They include our hosting provider, our email provider, Google (Tag Manager, Google Analytics 4 and, when connected, Google Calendar and Google Meet), Resend (booking confirmation and reminder emails) and Slack (notifications to our private workspace). Each provider handles information under its own terms.',
+          'Legal reasons. We may disclose information if the law or a valid legal process requires it, or when we believe disclosure is needed to protect our rights, our clients or the safety of others.',
+          'Business transfers. If we are involved in a merger, acquisition, sale of assets or similar transaction, information may transfer as part of that transaction. We will let you know if this happens and your information is affected.',
         ],
       },
-      { p: 'We do not control these providers. Please read their policies for details on how they handle data.' },
+      {
+        p: 'Our service providers may process information in the United States and elsewhere.',
+      },
+      {
+        p: 'Advertising. We do not sell your personal information. Advertising consent on this site is set to denied, and we do not use information from this site to show you targeted advertising. Analytics tools on this site may be treated as sharing under some state laws, so you can opt out as described in Your choices and Your state privacy rights.',
+      },
     ],
   },
   {
     heading: 'How long we keep information',
     blocks: [
       {
-        p: 'We keep emails and call notes only as long as needed to reply to you, prepare for calls and run any services you agree to, unless the law requires us to keep them longer.',
+        p: 'We keep personal information for as long as needed to reply to you, schedule and prepare calls, provide the services you agree to, keep records we are required to keep and resolve disputes. When information is no longer needed for these purposes, we delete it or remove the details that identify you. You can ask us to delete your information sooner, as described in Your choices.',
       },
     ],
   },
@@ -97,7 +122,7 @@ const sections: LegalBlockGroup[] = [
     heading: 'Your choices',
     blocks: [
       {
-        p: `You can ask us to see, correct or delete the personal information we hold about you by emailing ${SITE.email}. We will respond within a reasonable time.`,
+        p: `You can ask us to access, correct or delete the personal information we hold about you by emailing ${SITE.email}. We will verify your identity before we act on a request, and we will respond within the time the law requires where it applies.`,
       },
       {
         p: 'To opt out of analytics, use “Your privacy choices” in the site footer or turn on Global Privacy Control in your browser. Opting out does not affect your access to any part of the site.',
@@ -105,10 +130,42 @@ const sections: LegalBlockGroup[] = [
     ],
   },
   {
+    heading: 'Your state privacy rights',
+    blocks: [
+      {
+        p: 'Depending on where you live, state privacy laws may give you some or all of the following rights. These include the California Consumer Privacy Act, as amended by the California Privacy Rights Act, and similar laws in states such as Colorado, Connecticut, Texas and Virginia.',
+      },
+      {
+        ul: [
+          'Know and access the personal information we hold about you, including the categories of information and their sources.',
+          'Correct inaccurate personal information.',
+          'Delete personal information we have collected from you.',
+          'Obtain a copy of your personal information in a portable format.',
+          'Opt out of the sale of personal information, of sharing for cross-context behavioral advertising and of targeted advertising. See Your choices for how to opt out of analytics.',
+          'Not receive discriminatory treatment for exercising these rights.',
+        ],
+      },
+      {
+        p: `To make a request, email ${SITE.email} with “Privacy request” in the subject line and tell us which right you want to use. We may need to confirm your identity and, for some requests, your state of residence before we act. You may use an authorized agent to make a request for you. We may ask the agent for written proof of permission and verify your identity directly.`,
+      },
+      {
+        p: `If we decline your request, you can appeal by emailing ${SITE.email} with “Privacy appeal” in the subject line. If the appeal is denied, you can contact the attorney general of your state of residence.`,
+      },
+    ],
+  },
+  {
     heading: 'Children',
     blocks: [
       {
-        p: 'Our services are for businesses and adults. We do not knowingly collect personal information from children under 13. If you believe a child has sent us information, email us and we will delete it.',
+        p: 'Our services are for businesses and adults. Our website is not directed to children, and we do not knowingly collect personal information from children under 13. If you believe a child has given us personal information, email us and we will delete it.',
+      },
+    ],
+  },
+  {
+    heading: 'Third-party links',
+    blocks: [
+      {
+        p: 'Our website and emails may link to third-party sites, such as Google, Meta or Slack. Those sites have their own privacy practices, and we are not responsible for them. Please review their policies before you share information with them.',
       },
     ],
   },
@@ -116,7 +173,7 @@ const sections: LegalBlockGroup[] = [
     heading: 'Security',
     blocks: [
       {
-        p: 'We use reasonable safeguards, including HTTPS and limited access to our inboxes and tools. No internet transmission or storage is completely secure, so we cannot guarantee absolute security.',
+        p: 'We use reasonable safeguards, including HTTPS and access limited to the people and tools that need it. No internet transmission or electronic storage is completely secure, so we cannot guarantee absolute security. If you think your information has been compromised, please email us as soon as possible.',
       },
     ],
   },
@@ -124,9 +181,13 @@ const sections: LegalBlockGroup[] = [
     heading: 'Changes to this policy',
     blocks: [
       {
-        p: 'We may update this policy from time to time. When we do, we will change the “last updated” date above.',
+        p: 'We may update this policy from time to time. When we do, we will change the “Last updated” date at the top of this page. If a change is significant, we will make that clear on this site or, where we have your email address, tell you by email.',
       },
     ],
+  },
+  {
+    heading: 'Contact us',
+    blocks: [{ p: `Questions about this policy? Email us at ${SITE.email}.` }],
   },
 ];
 

@@ -25,6 +25,25 @@ const values = [
   ['Yours', 'Your accounts, your content, your data.'],
 ];
 
+const builds = [
+  {
+    href: '/case-studies/membership-sales-crm-and-billing/',
+    label: 'Membership sales CRM, contracts and billing platform',
+  },
+  {
+    href: '/case-studies/multi-tenant-pharmacy-erp-pos/',
+    label: 'Multi-tenant pharmacy ERP and POS',
+  },
+  {
+    href: '/case-studies/legal-cali-multi-practice-law-firm-seo/',
+    label: 'Legal Cali: WordPress and technical SEO for a multi-practice California law firm',
+  },
+  {
+    href: '/case-studies/ai-social-carousel-content-pipeline/',
+    label: 'AI social carousel pipeline with approval dashboard',
+  },
+];
+
 export default function AboutPage() {
   return (
     <PageShell>
@@ -77,7 +96,8 @@ export default function AboutPage() {
         <SplitLayout head={<h2 id="built">What we have built</h2>}>
           <p>
             Alongside marketing, we have built software for other businesses. None of these builds is a marketing result. They show how we work
-            with CRMs, automation and data, which is the same toolkit we bring to your marketing.
+            with CRMs, automation and data, which is the same toolkit we bring to your marketing. Each one is written up from the code or the
+            public site.
           </p>
           <CardGrid cols={2} as="ul" className="about-builds">
             <li className="card about-build">
@@ -97,6 +117,16 @@ export default function AboutPage() {
               member app, plus a multi-platform short-video publisher.
             </li>
           </CardGrid>
+          <ul className="about-build-links" role="list">
+            {builds.map((b) => (
+              <li key={b.href}>
+                <Link href={b.href}>{b.label}</Link>
+              </li>
+            ))}
+          </ul>
+          <p>
+            More are on the <Link href="/case-studies/">past builds page</Link>.
+          </p>
         </SplitLayout>
       </Section>
 

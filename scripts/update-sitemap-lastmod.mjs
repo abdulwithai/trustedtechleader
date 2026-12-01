@@ -55,6 +55,7 @@ const sourcesFor = (urlPath) => {
   const [first, ...rest] = urlPath.split('/');
   const slug = rest[0];
 
+  if (first === 'blog') return ['src/app/blog', 'src/lib/blog.ts'];
   if (first === 'industries' && slug) return industryDataFile(slug);
   if (first === 'services' && slug)
     return ['src/lib/service-pages.ts', 'src/app/services/[slug]/page.tsx'];
