@@ -110,7 +110,7 @@ export default function ServicesPage() {
         primaryHref={SITE.bookHref}
         primaryLabel={SITE.bookLabel}
         secondaryHref={`mailto:${SITE.email}`}
-        secondaryLabel="Email me instead"
+        secondaryLabel="Email us instead"
       />
     </PageShell>
   );

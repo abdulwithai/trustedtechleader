@@ -1,20 +1,10 @@
-.about-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 360px); gap: 56px; align-items: center; }
-.about-hero__actions { margin-top: 24px; }
-
-/* What I have built: 2 x 2 cards, then the link list. */
+/* What we have built: 2 x 2 cards (CardGrid cols=2). */
 .about-builds { margin: 32px 0 0; }
 .about-build { margin: 0; padding: var(--card-pad); }
-.about-build-links { list-style: none; padding: 0; margin: 24px 0 16px; display: grid; gap: 8px; }
-.about-build-links a { font-weight: 600; }
 
-/* What I stand for: 3 value cards on desktop (CardGrid cols=3). */
+/* What we stand for: 3 value cards on desktop (CardGrid cols=3). */
 .beliefs { counter-reset: b; margin-top: 32px; }
 .belief { counter-increment: b; margin: 0; padding: var(--card-pad); }
 .belief::before { content: '0' counter(b); display: block; font-family: var(--font-mono); color: var(--ttl-terracotta-dark); margin-bottom: 8px; }
 .belief h3 { font-size: var(--fs-h3); margin: 0 0 8px; }
 .belief p { margin: 0; }
-
-@media (max-width: 900px) {
-  .about-hero__grid { grid-template-columns: 1fr; gap: 32px; }
-  .about-hero .founder-photo { max-width: 280px; }
-}

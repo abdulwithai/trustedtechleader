@@ -109,7 +109,7 @@ export default function Spec({ page }: { page: IndustryPage }) {
           <thead>
             <tr>
               <th scope="col">Service</th>
-              <th scope="col">What I do</th>
+              <th scope="col">What we do</th>
             </tr>
           </thead>
           <tbody>

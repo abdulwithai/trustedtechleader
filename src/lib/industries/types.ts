@@ -43,7 +43,7 @@ export type IndustryPage = {
   metaDescription: string; // 140-160 chars
   eyebrow: string;
   h1: string;
-  lead: string; // 1-2 sentences, founder voice ("I")
+  lead: string; // 1-2 sentences, team voice ("we")
   /** Who the buyer is and how they search. 2-3 sentences. */
   buyerContext: string;
   painPoints: { t: string; d: string }[]; // exactly 4
@@ -69,7 +69,7 @@ export type IndustryPage = {
     defaultCloseRate: number; // percent 1-100
     defaultValue: number; // USD
   };
-  /** One short pull quote in founder voice (not a fake testimonial). */
+  /** One short pull quote in team voice (not a fake testimonial). */
   pullQuote: string;
   faqs: { q: string; a: string }[]; // 4-5
   related: string[]; // 3 other industry slugs from INDUSTRY_INDEX

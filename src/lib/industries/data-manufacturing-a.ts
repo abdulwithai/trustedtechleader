@@ -11,10 +11,10 @@ export const MANUFACTURING_A: IndustryPage[] = [
     accent: 'violet',
     metaTitle: 'Additive Manufacturing Marketing for Service Bureaus',
     metaDescription:
-      'I build material pages, put ads behind ones drawing RFQs, and automate CRM follow-up. Facts stay consistent so AI assistants can describe you accurately.',
+      'We build material pages, put ads behind ones drawing RFQs, and automate CRM follow-up. Facts stay consistent so AI assistants can describe you accurately.',
     eyebrow: '3D printing and additive manufacturing',
     h1: 'Spec pages, RFQ ads and follow-up for engineers who check first',
-    lead: 'Engineers pick a printing partner by checking material and tolerance pages before they upload a file. I build those pages, ads go behind the ones already drawing RFQs, CRM reminders follow each quote, and facts stay consistent so ChatGPT, Claude and Gemini can describe your shop when engineers ask for a recommendation.',
+    lead: 'Engineers pick a printing partner by checking material and tolerance pages before they upload a file. We build those pages, ads go behind the ones already drawing RFQs, CRM reminders follow each quote, and facts stay consistent so ChatGPT, Claude and Gemini can describe your shop when engineers ask for a recommendation.',
     buyerContext:
       'The buyers are product engineers, design engineers and purchasing managers qualifying a service bureau for a prototype run or a short production batch. They search by process and material, such as SLS nylon PA12 or DMLS 316L stainless, and they often start with a part already modeled in CAD. Most of them compare three or four shops before they send a file.',
     painPoints: [
@@ -98,7 +98,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
         },
         {
           label: 'Process page speed',
-          detail: 'I aim for Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1 on the process pages engineers open from a phone.',
+          detail: 'We aim for Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1 on the process pages engineers open from a phone.',
         },
       ],
     },
@@ -126,7 +126,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
       defaultValue: 1800,
     },
     pullQuote:
-      'In my experience, engineers read a printing shop process page for facts before they read anything else. The hero photo matters less than the tolerance table.',
+      'In our experience, engineers read a printing shop process page for facts before they read anything else. The hero photo matters less than the tolerance table.',
     faqs: [
       {
         q: 'Do I need a page for every material you print?',
@@ -134,7 +134,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
       },
       {
         q: 'Can an AI tool recommend my shop?',
-        a: 'It can if your site and third-party listings state what you make, in which materials, with which certifications, in plain text that crawlers can read. I cannot promise a specific answer from any AI tool. I can make sure the accurate facts are published where those tools look.',
+        a: 'It can if your site and third-party listings state what you make, in which materials, with which certifications, in plain text that crawlers can read. We cannot promise a specific answer from any AI tool. We can make sure the accurate facts are published where those tools look.',
       },
       {
         q: 'Should we list certifications we are still working toward?',
@@ -146,7 +146,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
       },
       {
         q: 'How long before a new process page shows in search?',
-        a: 'Search engines index pages on their own schedule, so I cannot give a date. After launch I request indexing for new pages and check Search Console for errors that would keep them out of results.',
+        a: 'Search engines index pages on their own schedule, so we cannot give a date. After launch we request indexing for new pages and check Search Console for errors that would keep them out of results.',
       },
     ],
     related: ['finishing-plating', 'electronics-manufacturing', 'industrial'],
@@ -161,10 +161,10 @@ export const MANUFACTURING_A: IndustryPage[] = [
     accent: 'teal',
     metaTitle: 'Chemical Marketing: Grades, SDS Files and Sample Requests',
     metaDescription:
-      'I build grade pages, put ads behind grades drawing samples, and automate CRM follow-up. Accurate facts help ChatGPT and Claude describe you when asked.',
+      'We build grade pages, put ads behind grades drawing samples, and automate CRM follow-up. Accurate facts help ChatGPT and Claude describe you when asked.',
     eyebrow: 'Chemical manufacturers and formulators',
     h1: 'Grade pages and sample follow-up for buyers who ask for the SDS first',
-    lead: 'Buyers qualify a chemical supplier on grade, certificate and SDS over months of trials. I build grade pages that answer those checks, ads go behind the grades already drawing samples, CRM follow-up runs through each trial, and accurate facts are on record for when someone asks ChatGPT, Claude or Gemini for a supplier.',
+    lead: 'Buyers qualify a chemical supplier on grade, certificate and SDS over months of trials. We build grade pages that answer those checks, ads go behind the grades already drawing samples, CRM follow-up runs through each trial, and accurate facts are on record for when someone asks ChatGPT, Claude or Gemini for a supplier.',
     buyerContext:
       'The buyer is a purchasing manager, process engineer or quality lead qualifying a supplier for a specific grade. Searches use product names, CAS numbers, grades and compliance terms, such as sds for a product or reach registered supplier. The cycle is long because a new supplier must pass qualification, and the documents buyers need are often buried in a PDF library.',
     painPoints: [
@@ -194,7 +194,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
       {
         service: 'seo',
         t: 'Search for grades and compliance terms',
-        d: 'Pages target queries such as food grade glycerin supplier, but only where the product really matches the query. I do not build pages for chemistry you do not make.',
+        d: 'Pages target queries such as food grade glycerin supplier, but only where the product really matches the query. We do not build pages for chemistry you do not make.',
       },
       {
         service: 'aeo',
@@ -252,7 +252,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
         },
         {
           label: 'Speed on document pages',
-          detail: 'The targets I work to on product and data sheet pages are the ones Google calls good: Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1, measured at the 75th percentile. Buyers often open these pages from a plant floor phone, so I check the PDF link and the spec table on mobile first.',
+          detail: 'The targets we work to on product and data sheet pages are the ones Google calls good: Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1, measured at the 75th percentile. Buyers often open these pages from a plant floor phone, so we check the PDF link and the spec table on mobile first.',
         },
       ],
     },
@@ -280,11 +280,11 @@ export const MANUFACTURING_A: IndustryPage[] = [
       defaultValue: 24000,
     },
     pullQuote:
-      'Chemical buyers do not trust a supplier they cannot verify. If the safety data sheet is hard to find, I assume the buyer gives up before they ever ask for it.',
+      'Chemical buyers do not trust a supplier they cannot verify. If the safety data sheet is hard to find, we assume the buyer gives up before they ever ask for it.',
     faqs: [
       {
         q: 'Can you write our SDS or regulatory statements?',
-        a: 'No. Your EHS or regulatory team owns the safety data sheet and every compliance statement. I make sure what is already published is accurate, current and easy to find, and I flag any page whose wording no longer matches the source document.',
+        a: 'No. Your EHS or regulatory team owns the safety data sheet and every compliance statement. We make sure what is already published is accurate, current and easy to find, and we flag any page whose wording no longer matches the source document.',
       },
       {
         q: 'Is it safe to publish SDS files on a public site?',
@@ -296,7 +296,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
       },
       {
         q: 'Do you target chemical search terms for us?',
-        a: 'I research the terms buyers use for the products you sell, check them against your product list, and build pages only for products you make. I do not target terms that describe products outside your range.',
+        a: 'We research the terms buyers use for the products you sell, check them against your product list, and build pages only for products you make. We do not target terms that describe products outside your range.',
       },
       {
         q: 'Does this work for a small formulator?',
@@ -315,10 +315,10 @@ export const MANUFACTURING_A: IndustryPage[] = [
     accent: 'blue',
     metaTitle: 'Electronics Manufacturing Marketing: IPC Pages and RFQs',
     metaDescription:
-      'I build IPC capability pages, put ads behind processes drawing RFQs, and automate CRM follow-up. Gemini and ChatGPT can get accurate material when buyers ask.',
+      'We build IPC capability pages, put ads behind processes drawing RFQs, and automate CRM follow-up. Gemini and ChatGPT can get accurate material when buyers ask.',
     eyebrow: 'Electronics manufacturing services',
     h1: 'Electronics marketing for the engineer who checks IPC class first',
-    lead: 'EMS buyers check IPC class, board limits and certifications before sending a bill of materials. Ads go behind processes already drawing RFQs, I set up CRM follow-up through each pilot build, and facts stay accurate so Gemini and ChatGPT can describe the shop when buyers ask who to call.',
+    lead: 'EMS buyers check IPC class, board limits and certifications before sending a bill of materials. Ads go behind processes already drawing RFQs, we set up CRM follow-up through each pilot build, and facts stay accurate so Gemini and ChatGPT can describe the shop when buyers ask who to call.',
     buyerContext:
       'The buyer is a hardware engineer, supply chain manager or procurement lead sourcing PCB assembly, box build or cable harness work for a new product or a transfer from another manufacturer. They search by standard and process, such as pcb assembly ipc class 3 or enig pcb assembly, and they expect to share Gerber files, a BOM and a pick-and-place file. The evaluation runs for weeks, and quality systems are reviewed before any purchase order.',
     painPoints: [
@@ -434,11 +434,11 @@ export const MANUFACTURING_A: IndustryPage[] = [
       defaultValue: 12000,
     },
     pullQuote:
-      'An engineer who finds your IPC class on the page before they call has already decided you are worth a conversation. That is the page I want to build for every EMS shop I work with.',
+      'An engineer who finds your IPC class on the page before they call has already decided you are worth a conversation. That is the page we want to build for every EMS shop we work with.',
     faqs: [
       {
         q: 'Can you tell whether our process is good enough for IPC Class 3?',
-        a: 'No. Your quality and process engineers decide which class you build to and what you can support. I publish what you give me and flag any claim that does not match your inspection records or training.',
+        a: 'No. Your quality and process engineers decide which class you build to and what you can support. We publish what you give us and flag any claim that does not match your inspection records or training.',
       },
       {
         q: 'Should we list our IPC-A-610 training?',
@@ -446,7 +446,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
       },
       {
         q: 'Do you connect the RFQ form to our ERP or MES?',
-        a: 'I set up the RFQ form and the CRM pipeline. Your team decides how files move into your ERP or MES. I can document that handoff so nothing is lost between intake and quoting.',
+        a: 'We set up the RFQ form and the CRM pipeline. Your team decides how files move into your ERP or MES. We can document that handoff so nothing is lost between intake and quoting.',
       },
       {
         q: 'Will search ads bring in qualified engineers?',
@@ -454,7 +454,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
       },
       {
         q: 'How do you handle ITAR-controlled technical data?',
-        a: 'The marketing work does not need controlled technical data, and I do not ask for it. Your compliance team decides what can be uploaded to the site, and the RFQ form stays out of any controlled-data workflow unless you confirm it is approved for one.',
+        a: 'The marketing work does not need controlled technical data, and we do not ask for it. Your compliance team decides what can be uploaded to the site, and the RFQ form stays out of any controlled-data workflow unless you confirm it is approved for one.',
       },
     ],
     related: ['3d-additive-manufacturing', 'equipment-manufacturing', 'welding-fabrication'],
@@ -469,10 +469,10 @@ export const MANUFACTURING_A: IndustryPage[] = [
     accent: 'amber',
     metaTitle: 'Equipment Marketing: Model Pages, Datasheets and Quotes',
     metaDescription:
-      'I build model pages, put ads behind models drawing quotes, and automate CRM follow-up. Specs stay accurate so AI assistants can describe each model.',
+      'We build model pages, put ads behind models drawing quotes, and automate CRM follow-up. Specs stay accurate so AI assistants can describe each model.',
     eyebrow: 'Industrial equipment manufacturers',
     h1: 'Be the machine maker with model pages engineers can check',
-    lead: 'Plant engineers start with the spec sheet, not the brochure. I build model pages and datasheets that let buyers compare your machines, put ads behind models already drawing quote requests, run CRM follow-up on each quote, and keep specs consistent so ChatGPT, Claude and Gemini can describe each model when buyers ask for options.',
+    lead: 'Plant engineers start with the spec sheet, not the brochure. We build model pages and datasheets that let buyers compare your machines, put ads behind models already drawing quote requests, run CRM follow-up on each quote, and keep specs consistent so ChatGPT, Claude and Gemini can describe each model when buyers ask for options.',
     buyerContext:
       'The buyers are plant engineers, maintenance managers, procurement leads and OEM sourcing teams. They search by machine type, capacity, voltage or standard, such as palletizer 1200 kg capacity or three phase 480v conveyor. Many arrive through a distributor or integrator, and they often ask for a quote, a demo and a reference call before a purchase.',
     painPoints: [
@@ -596,7 +596,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
       },
       {
         q: 'Can you write our datasheets?',
-        a: 'No. Your engineering team owns the datasheets and their numbers. I publish what is approved, check that the web version matches the PDF, and flag any mismatch I find.',
+        a: 'No. Your engineering team owns the datasheets and their numbers. We publish what is approved, check that the web version matches the PDF, and flag any mismatch we find.',
       },
       {
         q: 'How do dealers and integrators fit into the site?',
@@ -604,11 +604,11 @@ export const MANUFACTURING_A: IndustryPage[] = [
       },
       {
         q: 'Do you help with trade show leads?',
-        a: 'Not as event staff. I can set up the lead capture form, the CRM tagging and the follow-up sequence, so leads from a show are routed and answered without a backlog.',
+        a: 'Not as event staff. We can set up the lead capture form, the CRM tagging and the follow-up sequence, so leads from a show are routed and answered without a backlog.',
       },
       {
         q: 'Will AI tools recommend our machines?',
-        a: 'They may, if your product facts are published in plain text and stay consistent across your site and third-party listings. I cannot promise a specific recommendation, but I can make sure the accurate facts are where those tools look.',
+        a: 'They may, if your product facts are published in plain text and stay consistent across your site and third-party listings. We cannot promise a specific recommendation, but we can make sure the accurate facts are where those tools look.',
       },
     ],
     related: ['industrial', 'finishing-plating', 'chemical-manufacturing'],
@@ -623,10 +623,10 @@ export const MANUFACTURING_A: IndustryPage[] = [
     accent: 'coral',
     metaTitle: 'Finishing Marketing: Spec Pages, Drawing RFQs and Leads',
     metaDescription:
-      'I build process pages, put ads behind processes drawing RFQs, and automate CRM reminders, so AI assistants can describe your shop when buyers ask.',
+      'We build process pages, put ads behind processes drawing RFQs, and automate CRM reminders, so AI assistants can describe your shop when buyers ask.',
     eyebrow: 'Metal finishing and plating',
     h1: 'Process pages matched to the callout for buyers who check first',
-    lead: 'Finishing buyers choose by coating, thickness, standard and salt spray requirement. Ads go behind the pages that already show those specs, I run CRM and approval reminders for each job, and facts stay consistent so AI assistants can describe your capabilities accurately when buyers ask for a finisher.',
+    lead: 'Finishing buyers choose by coating, thickness, standard and salt spray requirement. Ads go behind the pages that already show those specs, we run CRM and approval reminders for each job, and facts stay consistent so AI assistants can describe your capabilities accurately when buyers ask for a finisher.',
     buyerContext:
       'The buyer is a quality engineer, purchasing agent or OEM supplier quality team with parts to coat to a drawing. They search by process and standard, such as type iii hard anodizing near me, electroless nickel per AMS 2404 or passivation per ASTM A967. Many arrive with a drawing callout and a deadline, so the decision often turns on whether you can meet the spec and the turn time.',
     painPoints: [
@@ -746,7 +746,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
     faqs: [
       {
         q: 'Can you tell us which finish a drawing needs?',
-        a: 'No. Your process engineers decide what you can run and how to meet a callout. I publish those capabilities accurately and flag any page where the wording goes beyond what the shop has documented.',
+        a: 'No. Your process engineers decide what you can run and how to meet a callout. We publish those capabilities accurately and flag any page where the wording goes beyond what the shop has documented.',
       },
       {
         q: 'Should we list every process we have ever run?',
@@ -758,11 +758,11 @@ export const MANUFACTURING_A: IndustryPage[] = [
       },
       {
         q: 'Does search marketing bring in local shops or only OEMs?',
-        a: 'Both, in different ways. Local searches for drop-off service depend on your Google Business Profile. OEM and supplier searches depend on the spec pages. I set up both so each buyer type has the right page.',
+        a: 'Both, in different ways. Local searches for drop-off service depend on your Google Business Profile. OEM and supplier searches depend on the spec pages. We set up both so each buyer type has the right page.',
       },
       {
         q: 'Can you help with environmental permits?',
-        a: 'No. Your environmental, health and safety team owns permits and compliance statements. I make sure your published statements match the permits you hold and stay current.',
+        a: 'No. Your environmental, health and safety team owns permits and compliance statements. We make sure your published statements match the permits you hold and stay current.',
       },
     ],
     related: ['chemical-manufacturing', '3d-additive-manufacturing', 'welding-fabrication'],
@@ -777,10 +777,10 @@ export const MANUFACTURING_A: IndustryPage[] = [
     accent: 'blue',
     metaTitle: 'Industrial Supplier Marketing: Catalogs and Drawing RFQs',
     metaDescription:
-      'I build catalog pages, sync listings, put ads behind pages drawing RFQs and automate CRM follow-up, so AI assistants can describe your capabilities.',
+      'We build catalog pages, sync listings, put ads behind pages drawing RFQs and automate CRM follow-up, so AI assistants can describe your capabilities.',
     eyebrow: 'Industrial suppliers and manufacturers',
     h1: 'Industrial marketing for buyers who check tolerance before a drawing',
-    lead: 'Many industrial buyers find a supplier in a directory before they ever reach your site. I make your pages, listings and RFQ form state the same facts, ads go behind the catalog pages already drawing RFQs, automate CRM follow-up, and keep specs consistent so AI tools can describe your capabilities when buyers ask for a supplier.',
+    lead: 'Many industrial buyers find a supplier in a directory before they ever reach your site. We make your pages, listings and RFQ form state the same facts, ads go behind the catalog pages already drawing RFQs, automate CRM follow-up, and keep specs consistent so AI tools can describe your capabilities when buyers ask for a supplier.',
     buyerContext:
       'Buyers include plant engineers, maintenance supervisors, procurement managers and OEM sourcing teams who need a supplier for a part, component or service on a recurring basis. They search by part type, material, standard and location, and often start on a distributor site or an industry directory. The first contact usually comes through a form, and the decision follows a sample, a qualification or a trial order.',
     painPoints: [
@@ -904,7 +904,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
       },
       {
         q: 'Do you write our catalog content?',
-        a: 'I can help structure and edit the content, but your engineers and quality team decide what the catalog says. I flag any capability claim I cannot tie to your documentation.',
+        a: 'We can help structure and edit the content, but your engineers and quality team decide what the catalog says. We flag any capability claim we cannot tie to your documentation.',
       },
       {
         q: 'What should go in the RFQ form?',
@@ -912,7 +912,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
       },
       {
         q: 'Should we be listed on Thomasnet?',
-        a: 'For most industrial suppliers a complete, accurate listing is worth keeping, and it has to match your website. I can set it up and keep it consistent, but your team should approve each claim before it goes live.',
+        a: 'For most industrial suppliers a complete, accurate listing is worth keeping, and it has to match your website. We can set it up and keep it consistent, but your team should approve each claim before it goes live.',
       },
       {
         q: 'How do you keep the sales pipeline clean?',

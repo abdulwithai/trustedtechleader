@@ -6,7 +6,7 @@ import '@/styles/misc.css';
 
 const title = 'Privacy Policy';
 const description =
-  'How I collect, use and keep information from visitors to this site, people who email me and anyone who books a call, including cookies and your choices.';
+  'How we collect, use and keep information from visitors to this site, people who email us and anyone who books a call, including cookies and your choices.';
 
 export const metadata: Metadata = {
   title,
@@ -25,7 +25,7 @@ const sections: LegalBlockGroup[] = [
     heading: 'Who we are',
     blocks: [
       {
-        p: `TrustedTechLeader is a founder-led business run by Abdul Rahman. We create social media content, run paid ads and set up CRM and automations for US small businesses. This policy explains what information we collect through ${SITE.url} and how we use it.`,
+        p: `TrustedTechLeader is a business that serves small businesses in the United States. We create social media content, run paid ads and set up CRM and automations for US small businesses. This policy explains what information we collect through ${SITE.url} and how we use it.`,
       },
       { p: `Questions about this policy? Email us at ${SITE.email}.` },
     ],

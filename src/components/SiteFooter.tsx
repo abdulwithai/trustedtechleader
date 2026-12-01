@@ -25,9 +25,6 @@ const INDUSTRIES = INDUSTRY_INDEX.filter((i) => POPULAR_INDUSTRY_SLUGS.has(i.slu
 
 const COMPANY = [
   { href: '/about/', label: 'About' },
-  { href: '/case-studies/', label: 'Past builds' },
-  { href: '/work/', label: 'Samples' },
-  { href: '/#book', label: 'Free consultation' },
   { href: '/#faq', label: 'FAQ' },
   { href: '/contact/', label: 'Contact' },
 ];
@@ -50,8 +47,7 @@ export default function SiteFooter() {
         <div className="ftr__grid">
           <div className="ftr__brand">
             <Logo />
-            <p className="ftr__tag">Marketing done for US small businesses, by the founder.</p>
-            <p className="ftr__founder">Founder: Abdul Rahman</p>
+            <p className="ftr__tag">Marketing done for US small businesses.</p>
           </div>
 
           <nav className="ftr__col" aria-label="Footer services">

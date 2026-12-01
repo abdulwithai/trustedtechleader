@@ -6,7 +6,7 @@ import '@/styles/misc.css';
 
 const title = 'Terms of Service';
 const description =
-  'Terms for my services and this website, covering scope, fees and billing, your responsibilities, account ownership, disclaimers and termination.';
+  'Terms for our services and this website, covering scope, fees and billing, your responsibilities, account ownership, disclaimers and termination.';
 
 export const metadata: Metadata = {
   title,

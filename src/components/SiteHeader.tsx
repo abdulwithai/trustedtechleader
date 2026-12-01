@@ -10,7 +10,6 @@ import { SITE } from '@/lib/site';
 const HEADER_NAV = [
   { href: '/services/', label: 'Services' },
   { href: '/industries/', label: 'Industries' },
-  { href: '/case-studies/', label: 'Past builds' },
   { href: '/about/', label: 'About' },
 ] as const;
 

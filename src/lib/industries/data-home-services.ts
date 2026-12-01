@@ -1,6 +1,6 @@
 import type { IndustryPage } from './types';
 
-/* Home services and construction industry pages. Founder voice. No invented results,
+/* Home services and construction industry pages. Team voice. No invented results,
    statistics, prices or guarantees. Calculator defaults are illustrative examples only. */
 export const HOME_SERVICES: IndustryPage[] = [
   {
@@ -13,10 +13,10 @@ export const HOME_SERVICES: IndustryPage[] = [
     accent: 'coral',
     metaTitle: 'Roofing Marketing: Storm Calls, Ads and Job CRM',
     metaDescription:
-      'I build leak and replacement pages, run call-tracked ads behind them and track each job in a CRM, so AI assistants can describe your crew when homeowners ask.',
+      'We build leak and replacement pages, run call-tracked ads behind them and track each job in a CRM, so AI assistants can describe your crew when homeowners ask.',
     eyebrow: 'Roofing companies',
     h1: 'Be the roofer who answers first: content, ads and a CRM',
-    lead: 'Roofing demand comes in storm bursts, so I build service and town pages useful in calm months. The pages already producing calls get the ad spend, each signed job is tracked in the CRM, review texts follow every close, and details stay consistent so ChatGPT, Claude or Gemini can describe your company when homeowners ask who to call.',
+    lead: 'Roofing demand comes in storm bursts, so we build service and town pages useful in calm months. The pages already producing calls get the ad spend, each signed job is tracked in the CRM, review texts follow every close, and details stay consistent so ChatGPT, Claude or Gemini can describe your company when homeowners ask who to call.',
     buyerContext:
       'Roofing buyers often search from a bad moment: water coming through the ceiling, a branch on the garage, or an insurance adjuster asking for a contractor. Those searches are local and urgent, and the companies that look credible on the first call tend to get the job. Replacement work starts with longer research, usually comparing a few roofers by city and material.',
     painPoints: [
@@ -56,7 +56,7 @@ export const HOME_SERVICES: IndustryPage[] = [
       {
         service: 'geo',
         t: 'Visibility in AI answers',
-        d: 'When someone asks an AI assistant who to call for a roof leak in your city, the answer should draw on pages that state your service area, license and common jobs plainly. I write those pages with that question in mind.',
+        d: 'When someone asks an AI assistant who to call for a roof leak in your city, the answer should draw on pages that state your service area, license and common jobs plainly. We write those pages with that question in mind.',
       },
       {
         service: 'automation',
@@ -72,7 +72,7 @@ export const HOME_SERVICES: IndustryPage[] = [
     technical: {
       heading: 'Technical setup for roofing search',
       intro:
-        'Roofing sites fail on duplicate city pages, thin profiles and call data that cannot be trusted. These are the parts I set up before any content goes live.',
+        'Roofing sites fail on duplicate city pages, thin profiles and call data that cannot be trusted. These are the parts we set up before any content goes live.',
       items: [
         {
           label: 'Service and city page architecture',
@@ -107,7 +107,7 @@ export const HOME_SERVICES: IndustryPage[] = [
         {
           label: 'Roof page speed',
           detail:
-            'The thresholds I aim for on mobile are Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1, measured at the 75th percentile. Roof photos are compressed and sized, and the tap-to-call button does not shift the layout.',
+            'The thresholds we aim for on mobile are Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1, measured at the 75th percentile. Roof photos are compressed and sized, and the tap-to-call button does not shift the layout.',
         },
       ],
     },
@@ -155,7 +155,7 @@ export const HOME_SERVICES: IndustryPage[] = [
     faqs: [
       {
         q: 'How long does roofing SEO take to show results?',
-        a: 'I cannot promise a timeline or a ranking. Progress depends on how competitive your city is, how complete your Google Business Profile is when I start, and how much real service content the site already has. You get a monthly report with the terms tracked, the calls and form leads, so you see the trend rather than a promise.',
+        a: 'We cannot promise a timeline or a ranking. Progress depends on how competitive your city is, how complete your Google Business Profile is when we start, and how much real service content the site already has. You get a monthly report with the terms tracked, the calls and form leads, so you see the trend rather than a promise.',
       },
       {
         q: 'What do you need from me to get started?',
@@ -163,15 +163,15 @@ export const HOME_SERVICES: IndustryPage[] = [
       },
       {
         q: 'Who owns the Google Business Profile and the website?',
-        a: 'You do. Accounts are created in your business name or moved into it, and I am added as a manager or admin. If we stop working together, you keep the profile, the reviews, the domain and the ad accounts.',
+        a: 'You do. Accounts are created in your business name or moved into it, and we are added as a manager or admin. If we stop working together, you keep the profile, the reviews, the domain and the ad accounts.',
       },
       {
         q: 'How is GEO different from traditional SEO for a roofer?',
-        a: 'SEO aims to rank your pages in the standard results. GEO means an AI assistant can cite your company accurately when someone asks who to call for a leak in your town. That depends on clear service pages, stated facts like license and service area, and consistent details across the web. The same pages serve both, and I do not promise any AI tool will cite your business.',
+        a: 'SEO aims to rank your pages in the standard results. GEO means an AI assistant can cite your company accurately when someone asks who to call for a leak in your town. That depends on clear service pages, stated facts like license and service area, and consistent details across the web. The same pages serve both, and we do not promise any AI tool will cite your business.',
       },
       {
         q: 'Do you set up Local Services Ads?',
-        a: 'Yes, where your category and state qualify. Google handles the license, insurance and background screening. I set up the service areas, budget and lead preferences, and I review the leads with you each month so you can dispute the ones that do not fit.',
+        a: 'Yes, where your category and state qualify. Google handles the license, insurance and background screening. We set up the service areas, budget and lead preferences, and we review the leads with you each month so you can dispute the ones that do not fit.',
       },
     ],
     related: ['hvac', 'plumbing', 'electricians'],
@@ -186,10 +186,10 @@ export const HOME_SERVICES: IndustryPage[] = [
     accent: 'teal',
     metaTitle: 'HVAC Marketing: Emergency Calls, Ads and Tune-Up CRM',
     metaDescription:
-      'I build repair and install pages, run seasonal ads behind them and track memberships in a CRM, so AI assistants can describe your company accurately.',
+      'We build repair and install pages, run seasonal ads behind them and track memberships in a CRM, so AI assistants can describe your company accurately.',
     eyebrow: 'HVAC companies',
     h1: 'HVAC marketing for the no-cooling call on a hot afternoon',
-    lead: 'Emergency repairs and planned installs need different pages, so I build a separate path and tracking for each. Ad budget shifts with the weather toward pages already bringing calls, the CRM shows which channel brings each job, and details stay consistent so ChatGPT, Claude and Gemini can describe you when customers ask for a recommendation.',
+    lead: 'Emergency repairs and planned installs need different pages, so we build a separate path and tracking for each. Ad budget shifts with the weather toward pages already bringing calls, the CRM shows which channel brings each job, and details stay consistent so ChatGPT, Claude and Gemini can describe you when customers ask for a recommendation.',
     buyerContext:
       'HVAC buyers search in two modes. Emergency searches happen when a system fails in extreme weather and the homeowner calls the first company that answers, while planned searches come weeks before a replacement or tune-up, when they compare brands, financing and reviews. Each mode needs different pages and different tracking.',
     painPoints: [
@@ -245,7 +245,7 @@ export const HOME_SERVICES: IndustryPage[] = [
     technical: {
       heading: 'Technical setup for HVAC search',
       intro:
-        'HVAC search splits into urgent and planned intent, and the site has to handle both without mixing them. These are the pieces I build for that split.',
+        'HVAC search splits into urgent and planned intent, and the site has to handle both without mixing them. These are the pieces we build for that split.',
       items: [
         {
           label: 'System and symptom page architecture',
@@ -260,7 +260,7 @@ export const HOME_SERVICES: IndustryPage[] = [
         {
           label: 'EPA Section 608 and license display',
           detail:
-            'EPA Section 608 certification is required for technicians who maintain, service, repair or dispose of most refrigerant-containing equipment (vehicle AC falls under Section 609). I show the certified technician roster and any state license numbers your state requires, because that is both a trust signal for homeowners and a compliance check.',
+            'EPA Section 608 certification is required for technicians who maintain, service, repair or dispose of most refrigerant-containing equipment (vehicle AC falls under Section 609). We show the certified technician roster and any state license numbers your state requires, because that is both a trust signal for homeowners and a compliance check.',
         },
         {
           label: 'Emergency page and after-hours routing',
@@ -280,7 +280,7 @@ export const HOME_SERVICES: IndustryPage[] = [
         {
           label: 'Service page speed',
           detail:
-            'The targets I hold the service pages to are Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1 on mobile. Brochures and video embeds are lazy-loaded, since many calls start on a phone next to a unit.',
+            'The targets we hold the service pages to are Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1 on mobile. Brochures and video embeds are lazy-loaded, since many calls start on a phone next to a unit.',
         },
       ],
     },
@@ -333,11 +333,11 @@ export const HOME_SERVICES: IndustryPage[] = [
       },
       {
         q: 'Do you set up Google Local Services Ads?',
-        a: 'Yes, where your category and state qualify. Google runs the license, insurance and background screening. I set up service areas, budget and lead preferences, and review the leads with you monthly.',
+        a: 'Yes, where your category and state qualify. Google runs the license, insurance and background screening. We set up service areas, budget and lead preferences, and review the leads with you monthly.',
       },
       {
         q: 'How is the work split between my team and you?',
-        a: 'You own the Google Business Profile, domain, hosting, ad accounts and CRM data. I work in those accounts with the access the work needs, and that access can be removed at any time.',
+        a: 'You own the Google Business Profile, domain, hosting, ad accounts and CRM data. We work in those accounts with the access the work needs, and that access can be removed at any time.',
       },
       {
         q: 'What do you need from me to get started?',
@@ -345,7 +345,7 @@ export const HOME_SERVICES: IndustryPage[] = [
       },
       {
         q: 'What is the difference between AEO and GEO for an HVAC company?',
-        a: 'AEO means structuring answers so they can appear in featured snippets, voice results and FAQ-style searches, such as how often to change a filter. GEO means making your company easy for AI assistants to cite when someone asks who to call in your city. The same pages serve both. I do not promise a citation rate in any AI tool.',
+        a: 'AEO means structuring answers so they can appear in featured snippets, voice results and FAQ-style searches, such as how often to change a filter. GEO means making your company easy for AI assistants to cite when someone asks who to call in your city. The same pages serve both. We do not promise a citation rate in any AI tool.',
       },
     ],
     related: ['roofing', 'plumbing', 'electricians'],
@@ -360,10 +360,10 @@ export const HOME_SERVICES: IndustryPage[] = [
     accent: 'blue',
     metaTitle: 'Plumbing Marketing: Emergency Calls, Ads and CRM',
     metaDescription:
-      'I build drain and water heater pages, run ads behind pages producing calls and track calls in a CRM, so AI assistants can describe your company correctly.',
+      'We build drain and water heater pages, run ads behind pages producing calls and track calls in a CRM, so AI assistants can describe your company correctly.',
     eyebrow: 'Plumbing companies',
     h1: 'Be the plumber who answers tonight: job pages, urgent ads and intake',
-    lead: 'Urgent callers want a clear page and a number to call now, so I build one page per job type. Urgent search ads point at the job pages already producing calls, after-hours intake feeds a CRM, and facts stay consistent so ChatGPT, Claude and Gemini can describe your company when someone asks who to call tonight.',
+    lead: 'Urgent callers want a clear page and a number to call now, so we build one page per job type. Urgent search ads point at the job pages already producing calls, after-hours intake feeds a CRM, and facts stay consistent so ChatGPT, Claude and Gemini can describe your company when someone asks who to call tonight.',
     buyerContext:
       'Plumbing searches are mostly urgent and local. Someone with water on the floor wants the first licensed plumber who can come today, and they call from the search results or the map pack. Planned work, like a repipe, a bathroom rough-in or a water heater swap, involves more comparison, and those buyers read service pages and reviews before they call.',
     painPoints: [
@@ -419,7 +419,7 @@ export const HOME_SERVICES: IndustryPage[] = [
     technical: {
       heading: 'Technical setup for plumbing search',
       intro:
-        'Plumbing sites need to serve urgent visitors on a phone in seconds and keep the service pages from cannibalizing each other. These are the parts I set up for that.',
+        'Plumbing sites need to serve urgent visitors on a phone in seconds and keep the service pages from cannibalizing each other. These are the parts we set up for that.',
       items: [
         {
           label: 'Emergency and planned page architecture',
@@ -454,7 +454,7 @@ export const HOME_SERVICES: IndustryPage[] = [
         {
           label: 'Emergency page on mobile',
           detail:
-            'A tap-to-call visitor usually lands on the emergency page, so I aim for Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1 there. The tap-to-call button stays visible on mobile without covering the page content.',
+            'A tap-to-call visitor usually lands on the emergency page, so we aim for Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1 there. The tap-to-call button stays visible on mobile without covering the page content.',
         },
       ],
     },
@@ -503,7 +503,7 @@ export const HOME_SERVICES: IndustryPage[] = [
     faqs: [
       {
         q: 'How quickly will calls come from search?',
-        a: 'I cannot promise a date or a call count. Local search depends on the competition in your area, how complete the profile and site are, and how fast reviews and service content grow. Your monthly report shows calls, forms and rankings for the terms I track.',
+        a: 'We cannot promise a date or a call count. Local search depends on the competition in your area, how complete the profile and site are, and how fast reviews and service content grow. Your monthly report shows calls, forms and rankings for the terms we track.',
       },
       {
         q: 'Can you set up after-hours intake for emergencies?',
@@ -511,7 +511,7 @@ export const HOME_SERVICES: IndustryPage[] = [
       },
       {
         q: 'Who owns the accounts you set up?',
-        a: 'You do. Google Business Profile, Google Ads, the domain, hosting and the CRM are created in or moved into your business name. I work as an added manager or admin, and you can remove that access at any time.',
+        a: 'You do. Google Business Profile, Google Ads, the domain, hosting and the CRM are created in or moved into your business name. We work as an added manager or admin, and you can remove that access at any time.',
       },
       {
         q: 'What do you need from me?',
@@ -519,7 +519,7 @@ export const HOME_SERVICES: IndustryPage[] = [
       },
       {
         q: 'How is GEO different from SEO for a plumber?',
-        a: 'SEO aims to rank your pages in search results. GEO means an AI assistant can name your company accurately when someone asks who to call for a sewer backup in your town. That takes plain facts on your pages: the license, the service area, the services and the hours. The same pages support both, and I do not promise any AI tool will cite you.',
+        a: 'SEO aims to rank your pages in search results. GEO means an AI assistant can name your company accurately when someone asks who to call for a sewer backup in your town. That takes plain facts on your pages: the license, the service area, the services and the hours. The same pages support both, and we do not promise any AI tool will cite you.',
       },
     ],
     related: ['hvac', 'electricians', 'foundation-repair'],
@@ -534,10 +534,10 @@ export const HOME_SERVICES: IndustryPage[] = [
     accent: 'amber',
     metaTitle: 'Electrician Marketing: Project Pages, Ads and Quotes',
     metaDescription:
-      'I build panel upgrade and EV charger pages, run ads behind them and track quotes in a CRM, so AI assistants can describe your licensed work accurately.',
+      'We build panel upgrade and EV charger pages, run ads behind them and track quotes in a CRM, so AI assistants can describe your licensed work accurately.',
     eyebrow: 'Electrical contractors',
     h1: 'Project pages and quote follow-up for homeowners asking about permits',
-    lead: 'Buyers read permit steps before requesting a quote, so I write project pages that explain them. Ads go where the project pages already get quote requests, quote follow-up runs through its own CRM pipeline, and license facts stay consistent so ChatGPT, Claude and Gemini can describe your work when homeowners ask who to hire.',
+    lead: 'Buyers read permit steps before requesting a quote, so we write project pages that explain them. Ads go where the project pages already get quote requests, quote follow-up runs through its own CRM pipeline, and license facts stay consistent so ChatGPT, Claude and Gemini can describe your work when homeowners ask who to hire.',
     buyerContext:
       'Electrical buyers fall into three groups: homeowners with a tripped breaker or dead outlet who want a fast service call, homeowners planning a panel upgrade, EV charger or generator hookup who research the process first, and builders and property managers who need a dependable electrician for a set of jobs. Each group searches differently and needs its own page to convert.',
     painPoints: [
@@ -677,11 +677,11 @@ export const HOME_SERVICES: IndustryPage[] = [
     faqs: [
       {
         q: 'How long does electrician SEO take?',
-        a: 'I cannot give a timeline I can promise. Results depend on how many electricians compete in your area, how complete the profile and site are when I start, and how often project pages and reviews are added. The monthly report shows the terms tracked and the calls and forms received.',
+        a: 'We cannot give a timeline we can promise. Results depend on how many electricians compete in your area, how complete the profile and site are when we start, and how often project pages and reviews are added. The monthly report shows the terms tracked and the calls and forms received.',
       },
       {
         q: 'Do you write permit guidance for the site?',
-        a: 'I do not give permit advice. I write pages that explain the general steps and say the permit rule depends on your city and state. Your team confirms every statement before it goes live.',
+        a: 'We do not give permit advice. We write pages that explain the general steps and say the permit rule depends on your city and state. Your team confirms every statement before it goes live.',
       },
       {
         q: 'What do you need from me?',
@@ -689,7 +689,7 @@ export const HOME_SERVICES: IndustryPage[] = [
       },
       {
         q: 'Who owns the accounts?',
-        a: 'You do. The domain, hosting, Google Business Profile, Google Ads and CRM stay in your business name. I am added with the access the work needs, and you can remove it at any time.',
+        a: 'You do. The domain, hosting, Google Business Profile, Google Ads and CRM stay in your business name. We are added with the access the work needs, and you can remove it at any time.',
       },
       {
         q: 'How is GEO different from SEO for an electrician?',
@@ -708,10 +708,10 @@ export const HOME_SERVICES: IndustryPage[] = [
     accent: 'green',
     metaTitle: 'Foundation Repair Marketing for Local Contractors',
     metaDescription:
-      'I build symptom pages, run ads behind pages drawing inspections and track estimates in a CRM, so AI assistants can describe your methods accurately.',
+      'We build symptom pages, run ads behind pages drawing inspections and track estimates in a CRM, so AI assistants can describe your methods accurately.',
     eyebrow: 'Foundation repair contractors',
     h1: 'Symptom pages and inspection follow-up for worried homeowners',
-    lead: 'A crack or sloping floor sends homeowners looking for calm answers, so I write plain symptom pages. Ads go behind the symptom pages already drawing inspections, captioned project photos show the work, estimate follow-up runs in the CRM, and method facts stay consistent so ChatGPT, Claude or Gemini can describe your repairs when homeowners ask for a recommendation.',
+    lead: 'A crack or sloping floor sends homeowners looking for calm answers, so we write plain symptom pages. Ads go behind the symptom pages already drawing inspections, captioned project photos show the work, estimate follow-up runs in the CRM, and method facts stay consistent so ChatGPT, Claude or Gemini can describe your repairs when homeowners ask for a recommendation.',
     buyerContext:
       'Foundation buyers are worried and research-heavy. They search for the symptom first, like a horizontal wall crack or a sloping floor, then for the repair method and cost range, and many want an inspection and an engineer assessment before they commit. Trust comes from clear explanation and visible, documented work more than from a short sales page.',
     painPoints: [
@@ -751,7 +751,7 @@ export const HOME_SERVICES: IndustryPage[] = [
       {
         service: 'geo',
         t: 'Clear explanations for AI answers',
-        d: 'When a homeowner asks an AI assistant whether a foundation crack is serious, your pages should give a careful, accurate explanation and name the inspection step. I write those sections in plain language and avoid promising outcomes.',
+        d: 'When a homeowner asks an AI assistant whether a foundation crack is serious, your pages should give a careful, accurate explanation and name the inspection step. We write those sections in plain language and avoid promising outcomes.',
       },
       {
         service: 'social-media-content',
@@ -802,7 +802,7 @@ export const HOME_SERVICES: IndustryPage[] = [
         {
           label: 'Gallery page speed',
           detail:
-            'On the gallery pages I measure against Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1 on phones. Large project galleries use responsive images with lazy loading, so pages stay fast on a phone.',
+            'On the gallery pages we measure against Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1 on phones. Large project galleries use responsive images with lazy loading, so pages stay fast on a phone.',
         },
       ],
     },
@@ -851,11 +851,11 @@ export const HOME_SERVICES: IndustryPage[] = [
     faqs: [
       {
         q: 'Can you write the content that explains foundation problems?',
-        a: 'Yes. I write the symptom and method pages in plain language, then have your engineer or lead technician check every technical statement before publishing. I do not add claims about causes or outcomes your team cannot back up.',
+        a: 'Yes. We write the symptom and method pages in plain language, then have your engineer or lead technician check every technical statement before publishing. We do not add claims about causes or outcomes your team cannot back up.',
       },
       {
         q: 'How long until the phone rings from search?',
-        a: 'I cannot promise a timeline. Foundation searches are competitive in many markets, and speed depends on your starting point, how many pages and reviews exist, and how consistent the profile is. The monthly report shows the terms tracked and the inspections booked from each one.',
+        a: 'We cannot promise a timeline. Foundation searches are competitive in many markets, and speed depends on your starting point, how many pages and reviews exist, and how consistent the profile is. The monthly report shows the terms tracked and the inspections booked from each one.',
       },
       {
         q: 'What should I provide for the project pages?',
@@ -863,11 +863,11 @@ export const HOME_SERVICES: IndustryPage[] = [
       },
       {
         q: 'Who owns the accounts?',
-        a: 'Your business owns the domain, Google Business Profile, Google Ads account, CRM and call tracking numbers. I am added with the access the work needs, and that access can be removed at any time.',
+        a: 'Your business owns the domain, Google Business Profile, Google Ads account, CRM and call tracking numbers. We are added with the access the work needs, and that access can be removed at any time.',
       },
       {
         q: 'How is GEO different from SEO for foundation repair?',
-        a: 'SEO ranks your pages in search results. GEO means an AI assistant can explain your repair methods accurately and name your company when asked about a specific problem in your area. That depends on clear symptom descriptions, named methods and consistent facts. I do not promise any AI tool will cite your business.',
+        a: 'SEO ranks your pages in search results. GEO means an AI assistant can explain your repair methods accurately and name your company when asked about a specific problem in your area. That depends on clear symptom descriptions, named methods and consistent facts. We do not promise any AI tool will cite your business.',
       },
     ],
     related: ['roofing', 'plumbing', 'construction'],
@@ -882,10 +882,10 @@ export const HOME_SERVICES: IndustryPage[] = [
     accent: 'violet',
     metaTitle: 'Remodeling Marketing: Portfolio, Ads and Consult CRM',
     metaDescription:
-      'I build kitchen, bath and addition pages, run ads behind pages drawing consults and track leads in a CRM, so AI assistants can describe your work accurately.',
+      'We build kitchen, bath and addition pages, run ads behind pages drawing consults and track leads in a CRM, so AI assistants can describe your work accurately.',
     eyebrow: 'Remodeling contractors',
     h1: 'Remodeling marketing for buyers who research for months',
-    lead: 'Finished projects only help if buyers find them, so I turn each into a searchable page with scope and permits. Ads go behind the project types already drawing consult requests, follow-up runs on a timer in the CRM, and project details stay clear so ChatGPT, Claude and Gemini can describe your work when homeowners ask for a recommendation.',
+    lead: 'Finished projects only help if buyers find them, so we turn each into a searchable page with scope and permits. Ads go behind the project types already drawing consult requests, follow-up runs on a timer in the CRM, and project details stay clear so ChatGPT, Claude and Gemini can describe your work when homeowners ask for a recommendation.',
     buyerContext:
       'Remodeling buyers research for weeks or months. They look at kitchen and bath remodels, basement finishing and additions, and save the projects they like, then compare contractors on portfolio, process, communication and whether the company is licensed and insured. Most of the decision happens before the first call.',
     painPoints: [
@@ -1025,7 +1025,7 @@ export const HOME_SERVICES: IndustryPage[] = [
     faqs: [
       {
         q: 'How long does remodeling SEO take to work?',
-        a: 'I cannot promise a date. Remodeling searches are competitive, and progress depends on how many project pages you publish, how complete the profile is, and how often reviews and portfolio updates come in. The monthly report shows the search terms tracked and the consultations booked.',
+        a: 'We cannot promise a date. Remodeling searches are competitive, and progress depends on how many project pages you publish, how complete the profile is, and how often reviews and portfolio updates come in. The monthly report shows the search terms tracked and the consultations booked.',
       },
       {
         q: 'What do you need from me to build the project pages?',
@@ -1033,15 +1033,15 @@ export const HOME_SERVICES: IndustryPage[] = [
       },
       {
         q: 'Do you run social media for remodelers?',
-        a: 'Yes. I plan and write posts and short walkthroughs for the channels you use. You approve content before it goes live, and I use only photos and project details you have permission to share.',
+        a: 'Yes. We plan and write posts and short walkthroughs for the channels you use. You approve content before it goes live, and we use only photos and project details you have permission to share.',
       },
       {
         q: 'Who owns the website, profile and ad accounts?',
-        a: 'You do. The domain, Google Business Profile, Meta and Google ad accounts, and CRM stay in your business name, and I work in them with the access the project needs. You can remove that access at any time.',
+        a: 'You do. The domain, Google Business Profile, Meta and Google ad accounts, and CRM stay in your business name, and we work in them with the access the project needs. You can remove that access at any time.',
       },
       {
         q: 'What is the difference between GEO and SEO for a remodeler?',
-        a: 'SEO ranks your pages in search results. GEO means AI assistants can describe your company accurately when a homeowner asks who does kitchen remodels in your city. That takes plain project descriptions, stated service areas and licenses. I do not promise an AI tool will name your business.',
+        a: 'SEO ranks your pages in search results. GEO means AI assistants can describe your company accurately when a homeowner asks who does kitchen remodels in your city. That takes plain project descriptions, stated service areas and licenses. We do not promise an AI tool will name your business.',
       },
     ],
     related: ['electricians', 'construction', 'foundation-repair'],
@@ -1056,10 +1056,10 @@ export const HOME_SERVICES: IndustryPage[] = [
     accent: 'amber',
     metaTitle: 'Construction Marketing: Projects, LinkedIn and Bid CRM',
     metaDescription:
-      'I build project pages and prequalification files, run LinkedIn ads and track a CRM pipeline per bid, so AI assistants can describe your firm accurately.',
+      'We build project pages and prequalification files, run LinkedIn ads and track a CRM pipeline per bid, so AI assistants can describe your firm accurately.',
     eyebrow: 'General contractors',
     h1: 'LinkedIn ads and project pages for developers who shortlist GCs',
-    lead: 'Project pages and prequalification documents shape who gets invited to bid, so I make completed work easy to find. LinkedIn and search ads go behind the project types already drawing bid invitations, every bid gets its own CRM pipeline, and company facts stay consistent so ChatGPT, Claude or Gemini can describe your firm when buyers ask who to hire.',
+    lead: 'Project pages and prequalification documents shape who gets invited to bid, so we make completed work easy to find. LinkedIn and search ads go behind the project types already drawing bid invitations, every bid gets its own CRM pipeline, and company facts stay consistent so ChatGPT, Claude or Gemini can describe your firm when buyers ask who to hire.',
     buyerContext:
       'Construction buyers are developers, property owners, facility managers and other general contractors who look for a contractor by project type, past work, bonding capacity, safety record and references. Many of those searches happen on Google and LinkedIn, and many contacts come through referrals. Marketing for construction is about being findable, credible and easy to shortlist.',
     painPoints: [
@@ -1211,11 +1211,11 @@ export const HOME_SERVICES: IndustryPage[] = [
       },
       {
         q: 'How long until bid invitations increase?',
-        a: 'I cannot promise an increase or a timeline. Construction buying cycles are long and often run through relationships. The monthly report tracks visits, prequalification requests and bid invitations logged, so you can see whether the pipeline is moving.',
+        a: 'We cannot promise an increase or a timeline. Construction buying cycles are long and often run through relationships. The monthly report tracks visits, prequalification requests and bid invitations logged, so you can see whether the pipeline is moving.',
       },
       {
         q: 'Who owns the accounts and the document library?',
-        a: 'Your company owns the domain, LinkedIn company page, Google Business Profile, ad accounts, HubSpot and the document library. I work with the access you grant, and you can remove it at any time.',
+        a: 'Your company owns the domain, LinkedIn company page, Google Business Profile, ad accounts, HubSpot and the document library. We work with the access you grant, and you can remove it at any time.',
       },
       {
         q: 'How is GEO different from SEO for a construction company?',

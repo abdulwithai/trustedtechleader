@@ -45,7 +45,7 @@ export default function Journey({ page }: { page: IndustryPage }) {
           <div className="ind-jrn__panel">
             <p className="ind-eyebrow">Customer journey</p>
             <h2 id="jrn-path-h">The buyer path, step by step</h2>
-            <p className="ind-jrn__hint">Select each stage to see what I do there.</p>
+            <p className="ind-jrn__hint">Select each stage to see what we do there.</p>
             <JourneyStepper stages={page.journey} label="Buyer journey stages" className="ind-jrn__stepper" />
           </div>
         </div>
@@ -70,7 +70,7 @@ export default function Journey({ page }: { page: IndustryPage }) {
 
       <section className="ind-jrn__sec" aria-labelledby="jrn-play">
         <div className="container">
-          <h2 id="jrn-play">How I apply it</h2>
+          <h2 id="jrn-play">How we apply it</h2>
           <PlaybookList items={page.playbook} className="ind-jrn__play" reveal />
         </div>
       </section>

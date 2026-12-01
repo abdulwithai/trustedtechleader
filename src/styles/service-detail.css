@@ -107,9 +107,6 @@
 .svc-plan-group__h { font-size: 1.25rem; color: var(--ttl-forest); margin: 0 0 4px; }
 .svc-plan-group__p { margin: 0 0 16px; }
 
-.svc-sample { margin: 0 0 24px; }
-.svc-sample a { font-weight: 600; color: var(--ttl-terracotta-dark); }
-
 @media (max-width: 600px) {
   .svc-actions .btn { width: 100%; justify-content: center; text-align: center; white-space: normal; }
 }

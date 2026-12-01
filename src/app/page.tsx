@@ -39,7 +39,6 @@ const jsonLd = {
   description: SITE.defaultDescription,
   areaServed: 'US',
   knowsAbout: ['Social media content', 'Meta and Google Search ads', 'CRM setup', 'Marketing automation'],
-  founder: { '@id': `${SITE.url}/about/#person` },
   ...(sameAs.length > 0 ? { sameAs } : {}),
 };
 

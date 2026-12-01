@@ -26,7 +26,7 @@ const TOC = [
   { id: 'split-who', label: 'Who is searching' },
   { id: 'split-technical', label: 'Technical setup' },
   { id: 'split-leaks', label: 'Where leads leak' },
-  { id: 'split-playbook', label: 'How I apply it' },
+  { id: 'split-playbook', label: 'How we apply it' },
   { id: 'split-value', label: 'What a lead is worth' },
   { id: 'split-journey', label: 'Buyer journey' },
   { id: 'split-searches', label: 'What buyers type' },
@@ -48,7 +48,7 @@ export default function Split({ page }: { page: IndustryPage }) {
           <p className="ind-lede">{page.lead}</p>
           <div className="ind-actions">
             <Button href={SITE.bookHref}>{SITE.bookLabel}</Button>
-            <Button href="#split-playbook" variant="secondary">See how I apply it</Button>
+            <Button href="#split-playbook" variant="secondary">See how we apply it</Button>
           </div>
         </div>
         <figure className="ind-split__photo">
@@ -92,7 +92,7 @@ export default function Split({ page }: { page: IndustryPage }) {
           </section>
 
           <section id="split-playbook" className="ind-split__sec" aria-labelledby="split-playbook-h">
-            <h2 id="split-playbook-h">How I apply it</h2>
+            <h2 id="split-playbook-h">How we apply it</h2>
             <PlaybookList items={page.playbook} reveal />
           </section>
 

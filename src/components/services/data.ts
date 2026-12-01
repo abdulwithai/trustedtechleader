@@ -110,15 +110,15 @@ export const STARTERS: Starter[] = [
 export const FAQS = [
   {
     q: 'Who films the videos?',
-    a: 'You don’t need a film crew. You send short phone clips (I give you a simple shot list), or I create videos from stock footage, AI tools, motion graphics and voiceover. I don’t do on-location shoots.',
+    a: 'You don’t need a film crew. You send short phone clips (we give you a simple shot list), or we create videos from stock footage, AI tools, motion graphics and voiceover. We don’t do on-location shoots.',
   },
   {
     q: 'Do you post for us?',
-    a: 'Yes. I schedule and post to Instagram, Facebook and TikTok, and you approve the content calendar first.',
+    a: 'Yes. We schedule and post to Instagram, Facebook and TikTok, and you approve the content calendar first.',
   },
   {
     q: 'Which ad platforms?',
-    a: 'Meta (Facebook and Instagram) and Google Search. Ad spend is paid by you directly to the platform. I don’t promise a number of leads or sales; results depend on your market, budget and offer.',
+    a: 'Meta (Facebook and Instagram) and Google Search. Ad spend is paid by you directly to the platform. We don’t promise a number of leads or sales; results depend on your market, budget and offer.',
   },
   {
     q: 'Which CRM do you use?',
@@ -134,7 +134,7 @@ export const FAQS = [
   },
   {
     q: 'Where are you based?',
-    a: 'I’m based in Pakistan and work remotely with US small businesses. I keep US Eastern mornings and early afternoons open for calls, and everything runs in accounts you own.',
+    a: 'We work remotely with small businesses across the United States. We keep US Eastern mornings and early afternoons open for calls, and everything runs in accounts you own.',
   },
   {
     q: 'How do I pay?',
@@ -142,7 +142,7 @@ export const FAQS = [
   },
   {
     q: 'Do you build websites?',
-    a: 'Yes. I design and build fast, accessible sites in Next.js, WordPress or Webflow, around the calls, forms and bookings you want. Websites are scoped and quoted per project after a free call.',
+    a: 'Yes. We design and build fast, accessible sites in Next.js, WordPress or Webflow, around the calls, forms and bookings you want. Websites are scoped and quoted per project after a free call.',
   },
   {
     q: 'Do you do SEO and AI search?',

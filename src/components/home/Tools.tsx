@@ -8,7 +8,7 @@ export default function Tools() {
     <section aria-labelledby="tools-h" className="ha-root ha-tools">
       <h2 id="tools-h" className="ha-tools-h">
         <span className="ha-dash" aria-hidden="true" />
-        <span>Channels and tools I work in</span>
+        <span>Channels and tools we work in</span>
       </h2>
       <div className="ha-mq">
         <div className="ha-mq-track">

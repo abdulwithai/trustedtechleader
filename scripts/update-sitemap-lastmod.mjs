@@ -58,10 +58,8 @@ const sourcesFor = (urlPath) => {
   if (first === 'industries' && slug) return industryDataFile(slug);
   if (first === 'services' && slug)
     return ['src/lib/service-pages.ts', 'src/app/services/[slug]/page.tsx'];
-  if (first === 'work' && slug) return ['src/app/work/[slug]/page.tsx', 'src/lib/work'];
 
   // Static routes and dynamic index pages: src/app/<route>/page.tsx
-  // (case studies: src/app/case-studies/<slug>/page.tsx is covered by the same rule).
   return [`src/app/${urlPath}/page.tsx`];
 };
 

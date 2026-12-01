@@ -108,7 +108,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             <h1>{page.h1}</h1>
             <p className="lead">{page.lead}</p>
             <p className="svc-pillar-note">
-              This is one of {SERVICE_PAGES.length} services I run together, from the website and search to ads, content, AI and CRM.{' '}
+              This is one of {SERVICE_PAGES.length} services we run together, from the website and search to ads, content, AI and CRM.{' '}
               <a href="#one-partner">See how they fit</a>.
             </p>
             <div className="svc-actions">
@@ -116,7 +116,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               <Button href={hasPlans ? '#plans' : '#scoped-quote'} variant="secondary">See what&rsquo;s included</Button>
             </div>
             <p className="svc-hero-link">
-              <Link href="/industries/">See industries I work with</Link>
+              <Link href="/industries/">See industries we work with</Link>
             </p>
           </div>
           <ServiceHeroMedia video={video} image={image} label={page.navLabel} />
@@ -199,7 +199,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             </li>
           ))}
         </ol>
-        <h3 className="svc-tools-heading">Channels and tools I work in</h3>
+        <h3 className="svc-tools-heading">Channels and tools we work in</h3>
         <ul className="svc-tools" data-reveal-group="">
           {page.tools.map((t) => <li key={t}>{t}</li>)}
         </ul>
@@ -261,13 +261,6 @@ export default async function ServiceDetailPage({ params }: Props) {
           titleId="faq-heading"
           title="Questions about this service"
           items={faqItems}
-          footer={
-            page.sample ? (
-              <p className="svc-sample">
-                See a fictional sample: <Link href={page.sample.href}>{page.sample.label}</Link>
-              </p>
-            ) : undefined
-          }
         />
         <script
           type="application/ld+json"
@@ -280,7 +273,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         primaryHref={SITE.bookHref}
         primaryLabel={SITE.bookLabel}
         secondaryHref={`mailto:${SITE.email}`}
-        secondaryLabel="Email me instead"
+        secondaryLabel="Email us instead"
       />
     </PageShell>
   );

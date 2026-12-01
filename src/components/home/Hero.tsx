@@ -4,7 +4,7 @@ import { SITE } from '@/lib/site';
 import { ArrowDown, ArrowRight, Check } from './a-icons';
 import HeroScene from './a-HeroScene';
 
-const PROOF = ['Month-to-month', 'You own everything', 'The founder does the work'];
+const PROOF = ['Month-to-month', 'You own everything', 'Done for you'];
 
 export default function Hero() {
   return (
@@ -13,7 +13,7 @@ export default function Hero() {
         <div className="ha-hero-head ha-rise">
           <p className="ha-kicker">
             <span className="ha-dash" aria-hidden="true" />
-            <span>Founder-led marketing for US small businesses</span>
+            <span>Done-for-you marketing for US small businesses</span>
           </p>
           <h1 id="hero-h" className="ha-h1">
             Marketing for your small business,{' '}
@@ -27,8 +27,8 @@ export default function Hero() {
         <div className="ha-hero-grid">
           <div className="ha-hero-copy ha-rise2">
             <p className="ha-hero-sub">
-              I make your social content, run your ads, set up your CRM and automate your follow-ups. You talk straight to
-              the person doing the work.
+              We make your social content, run your ads, set up your CRM and automate your follow-ups. You talk straight to
+              the people doing the work.
             </p>
             <div className="ha-hero-actions">
               <Button href={SITE.bookHref} className="ha-cta">
