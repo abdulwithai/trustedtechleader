@@ -32,7 +32,7 @@ export default function CaseStudyFilter({ studies, categories }: Props) {
       <p className="csi-count" role="status" aria-live="polite">
         Showing {count} past {count === 1 ? 'build' : 'builds'}
       </p>
-      <ul className="work-grid">
+      <ul className="work-grid csi-grid" data-reveal-group="">
         {studies.map((s) => (
           <li key={s.slug} hidden={active !== 'all' && s.category !== active}>
             <article className="card card--lift work-card">

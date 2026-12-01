@@ -5,7 +5,8 @@ import HeroMedia from './HeroMedia';
 import JourneyStepper from './JourneyStepper';
 import ValueCalculator from './ValueCalculator';
 import { accentClass, detailMedia, heroMedia } from './lib';
-import { Crumbs, IndustryCta, IndustryFaq, PainList, PlaybookList, PullQuote, RelatedIndustries, SchemaChips, SearchQueries } from './Parts';
+import FaqSplit from '@/components/layout/FaqSplit';
+import { Crumbs, IndustryCta, JourneyStrip, PainList, PlaybookList, PullQuote, RelatedIndustries, SchemaChips, SearchQueries } from './Parts';
 
 /** Console look on dark ink: a status bar, labelled tiles, and the value calculator prominent near the top. */
 export default function Dashboard({ page }: { page: IndustryPage }) {
@@ -42,7 +43,7 @@ export default function Dashboard({ page }: { page: IndustryPage }) {
               <HeroMedia media={hero} className="ind-dash__frame" />
             </figure>
           </div>
-          <ul className="ind-dash__kpis" aria-label="Page summary">
+          <ul className="ind-dash__kpis" aria-label="Page summary" data-reveal-group="">
             {kpis.map(([label, value]) => (
               <li key={label} className="ind-dash__tile">
                 <p className="ind-dash__label">{label}</p>
@@ -81,7 +82,7 @@ export default function Dashboard({ page }: { page: IndustryPage }) {
         <div className="container">
           <p className="ind-dash__label">Module 03 / signals</p>
           <h2 id="dash-pain">Where the leads leak</h2>
-          <PainList items={page.painPoints} className="ind-dash__grid" />
+          <PainList items={page.painPoints} className="ind-dash__grid" reveal />
         </div>
       </section>
 
@@ -89,7 +90,7 @@ export default function Dashboard({ page }: { page: IndustryPage }) {
         <div className="container">
           <p className="ind-dash__label">Module 04 / playbook</p>
           <h2 id="dash-play">How I apply it</h2>
-          <PlaybookList items={page.playbook} className="ind-dash__grid" />
+          <PlaybookList items={page.playbook} className="ind-dash__grid" reveal />
         </div>
       </section>
 
@@ -97,7 +98,12 @@ export default function Dashboard({ page }: { page: IndustryPage }) {
         <div className="container">
           <p className="ind-dash__label">Module 05 / pipeline</p>
           <h2 id="dash-journey">The buyer journey</h2>
-          <JourneyStepper stages={page.journey} label="Buyer journey stages" className="ind-dash__stepper" />
+          <div className="ind-jdesk">
+            <JourneyStrip stages={page.journey} label="Buyer journey stages" className="ind-dash__strip" />
+          </div>
+          <div className="ind-jmobile">
+            <JourneyStepper stages={page.journey} label="Buyer journey stages" className="ind-dash__stepper" />
+          </div>
         </div>
       </section>
 
@@ -106,7 +112,7 @@ export default function Dashboard({ page }: { page: IndustryPage }) {
           <p className="ind-dash__label">Module 06 / config</p>
           <h2 id="dash-tech">{page.technical.heading}</h2>
           <p>{page.technical.intro}</p>
-          <ul className="ind-dash__log">
+          <ul className="ind-dash__log" data-reveal-group="">
             {page.technical.items.map((item) => (
               <li key={item.label}>
                 <span className="ind-dash__log-k">{item.label}</span>
@@ -124,13 +130,11 @@ export default function Dashboard({ page }: { page: IndustryPage }) {
 
       <section className="ind-dash__sec" aria-labelledby="dash-faq">
         <div className="container">
-          <p className="ind-dash__label">Module 07 / help</p>
-          <h2 id="dash-faq">Questions</h2>
-          <IndustryFaq items={page.faqs} />
+          <FaqSplit eyebrow="Module 07 / help" title="Questions" titleId="dash-faq" items={page.faqs} className="ind-dash__faq" />
         </div>
       </section>
 
-      <RelatedIndustries slugs={page.related} />
+      <RelatedIndustries slugs={page.related} reveal />
       <IndustryCta serviceName={page.serviceName} />
     </div>
   );

@@ -6,10 +6,11 @@ import HeroMedia from './HeroMedia';
 import JourneyStepper from './JourneyStepper';
 import ValueCalculator from './ValueCalculator';
 import { accentClass, detailMedia, heroMedia } from './lib';
+import FaqSplit from '@/components/layout/FaqSplit';
 import {
   Crumbs,
   IndustryCta,
-  IndustryFaq,
+  JourneyStrip,
   PullQuote,
   RelatedIndustries,
   SchemaChips,
@@ -108,7 +109,7 @@ export default function Mosaic({ page }: { page: IndustryPage }) {
       <section className="ind-mos__sec" aria-labelledby="mos-bento">
         <div className="container">
           <h2 id="mos-bento">Leaks, fixes and proof</h2>
-          <ul className="ind-mos__bento" aria-label="Leaks, fixes, quote, searches and photo">
+          <ul className="ind-mos__bento" aria-label="Leaks, fixes, quote, searches and photo" data-reveal-group="">
             {bento}
           </ul>
         </div>
@@ -118,14 +119,14 @@ export default function Mosaic({ page }: { page: IndustryPage }) {
         <div className="container">
           <h2 id="mos-tech">{page.technical.heading}</h2>
           <p>{page.technical.intro}</p>
-          <div className="ind-mos__accordion">
-            {page.technical.items.map((item, i) => (
-              <details key={item.label} className="ind-mos__item" open={i === 0}>
-                <summary>{item.label}</summary>
+          <ul className="ind-mos__tech" data-reveal-group="">
+            {page.technical.items.map((item) => (
+              <li key={item.label} className="ind-mos__item">
+                <h3>{item.label}</h3>
                 <p>{item.detail}</p>
-              </details>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -142,19 +143,23 @@ export default function Mosaic({ page }: { page: IndustryPage }) {
         <div className="container">
           <h2 id="mos-journey">The buyer journey</h2>
           <div className="ind-mos__tile ind-mos__tile--stepper">
-            <JourneyStepper stages={page.journey} label="Buyer journey stages" />
+            <div className="ind-jdesk">
+              <JourneyStrip stages={page.journey} label="Buyer journey stages" className="ind-mos__strip" />
+            </div>
+            <div className="ind-jmobile">
+              <JourneyStepper stages={page.journey} label="Buyer journey stages" />
+            </div>
           </div>
         </div>
       </section>
 
       <section className="ind-mos__sec" aria-labelledby="mos-faq">
         <div className="container">
-          <h2 id="mos-faq">Questions</h2>
-          <IndustryFaq items={page.faqs} />
+          <FaqSplit title="Questions" titleId="mos-faq" items={page.faqs} />
         </div>
       </section>
 
-      <RelatedIndustries slugs={page.related} />
+      <RelatedIndustries slugs={page.related} reveal />
       <IndustryCta serviceName={page.serviceName} />
     </div>
   );

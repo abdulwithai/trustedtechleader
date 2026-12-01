@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
 import { OG_IMAGE, SITE } from '@/lib/site';
+import '@/styles/misc.css';
 
 const title = 'Terms of Service';
 const description =
@@ -144,27 +145,42 @@ function slug(s: string) {
 export default function TermsPage() {
   return (
     <PageShell>
-      <Section narrow>
-        <p className="eyebrow">Legal</p>
-        <h1>Terms of Service</h1>
-        <p className="muted small">Last updated: {LAST_UPDATED}</p>
+      <Section>
+        <div className="legal-head">
+          <p className="eyebrow">Legal</p>
+          <h1>Terms of Service</h1>
+          <p className="muted small">Last updated: {LAST_UPDATED}</p>
+        </div>
 
-        {sections.map((s) => (
-          <section key={s.heading} aria-labelledby={slug(s.heading)} style={{ marginTop: 32 }}>
-            <h2 id={slug(s.heading)}>{s.heading}</h2>
-            {s.blocks.map((b, i) =>
-              'p' in b ? (
-                <p key={i}>{b.p}</p>
-              ) : (
-                <ul key={i}>
-                  {b.ul.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              ),
-            )}
-          </section>
-        ))}
+        <div className="legal-layout">
+          <nav className="legal-index" aria-label="On this page">
+            <ul>
+              {sections.map((s) => (
+                <li key={s.heading}>
+                  <a href={`#${slug(s.heading)}`}>{s.heading}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="legal-body" data-reveal-off="">
+            {sections.map((s) => (
+              <section key={s.heading} aria-labelledby={slug(s.heading)} className="legal-section">
+                <h2 id={slug(s.heading)}>{s.heading}</h2>
+                {s.blocks.map((b, i) =>
+                  'p' in b ? (
+                    <p key={i}>{b.p}</p>
+                  ) : (
+                    <ul key={i}>
+                      {b.ul.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  ),
+                )}
+              </section>
+            ))}
+          </div>
+        </div>
       </Section>
     </PageShell>
   );

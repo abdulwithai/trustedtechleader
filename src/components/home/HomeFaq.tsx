@@ -1,8 +1,10 @@
 import '@/styles/home-b.css';
+import FaqSplit from '@/components/layout/FaqSplit';
+import type { FAQItem } from '@/components/FAQ';
 
 // The design's first item ("Do I need to film anything?") has only a [CONFIRM] placeholder as its answer,
 // so it is left out until the real answer is supplied.
-const FAQS = [
+const FAQS: FAQItem[] = [
   {
     q: 'Which platforms do you post to?',
     a: 'Instagram, Facebook and TikTok. Short videos are made for Reels, TikTok and Shorts. You approve the content calendar first.',
@@ -31,29 +33,13 @@ const FAQS = [
     q: 'How does payment work?',
     a: 'Ad spend and software fees go directly from you to the platforms. Payment terms for one-time projects are set out in your quote.',
   },
-] as const;
+];
 
 export default function HomeFaq() {
   return (
     <section id="faq" className="hb-sec hb-pad" aria-labelledby="faq-h">
-      <div className="hb-inner hb-faq-wrap">
-        <h2 id="faq-h" className="hb-h2 hb-faq-title">
-          FAQ
-        </h2>
-        <div className="hb-faq-list">
-          {FAQS.map((f) => (
-            <details key={f.q} className="hb-item">
-              <summary className="hb-sum">
-                <span className="hb-fq-q">{f.q}</span>
-                <span className="hb-fq-box" aria-hidden="true">
-                  <span className="hb-fq-h" />
-                  <span className="hb-fq-v" />
-                </span>
-              </summary>
-              <p className="hb-fq-a">{f.a}</p>
-            </details>
-          ))}
-        </div>
+      <div className="hb-inner">
+        <FaqSplit title="FAQ" titleId="faq-h" items={FAQS} />
       </div>
     </section>
   );
