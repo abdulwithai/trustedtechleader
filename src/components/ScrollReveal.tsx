@@ -3,23 +3,47 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
-/** Elements that get the reveal automatically inside <main>, in addition to [data-reveal]. */
+/**
+ * Elements that get the reveal automatically inside <main>, in addition to [data-reveal].
+ * `[data-reveal-group] > *` means: when a list or grid is marked with data-reveal-group, its direct
+ * children (the li items, or the cards themselves) are revealed with a stagger.
+ */
 const AUTO_SELECTOR = 'section h2, .card, .faq__item, [data-reveal-group] > *';
-/** Subtrees that are never animated (homepage sections own their own motion). */
-const EXCLUDE_SELECTOR = '.ha-hero, .ha-ce, .ha-reels, .ha-tools, [data-reveal-off]';
-const STAGGER_MS = 70;
-const MAX_STEPS = 5;
+/** Subtrees and elements that are never animated (homepage sections own their own motion, plus hidden content). */
+const EXCLUDE_SELECTOR =
+  '.ha-hero, .ha-ce, .ha-reels, .ha-tools, [data-reveal-off], .ind-reveal, .visually-hidden, [hidden]';
+const STAGGER_MS = 110;
+const MAX_STEPS = 6;
+
+/**
+ * The element whose children share one stagger sequence.
+ * 1. An explicit [data-reveal-group] ancestor wins (grids and lists that opt in).
+ * 2. A card wrapped in its own <li> (one card per list item) groups by the list, not by the li,
+ *    so the cards in a row stagger together instead of all animating at once.
+ * 3. Otherwise the direct parent.
+ */
+function groupKey(el: HTMLElement): Element | null {
+  const group = el.closest('[data-reveal-group]');
+  if (group) return group;
+  const p = el.parentElement;
+  if (p?.tagName === 'LI' && p.parentElement) return p.parentElement;
+  return p;
+}
 
 /**
  * Scroll reveal for marketing pages. Renders nothing.
  * JS adds `.rv` (hidden state) only to targets below the fold, then `.rv-in` on intersection,
  * and removes both once the transition ends so hover styles work normally again.
+ * Targets in the same group (see groupKey) stagger by STAGGER_MS per step, capped at MAX_STEPS.
+ * Excluded subtrees (EXCLUDE_SELECTOR) and the booking routes (/book*) are never animated.
  * Without JS nothing is hidden. Users with reduced motion get no reveal.
  */
 export default function ScrollReveal() {
   const pathname = usePathname();
 
   useEffect(() => {
+    // Booking pages own their own layout and must never be hidden by this effect.
+    if (pathname.startsWith('/book')) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!('IntersectionObserver' in window)) return;
 
@@ -49,12 +73,11 @@ export default function ScrollReveal() {
     const below = targets.filter((el) => el.getBoundingClientRect().top >= viewportH);
 
     const revealed: HTMLElement[] = [];
-    const stepByParent = new Map<Element, number>();
+    const stepByGroup = new Map<Element | null, number>();
     for (const el of below) {
-      const parent = el.parentElement;
-      if (!parent) continue;
-      const step = stepByParent.get(parent) ?? 0;
-      stepByParent.set(parent, step + 1);
+      const group = groupKey(el);
+      const step = stepByGroup.get(group) ?? 0;
+      stepByGroup.set(group, step + 1);
       el.classList.add('rv');
       el.style.setProperty('--rv-delay', `${Math.min(step, MAX_STEPS) * STAGGER_MS}ms`);
       revealed.push(el);

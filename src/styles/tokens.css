@@ -66,9 +66,18 @@
   --dur-fast: 200ms;
   --dur-med: 300ms;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-reveal: 700ms;
+  --dur-reveal: 620ms;
 
   --header-h: 72px;
+
+  /* Card + grid + type scale (design refresh, Phase 0) */
+  --radius-card: 16px;
+  --card-pad: 20px;
+  --grid-gap: clamp(12px, 1.6vw, 24px);
+  --fs-lead: 1.0625rem;
+  --fs-card: 0.9375rem;
+  --fs-h1-max: 4rem; /* page-level H1s never exceed 64px */
+  --ease-reveal: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 @media (max-width: 720px) {
