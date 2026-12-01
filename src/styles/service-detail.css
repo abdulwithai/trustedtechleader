@@ -107,9 +107,6 @@
 .svc-plan-group__h { font-size: 1.25rem; color: var(--ttl-forest); margin: 0 0 4px; }
 .svc-plan-group__p { margin: 0 0 16px; }
 
-.svc-sample { margin: 0 0 24px; }
-.svc-sample a { font-weight: 600; color: var(--ttl-terracotta-dark); }
-
 @media (max-width: 600px) {
   .svc-actions .btn { width: 100%; justify-content: center; text-align: center; white-space: normal; }
 }
@@ -222,6 +219,26 @@
   opacity: 0.85;
 }
 .svc-tech__item dd { margin: 0; color: var(--ttl-white); line-height: 1.55; overflow-wrap: anywhere; }
+
+/* Related past builds: compact case-study cards between the tech panel and the plans. */
+.svc-builds__intro { margin: 0; max-width: 70ch; }
+.svc-builds__grid { min-width: 0; }
+.svc-builds__grid > li { display: flex; min-width: 0; }
+.svc-builds__card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: var(--card-pad);
+  border: 1.5px solid var(--ttl-border);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.svc-builds__card p { margin: 0; font-size: var(--fs-card); }
+.svc-builds__title { font-size: 1.125rem; line-height: 1.25; margin: 0 0 8px; color: var(--ttl-forest); }
+.svc-builds__title a { color: inherit; font-weight: 600; text-decoration: none; }
+.svc-builds__title a:hover { color: var(--ttl-terracotta-dark); text-decoration: underline; }
+.svc-builds__all { margin: 32px 0 0; }
+.svc-builds__all a { font-weight: 600; color: var(--ttl-terracotta-dark); }
 
 /* Scoped quote block for services with no published plans. */
 .svc-quote { max-width: 60ch; }

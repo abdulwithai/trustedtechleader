@@ -1,6 +1,6 @@
 import type { IndustryPage } from './types';
 
-/* Health and medical industry pages. Founder voice, first person singular.
+/* Health and medical industry pages. Team voice, first person plural.
    Compliance points are general guidance, not legal advice. */
 export const HEALTH: IndustryPage[] = [
   {
@@ -13,10 +13,10 @@ export const HEALTH: IndustryPage[] = [
     accent: 'teal',
     metaTitle: 'Dental Marketing: Treatment Content, Ads and Patient CRM',
     metaDescription:
-      'I build treatment pages, run ads behind pages already getting calls and track inquiries in a CRM, so AI assistants can describe your practice accurately.',
+      'We build treatment pages, run ads behind pages already getting calls and track inquiries in a CRM, so AI assistants can describe your practice accurately.',
     eyebrow: 'Dental offices',
     h1: 'Be the dentist patients book first: treatment pages, ads and a CRM',
-    lead: 'Patients compare offices on reviews and booking ease, so I build treatment pages that answer their questions. Ad budget goes behind the pages already bringing calls, every request lands in a CRM with consent-based recall texts, and listings stay accurate so ChatGPT, Claude and Gemini can describe your practice when patients ask who to see.',
+    lead: 'Patients compare offices on reviews and booking ease, so we build treatment pages that answer their questions. Ad budget goes behind the pages already bringing calls, every request lands in a CRM with consent-based recall texts, and listings stay accurate so ChatGPT, Claude and Gemini can describe your practice when patients ask who to see.',
     buyerContext:
       'Most dental patients choose from a short list of nearby results and the map pack, then check reviews and whether booking is easy. Searches are usually for a specific need, like an emergency dentist, Invisalign provider or dental implants in a named town. Insurance network status is a common deciding factor, so it has to be stated clearly on the site.',
     painPoints: [
@@ -41,22 +41,22 @@ export const HEALTH: IndustryPage[] = [
       {
         service: 'web-design-and-build',
         t: 'Treatment-led site structure',
-        d: 'I build the site around treatments and locations: general care, emergency visits, cosmetic work, implants, orthodontic referrals and any specialty you offer. Each page names the dentist, describes the visit and has a booking path that works on a phone.',
+        d: 'We build the site around treatments and locations: general care, emergency visits, cosmetic work, implants, orthodontic referrals and any specialty you offer. Each page names the dentist, describes the visit and has a booking path that works on a phone.',
       },
       {
         service: 'seo',
         t: 'Local search for each town you serve',
-        d: 'Titles, headings, internal links and location pages target dentist searches by town and by treatment. I avoid city doorway pages with copied text, because each page needs real local detail to be useful.',
+        d: 'Titles, headings, internal links and location pages target dentist searches by town and by treatment. We avoid city doorway pages with copied text, because each page needs real local detail to be useful.',
       },
       {
         service: 'google-business-profile',
         t: 'Profile set up and kept current',
-        d: 'Accurate categories, listed services, hours, real office photos and a consistent name, address and phone across directories. I also set a monthly routine for posts and photo updates.',
+        d: 'Accurate categories, listed services, hours, real office photos and a consistent name, address and phone across directories. We also set a monthly routine for posts and photo updates.',
       },
       {
         service: 'paid-ads',
         t: 'Search ads for high-intent terms',
-        d: 'Google search campaigns for terms like emergency dentist or teeth cleaning near me, with each ad sent to the matching treatment page. I keep ad copy away from outcome promises and do not use health-based audience targeting on Meta.',
+        d: 'Google search campaigns for terms like emergency dentist or teeth cleaning near me, with each ad sent to the matching treatment page. We keep ad copy away from outcome promises and do not use health-based audience targeting on Meta.',
       },
       {
         service: 'crm-setup-and-management',
@@ -71,7 +71,7 @@ export const HEALTH: IndustryPage[] = [
     ],
     technical: {
       heading: 'Technical details for dental sites',
-      intro: 'These are the checks I run on dental websites before and after launch. Each one can be tested, which is the point.',
+      intro: 'These are the checks we run on dental websites before and after launch. Each one can be tested, which is the point.',
       items: [
         {
           label: 'Treatment page architecture',
@@ -96,7 +96,7 @@ export const HEALTH: IndustryPage[] = [
         {
           label: 'Speed on the booking path',
           detail:
-            'I aim for the thresholds Google calls good: Largest Contentful Paint at or under 2.5 seconds on the home and treatment pages, Interaction to Next Paint at or under 200 milliseconds on the booking steps, and Cumulative Layout Shift at or under 0.1, all at the 75th percentile. Office photos are compressed with set dimensions, and the booking widget loads after first paint.',
+            'We aim for the thresholds Google calls good: Largest Contentful Paint at or under 2.5 seconds on the home and treatment pages, Interaction to Next Paint at or under 200 milliseconds on the booking steps, and Cumulative Layout Shift at or under 0.1, all at the 75th percentile. Office photos are compressed with set dimensions, and the booking widget loads after first paint.',
         },
         {
           label: 'Consent-aware analytics and call tracking',
@@ -155,7 +155,7 @@ export const HEALTH: IndustryPage[] = [
     faqs: [
       {
         q: 'How long does dental SEO take to show results?',
-        a: 'Local dental search often moves within a few months after profile cleanup and treatment page work, but timing depends on competition in your town, the current state of the site and how many reviews you have. I do not promise a ranking or a date.',
+        a: 'Local dental search often moves within a few months after profile cleanup and treatment page work, but timing depends on competition in your town, the current state of the site and how many reviews you have. We do not promise a ranking or a date.',
       },
       {
         q: 'Can I list my insurance plans on my website?',
@@ -171,7 +171,7 @@ export const HEALTH: IndustryPage[] = [
       },
       {
         q: 'Will you run ads that target patients by condition?',
-        a: 'No. Meta restricts health-related targeting and sensitive personal attributes, and Google Ads healthcare policies restrict some targeting and claims. I build ads around services and locations and check current platform policy before a campaign goes live.',
+        a: 'No. Meta restricts health-related targeting and sensitive personal attributes, and Google Ads healthcare policies restrict some targeting and claims. We build ads around services and locations and check current platform policy before a campaign goes live.',
       },
     ],
     related: ['orthodontists', 'med-spas', 'healthcare'],
@@ -186,10 +186,10 @@ export const HEALTH: IndustryPage[] = [
     accent: 'violet',
     metaTitle: 'Orthodontist Marketing: Braces, Aligners and Consults',
     metaDescription:
-      'I build braces and aligner pages, run ads behind consult pages drawing requests and track them in a CRM, so AI assistants can describe your office accurately.',
+      'We build braces and aligner pages, run ads behind consult pages drawing requests and track them in a CRM, so AI assistants can describe your office accurately.',
     eyebrow: 'Orthodontic offices',
     h1: 'Consult pages and follow-up for parents who compare costs first',
-    lead: 'Families weighing braces or aligners want clear costs and an easy consult request. I point search ads at the consult pages already drawing requests, a short form feeds one CRM with a named owner, and office details stay consistent so ChatGPT, Claude and Gemini can describe your office when parents ask for a recommendation.',
+    lead: 'Families weighing braces or aligners want clear costs and an easy consult request. We point search ads at the consult pages already drawing requests, a short form feeds one CRM with a named owner, and office details stay consistent so ChatGPT, Claude and Gemini can describe your office when parents ask for a recommendation.',
     buyerContext:
       'Parents often research on a phone in the evening, comparing a few offices on reviews, price clarity and how easy it is to book a free consult. Adults looking at clear aligners tend to read treatment pages and before and after photos more closely. Financing and insurance questions come up early in most searches.',
     painPoints: [
@@ -244,7 +244,7 @@ export const HEALTH: IndustryPage[] = [
     ],
     technical: {
       heading: 'Technical details for orthodontic sites',
-      intro: 'These are the checks I run on orthodontic websites. The consent and booking details matter as much as the speed.',
+      intro: 'These are the checks we run on orthodontic websites. The consent and booking details matter as much as the speed.',
       items: [
         {
           label: 'Treatment and age-group architecture',
@@ -269,7 +269,7 @@ export const HEALTH: IndustryPage[] = [
         {
           label: 'Treatment page photos',
           detail:
-            'Treatment pages with large smile photos are where I focus first. The goal is Largest Contentful Paint at or under 2.5 seconds, which means compressed images with set dimensions. For the consult form I aim for Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1 across the page.',
+            'Treatment pages with large smile photos are where we focus first. The goal is Largest Contentful Paint at or under 2.5 seconds, which means compressed images with set dimensions. For the consult form we aim for Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1 across the page.',
         },
         {
           label: 'Consent-aware tracking and call tracking',
@@ -279,7 +279,7 @@ export const HEALTH: IndustryPage[] = [
         {
           label: 'Accessibility on forms and galleries',
           detail:
-            'WCAG 2.2 AA for the consult form, keyboard use for before and after sliders, and captions or text alternatives for any video. Schema for orthodontic offices is usually MedicalClinic or Dentist depending on how the practice is set up, and I choose the closest fit rather than inventing a type.',
+            'WCAG 2.2 AA for the consult form, keyboard use for before and after sliders, and captions or text alternatives for any video. Schema for orthodontic offices is usually MedicalClinic or Dentist depending on how the practice is set up, and we choose the closest fit rather than inventing a type.',
         },
       ],
     },
@@ -336,7 +336,7 @@ export const HEALTH: IndustryPage[] = [
       },
       {
         q: 'Can I run ads aimed at parents of teenagers?',
-        a: 'Ads can target by location and search terms. I do not use targeting based on health conditions or sensitive personal traits, and Meta restricts that kind of targeting anyway. Ads should describe the service and the consult, not promise a result.',
+        a: 'Ads can target by location and search terms. We do not use targeting based on health conditions or sensitive personal traits, and Meta restricts that kind of targeting anyway. Ads should describe the service and the consult, not promise a result.',
       },
       {
         q: 'How should I reply to a review that mentions treatment details?',
@@ -344,7 +344,7 @@ export const HEALTH: IndustryPage[] = [
       },
       {
         q: 'Will you write the financing terms for me?',
-        a: 'No. I can help present your financing options clearly, but the rates, terms and eligibility come from your lender or payment provider and your own compliance review. I do not invent prices or offers.',
+        a: 'No. We can help present your financing options clearly, but the rates, terms and eligibility come from your lender or payment provider and your own compliance review. We do not invent prices or offers.',
       },
     ],
     related: ['dental', 'plastic-surgery', 'medical-practices'],
@@ -359,10 +359,10 @@ export const HEALTH: IndustryPage[] = [
     accent: 'blue',
     metaTitle: 'Medical Practice Marketing: Patient Content and CRM',
     metaDescription:
-      'I add named reviewers to condition pages, run ads that stick to facts and track inquiries in a CRM, so AI assistants can describe the practice correctly.',
+      'We add named reviewers to condition pages, run ads that stick to facts and track inquiries in a CRM, so AI assistants can describe the practice correctly.',
     eyebrow: 'Clinics and physician groups',
     h1: 'Reviewed condition pages and ads for patients who search by symptom',
-    lead: 'Readers want to know who wrote a health page and when, so I add named reviewers. Ads that stick to facts run toward pages already drawing inquiries, leads flow into a CRM with recall texts free of clinical detail, and details stay consistent so ChatGPT, Claude and Gemini can describe the practice when patients ask for a recommendation.',
+    lead: 'Readers want to know who wrote a health page and when, so we add named reviewers. Ads that stick to facts run toward pages already drawing inquiries, leads flow into a CRM with recall texts free of clinical detail, and details stay consistent so ChatGPT, Claude and Gemini can describe the practice when patients ask for a recommendation.',
     buyerContext:
       'Patients search for a doctor who takes their insurance, is taking new patients and is close to home. Many search for a symptom or condition first and then look for a practice. Google treats health content as YMYL, so author credentials, review dates and clear sourcing matter as much as keywords.',
     painPoints: [
@@ -417,7 +417,7 @@ export const HEALTH: IndustryPage[] = [
     ],
     technical: {
       heading: 'Technical details for medical practice sites',
-      intro: 'These are the checks I run on medical practice websites. Accuracy and the review process matter as much as speed.',
+      intro: 'These are the checks we run on medical practice websites. Accuracy and the review process matter as much as speed.',
       items: [
         {
           label: 'Provider and physician markup',
@@ -442,7 +442,7 @@ export const HEALTH: IndustryPage[] = [
         {
           label: 'Consent-aware analytics',
           detail:
-            'Analytics and ad pixels stay off pages where patients enter health details, such as portal login, symptom forms and appointment requests. Tag rules are reviewed whenever the site changes. HHS OCR guidance on tracking technologies applies here, and I recommend caution rather than offering a legal conclusion.',
+            'Analytics and ad pixels stay off pages where patients enter health details, such as portal login, symptom forms and appointment requests. Tag rules are reviewed whenever the site changes. HHS OCR guidance on tracking technologies applies here, and we recommend caution rather than offering a legal conclusion.',
         },
         {
           label: 'Multi-location structure',
@@ -452,7 +452,7 @@ export const HEALTH: IndustryPage[] = [
         {
           label: 'Performance targets and accessibility',
           detail:
-            'The targets I set for the main page templates are Google\'s "good" thresholds: Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1, measured at the 75th percentile. WCAG 2.2 AA for forms, provider directories and language options, with keyboard testing on the booking path.',
+            'The targets we set for the main page templates are Google\'s "good" thresholds: Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1, measured at the 75th percentile. WCAG 2.2 AA for forms, provider directories and language options, with keyboard testing on the booking path.',
         },
       ],
     },
@@ -501,11 +501,11 @@ export const HEALTH: IndustryPage[] = [
     faqs: [
       {
         q: 'Does my medical content need a physician reviewer?',
-        a: 'Search engines hold health content to a higher standard, so I recommend a named clinician review condition and service pages, with credentials and a date shown on the page. Your medical staff and compliance advisor set the review process. I help make that review visible to readers.',
+        a: 'Search engines hold health content to a higher standard, so we recommend a named clinician review condition and service pages, with credentials and a date shown on the page. Your medical staff and compliance advisor set the review process. We help make that review visible to readers.',
       },
       {
         q: 'Can I use Google Ads for a medical practice?',
-        a: 'Yes, but Google Ads healthcare and medicines policies restrict some claims and targeting, and some categories require certification. I check current policy before a campaign goes live and keep ad text factual.',
+        a: 'Yes, but Google Ads healthcare and medicines policies restrict some claims and targeting, and some categories require certification. We check current policy before a campaign goes live and keep ad text factual.',
       },
       {
         q: 'Which tools need a BAA?',
@@ -517,7 +517,7 @@ export const HEALTH: IndustryPage[] = [
       },
       {
         q: 'How soon will I see changes in search?',
-        a: 'It depends on the current site, the competition in your area and how many pages need work. Technical and profile fixes often move sooner than new content, but I do not promise a ranking or a date.',
+        a: 'It depends on the current site, the competition in your area and how many pages need work. Technical and profile fixes often move sooner than new content, but we do not promise a ranking or a date.',
       },
     ],
     related: ['healthcare', 'chiropractic', 'orthodontists'],
@@ -532,10 +532,10 @@ export const HEALTH: IndustryPage[] = [
     accent: 'coral',
     metaTitle: 'Med Spa Marketing: Treatments, Ads and Consult CRM',
     metaDescription:
-      'I build treatment pages that explain each visit, run ads behind them and track consults in a CRM, so AI assistants can describe your clinic accurately.',
+      'We build treatment pages that explain each visit, run ads behind them and track consults in a CRM, so AI assistants can describe your clinic accurately.',
     eyebrow: 'Medical aesthetics',
     h1: 'Consult follow-up for clients who ask who performs each treatment',
-    lead: 'Before booking, clients look for who is treating them and what aftercare involves. Ads reach the treatment pages already drawing consults, rebooking reminders go to consented clients, I track every consult in a CRM, and clinic facts stay consistent so ChatGPT, Claude and Gemini can describe the clinic when clients ask for a recommendation.',
+    lead: 'Before booking, clients look for who is treating them and what aftercare involves. Ads reach the treatment pages already drawing consults, rebooking reminders go to consented clients, we track every consult in a CRM, and clinic facts stay consistent so ChatGPT, Claude and Gemini can describe the clinic when clients ask for a recommendation.',
     buyerContext:
       'Med spa clients search by treatment, like Botox near me or laser hair removal in a named area, and they compare several spas on price, reviews and before and after photos. Because these treatments are medical, the site has to explain who performs them and under what supervision.',
     painPoints: [
@@ -580,7 +580,7 @@ export const HEALTH: IndustryPage[] = [
       {
         service: 'crm-setup-and-management',
         t: 'Consult and membership tracking',
-        d: 'Consult requests, membership sign-ups and client notes live in one CRM. If the system holds health information, it needs a HIPAA-eligible setup, and I ask each vendor to confirm in writing whether it will sign a BAA.',
+        d: 'Consult requests, membership sign-ups and client notes live in one CRM. If the system holds health information, it needs a HIPAA-eligible setup, and we ask each vendor to confirm in writing whether it will sign a BAA.',
       },
       {
         service: 'automation',
@@ -590,7 +590,7 @@ export const HEALTH: IndustryPage[] = [
     ],
     technical: {
       heading: 'Technical details for med spa sites',
-      intro: 'These are the checks I run on med spa websites. Clear provider information and careful galleries matter as much as page speed.',
+      intro: 'These are the checks we run on med spa websites. Clear provider information and careful galleries matter as much as page speed.',
       items: [
         {
           label: 'Treatment page architecture',
@@ -678,7 +678,7 @@ export const HEALTH: IndustryPage[] = [
       },
       {
         q: 'Can I advertise prescription treatments on Meta or Google?',
-        a: 'Some prescription products have specific advertising rules, and both platforms restrict some health claims and targeting. I check current platform policy and your state rules before a campaign goes live, and I recommend your compliance advisor review any product-specific copy.',
+        a: 'Some prescription products have specific advertising rules, and both platforms restrict some health claims and targeting. We check current platform policy and your state rules before a campaign goes live, and we recommend your compliance advisor review any product-specific copy.',
       },
       {
         q: 'Can I offer a discount in exchange for reviews?',
@@ -690,7 +690,7 @@ export const HEALTH: IndustryPage[] = [
       },
       {
         q: 'How do I track ads without sending health data to platforms?',
-        a: 'Keep pixels off pages where clients enter health details, use standard conversion events on general pages, and review tag rules whenever the site changes. HHS OCR issued guidance on tracking technologies, and parts of it were vacated by a federal court in 2024, so I treat it as a reason for caution rather than a legal ruling.',
+        a: 'Keep pixels off pages where clients enter health details, use standard conversion events on general pages, and review tag rules whenever the site changes. HHS OCR issued guidance on tracking technologies, and parts of it were vacated by a federal court in 2024, so we treat it as a reason for caution rather than a legal ruling.',
       },
     ],
     related: ['plastic-surgery', 'dental', 'chiropractic'],
@@ -705,10 +705,10 @@ export const HEALTH: IndustryPage[] = [
     accent: 'violet',
     metaTitle: 'Plastic Surgery Marketing for Surgeon Practices',
     metaDescription:
-      'I build procedure pages with recovery detail, put ads behind them and track consults in a CRM, so AI assistants can describe your surgeons correctly.',
+      'We build procedure pages with recovery detail, put ads behind them and track consults in a CRM, so AI assistants can describe your surgeons correctly.',
     eyebrow: 'Surgeon practices',
     h1: 'Plastic surgery marketing for patients who compare surgeons first',
-    lead: 'Patients read credentials and recovery details closely, so I build procedure pages that cover them first. Search ads go behind the procedure pages already drawing consults, each consult is logged in a CRM, and facts stay consistent so ChatGPT, Claude or Gemini can describe your practice accurately when patients ask for a recommendation.',
+    lead: 'Patients read credentials and recovery details closely, so we build procedure pages that cover them first. Search ads go behind the procedure pages already drawing consults, each consult is logged in a CRM, and facts stay consistent so ChatGPT, Claude or Gemini can describe your practice accurately when patients ask for a recommendation.',
     buyerContext:
       'Patients researching a procedure often spend weeks comparing surgeons. They search by procedure and city, read reviews closely, check board certification and study galleries carefully. Financing, recovery time and the consult process are common questions before anyone calls.',
     painPoints: [
@@ -763,7 +763,7 @@ export const HEALTH: IndustryPage[] = [
     ],
     technical: {
       heading: 'Technical details for surgeon practice sites',
-      intro: 'These are the checks I run on plastic surgery websites. Credential accuracy and gallery governance come first, then speed.',
+      intro: 'These are the checks we run on plastic surgery websites. Credential accuracy and gallery governance come first, then speed.',
       items: [
         {
           label: 'Surgeon entity pages',
@@ -793,7 +793,7 @@ export const HEALTH: IndustryPage[] = [
         {
           label: 'Speed on video-heavy pages',
           detail:
-            'A hero video on your site should be compressed, use a poster image for the largest element and load after first paint, so visitors see content quickly. I aim for Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1, with fixed media dimensions.',
+            'A hero video on your site should be compressed, use a poster image for the largest element and load after first paint, so visitors see content quickly. We aim for Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1, with fixed media dimensions.',
         },
         {
           label: 'Accessibility for galleries and video',
@@ -851,7 +851,7 @@ export const HEALTH: IndustryPage[] = [
       },
       {
         q: 'Can I advertise procedures on Meta?',
-        a: 'Meta restricts health-based targeting and sensitive personal attributes, and its ad policies limit some health and before and after content. I build campaigns around procedure and location, check current policy before a campaign goes live and keep copy factual.',
+        a: 'Meta restricts health-based targeting and sensitive personal attributes, and its ad policies limit some health and before and after content. We build campaigns around procedure and location, check current policy before a campaign goes live and keep copy factual.',
       },
       {
         q: 'Should my surgeon pages list board certification?',
@@ -863,7 +863,7 @@ export const HEALTH: IndustryPage[] = [
       },
       {
         q: 'Do you guarantee rankings or consult numbers?',
-        a: 'No. I do not promise rankings, traffic or booked consults. I can show the work, the checks I run and the measurements I track, along with what I would expect to change first.',
+        a: 'No. We do not promise rankings, traffic or booked consults. We can show the work, the checks we run and the measurements we track, along with what we would expect to change first.',
       },
     ],
     related: ['med-spas', 'orthodontists', 'medical-practices'],
@@ -878,10 +878,10 @@ export const HEALTH: IndustryPage[] = [
     accent: 'green',
     metaTitle: 'Chiropractic Marketing: Local Pages, Ads and Booking',
     metaDescription:
-      'I build condition pages without cure claims, run local ads behind them and track bookings in a CRM, so AI assistants can describe what your clinic offers.',
+      'We build condition pages without cure claims, run local ads behind them and track bookings in a CRM, so AI assistants can describe what your clinic offers.',
     eyebrow: 'Chiropractic clinics',
     h1: 'Condition pages and local ads for patients planning a first visit',
-    lead: 'Insurance and first-visit questions come up early, so I write condition pages that explain both without cure language. Local ads go to condition pages already drawing calls, booking and intake feed a CRM with steady review requests, and clinic details stay consistent so ChatGPT, Claude and Gemini can describe the clinic accurately when patients ask for a recommendation.',
+    lead: 'Insurance and first-visit questions come up early, so we write condition pages that explain both without cure language. Local ads go to condition pages already drawing calls, booking and intake feed a CRM with steady review requests, and clinic details stay consistent so ChatGPT, Claude and Gemini can describe the clinic accurately when patients ask for a recommendation.',
     buyerContext:
       'Patients search by problem and location, like neck pain chiropractor in a named town, sciatica or care after a car accident. They look at reviews, whether the clinic takes their insurance or accepts self-pay, and how soon they can be seen. Many are comparing a chiropractor with physical therapy, so the site should explain the difference honestly.',
     painPoints: [
@@ -936,7 +936,7 @@ export const HEALTH: IndustryPage[] = [
     ],
     technical: {
       heading: 'Technical details for chiropractic sites',
-      intro: 'These are the checks I run on chiropractic websites. Clear insurance information and careful condition pages matter as much as speed.',
+      intro: 'These are the checks we run on chiropractic websites. Clear insurance information and careful condition pages matter as much as speed.',
       items: [
         {
           label: 'Condition and service page structure',
@@ -946,7 +946,7 @@ export const HEALTH: IndustryPage[] = [
         {
           label: 'Location and provider markup',
           detail:
-            'Each location uses a MedicalClinic or MedicalBusiness entity with the address, phone and hours that match its Google profile. Provider pages use Person markup with the credentials shown on the page. Chiropractic is a MedicalSpecialty value, and schema.org has no separate chiropractor type, so I do not invent one.',
+            'Each location uses a MedicalClinic or MedicalBusiness entity with the address, phone and hours that match its Google profile. Provider pages use Person markup with the credentials shown on the page. Chiropractic is a MedicalSpecialty value, and schema.org has no separate chiropractor type, so we do not invent one.',
         },
         {
           label: 'Insurance and self-pay pages',
@@ -966,7 +966,7 @@ export const HEALTH: IndustryPage[] = [
         {
           label: 'Speed on mobile',
           detail:
-            'Key pages on your site should use compressed images with fixed dimensions and a lean script budget, so the key numbers and service details are the first content to load. The bar I work toward on mobile is Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1.',
+            'Key pages on your site should use compressed images with fixed dimensions and a lean script budget, so the key numbers and service details are the first content to load. The bar we work toward on mobile is Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1.',
         },
         {
           label: 'Accessibility',
@@ -1028,7 +1028,7 @@ export const HEALTH: IndustryPage[] = [
       },
       {
         q: 'Can I run Facebook ads for back pain?',
-        a: 'Meta restricts health-based targeting and sensitive personal attributes. I run ads by location and service, avoid implying health conditions in the copy and check current platform policy before a campaign goes live.',
+        a: 'Meta restricts health-based targeting and sensitive personal attributes. We run ads by location and service, avoid implying health conditions in the copy and check current platform policy before a campaign goes live.',
       },
       {
         q: 'Can I ask patients to leave reviews?',
@@ -1036,7 +1036,7 @@ export const HEALTH: IndustryPage[] = [
       },
       {
         q: 'Can you help with a multi-location clinic?',
-        a: 'Yes. Each location needs its own page, its own profile and accurate local details. I can set up the structure and the checks, and your team keeps the information current.',
+        a: 'Yes. Each location needs its own page, its own profile and accurate local details. We can set up the structure and the checks, and your team keeps the information current.',
       },
     ],
     related: ['dental', 'medical-practices', 'healthcare'],
@@ -1051,10 +1051,10 @@ export const HEALTH: IndustryPage[] = [
     accent: 'teal',
     metaTitle: 'Healthcare Marketing for Multi-Site Provider Groups',
     metaDescription:
-      'I build location pages, run ads checked against compliance review and track referrals in one CRM, so AI assistants can describe each location accurately.',
+      'We build location pages, run ads checked against compliance review and track referrals in one CRM, so AI assistants can describe each location accurately.',
     eyebrow: 'Provider groups',
     h1: 'Location pages and checked ads for groups that run many offices',
-    lead: 'Each office runs from the same templates, so I build shared location pages with local detail. Ads cleared by compliance go to location pages already drawing inquiries, referrals flow into one CRM, and provider data stays consistent so ChatGPT, Claude and Gemini can describe each location when patients ask for a recommendation.',
+    lead: 'Each office runs from the same templates, so we build shared location pages with local detail. Ads cleared by compliance go to location pages already drawing inquiries, referrals flow into one CRM, and provider data stays consistent so ChatGPT, Claude and Gemini can describe each location when patients ask for a recommendation.',
     buyerContext:
       'Healthcare marketing buyers are usually practice managers, marketing directors or group owners. They need results across several locations, referral sources and service lines, and they carry more risk than most marketers do, from HIPAA and tracking to platform health ad rules. Their decision makers want evidence of process, not promises.',
     painPoints: [
@@ -1114,7 +1114,7 @@ export const HEALTH: IndustryPage[] = [
     ],
     technical: {
       heading: 'Technical details for healthcare organization sites',
-      intro: 'These are the checks I run across healthcare organization sites. Most of them apply to every location, so they are built once and tested everywhere.',
+      intro: 'These are the checks we run across healthcare organization sites. Most of them apply to every location, so they are built once and tested everywhere.',
       items: [
         {
           label: 'Multi-site information architecture',
@@ -1124,7 +1124,7 @@ export const HEALTH: IndustryPage[] = [
         {
           label: 'Tag governance and consent',
           detail:
-            'A tag inventory lists every pixel and script, the pages each one runs on and who approved it. No marketing tags load on portal, login, symptom or appointment pages. Changes are reviewed before release, following HHS OCR tracking guidance, parts of which were vacated by a federal court in 2024, so I recommend caution rather than a legal conclusion.',
+            'A tag inventory lists every pixel and script, the pages each one runs on and who approved it. No marketing tags load on portal, login, symptom or appointment pages. Changes are reviewed before release, following HHS OCR tracking guidance, parts of which were vacated by a federal court in 2024, so we recommend caution rather than a legal conclusion.',
         },
         {
           label: 'Vendor BAA register',
@@ -1144,7 +1144,7 @@ export const HEALTH: IndustryPage[] = [
         {
           label: 'Speed across templates',
           detail:
-            'For the templates that get the most traffic, I aim for Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1, measured on mobile. Third-party scripts are reviewed for their cost in each template.',
+            'For the templates that get the most traffic, we aim for Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1, measured on mobile. Third-party scripts are reviewed for their cost in each template.',
         },
         {
           label: 'Accessibility and language access',
@@ -1198,7 +1198,7 @@ export const HEALTH: IndustryPage[] = [
     faqs: [
       {
         q: 'Do you sign a BAA with clients?',
-        a: 'If any work would involve protected health information, HIPAA requires a business associate agreement before access starts. Most marketing work does not need PHI, and I keep it that way. Your compliance advisor should confirm the setup for your organization.',
+        a: 'If any work would involve protected health information, HIPAA requires a business associate agreement before access starts. Most marketing work does not need PHI, and we keep it that way. Your compliance advisor should confirm the setup for your organization.',
       },
       {
         q: 'Can you run tracking pixels on our patient portal?',
@@ -1214,7 +1214,7 @@ export const HEALTH: IndustryPage[] = [
       },
       {
         q: 'Will you guarantee new patient numbers?',
-        a: 'No. I do not guarantee rankings, patient volume or revenue. I can explain the plan, the checks and the measures I would track, and what I would change first based on the audit.',
+        a: 'No. We do not guarantee rankings, patient volume or revenue. We can explain the plan, the checks and the measures we would track, and what we would change first based on the audit.',
       },
     ],
     related: ['medical-practices', 'dental', 'plastic-surgery'],

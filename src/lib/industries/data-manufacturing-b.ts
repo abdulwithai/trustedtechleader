@@ -15,11 +15,11 @@ export const MANUFACTURING_B: IndustryPage[] = [
     accent: "green",
     metaTitle: "CNC Job Shop Marketing: Capability Pages and Drawing RFQs",
     metaDescription:
-      "I build process pages, put ads behind pages drawing quotes, and automate CRM follow-up. Facts stay consistent so ChatGPT and Claude can describe the shop.",
+      "We build process pages, put ads behind pages drawing quotes, and automate CRM follow-up. Facts stay consistent so ChatGPT and Claude can describe the shop.",
     eyebrow: "CNC and job shops",
     h1: "Quote ads and process pages for buyers who send a print first",
     lead:
-      "New work at a job shop usually starts with an RFQ, and the first quote often decides the account. I build process pages, ads go behind the pages already pulling quote requests, automate CRM follow-up and reorder reminders, and keep facts consistent so ChatGPT and Claude can describe the shop when buyers ask who to call.",
+      "New work at a job shop usually starts with an RFQ, and the first quote often decides the account. We build process pages, ads go behind the pages already pulling quote requests, automate CRM follow-up and reorder reminders, and keep facts consistent so ChatGPT and Claude can describe the shop when buyers ask who to call.",
     buyerContext:
       "Buyers are design engineers, buyers and procurement staff who need a part made to a print and a shop that holds the tolerance. They search by process and material, such as “5-axis CNC milling aluminum 6061 supplier” or “wire EDM stainless tooling”, and they check certifications before they call. A new account often starts with a small quote and grows into repeat orders, so the first contact matters.",
     painPoints: [
@@ -49,7 +49,7 @@ export const MANUFACTURING_B: IndustryPage[] = [
       {
         service: "seo",
         t: "Process and material search terms",
-        d: "Buyers search for phrases like “wire EDM stainless steel prototypes” or “aluminum 6061 CNC machining supplier”. I map each phrase to a page you can rank for and keep titles, headings and internal links aligned with it.",
+        d: "Buyers search for phrases like “wire EDM stainless steel prototypes” or “aluminum 6061 CNC machining supplier”. We map each phrase to a page you can rank for and keep titles, headings and internal links aligned with it.",
       },
       {
         service: "aeo",
@@ -64,7 +64,7 @@ export const MANUFACTURING_B: IndustryPage[] = [
       {
         service: "paid-ads",
         t: "Google Search on process terms",
-        d: "I run Google Search campaigns on process and material phrases, with negative keywords that keep out job seekers and hobbyists. I rarely spend on Meta for this audience, so I leave it out unless there is a clear reason to test it.",
+        d: "We run Google Search campaigns on process and material phrases, with negative keywords that keep out job seekers and hobbyists. We rarely spend on Meta for this audience, so we leave it out unless there is a clear reason to test it.",
       },
       {
         service: "crm-setup-and-management",
@@ -176,7 +176,7 @@ export const MANUFACTURING_B: IndustryPage[] = [
       },
       {
         q: "Will Google Ads bring in RFQs?",
-        a: "It can reach buyers who are ready to send work, but I cannot promise a number of leads or a cost per quote. I set up offline conversion tracking so you can see which searches led to quotes and to won orders.",
+        a: "It can reach buyers who are ready to send work, but we cannot promise a number of leads or a cost per quote. We set up offline conversion tracking so you can see which searches led to quotes and to won orders.",
       },
     ],
     related: ["manufacturing", "equipment-manufacturing", "finishing-plating"],
@@ -191,11 +191,11 @@ export const MANUFACTURING_B: IndustryPage[] = [
     accent: "amber",
     metaTitle: "Manufacturing Marketing: Plant Pages, Standards and RFQs",
     metaDescription:
-      "I build plant pages, put ads behind pages engineers already read, and automate CRM follow-up. Gemini, Claude and ChatGPT can describe you accurately.",
+      "We build plant pages, put ads behind pages engineers already read, and automate CRM follow-up. Gemini, Claude and ChatGPT can describe you accurately.",
     eyebrow: "Manufacturers selling to engineers",
     h1: "Standards pages and RFQ follow-up for engineers who research for weeks",
     lead:
-      "Engineers compare manufacturers on process, standards and quality, and that research takes months. I build plant and standards pages, ads go behind the pages engineers already read, a CRM tracks each RFQ to purchase order, and facts stay consistent so Gemini, Claude and ChatGPT can describe your plant when buyers ask who to use.",
+      "Engineers compare manufacturers on process, standards and quality, and that research takes months. We build plant and standards pages, ads go behind the pages engineers already read, a CRM tracks each RFQ to purchase order, and facts stay consistent so Gemini, Claude and ChatGPT can describe your plant when buyers ask who to use.",
     buyerContext:
       "Buyers are design engineers, quality staff and procurement teams. They search by process, material, standard and part family, and they check a plant’s capabilities, quality system and capacity before they shortlist. Sales cycles run for months, and once a supplier is qualified, the same part can ship for years.",
     painPoints: [
@@ -225,12 +225,12 @@ export const MANUFACTURING_B: IndustryPage[] = [
       {
         service: "seo",
         t: "Technical search terms",
-        d: "Buyers search for process and standard phrases such as “AS9100 machined parts supplier” or “powder coating for steel fabrication”. I build pages around those phrases and link related pages so search engines can see how the topics connect.",
+        d: "Buyers search for process and standard phrases such as “AS9100 machined parts supplier” or “powder coating for steel fabrication”. We build pages around those phrases and link related pages so search engines can see how the topics connect.",
       },
       {
         service: "geo",
         t: "Being cited by AI answer tools",
-        d: "When an engineer asks ChatGPT or Perplexity to find manufacturers for a part, the answer draws on pages with clear, accurate facts about process, materials and certifications. I write those facts in plain text and tie them to your company name. I cannot promise a citation.",
+        d: "When an engineer asks ChatGPT or Perplexity to find manufacturers for a part, the answer draws on pages with clear, accurate facts about process, materials and certifications. We write those facts in plain text and tie them to your company name. We cannot promise a citation.",
       },
       {
         service: "aeo",
@@ -291,7 +291,7 @@ export const MANUFACTURING_B: IndustryPage[] = [
         {
           label: "Catalog page speed",
           detail:
-            "I measure catalog category pages against Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1 at the 75th percentile, checked in Search Console and PageSpeed Insights.",
+            "We measure catalog category pages against Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1 at the 75th percentile, checked in Search Console and PageSpeed Insights.",
         },
       ],
     },
@@ -348,7 +348,7 @@ export const MANUFACTURING_B: IndustryPage[] = [
       },
       {
         q: "Can AI tools recommend our plant?",
-        a: "They can, when they find clear and accurate pages about your processes, materials and standards. I cannot promise that any AI tool will cite your site, but I can make the facts easy to find and easy to quote.",
+        a: "They can, when they find clear and accurate pages about your processes, materials and standards. We cannot promise that any AI tool will cite your site, but we can make the facts easy to find and easy to quote.",
       },
       {
         q: "Does the RFQ form replace our sales team?",
@@ -367,11 +367,11 @@ export const MANUFACTURING_B: IndustryPage[] = [
     accent: "teal",
     metaTitle: "OEM Marketing: Dealer Locators, Model Pages and Leads",
     metaDescription:
-      "I build model and parts pages, put ads behind pages bringing visits and route leads by territory in your CRM, so ChatGPT and Gemini can describe your dealers.",
+      "We build model and parts pages, put ads behind pages bringing visits and route leads by territory in your CRM, so ChatGPT and Gemini can describe your dealers.",
     eyebrow: "Equipment OEMs",
     h1: "Model and parts pages for owners and dealers who search by number",
     lead:
-      "Dealers search for line cards and part numbers, owners for a model or the nearest dealer. I build model, parts and locator pages, ads go behind pages already bringing visits, leads are routed by territory with reminders, and facts stay consistent so ChatGPT and Gemini can describe your dealers when buyers ask who to call.",
+      "Dealers search for line cards and part numbers, owners for a model or the nearest dealer. We build model, parts and locator pages, ads go behind pages already bringing visits, leads are routed by territory with reminders, and facts stay consistent so ChatGPT and Gemini can describe your dealers when buyers ask who to call.",
     buyerContext:
       "An OEM site serves two audiences. Dealers and distributors search for product lines, part numbers and training, while end users search for a model, a service fix or the nearest dealer. Both groups search with model and part numbers, so the site has to be organized around those identifiers.",
     painPoints: [
@@ -528,7 +528,7 @@ export const MANUFACTURING_B: IndustryPage[] = [
       },
       {
         q: "Will this get dealers to call us?",
-        a: "The site makes it easier for dealers and buyers to find the right part, model or dealer. I cannot promise a number of calls or dealer sign-ups. Lead routing lets you see where each request went.",
+        a: "The site makes it easier for dealers and buyers to find the right part, model or dealer. We cannot promise a number of calls or dealer sign-ups. Lead routing lets you see where each request went.",
       },
     ],
     related: ["equipment-manufacturing", "industrial", "materials-handling"],
@@ -543,11 +543,11 @@ export const MANUFACTURING_B: IndustryPage[] = [
     accent: "coral",
     metaTitle: "Tube and Pipe Marketing: Bend Data Pages and Spool RFQs",
     metaDescription:
-      "I build bend data and process pages, put ads behind pages drawing RFQs, and automate CRM follow-up. AI assistants can describe the shop when buyers ask.",
+      "We build bend data and process pages, put ads behind pages drawing RFQs, and automate CRM follow-up. AI assistants can describe the shop when buyers ask.",
     eyebrow: "Tube and pipe fabricators",
     h1: "Bend-data pages and spool RFQ follow-up for piping engineers",
     lead:
-      "Piping engineers check bend radius, wall range and material grade first, so those numbers belong up front. I build bend-data and process pages, ads go behind pages already drawing RFQs, a CRM pipeline runs reorder reminders, and bend data stays accurate so ChatGPT, Claude or Gemini can describe the shop when buyers ask for a fabricator.",
+      "Piping engineers check bend radius, wall range and material grade first, so those numbers belong up front. We build bend-data and process pages, ads go behind pages already drawing RFQs, a CRM pipeline runs reorder reminders, and bend data stays accurate so ChatGPT, Claude or Gemini can describe the shop when buyers ask for a fabricator.",
     buyerContext:
       "Buyers are mechanical and piping engineers, fabrication managers and procurement staff, often working on structural, process or equipment projects. They search by process and standard, such as “mandrel bending stainless tube” or “ASME B31.3 pipe spool fabrication”. Many jobs require material certificates and traceability, which they check before sending a drawing.",
     painPoints: [
@@ -704,7 +704,7 @@ export const MANUFACTURING_B: IndustryPage[] = [
       },
       {
         q: "Can short videos bring in quotes?",
-        a: "They can show an engineer the bender, the setup or the finished part before they call. I cannot say how many quotes a video will bring, so I track which content leads to RFQs and keep what works.",
+        a: "They can show an engineer the bender, the setup or the finished part before they call. We cannot say how many quotes a video will bring, so we track which content leads to RFQs and keep what works.",
       },
     ],
     related: ["welding-fabrication", "job-shops", "equipment-manufacturing"],
@@ -719,11 +719,11 @@ export const MANUFACTURING_B: IndustryPage[] = [
     accent: "amber",
     metaTitle: "Welding Marketing: Code Pages, Procedures and RFQs",
     metaDescription:
-      "I build code pages, put ads behind work drawing RFQs, and automate CRM follow-up. Facts stay consistent so ChatGPT and Gemini can describe the shop.",
+      "We build code pages, put ads behind work drawing RFQs, and automate CRM follow-up. Facts stay consistent so ChatGPT and Gemini can describe the shop.",
     eyebrow: "Welding and fabrication shops",
     h1: "Welding marketing for buyers who check codes before they call",
     lead:
-      "Welding buyers ask about codes and inspection before price. I build code and process pages that answer them, ads go behind work already drawing RFQs, a CRM record runs for each job, and qualification facts stay consistent so ChatGPT, Claude and Gemini can describe the shop when buyers ask who can do the work.",
+      "Welding buyers ask about codes and inspection before price. We build code and process pages that answer them, ads go behind work already drawing RFQs, a CRM record runs for each job, and qualification facts stay consistent so ChatGPT, Claude and Gemini can describe the shop when buyers ask who can do the work.",
     buyerContext:
       "Buyers are structural and mechanical engineers, general contractors, OEM sourcing teams and maintenance managers. They search by process, code and material, for example “AWS D1.1 structural steel fabrication” or “robotic MIG welding weldments”. Qualification records and inspection scope often decide the shortlist before price does.",
     painPoints: [
@@ -758,7 +758,7 @@ export const MANUFACTURING_B: IndustryPage[] = [
       {
         service: "geo",
         t: "Citations for code questions",
-        d: "Engineers ask AI tools which fabricators are qualified to a given code. Clear, dated statements about your codes, procedures and qualifications give those tools accurate text to draw on. I cannot promise a citation.",
+        d: "Engineers ask AI tools which fabricators are qualified to a given code. Clear, dated statements about your codes, procedures and qualifications give those tools accurate text to draw on. We cannot promise a citation.",
       },
       {
         service: "google-business-profile",
@@ -880,7 +880,7 @@ export const MANUFACTURING_B: IndustryPage[] = [
       },
       {
         q: "Can AI tools recommend our shop for a code job?",
-        a: "They might, when they find clear pages about your codes, processes and qualifications. I cannot promise a citation or a ranking, but I can make those facts accurate, dated and easy to read.",
+        a: "They might, when they find clear pages about your codes, processes and qualifications. We cannot promise a citation or a ranking, but we can make those facts accurate, dated and easy to read.",
       },
     ],
     related: ["tube-pipe-fabrication", "manufacturing", "job-shops"],

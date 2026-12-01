@@ -47,7 +47,7 @@ export const CE_WINNER_INDEX = 4;
 
 export const CE_STEPS = [
   { id: 'post', num: '01', title: 'Post', desc: 'Reels and posts go out on schedule.' },
-  { id: 'pick', num: '02', title: 'Pick', desc: 'I find the piece people watched, saved and shared most.' },
+  { id: 'pick', num: '02', title: 'Pick', desc: 'We find the piece people watched, saved and shared most.' },
   { id: 'push', num: '03', title: 'Push', desc: 'That piece runs as your Meta ad.' },
   { id: 'leads', num: '04', title: 'Leads', desc: 'New leads land in your CRM and get an instant reply.' },
 ] as const;

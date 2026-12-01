@@ -1,7 +1,7 @@
 import type { IndustryPage } from './types';
 
 /* Legal and B2B industry pages: personal injury, family law, criminal defense, law firms,
-   financial services, professional services and software. Founder voice, no invented results. */
+   financial services, professional services and software. Team voice, first person plural, no invented results. */
 
 export const LEGAL_B2B: IndustryPage[] = [
   {
@@ -14,10 +14,10 @@ export const LEGAL_B2B: IndustryPage[] = [
     accent: 'coral',
     metaTitle: 'Personal Injury Marketing: Case Pages, Ads and Intake',
     metaDescription:
-      'I write case pages, put ads behind pages already drawing calls, and add missed-call text-back. AI assistants can describe your firm accurately when people ask.',
+      'We write case pages, put ads behind pages already drawing calls, and add missed-call text-back. AI assistants can describe your firm accurately when people ask.',
     eyebrow: 'Personal injury firms',
     h1: 'Be the injury firm that answers first: case pages, ads and intake',
-    lead: 'Injured people search late and call whoever replies first. Ads go behind the case pages that already pull calls, missed-call text-back feeds your CRM, and I keep firm facts consistent so ChatGPT, Claude or Gemini have accurate material when someone asks who to call.',
+    lead: 'Injured people search late and call whoever replies first. Ads go behind the case pages that already pull calls, missed-call text-back feeds your CRM, and we keep firm facts consistent so ChatGPT, Claude or Gemini have accurate material when someone asks who to call.',
     buyerContext:
       'People searching after a crash, fall or workplace injury usually type the injury type plus a city, such as "car accident lawyer" or "slip and fall attorney near me". Many of them compare two or three firms on the same afternoon and call the first one that responds. Most of the search volume sits in the Google local pack, Google Maps and paid search, so your listing, reviews and call speed matter as much as the page itself.',
     painPoints: [
@@ -42,38 +42,38 @@ export const LEGAL_B2B: IndustryPage[] = [
       {
         service: 'seo',
         t: 'Practice-area and city pages that are actually different',
-        d: 'I plan pages around the injury types your firm really takes, such as motor vehicle, truck, premises and workplace claims. Each page gets its own local context, FAQs and intake path. I do not generate pages for cities where the firm has no real presence.',
+        d: 'We plan pages around the injury types your firm really takes, such as motor vehicle, truck, premises and workplace claims. Each page gets its own local context, FAQs and intake path. We do not generate pages for cities where the firm has no real presence.',
       },
       {
         service: 'google-business-profile',
         t: 'Local pack visibility for each office',
-        d: 'Every office gets a complete, accurate profile with the right categories, service areas and photos. I set up a review request process your team can run, and I keep responses factual and consistent with the firm’s advertising rules.',
+        d: 'Every office gets a complete, accurate profile with the right categories, service areas and photos. We set up a review request process your team can run, and we keep responses factual and consistent with the firm’s advertising rules.',
       },
       {
         service: 'paid-ads',
         t: 'Google Ads tied to specific case types',
-        d: 'I run search campaigns split by injury type and geography, with call and form tracking on each ad group. Budgets move toward the campaigns that produce intakes that turn into signed cases, not just clicks.',
+        d: 'We run search campaigns split by injury type and geography, with call and form tracking on each ad group. Budgets move toward the campaigns that produce intakes that turn into signed cases, not just clicks.',
       },
       {
         service: 'ai-systems',
         t: 'After-hours intake that qualifies without pressure',
-        d: 'An AI intake chat or voice assistant can answer at 11 pm, collect the basics such as date of injury, injury type and whether there is an attorney already, and route urgent cases to on-call staff. It should never give legal advice, and I set it up with your team’s script.',
+        d: 'An AI intake chat or voice assistant can answer at 11 pm, collect the basics such as date of injury, injury type and whether there is an attorney already, and route urgent cases to on-call staff. It should never give legal advice, and we set it up with your team’s script.',
       },
       {
         service: 'web-design-and-build',
         t: 'A fast mobile site built around the phone call',
-        d: 'The call button, the intake form and the case type selector sit above the fold on a phone. I keep pages light so they load quickly on mobile connections, which is where most injury searches happen.',
+        d: 'The call button, the intake form and the case type selector sit above the fold on a phone. We keep pages light so they load quickly on mobile connections, which is where most injury searches happen.',
       },
       {
         service: 'crm-setup-and-management',
         t: 'Every lead lands in one pipeline with a clear owner',
-        d: 'I connect forms, calls and chat to your CRM or intake software so each inquiry has a source, a timestamp and a next step. Your team sees response time per lead, which is the number that most often decides who gets the case.',
+        d: 'We connect forms, calls and chat to your CRM or intake software so each inquiry has a source, a timestamp and a next step. Your team sees response time per lead, which is the number that most often decides who gets the case.',
       },
     ],
     technical: {
       heading: 'Site architecture, intake tracking and compliance',
       intro:
-        'The technical work is what keeps the pages findable and the leads measurable. Each item below is something I can show you in the source, in Search Console or in your analytics.',
+        'The technical work is what keeps the pages findable and the leads measurable. Each item below is something we can show you in the source, in Search Console or in your analytics.',
       items: [
         {
           label: 'Practice-area and city URL structure',
@@ -88,7 +88,7 @@ export const LEGAL_B2B: IndustryPage[] = [
         {
           label: 'Mobile field data',
           detail:
-            'I aim for Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1, measured on mobile field data in Search Console and PageSpeed Insights. Hero images are sized and preloaded, and third-party scripts are deferred.',
+            'We aim for Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1, measured on mobile field data in Search Console and PageSpeed Insights. Hero images are sized and preloaded, and third-party scripts are deferred.',
         },
         {
           label: 'Consent Mode v2 and ad conversion data',
@@ -152,23 +152,23 @@ export const LEGAL_B2B: IndustryPage[] = [
     faqs: [
       {
         q: 'Can you guarantee case results or rankings?',
-        a: 'No. I cannot guarantee rankings, case results or lead volume, and I would not sell you a site that promised them. What I can do is show you the work, the tracking and the monthly numbers so you can judge it yourself.',
+        a: 'No. We cannot guarantee rankings, case results or lead volume, and we would not sell you a site that promised them. What we can do is show you the work, the tracking and the monthly numbers so you can judge it yourself.',
       },
       {
         q: 'Do you write our advertising claims?',
-        a: 'I write and edit copy for the firm, but your attorneys and your state bar rules decide what can run. Fee statements, results language and comparisons all need a review against your state’s advertising rules. Check your state bar rules, and have your ethics counsel sign off on anything sensitive.',
+        a: 'We write and edit copy for the firm, but your attorneys and your state bar rules decide what can run. Fee statements, results language and comparisons all need a review against your state’s advertising rules. Check your state bar rules, and have your ethics counsel sign off on anything sensitive.',
       },
       {
         q: 'Does an AI intake assistant give legal advice?',
-        a: 'It should not. I set the assistant up to collect basic facts, explain next steps and route urgent matters to a person. The scripts are written with your attorneys, and the assistant identifies itself so the caller knows what they are speaking with.',
+        a: 'It should not. We set the assistant up to collect basic facts, explain next steps and route urgent matters to a person. The scripts are written with your attorneys, and the assistant identifies itself so the caller knows what they are speaking with.',
       },
       {
         q: 'How do you measure whether the marketing works?',
-        a: 'Each call, form and chat is tagged with its source and logged in your CRM or intake software. I track response time, qualified intakes and signed cases, not only traffic. The reports show which campaigns produce cases, and which only produce clicks.',
+        a: 'Each call, form and chat is tagged with its source and logged in your CRM or intake software. We track response time, qualified intakes and signed cases, not only traffic. The reports show which campaigns produce cases, and which only produce clicks.',
       },
       {
         q: 'Do I need to change our whole website?',
-        a: 'Not always. I start with an audit of the site, the local profiles and the tracking. Often the first changes are the practice pages, the mobile call path and the tracking setup. A full rebuild is only recommended when the current site cannot support those changes.',
+        a: 'Not always. We start with an audit of the site, the local profiles and the tracking. Often the first changes are the practice pages, the mobile call path and the tracking setup. A full rebuild is only recommended when the current site cannot support those changes.',
       },
     ],
     related: ['law-firms', 'criminal-defense-law', 'family-law'],
@@ -183,10 +183,10 @@ export const LEGAL_B2B: IndustryPage[] = [
     accent: 'green',
     metaTitle: 'Family Law Marketing: Matter Pages, Ads and Intake',
     metaDescription:
-      'I write county pages, put ads behind pages drawing calls, and track each inquiry in your CRM. Facts stay accurate so Claude and Gemini can describe the firm.',
+      'We write county pages, put ads behind pages drawing calls, and track each inquiry in your CRM. Facts stay accurate so Claude and Gemini can describe the firm.',
     eyebrow: 'Family law firms',
     h1: 'Matter pages and discreet intake for divorce and custody searchers',
-    lead: 'Someone going through a separation reads slowly and decides carefully. The pages already bringing consultations get the ad budget, while I write plain county pages, track each inquiry in your CRM, and keep facts consistent so ChatGPT, Claude and Gemini can describe the firm when someone asks for a lawyer.',
+    lead: 'Someone going through a separation reads slowly and decides carefully. The pages already bringing consultations get the ad budget, while we write plain county pages, track each inquiry in your CRM, and keep facts consistent so ChatGPT, Claude and Gemini can describe the firm when someone asks for a lawyer.',
     buyerContext:
       'People looking for family law help often search in the middle of a separation, a custody dispute or a support question. Searches tend to be specific, such as "divorce lawyer in [city]" or "child custody attorney near me", and many visitors are on a shared phone or computer. They are reading slowly and deciding whether they feel safe contacting a firm.',
     painPoints: [
@@ -211,17 +211,17 @@ export const LEGAL_B2B: IndustryPage[] = [
       {
         service: 'seo',
         t: 'Pages for each matter type and each county you serve',
-        d: 'I plan separate pages for divorce, custody, child support, spousal support, modification and mediation. Local pages cover the courts and counties where the firm actually practices, with content written for that area.',
+        d: 'We plan separate pages for divorce, custody, child support, spousal support, modification and mediation. Local pages cover the courts and counties where the firm actually practices, with content written for that area.',
       },
       {
         service: 'geo',
         t: 'Clear answers that AI assistants can quote accurately',
-        d: 'People ask ChatGPT, Perplexity and Google AI Overviews questions such as "what happens in a custody hearing". I write plain, accurate explainers that cite the firm’s own pages, so the answer points back to the firm when it is correct.',
+        d: 'People ask ChatGPT, Perplexity and Google AI Overviews questions such as "what happens in a custody hearing". We write plain, accurate explainers that cite the firm’s own pages, so the answer points back to the firm when it is correct.',
       },
       {
         service: 'aeo',
         t: 'FAQ content built around real questions',
-        d: 'I organize questions people actually ask, such as how long a divorce takes or whether a parent can move, into structured Q&A. The content is reviewed by attorneys before publishing, and no answer is written to promise an outcome.',
+        d: 'We organize questions people actually ask, such as how long a divorce takes or whether a parent can move, into structured Q&A. The content is reviewed by attorneys before publishing, and no answer is written to promise an outcome.',
       },
       {
         service: 'web-design-and-build',
@@ -320,7 +320,7 @@ export const LEGAL_B2B: IndustryPage[] = [
     faqs: [
       {
         q: 'Can our client stories or reviews be used in marketing?',
-        a: 'Only with clear consent, and only where your state bar rules allow it. Family law clients often want anonymity, so I default to no client stories. Check your state bar rules and your confidentiality practice before using any testimonial.',
+        a: 'Only with clear consent, and only where your state bar rules allow it. Family law clients often want anonymity, so we default to no client stories. Check your state bar rules and your confidentiality practice before using any testimonial.',
       },
       {
         q: 'Are you giving legal advice with the content?',
@@ -328,7 +328,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       },
       {
         q: 'Will you collect detailed information through the website?',
-        a: 'I recommend against it. The public forms collect contact details and the matter type. Detailed information belongs in a secure, firm-controlled consultation process, not a marketing form.',
+        a: 'We recommend against it. The public forms collect contact details and the matter type. Detailed information belongs in a secure, firm-controlled consultation process, not a marketing form.',
       },
       {
         q: 'Can you target a specific county or court area?',
@@ -336,7 +336,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       },
       {
         q: 'What should we check before launching a new site?',
-        a: 'Review the matter content with your attorneys, confirm the intake fields with your privacy practices, test the forms and call tracking on a phone, and check the consent banner. I can walk your team through each step.',
+        a: 'Review the matter content with your attorneys, confirm the intake fields with your privacy practices, test the forms and call tracking on a phone, and check the consent banner. We can walk your team through each step.',
       },
     ],
     related: ['criminal-defense-law', 'personal-injury-law', 'law-firms'],
@@ -351,10 +351,10 @@ export const LEGAL_B2B: IndustryPage[] = [
     accent: 'blue',
     metaTitle: 'Criminal Defense Marketing: Offense Pages, Ads and Intake',
     metaDescription:
-      'I build offense pages, put ads behind pages drawing consultations, and add missed-call replies to your CRM. AI tools can describe your practice accurately.',
+      'We build offense pages, put ads behind pages drawing consultations, and add missed-call replies to your CRM. AI tools can describe your practice accurately.',
     eyebrow: 'Criminal defense firms',
     h1: 'Criminal defense marketing for the arrest call that cannot wait',
-    lead: 'A family member facing an arrest searches late and calls whichever firm replies first. Budget goes to offense pages already drawing consultations, missed-call text-back and a CRM record keep every lead moving, and I keep firm facts consistent so AI assistants can find you when someone asks for a lawyer.',
+    lead: 'A family member facing an arrest searches late and calls whichever firm replies first. Budget goes to offense pages already drawing consultations, missed-call text-back and a CRM record keep every lead moving, and we keep firm facts consistent so AI assistants can find you when someone asks for a lawyer.',
     buyerContext:
       'Criminal defense searches are urgent and often specific, such as "DUI lawyer near me" or "federal drug charge attorney" with a county name added. Many searches happen after hours or on weekends, and the person searching may be a family member rather than the defendant. The first firm that answers usually gets the consultation.',
     painPoints: [
@@ -379,7 +379,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       {
         service: 'seo',
         t: 'Offense-type pages for each court area',
-        d: 'I plan separate pages for DUI, drug offenses, theft, assault, domestic matters and federal charges, with county pages only where the firm appears in those courts. Each page explains the process without promising a result.',
+        d: 'We plan separate pages for DUI, drug offenses, theft, assault, domestic matters and federal charges, with county pages only where the firm appears in those courts. Each page explains the process without promising a result.',
       },
       {
         service: 'paid-ads',
@@ -425,7 +425,7 @@ export const LEGAL_B2B: IndustryPage[] = [
         {
           label: 'Phone button and mobile speed',
           detail:
-            'I aim for Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1 on mobile, and I check the results in Search Console field data. The phone button has a fixed position so it does not shift the layout as the page loads.',
+            'We aim for Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1 on mobile, and we check the results in Search Console field data. The phone button has a fixed position so it does not shift the layout as the page loads.',
         },
         {
           label: 'Conversion tracking and consent',
@@ -504,7 +504,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       },
       {
         q: 'How quickly can you launch the intake changes?',
-        a: 'The phone routing and tracking can often be set up in a few days once the scripts are approved. The site and page work usually takes longer, and I would rather launch the core pages carefully than rush the whole build.',
+        a: 'The phone routing and tracking can often be set up in a few days once the scripts are approved. The site and page work usually takes longer, and we would rather launch the core pages carefully than rush the whole build.',
       },
     ],
     related: ['personal-injury-law', 'family-law', 'law-firms'],
@@ -519,10 +519,10 @@ export const LEGAL_B2B: IndustryPage[] = [
     accent: 'violet',
     metaTitle: 'Law Firm Marketing: Practice Pages, Ads and Intake CRM',
     metaDescription:
-      'I build practice hubs and attorney pages, put ads behind pages drawing matters, and route intake into your CRM. AI tools can describe each attorney accurately.',
+      'We build practice hubs and attorney pages, put ads behind pages drawing matters, and route intake into your CRM. AI tools can describe each attorney accurately.',
     eyebrow: 'Multi-practice law firms',
     h1: 'Practice pages and tracked intake for clients who search by problem',
-    lead: 'One page for every practice leaves visitors guessing which attorney fits. Ad spend follows the practice pages already bringing matters, each intake lands in your CRM with alerts, and I keep firm facts accurate so ChatGPT and Gemini can describe the right attorney when clients ask who handles their problem.',
+    lead: 'One page for every practice leaves visitors guessing which attorney fits. Ad spend follows the practice pages already bringing matters, each intake lands in your CRM with alerts, and we keep firm facts accurate so ChatGPT and Gemini can describe the right attorney when clients ask who handles their problem.',
     buyerContext:
       'Law firm buyers search by practice area and location, and increasingly ask AI assistants for recommendations. Clients also check attorney bios, office pages and reviews before calling. A firm with several practices needs each area to stand on its own while the firm as a whole stays easy to understand.',
     painPoints: [
@@ -552,7 +552,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       {
         service: 'geo',
         t: 'Content that AI assistants can cite accurately',
-        d: 'Firm and practice pages are written in plain, factual language so ChatGPT, Perplexity and Google AI Overviews can describe the firm correctly. I check how the firm appears in those answers over time and update pages where the description is wrong.',
+        d: 'Firm and practice pages are written in plain, factual language so ChatGPT, Perplexity and Google AI Overviews can describe the firm correctly. We check how the firm appears in those answers over time and update pages where the description is wrong.',
       },
       {
         service: 'aeo',
@@ -567,7 +567,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       {
         service: 'crm-setup-and-management',
         t: 'One pipeline from form, call and chat to signed matter',
-        d: 'I connect the website, phone tracking and chat to your CRM or intake software, with the source and practice area recorded on every lead. The integration uses the tools your firm already has, and I do not claim partner status with any vendor.',
+        d: 'We connect the website, phone tracking and chat to your CRM or intake software, with the source and practice area recorded on every lead. The integration uses the tools your firm already has, and we do not claim partner status with any vendor.',
       },
       {
         service: 'automation',
@@ -661,15 +661,15 @@ export const LEGAL_B2B: IndustryPage[] = [
     faqs: [
       {
         q: 'Will you write attorney bios and practice pages?',
-        a: 'I draft them from interviews and your existing material, and the attorneys approve every word. Bios should state only facts the attorney can confirm, such as bar admissions, education and practice focus.',
+        a: 'We draft them from interviews and your existing material, and the attorneys approve every word. Bios should state only facts the attorney can confirm, such as bar admissions, education and practice focus.',
       },
       {
         q: 'Does GEO mean we can control what AI assistants say?',
-        a: 'No one can fully control that. What I can do is make the firm’s pages accurate, clearly structured and easy to cite, then check how the firm is described over time and fix the sources that are wrong.',
+        a: 'No one can fully control that. What we can do is make the firm’s pages accurate, clearly structured and easy to cite, then check how the firm is described over time and fix the sources that are wrong.',
       },
       {
         q: 'Do you integrate with our intake software?',
-        a: 'I can connect the website, forms, call tracking and chat to the intake software or CRM your firm already uses, using its available integration methods. I will tell you up front if a connection needs a custom build or a vendor feature you do not have.',
+        a: 'We can connect the website, forms, call tracking and chat to the intake software or CRM your firm already uses, using its available integration methods. We will tell you up front if a connection needs a custom build or a vendor feature you do not have.',
       },
       {
         q: 'How do we handle reviews and testimonials?',
@@ -692,10 +692,10 @@ export const LEGAL_B2B: IndustryPage[] = [
     accent: 'green',
     metaTitle: 'Financial Services Marketing: Content, Ads and CRM',
     metaDescription:
-      'I build service pages, run ads behind pages drawing requests, and add CRM follow-up inside your compliance review. AI assistants can describe your services.',
+      'We build service pages, run ads behind pages drawing requests, and add CRM follow-up inside your compliance review. AI assistants can describe your services.',
     eyebrow: 'Advisory and wealth firms',
     h1: 'Review-ready content and follow-up for prospects who compare advisors',
-    lead: 'Advisory clients research for weeks, and every page and ad has to clear your review first. Consultation requests get tracked in your CRM with consent-aware follow-up, the service pages already drawing requests get the budget, and I keep advisor details consistent so AI assistants can describe your services accurately when prospects ask for an advisor.',
+    lead: 'Advisory clients research for weeks, and every page and ad has to clear your review first. Consultation requests get tracked in your CRM with consent-aware follow-up, the service pages already drawing requests get the budget, and we keep advisor details consistent so AI assistants can describe your services accurately when prospects ask for an advisor.',
     buyerContext:
       'People searching for financial help tend to look for a specific need, such as retirement planning, business succession or tax-aware investing, and often compare a few firms before booking. Those searches are commercially valuable and heavily regulated, so the wording, disclosures and approval records matter as much as the design.',
     painPoints: [
@@ -720,7 +720,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       {
         service: 'seo',
         t: 'Pages for each service line, written for review',
-        d: 'I plan pages for planning, investment management, retirement and business services, each with its own headings and disclosures. Drafts go through the approval workflow before publishing, and changes are logged.',
+        d: 'We plan pages for planning, investment management, retirement and business services, each with its own headings and disclosures. Drafts go through the approval workflow before publishing, and changes are logged.',
       },
       {
         service: 'geo',
@@ -740,7 +740,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       {
         service: 'crm-setup-and-management',
         t: 'Consultation requests tracked into the CRM',
-        d: 'Forms and calls feed the firm’s CRM with source, service line and consent status recorded. I set up fields and stages so the advisory team can see where each prospect stands without guessing.',
+        d: 'Forms and calls feed the firm’s CRM with source, service line and consent status recorded. We set up fields and stages so the advisory team can see where each prospect stands without guessing.',
       },
       {
         service: 'automation',
@@ -837,11 +837,11 @@ export const LEGAL_B2B: IndustryPage[] = [
       },
       {
         q: 'Do you handle compliance approval?',
-        a: 'No. I build the workflow, the version history and the copy structure so approval is easier to run. Your compliance team owns the decisions. I can prepare drafts and flag points for review, but I do not give compliance or investment advice.',
+        a: 'No. We build the workflow, the version history and the copy structure so approval is easier to run. Your compliance team owns the decisions. We can prepare drafts and flag points for review, but we do not give compliance or investment advice.',
       },
       {
         q: 'Will paid ads be approved by Google?',
-        a: 'Approval depends on the advertiser, the product, the market and the landing pages, and Google’s requirements change. I plan for verification steps before launch, but I cannot promise an approval timeline. Check Google’s current financial services policies for your market.',
+        a: 'Approval depends on the advertiser, the product, the market and the landing pages, and Google’s requirements change. We plan for verification steps before launch, but we cannot promise an approval timeline. Check Google’s current financial services policies for your market.',
       },
       {
         q: 'Can you run social media for the firm?',
@@ -849,7 +849,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       },
       {
         q: 'Is AI search visibility a priority for a financial firm?',
-        a: 'It can be, but accuracy comes first. Educational pages that explain concepts clearly are easier for AI assistants to cite correctly. I would not publish content that makes claims the firm cannot back up, whatever the search results look like.',
+        a: 'It can be, but accuracy comes first. Educational pages that explain concepts clearly are easier for AI assistants to cite correctly. We would not publish content that makes claims the firm cannot back up, whatever the search results look like.',
       },
     ],
     related: ['professional-services', 'law-firms', 'software'],
@@ -864,10 +864,10 @@ export const LEGAL_B2B: IndustryPage[] = [
     accent: 'amber',
     metaTitle: 'Professional Services Marketing: Expertise and Referrals',
     metaDescription:
-      'I build expertise pages and case studies, put ads behind pages drawing inquiries, and add CRM referral nurture. AI assistants can describe your firm accurately.',
+      'We build expertise pages and case studies, put ads behind pages drawing inquiries, and add CRM referral nurture. AI assistants can describe your firm accurately.',
     eyebrow: 'Accounting, consulting and engineering firms',
     h1: 'Be the name partners refer: expertise pages and referral follow-up',
-    lead: 'Referrals decide who gets hired, so your site must back up the people who send buyers. Ad budget goes behind the expertise pages and case studies already drawing inquiries, while I connect every lead to a CRM with referral nurture and keep firm details consistent so ChatGPT, Claude and Gemini can describe you to buyers.',
+    lead: 'Referrals decide who gets hired, so your site must back up the people who send buyers. Ad budget goes behind the expertise pages and case studies already drawing inquiries, while we connect every lead to a CRM with referral nurture and keep firm details consistent so ChatGPT, Claude and Gemini can describe you to buyers.',
     buyerContext:
       'B2B buyers at professional services firms often search for a specific problem, such as "outsourced bookkeeping for construction companies" or "fractional CFO for SaaS". They check the firm’s people, its work and its approach before they reach out, and many of them first hear about the firm from a referral. The site has to support both paths.',
     painPoints: [
@@ -892,7 +892,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       {
         service: 'seo',
         t: 'Service pages built around the buyer’s problem',
-        d: 'I organize service pages around the problems buyers search for, with industry and size qualifiers where the firm has real work. Each page names the people who deliver it and links to relevant case studies.',
+        d: 'We organize service pages around the problems buyers search for, with industry and size qualifiers where the firm has real work. Each page names the people who deliver it and links to relevant case studies.',
       },
       {
         service: 'aeo',
@@ -902,7 +902,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       {
         service: 'geo',
         t: 'Expertise pages AI assistants can cite',
-        d: 'Expertise pages state the firm’s approach, the industries it serves and the people behind the work in plain language. I check how the firm is described in AI answers and update sources that are wrong or out of date.',
+        d: 'Expertise pages state the firm’s approach, the industries it serves and the people behind the work in plain language. We check how the firm is described in AI answers and update sources that are wrong or out of date.',
       },
       {
         service: 'social-media-content',
@@ -923,7 +923,7 @@ export const LEGAL_B2B: IndustryPage[] = [
     technical: {
       heading: 'Expertise architecture, schema and referral tracking',
       intro:
-        'The structure of a professional services site decides whether buyers and search engines understand the firm. These are the parts I build and can show you.',
+        'The structure of a professional services site decides whether buyers and search engines understand the firm. These are the parts we build and can show you.',
       items: [
         {
           label: 'Case study architecture',
@@ -948,7 +948,7 @@ export const LEGAL_B2B: IndustryPage[] = [
         {
           label: 'Team and service page speed',
           detail:
-            'I hold team and service pages to Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1 on mobile. Team photos are compressed and sized, and the service pages avoid heavy embeds.',
+            'We hold team and service pages to Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds and Cumulative Layout Shift at or under 0.1 on mobile. Team photos are compressed and sized, and the service pages avoid heavy embeds.',
         },
         {
           label: 'Internal linking between services and cases',
@@ -1000,7 +1000,7 @@ export const LEGAL_B2B: IndustryPage[] = [
     faqs: [
       {
         q: 'Can you write our partners’ expertise pages?',
-        a: 'I draft them from interviews and existing material, and each partner approves the final text. Bios and expertise pages should state only what the person can stand behind, such as their experience, credentials and the work they led.',
+        a: 'We draft them from interviews and existing material, and each partner approves the final text. Bios and expertise pages should state only what the person can stand behind, such as their experience, credentials and the work they led.',
       },
       {
         q: 'How do we publish case studies if clients do not want to be named?',
@@ -1016,7 +1016,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       },
       {
         q: 'Which channels do you manage for us?',
-        a: 'I focus on the website, search, local listings, paid search where it fits, content, CRM setup and automation. Partner-led content can be planned and connected to the site, and your team decides how it is shared on each platform.',
+        a: 'We focus on the website, search, local listings, paid search where it fits, content, CRM setup and automation. Partner-led content can be planned and connected to the site, and your team decides how it is shared on each platform.',
       },
     ],
     related: ['financial-services', 'software', 'law-firms'],
@@ -1031,10 +1031,10 @@ export const LEGAL_B2B: IndustryPage[] = [
     accent: 'blue',
     metaTitle: 'B2B Software Marketing: Integration Pages and Trials',
     metaDescription:
-      'I build integration pages, put ads behind the ones driving trials, and send trial events to your CRM. AI tools can describe your product accurately.',
+      'We build integration pages, put ads behind the ones driving trials, and send trial events to your CRM. AI tools can describe your product accurately.',
     eyebrow: 'Software and SaaS companies',
     h1: 'SaaS marketing for the buyer who compares for weeks before a trial',
-    lead: 'Buyers compare integration and pricing pages for weeks before a trial. Ad budget goes behind the integration pages already driving trials, trial and demo events flow into your CRM and onboarding emails, and I keep facts consistent so ChatGPT, Claude and Gemini can describe your company and product accurately when buyers ask for a tool.',
+    lead: 'Buyers compare integration and pricing pages for weeks before a trial. Ad budget goes behind the integration pages already driving trials, trial and demo events flow into your CRM and onboarding emails, and we keep facts consistent so ChatGPT, Claude and Gemini can describe your company and product accurately when buyers ask for a tool.',
     buyerContext:
       'B2B software buyers search by job to be done, by integration and by alternative. They often start with comparison queries, then read documentation, then check pricing and security pages before requesting a demo or starting a trial. The path is long and mostly research-driven, so the site has to serve each step.',
     painPoints: [
@@ -1059,12 +1059,12 @@ export const LEGAL_B2B: IndustryPage[] = [
       {
         service: 'seo',
         t: 'Integration, alternative and comparison pages',
-        d: 'I plan pages for each integration the product supports, each alternative buyers compare against and the main use cases. Each page is built on real product detail, not a template with the name swapped out.',
+        d: 'We plan pages for each integration the product supports, each alternative buyers compare against and the main use cases. Each page is built on real product detail, not a template with the name swapped out.',
       },
       {
         service: 'geo',
         t: 'Product facts AI assistants can cite correctly',
-        d: 'Product, pricing and security pages are written with clear, factual statements that AI assistants can quote. I check how the product is described in AI answers and fix the sources that are wrong.',
+        d: 'Product, pricing and security pages are written with clear, factual statements that AI assistants can quote. We check how the product is described in AI answers and fix the sources that are wrong.',
       },
       {
         service: 'aeo',
@@ -1084,7 +1084,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       {
         service: 'crm-setup-and-management',
         t: 'Trial and demo leads synced to the CRM',
-        d: 'Signups and demo requests flow into HubSpot, GoHighLevel or the CRM your team already uses, with source, plan interest and activation status recorded. I configure the fields and stages, not the product logic.',
+        d: 'Signups and demo requests flow into HubSpot, GoHighLevel or the CRM your team already uses, with source, plan interest and activation status recorded. We configure the fields and stages, not the product logic.',
       },
       {
         service: 'automation',
@@ -1095,7 +1095,7 @@ export const LEGAL_B2B: IndustryPage[] = [
     technical: {
       heading: 'Programmatic pages, schema and product analytics',
       intro:
-        'Software sites reward structure and measurement. These are the technical pieces I set up and can show in the source, in Search Console and in GA4.',
+        'Software sites reward structure and measurement. These are the technical pieces we set up and can show in the source, in Search Console and in GA4.',
       items: [
         {
           label: 'Programmatic integration and alternative pages',
@@ -1174,27 +1174,27 @@ export const LEGAL_B2B: IndustryPage[] = [
       defaultValue: 12000,
     },
     pullQuote:
-      'A trial signup is not a win. The number I care about is how many of those accounts reach the first useful action, and which channel sent them.',
+      'A trial signup is not a win. The number we care about is how many of those accounts reach the first useful action, and which channel sent them.',
     faqs: [
       {
         q: 'Will programmatic pages hurt our rankings?',
-        a: 'They can, if they are thin or duplicate. I build integration and alternative pages only where the product really supports the use case, and each page carries unique, accurate content. Pages that do not meet that bar are not published.',
+        a: 'They can, if they are thin or duplicate. We build integration and alternative pages only where the product really supports the use case, and each page carries unique, accurate content. Pages that do not meet that bar are not published.',
       },
       {
         q: 'Do you write comparison pages about competitors?',
-        a: 'Yes, but they should be accurate and fair. I check every claim against public sources and against your product team’s input. Comparisons that misstate a competitor create legal and trust problems, so I avoid them.',
+        a: 'Yes, but they should be accurate and fair. We check every claim against public sources and against your product team’s input. Comparisons that misstate a competitor create legal and trust problems, so we avoid them.',
       },
       {
         q: 'How do you track trial signups in GA4?',
-        a: 'With events such as trial_start and demo_request, sent with source, campaign and plan parameters, and marked as conversions. I also set up the import into Google Ads so bidding can use signups. Your engineering team decides how the product sends the events.',
+        a: 'With events such as trial_start and demo_request, sent with source, campaign and plan parameters, and marked as conversions. We also set up the import into Google Ads so bidding can use signups. Your engineering team decides how the product sends the events.',
       },
       {
         q: 'Can you run paid search without wasting budget on the wrong accounts?',
-        a: 'Yes. I build campaigns around your ideal customer profile, use negative keyword lists and test the landing pages against the ad’s use case. The budget moves toward the campaigns that produce activated accounts, not just clicks.',
+        a: 'Yes. We build campaigns around your ideal customer profile, use negative keyword lists and test the landing pages against the ad’s use case. The budget moves toward the campaigns that produce activated accounts, not just clicks.',
       },
       {
         q: 'Should our docs live on the main domain?',
-        a: 'Often it helps to keep docs on a path that links clearly to the product, but the right answer depends on your stack and how the docs are built. I can review the current setup and recommend a structure, then make the changes your engineers agree to.',
+        a: 'Often it helps to keep docs on a path that links clearly to the product, but the right answer depends on your stack and how the docs are built. We can review the current setup and recommend a structure, then make the changes your engineers agree to.',
       },
     ],
     related: ['financial-services', 'professional-services', 'law-firms'],

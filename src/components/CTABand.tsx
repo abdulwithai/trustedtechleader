@@ -31,7 +31,7 @@ const CALL_POINTS = [
 export default function CTABand({
   id,
   title = "Let's talk about your marketing.",
-  body = 'Tell me about your business and where your marketing feels stuck. I will take it from there.',
+  body = 'Tell us about your business and where your marketing feels stuck. We will take it from there.',
   primaryHref = SITE.bookHref,
   primaryLabel = SITE.bookLabel,
   secondaryHref,

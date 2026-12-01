@@ -81,14 +81,14 @@ export function SearchQueries({ queries, className = '' }: { queries: string[]; 
   );
 }
 
-/** Founder pull quote (not a testimonial). */
+/** Pull quote (not a testimonial). */
 export function PullQuote({ quote, className = '' }: { quote: string; className?: string }) {
   return (
     <figure className={`ind-quote ${className}`.trim()}>
       <blockquote className="ind-quote__text">
         <p>{quote}</p>
       </blockquote>
-      <figcaption className="ind-quote__by">Abdul Rahman, founder</figcaption>
+      <figcaption className="ind-quote__by">TrustedTechLeader</figcaption>
     </figure>
   );
 }
@@ -140,9 +140,9 @@ export function IndustryCta({ serviceName }: { serviceName: string }) {
   return (
     <CTABand
       title="Let's talk about your marketing."
-      body="Tell me about your business and where your marketing feels stuck. I will take it from there."
+      body="Tell us about your business and where your marketing feels stuck. We will take it from there."
       secondaryHref={`mailto:${SITE.email}?subject=${encodeURIComponent(serviceName)}`}
-      secondaryLabel="Email me instead"
+      secondaryLabel="Email us instead"
       textHref="/services/"
       textLabel="See all services"
     />

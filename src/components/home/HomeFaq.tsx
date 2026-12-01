@@ -27,7 +27,7 @@ const FAQS: FAQItem[] = [
   },
   {
     q: 'Where are you based, and what time zone do you work in?',
-    a: 'I work remotely. Calls are held in US Eastern mornings and early afternoons.',
+    a: 'We work remotely. Calls are held in US Eastern mornings and early afternoons.',
   },
   {
     q: 'How does payment work?',

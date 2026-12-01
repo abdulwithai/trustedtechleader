@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
-import StepRow from '@/components/layout/StepRow';
+import ContactForm from '@/components/contact/ContactForm';
 import { OG_IMAGE, SITE } from '@/lib/site';
 import '@/styles/contact.css';
 
 const title = 'Contact';
 const description =
-  'Book a 20-minute call to look at your current marketing and what to fix first. Content, ads, CRM and automation for US small businesses. No pitch deck.';
+  'Tell us about your business and where your marketing feels stuck. Content, ads, CRM and automation for US small businesses. We reply by email.';
 
 export const metadata: Metadata = {
   title,
@@ -27,34 +28,55 @@ const agenda = [
   },
   {
     title: 'Whether a plan fits.',
-    body: 'If one does, you get a short written proposal. If not, I’ll say so.',
+    body: 'If one does, you get a short written proposal. If not, we’ll say so.',
   },
 ];
 
 export default function ContactPage() {
   return (
     <PageShell>
-      <Section narrow>
-        <p className="eyebrow">Contact</p>
-        <h1>Book a <span className="contact-nowrap">20-minute</span> call</h1>
-        <p className="lead">
-          Pick a time that suits you. I&rsquo;ll look at your current marketing and what to fix first. No pitch deck, no pressure.
-        </p>
-        <div className="contact-actions">
-          <a className="btn btn--primary" href={SITE.bookHref}>
-            Pick a time
-          </a>
-        </div>
-        <ul className="contact-links">
-          <li>
-            Prefer email? <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-          </li>
-        </ul>
-      </Section>
+      <Section className="contact-page">
+        <div className="contact-split">
+          <div className="contact-intro">
+            <p className="eyebrow">Contact</p>
+            <h1>Contact us</h1>
+            <p className="lead">
+              Tell us about your business and where your marketing feels stuck. We will reply by email.
+            </p>
 
-      <Section aria-labelledby="contact-agenda-title">
-        <h2 id="contact-agenda-title">What we&rsquo;ll cover on the call</h2>
-        <StepRow steps={agenda} className="contact-agenda" />
+            <section className="contact-agenda" aria-labelledby="contact-agenda-title">
+              <h2 className="contact-agenda__title" id="contact-agenda-title">What to expect</h2>
+              <ol className="contact-agenda__list">
+                {agenda.map((step, i) => (
+                  <li className="contact-agenda__item" key={i}>
+                    <span className="contact-agenda__num" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="contact-agenda__text">
+                      <strong>{step.title}</strong> {step.body}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <p className="contact-agenda__cta">
+                <Link className="btn btn--secondary" href={SITE.bookHref}>
+                  Or book a free 20-minute call
+                </Link>
+              </p>
+            </section>
+
+            <ul className="contact-links">
+              <li>
+                Prefer email? <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="contact-panel card">
+            <h2 className="contact-panel__title">Send us a message</h2>
+            <ContactForm />
+          </div>
+        </div>
       </Section>
     </PageShell>
   );

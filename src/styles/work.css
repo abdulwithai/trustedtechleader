@@ -1,4 +1,4 @@
-/* /work portfolio styles. Uses tokens from tokens.css. */
+/* Past builds index card styles (shared .work-grid / .work-card classes). Uses tokens from tokens.css. */
 .concept-banner { background: var(--ttl-charcoal); color: var(--ttl-bg); border-bottom: 3px solid var(--ttl-terracotta); }
 .concept-banner__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-block: 14px; }
 .concept-banner__tag { font-family: var(--font-mono); font-size: var(--fs-small); font-weight: 700; letter-spacing: 0.12em; background: var(--ttl-terracotta-dark); color: #fff; padding: 4px 12px; border-radius: var(--radius); }

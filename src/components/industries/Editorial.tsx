@@ -76,7 +76,7 @@ export default function Editorial({ page }: { page: IndustryPage }) {
         <section className="ind-ed__ch" aria-labelledby="ed-ch4">
           <p className="ind-ed__num" aria-hidden="true">04</p>
           <div className="ind-ed__content">
-            <h2 id="ed-ch4">How I apply it</h2>
+            <h2 id="ed-ch4">How we apply it</h2>
             <PlaybookList items={page.playbook} reveal />
           </div>
         </section>

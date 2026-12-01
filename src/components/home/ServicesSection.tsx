@@ -117,7 +117,7 @@ export default function ServicesSection() {
         </div>
 
         <p className="ha-services-note">
-          Ad spend and software fees (ad platforms, CRM, automation tools) are paid directly by you, never part of my fee.
+          Ad spend and software fees (ad platforms, CRM, automation tools) are paid directly by you, never part of our fee.
         </p>
       </div>
     </section>
