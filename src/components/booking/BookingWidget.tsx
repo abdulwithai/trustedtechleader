@@ -42,7 +42,7 @@ export function validateBooking(values: FormValues): FormErrors {
   else if (!isValidEmail(email)) errors.email = 'Enter a valid email address, like name@company.com.';
   if (values.company.trim().length > 150) errors.company = 'Keep the company name under 150 characters.';
   if (values.website.trim().length > 200) errors.website = 'Keep the website under 200 characters.';
-  if (!need) errors.need = 'Tell me briefly what you need help with.';
+  if (!need) errors.need = 'Tell us briefly what you need help with.';
   else if (need.length > 1000) errors.need = 'Keep this under 1000 characters.';
   return errors;
 }
@@ -495,8 +495,8 @@ export default function BookingWidget() {
               <p className="booking-form__note">
                 <LockIcon />
                 {emailOn
-                  ? 'You will get a calendar invite by email. Your details go only to me, to prepare for the call.'
-                  : 'Your details go only to me, to prepare for the call.'}{' '}
+                  ? 'You will get a calendar invite by email. Your details go only to us, to prepare for the call.'
+                  : 'Your details go only to us, to prepare for the call.'}{' '}
                 <a href="/privacy/">Privacy policy</a>
               </p>
             </div>
@@ -521,7 +521,7 @@ export default function BookingWidget() {
                 </span>
               </p>
             ) : null}
-            <p className="booking-confirm__what">{meetingMinutes}-minute online call with Abdul Rahman</p>
+            <p className="booking-confirm__what">{meetingMinutes}-minute online call with TrustedTechLeader</p>
           </div>
           {emailOn ? (
             <p>
