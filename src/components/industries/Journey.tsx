@@ -5,7 +5,8 @@ import HeroMedia from './HeroMedia';
 import JourneyStepper from './JourneyStepper';
 import ValueCalculator from './ValueCalculator';
 import { accentClass, detailMedia, heroMedia } from './lib';
-import { Crumbs, IndustryCta, IndustryFaq, PainList, PlaybookList, PullQuote, RelatedIndustries, SchemaChips, SearchQueries } from './Parts';
+import FaqSplit from '@/components/layout/FaqSplit';
+import { Crumbs, IndustryCta, PainList, PlaybookList, PullQuote, RelatedIndustries, SchemaChips, SearchQueries } from './Parts';
 
 /** Photo collage hero, then the interactive journey stepper as the centrepiece. */
 export default function Journey({ page }: { page: IndustryPage }) {
@@ -63,14 +64,14 @@ export default function Journey({ page }: { page: IndustryPage }) {
       <section className="ind-jrn__sec" aria-labelledby="jrn-pain">
         <div className="container">
           <h2 id="jrn-pain">Where the leads leak</h2>
-          <PainList items={page.painPoints} />
+          <PainList items={page.painPoints} reveal />
         </div>
       </section>
 
       <section className="ind-jrn__sec" aria-labelledby="jrn-play">
         <div className="container">
           <h2 id="jrn-play">How I apply it</h2>
-          <PlaybookList items={page.playbook} className="ind-jrn__play" />
+          <PlaybookList items={page.playbook} className="ind-jrn__play" reveal />
         </div>
       </section>
 
@@ -80,7 +81,7 @@ export default function Journey({ page }: { page: IndustryPage }) {
         <div className="container">
           <h2 id="jrn-tech">{page.technical.heading}</h2>
           <p className="ind-lede">{page.technical.intro}</p>
-          <ul className="ind-jrn__checks">
+          <ul className="ind-jrn__checks" data-reveal-group="">
             {page.technical.items.map((item) => (
               <li key={item.label}>
                 <h3>{item.label}</h3>
@@ -101,12 +102,11 @@ export default function Journey({ page }: { page: IndustryPage }) {
 
       <section className="ind-jrn__sec" aria-labelledby="jrn-faq">
         <div className="container">
-          <h2 id="jrn-faq">Questions</h2>
-          <IndustryFaq items={page.faqs} />
+          <FaqSplit title="Questions" titleId="jrn-faq" items={page.faqs} />
         </div>
       </section>
 
-      <RelatedIndustries slugs={page.related} />
+      <RelatedIndustries slugs={page.related} reveal />
       <IndustryCta serviceName={page.serviceName} />
     </div>
   );

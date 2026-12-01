@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import Button from '@/components/Button';
+import FaqSplit from '@/components/layout/FaqSplit';
 import { SITE } from '@/lib/site';
 import { GROUP_LABELS, type IndustryPage } from '@/lib/industries/types';
 import HeroMedia from './HeroMedia';
 import JourneyStepper from './JourneyStepper';
 import ValueCalculator from './ValueCalculator';
 import { SERVICE_LABELS, accentClass, heroMedia, serviceHref } from './lib';
-import { Crumbs, IndustryCta, IndustryFaq, PainList, PullQuote, RelatedIndustries, SchemaChips, SearchQueries } from './Parts';
+import { Crumbs, IndustryCta, JourneyStrip, PainList, PullQuote, RelatedIndustries, SchemaChips, SearchQueries } from './Parts';
 
 /**
  * Spec order: sheet metadata and schema chips, technical spec table, RFQ flow diagram, playbook matrix,
@@ -91,15 +92,12 @@ export default function Spec({ page }: { page: IndustryPage }) {
           <p className="ind-spec__code">SEC-02</p>
           <h2 id="spec-flow-h">Inquiry flow</h2>
         </div>
-        <ol className="ind-spec__flow" aria-label="RFQ flow stages">
-          {page.journey.map((s, i) => (
-            <li key={s.stage} className="ind-spec__node">
-              <span className="ind-spec__node-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <span className="ind-spec__node-name">{s.stage}</span>
-            </li>
-          ))}
-        </ol>
-        <JourneyStepper stages={page.journey} label="Inquiry flow details" className="ind-spec__stepper" />
+        <div className="ind-jdesk">
+          <JourneyStrip stages={page.journey} label="RFQ flow stages" className="ind-spec__flow" />
+        </div>
+        <div className="ind-jmobile">
+          <JourneyStepper stages={page.journey} label="Inquiry flow details" className="ind-spec__stepper" />
+        </div>
       </section>
 
       <section className="ind-spec__sec" aria-labelledby="spec-play">
@@ -135,7 +133,7 @@ export default function Spec({ page }: { page: IndustryPage }) {
           <p className="ind-spec__code">SEC-04</p>
           <h2 id="spec-findings">Findings</h2>
         </div>
-        <PainList items={page.painPoints} className="ind-spec__findings" />
+        <PainList items={page.painPoints} className="ind-spec__findings" reveal />
         <PullQuote quote={page.pullQuote} />
       </section>
 
@@ -148,14 +146,10 @@ export default function Spec({ page }: { page: IndustryPage }) {
       </section>
 
       <section className="ind-spec__sec" aria-labelledby="spec-faq">
-        <div className="ind-spec__sec-head">
-          <p className="ind-spec__code">SEC-06</p>
-          <h2 id="spec-faq">Questions</h2>
-        </div>
-        <IndustryFaq items={page.faqs} />
+        <FaqSplit eyebrow="SEC-06" title="Questions" titleId="spec-faq" items={page.faqs} className="ind-spec__faq" />
       </section>
 
-      <RelatedIndustries slugs={page.related} />
+      <RelatedIndustries slugs={page.related} reveal />
       <IndustryCta serviceName={page.serviceName} />
     </div>
   );

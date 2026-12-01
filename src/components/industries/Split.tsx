@@ -1,4 +1,5 @@
 import Button from '@/components/Button';
+import FaqSplit from '@/components/layout/FaqSplit';
 import { SITE } from '@/lib/site';
 import type { IndustryPage } from '@/lib/industries/types';
 import HeroMedia from './HeroMedia';
@@ -9,7 +10,6 @@ import { accentClass, detailMedia, heroMedia } from './lib';
 import {
   Crumbs,
   IndustryCta,
-  IndustryFaq,
   PainList,
   PlaybookList,
   PullQuote,
@@ -88,12 +88,12 @@ export default function Split({ page }: { page: IndustryPage }) {
 
           <section id="split-leaks" className="ind-split__sec" aria-labelledby="split-leaks-h">
             <h2 id="split-leaks-h">Where leads leak</h2>
-            <PainList items={page.painPoints} />
+            <PainList items={page.painPoints} reveal />
           </section>
 
           <section id="split-playbook" className="ind-split__sec" aria-labelledby="split-playbook-h">
             <h2 id="split-playbook-h">How I apply it</h2>
-            <PlaybookList items={page.playbook} />
+            <PlaybookList items={page.playbook} reveal />
           </section>
 
           <section id="split-value" className="ind-split__sec" aria-labelledby="split-value-h">
@@ -113,13 +113,12 @@ export default function Split({ page }: { page: IndustryPage }) {
           </section>
 
           <section id="split-questions" className="ind-split__sec" aria-labelledby="split-q-h">
-            <h2 id="split-q-h">Questions</h2>
-            <IndustryFaq items={page.faqs} />
+            <FaqSplit title="Questions" titleId="split-q-h" items={page.faqs} className="ind-split__faq" />
           </section>
         </div>
       </div>
 
-      <RelatedIndustries slugs={page.related} />
+      <RelatedIndustries slugs={page.related} reveal />
       <IndustryCta serviceName={page.serviceName} />
     </div>
   );

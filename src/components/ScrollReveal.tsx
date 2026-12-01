@@ -11,7 +11,7 @@ import { usePathname } from 'next/navigation';
 const AUTO_SELECTOR = 'section h2, .card, .faq__item, [data-reveal-group] > *';
 /** Subtrees and elements that are never animated (homepage sections own their own motion, plus hidden content). */
 const EXCLUDE_SELECTOR =
-  '.ha-hero, .ha-ce, .ha-reels, .ha-tools, [data-reveal-off], .ind-reveal, .visually-hidden, [hidden]';
+  '.ha-hero, .ha-ce, .ha-reels, .ha-tools, [data-reveal-off], .visually-hidden, [hidden]';
 const STAGGER_MS = 110;
 const MAX_STEPS = 6;
 
@@ -70,7 +70,13 @@ export default function ScrollReveal() {
 
     // Read all geometry before writing any classes.
     const viewportH = window.innerHeight;
-    const below = targets.filter((el) => el.getBoundingClientRect().top >= viewportH);
+    const viewportW = window.innerWidth;
+    // Only below-the-fold targets. Skip ones parked off-screen sideways (horizontal scroll rails on
+    // mobile): they would stay hidden until swiped into view.
+    const below = targets.filter((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top >= viewportH && r.left < viewportW && r.right > 0;
+    });
 
     const revealed: HTMLElement[] = [];
     const stepByGroup = new Map<Element | null, number>();

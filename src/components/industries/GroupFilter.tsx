@@ -48,7 +48,7 @@ export default function GroupFilter({ groups }: { groups: Group[] }) {
           hidden={active !== 'all' && active !== g.id}
         >
           <h2 id={`grp-${g.id}`} className="ind-grp__h">{g.label}</h2>
-          <ul className="ind-grid">
+          <ul className="ind-grid" data-reveal-group="">
             {g.items.map((i) => (
               <li key={i.slug}>
                 <Link

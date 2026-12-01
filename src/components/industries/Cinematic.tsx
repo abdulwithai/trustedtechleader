@@ -1,5 +1,6 @@
 import Button from '@/components/Button';
 import { Section } from '@/components/Container';
+import FaqSplit from '@/components/layout/FaqSplit';
 import { SITE } from '@/lib/site';
 import type { IndustryPage } from '@/lib/industries/types';
 import HeroMedia from './HeroMedia';
@@ -9,7 +10,7 @@ import { accentClass, detailMedia, heroMedia } from './lib';
 import {
   Crumbs,
   IndustryCta,
-  IndustryFaq,
+  JourneyStrip,
   PainList,
   PlaybookList,
   PullQuote,
@@ -20,7 +21,7 @@ import {
 
 /**
  * Cinematic order: full-bleed hero, playbook rail, full-bleed pull quote, pain rail, journey,
- * two-column technical, calculator, searches, FAQ, related.
+ * technical grid, calculator, searches, FAQ, related.
  */
 export default function Cinematic({ page }: { page: IndustryPage }) {
   const hero = heroMedia(page.slug);
@@ -44,33 +45,38 @@ export default function Cinematic({ page }: { page: IndustryPage }) {
         </div>
       </section>
 
-      <Section aria-labelledby="cin-play" className="ind-reveal">
+      <Section aria-labelledby="cin-play">
         <h2 id="cin-play">How I apply it</h2>
-        <PlaybookList items={page.playbook} className="ind-cin__rail ind-cin__rail--play" />
+        <PlaybookList items={page.playbook} className="ind-cin__rail ind-cin__rail--play" reveal />
       </Section>
 
-      <section className="ind-cin__quote-band ind-reveal" aria-label="Founder note">
+      <section className="ind-cin__quote-band" aria-label="Founder note">
         <div className="container">
           <PullQuote quote={page.pullQuote} />
         </div>
       </section>
 
-      <Section aria-labelledby="cin-pain" className="ind-reveal">
+      <Section aria-labelledby="cin-pain">
         <h2 id="cin-pain">Where the leads leak</h2>
-        <PainList items={page.painPoints} className="ind-cin__rail" />
+        <PainList items={page.painPoints} className="ind-cin__rail" reveal />
       </Section>
 
-      <section className="ind-cin__journey ind-reveal" aria-labelledby="cin-journey">
+      <section className="ind-cin__journey" aria-labelledby="cin-journey">
         <div className="container">
           <h2 id="cin-journey">The buyer path</h2>
-          <JourneyStepper stages={page.journey} label="Buyer journey stages" />
+          <div className="ind-jdesk">
+            <JourneyStrip stages={page.journey} label="Buyer journey stages" className="ind-cin__strip" />
+          </div>
+          <div className="ind-jmobile">
+            <JourneyStepper stages={page.journey} label="Buyer journey stages" />
+          </div>
         </div>
       </section>
 
-      <Section aria-labelledby="cin-tech" className="ind-reveal">
+      <Section aria-labelledby="cin-tech">
         <h2 id="cin-tech">{tech.heading}</h2>
         <p className="ind-lede">{tech.intro}</p>
-        <ul className="ind-cin__tech">
+        <ul className="ind-cin__tech" data-reveal-group="">
           {tech.items.map((item) => (
             <li key={item.label}>
               <h3>{item.label}</h3>
@@ -80,7 +86,7 @@ export default function Cinematic({ page }: { page: IndustryPage }) {
         </ul>
       </Section>
 
-      <section id="cin-value" className="ind-cin__value ind-reveal" aria-labelledby="cin-value-h">
+      <section id="cin-value" className="ind-cin__value" aria-labelledby="cin-value-h">
         <div className="container">
           <h2 id="cin-value-h">What a lead is worth</h2>
           <p className="ind-cin__value-lede">Multiply the leads you get by how many become customers, then by what one customer is worth.</p>
@@ -88,7 +94,7 @@ export default function Cinematic({ page }: { page: IndustryPage }) {
         </div>
       </section>
 
-      <Section aria-labelledby="cin-who" className="ind-cin__who ind-reveal">
+      <Section aria-labelledby="cin-who" className="ind-cin__who">
         <div className="ind-cin__who-grid">
           <div>
             <h2 id="cin-who">Who is searching</h2>
@@ -104,12 +110,11 @@ export default function Cinematic({ page }: { page: IndustryPage }) {
         <SchemaChips types={page.schemaTypes} />
       </Section>
 
-      <Section aria-labelledby="cin-faq" className="ind-reveal">
-        <h2 id="cin-faq">Questions</h2>
-        <IndustryFaq items={page.faqs} />
+      <Section aria-labelledby="cin-faq">
+        <FaqSplit title="Questions" titleId="cin-faq" items={page.faqs} />
       </Section>
 
-      <RelatedIndustries slugs={page.related} />
+      <RelatedIndustries slugs={page.related} reveal />
       <IndustryCta serviceName={page.serviceName} />
     </div>
   );
