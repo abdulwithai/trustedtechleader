@@ -159,6 +159,13 @@ export function parseConfig(env = {}) {
   const slackUrl = strVar(env, 'SLACK_WEBHOOK_URL');
   if (slackUrl && !slackUrl.startsWith('https://')) throw new ConfigError('SLACK_WEBHOOK_URL must be an https URL');
 
+  // Optional Cloudflare Turnstile on POST /book. Both keys are needed; setting only one is a mistake, not "off".
+  const turnstileSiteKey = strVar(env, 'TURNSTILE_SITE_KEY');
+  const turnstileSecretKey = strVar(env, 'TURNSTILE_SECRET_KEY');
+  if (Boolean(turnstileSiteKey) !== Boolean(turnstileSecretKey)) {
+    throw new ConfigError('TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY must both be set, or both left empty to turn the CAPTCHA off');
+  }
+
   return {
     port: intVar(env, 'PORT', 9300, { min: 1, max: 65535 }),
     host: strVar(env, 'HOST', '127.0.0.1') || '127.0.0.1',
@@ -194,6 +201,12 @@ export function parseConfig(env = {}) {
     slack: {
       configured: Boolean(slackUrl),
       webhookUrl: slackUrl,
+    },
+    turnstile: {
+      enabled: Boolean(turnstileSiteKey && turnstileSecretKey),
+      // siteKey is public (sent to the page). secretKey is private: never log it, never return it.
+      siteKey: turnstileSiteKey || null,
+      secretKey: turnstileSecretKey || null,
     },
     reminders: {
       intervalMinutes: intVar(env, 'REMINDER_INTERVAL_MINUTES', 5, { min: 1, max: 60 }),
@@ -252,6 +265,7 @@ export function describeConfig(config) {
     google: config.google.configured,
     email: config.email.configured,
     slack: config.slack.configured,
+    turnstile: config.turnstile.enabled,
     meetingMinutes: config.availability.meetingMinutes,
     bufferMinutes: config.availability.bufferMinutes,
     stepMinutes: config.availability.stepMinutes,
