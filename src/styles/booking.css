@@ -91,6 +91,8 @@
 @media (min-width: 540px) { .booking-form__actions .btn { width: auto; } }
 .booking-form__actions .btn:disabled { opacity: 0.7; cursor: progress; }
 .booking-form__note { margin: 0; font-size: var(--fs-small); color: var(--color-text-muted); }
+/* Turnstile (managed) is about 65px tall. Reserve that space so the form does not jump when it loads. */
+.booking-captcha { min-height: 65px; margin: 0 0 16px; }
 
 /* Confirmation + manage */
 .booking-confirm p, .booking-manage p { max-width: var(--measure); }

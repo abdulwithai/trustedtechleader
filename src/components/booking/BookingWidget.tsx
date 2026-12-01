@@ -15,6 +15,7 @@ import {
   type BookingConfig,
 } from './api';
 import SlotPicker, { formatDateTime } from './SlotPicker';
+import Turnstile, { type TurnstileHandle } from './Turnstile';
 import { useVisitorPrefs } from './timezones';
 
 type Step = 'pick' | 'details' | 'done';
@@ -106,6 +107,11 @@ export default function BookingWidget() {
   const [notice, setNotice] = useState('');
   const [values, setValues] = useState<FormValues>({ name: '', email: '', company: '', website: '', need: '' });
   const [honeypot, setHoneypot] = useState('');
+  // Turnstile: only present when the server has the CAPTCHA on. Tokens are single-use.
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const captchaRef = useRef<TurnstileHandle>(null);
+  const captchaSiteKey = config?.turnstileSiteKey ?? null;
+  const captchaPending = Boolean(captchaSiteKey) && !captchaToken;
   const [errors, setErrors] = useState<FormErrors>({});
   const [formError, setFormError] = useState('');
   const [formErrorCode, setFormErrorCode] = useState('');
@@ -152,7 +158,7 @@ export default function BookingWidget() {
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!picked || submitting || !zone) return;
+    if (!picked || submitting || !zone || captchaPending) return;
 
     const found = validateBooking(values);
     setErrors(found);
@@ -175,12 +181,16 @@ export default function BookingWidget() {
         need: values.need.trim(),
         timezone: zone,
         hp: honeypot,
+        turnstileToken: captchaToken ?? undefined,
       });
       setBooking(res.booking);
       setStep('done');
       const w = window as unknown as { dataLayer?: { push?: (item: unknown) => unknown } };
       if (w.dataLayer && typeof w.dataLayer.push === 'function') w.dataLayer.push({ event: 'booking_complete' });
     } catch (err) {
+      // Tokens are single-use: any failed submit needs a fresh check before the next try.
+      setCaptchaToken(null);
+      captchaRef.current?.reset();
       if (isStaleSlotError(err)) {
         setNotice(errorMessage(err));
         setPicked(null);
@@ -393,10 +403,15 @@ export default function BookingWidget() {
               </div>
             ) : null}
 
+            {captchaSiteKey ? (
+              <Turnstile ref={captchaRef} siteKey={captchaSiteKey} onToken={setCaptchaToken} />
+            ) : null}
+
             <div className="booking-form__actions">
-              <button type="submit" className="btn btn--primary" disabled={submitting} aria-busy={submitting}>
+              <button type="submit" className="btn btn--primary" disabled={submitting || captchaPending} aria-busy={submitting}>
                 {submitting ? 'Booking your call…' : 'Book this time'}
               </button>
+              {captchaPending ? <p className="booking-form__note">Complete the security check above to book.</p> : null}
               <p className="booking-form__note">
                 {emailOn
                   ? 'You will get a calendar invite by email. Your details go only to me, to prepare for the call.'
