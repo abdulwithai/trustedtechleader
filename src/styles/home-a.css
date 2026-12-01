@@ -238,7 +238,7 @@
 .ha-reels {
   background: #0E1530;
   color: #FFFFFF;
-  padding: clamp(48px, 6vw, 80px) 0 clamp(40px, 5vw, 64px);
+  padding: var(--section-y) 0 calc(var(--section-y) * 0.8);
   overflow: hidden;
 }
 .ha-reels-head {
@@ -255,8 +255,8 @@
 .ha-reels-h2 {
   font-family: var(--ha-display);
   font-weight: 700;
-  font-size: clamp(30px, 4vw, 52px);
-  line-height: 1.05;
+  font-size: var(--fs-h2);
+  line-height: 1.08;
   letter-spacing: -0.03em;
   color: #FFFFFF;
 }
@@ -337,7 +337,7 @@
   overflow: hidden;
   background: #0E1530;
   color: #FFFFFF;
-  padding: clamp(72px, 9vw, 128px) clamp(20px, 4vw, 40px);
+  padding: var(--section-y) clamp(20px, 4vw, 40px);
 }
 .ha-ce-wall { position: absolute; inset: 0; pointer-events: none; opacity: 0.14; }
 .ha-ce-wall .ha-tile-media { filter: grayscale(0.6); }
@@ -382,8 +382,8 @@
 .ha-ce-h2 {
   font-family: var(--ha-display);
   font-weight: 700;
-  font-size: clamp(34px, 4vw, 54px);
-  line-height: 1.06;
+  font-size: var(--fs-h2);
+  line-height: 1.08;
   letter-spacing: -0.04em;
   color: #FFFFFF;
 }
@@ -880,95 +880,157 @@
 .ha-s-tm .ha-k5 { left: 36%; top: 41%; height: 36%; }
 .ha-s-tm .ha-k6 { left: 63.5%; }
 
-/* ---------- services ---------- */
-.ha-services { padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px); }
+/* ---------- services (grouped grid, one card per discipline) ---------- */
+.ha-services { padding: var(--section-y) clamp(20px, 4vw, 40px); }
 .ha-services-inner {
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: clamp(32px, 4vw, 48px);
+  gap: clamp(24px, 3vw, 32px);
+}
+.ha-services-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 32px;
 }
 .ha-services-h2 {
   font-family: var(--ha-display);
   font-weight: 700;
-  font-size: clamp(34px, 4.6vw, 60px);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-size: var(--fs-h2);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
   color: #0E1530;
+  max-width: 22ch;
+}
+.ha-services-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.ha-services-lead {
+  max-width: 60ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ttl-stone-text);
+}
+.ha-services-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: #E7EBFF;
+  color: #2F4BFF;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 .ha-svc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
 }
-.ha-card {
+@media (min-width: 640px) {
+  .ha-svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .ha-svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.ha-svc-card {
   display: flex;
   flex-direction: column;
-  gap: 18px;
   min-width: 0;
+  overflow: hidden;
   background: #FFFFFF;
-  border: 1.5px solid #D6D3CB;
+  border: 1.5px solid var(--ttl-border);
   border-radius: 12px;
-  padding: clamp(24px, 3vw, 36px);
+  box-shadow: var(--shadow-card);
 }
-.ha-card:hover {
-  transform: translateY(-4px);
-  border-color: #2F4BFF;
-  box-shadow: 0 14px 30px rgba(14, 21, 48, 0.1);
+.ha-svc-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #0E1530;
+  color: #FFFFFF;
 }
-.ha-card:focus-within { border-color: #2F4BFF; }
-.ha-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.ha-icon-box {
+.ha-svc-ico {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  flex: none;
-  width: 56px;
-  height: 56px;
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+.ha-svc-title {
+  font-family: var(--ha-display);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+.ha-svc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1 1 auto;
+  padding: 18px 20px;
+}
+.ha-svc-item { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.ha-svc-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
   background: #E7EBFF;
   color: #2F4BFF;
-}
-.ha-num {
-  font-family: var(--ha-display);
+  font-size: 14px;
   font-weight: 700;
-  font-size: 76px;
-  line-height: 0.85;
-  letter-spacing: -0.05em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px #0E1530;
+  line-height: 1.3;
+  text-decoration: none;
+  max-width: 100%;
 }
-.ha-card-title {
-  font-family: var(--ha-display);
+.ha-svc-chip:hover { background: #D6DEFF; color: var(--blue-hover); }
+.ha-svc-sum {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ttl-stone-text);
+}
+.ha-svc-foot { padding: 14px 20px 16px; border-top: 1px solid #E2DFD7; }
+.ha-svc-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 15px;
   font-weight: 700;
-  font-size: 26px;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  color: #0E1530;
+  color: #2F4BFF;
+  text-decoration: none;
+  text-underline-offset: 4px;
 }
-.ha-card-lead { font-size: 19px; font-weight: 500; line-height: 1.45; color: #0E1530; }
-.ha-card-list { display: flex; flex-direction: column; gap: 8px; font-size: 16px; color: #0E1530; }
-.ha-card-list li { display: flex; gap: 12px; align-items: baseline; }
-.ha-bullet {
-  flex: 0 0 8px;
-  width: 8px;
-  height: 8px;
-  background: #2F4BFF;
-  transform: translateY(-1px);
-}
-.ha-card-note {
+.ha-svc-more:hover { text-decoration: underline; }
+.ha-services-note {
+  max-width: 80ch;
   font-size: 14px;
   line-height: 1.5;
-  color: #4A5070;
-  border-top: 1px solid #E2DFD7;
-  padding-top: 14px;
+  color: var(--ttl-stone-text);
 }
 
 /* ---------- motion (only when the user has not asked for reduced motion) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .ha-cta,
-  .ha-card { transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, filter 0.18s ease; }
+  .ha-svc-card { transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.18s ease; }
+  .ha-svc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); }
   .ha-cta .ha-arr { transition: transform 0.2s ease; }
   .ha-cta:hover .ha-arr { transform: translateX(5px); }
   .ha-step-title,

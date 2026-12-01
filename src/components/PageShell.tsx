@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
+import ScrollReveal from './ScrollReveal';
 
 /** Wraps a page with skip link, header, <main id="main"> and footer. */
 export default function PageShell({ children, className = '' }: { children: ReactNode; className?: string }) {
@@ -10,6 +11,7 @@ export default function PageShell({ children, className = '' }: { children: Reac
       <SiteHeader />
       <main id="main" className={className || undefined}>{children}</main>
       <SiteFooter />
+      <ScrollReveal />
     </>
   );
 }

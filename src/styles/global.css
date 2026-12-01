@@ -27,8 +27,8 @@ ul, ol { padding-left: 1.2em; }
 small, .small { font-size: var(--fs-small); }
 .caption { font-size: var(--fs-caption); }
 .mono { font-family: var(--font-mono); }
-.eyebrow { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); margin: 0 0 12px; }
-.lead { font-size: 1.1875rem; max-width: 60ch; }
+.eyebrow { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); margin: 0 0 10px; }
+.lead { font-size: 1.125rem; max-width: 60ch; }
 .muted { color: var(--color-text-muted); }
 
 /* Focus: 3px solid ink on light surfaces, white on dark (see chrome.css) */
@@ -49,13 +49,13 @@ small, .small { font-size: var(--fs-small); }
 .stack > * + * { margin-top: 1rem; }
 
 /* Cards */
-.card { background: var(--ttl-white); border: 1px solid var(--ttl-border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 28px; transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+.card { background: var(--ttl-white); border: 1px solid var(--ttl-border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 22px; transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
 .card--lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-card-hover); }
 .pill { display: inline-block; background: var(--blue); color: #fff; font-size: var(--fs-caption); font-weight: 600; padding: 4px 12px; border-radius: var(--radius-pill); letter-spacing: 0.02em; }
 .badge { display: inline-block; background: var(--ink); color: #fff; font-family: var(--font-mono); font-size: var(--fs-caption); padding: 4px 10px; border-radius: var(--radius); text-transform: uppercase; letter-spacing: 0.06em; }
 
 /* Buttons (Button.tsx). Primary: blue, white text. Secondary: outlined ink. */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: var(--radius-btn); font-family: var(--font-body); font-size: 1.0625rem; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; border: 2px solid transparent; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: var(--radius-btn); font-family: var(--font-body); font-size: 1rem; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; border: 2px solid transparent; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease); }
 .btn:hover { filter: brightness(0.92); }
 .btn--primary { background: var(--blue); color: #fff; }
 .btn--primary:hover { background: var(--blue-hover); color: #fff; filter: none; }
@@ -63,7 +63,7 @@ small, .small { font-size: var(--fs-small); }
 .btn--secondary:hover { background: var(--ink); color: #fff; border-color: var(--ink); filter: none; }
 .section--forest .btn--secondary { color: #fff; border-color: #fff; }
 .section--forest .btn--secondary:hover { background: #fff; color: var(--ink); border-color: #fff; }
-.btn--sm { min-height: 44px; padding: 0 18px; font-size: 0.9375rem; }
+.btn--sm { min-height: 40px; padding: 0 18px; font-size: 0.9375rem; }
 .btn:focus-visible { outline-offset: 3px; }
 
 /* Founder portrait photo treatment */
@@ -72,15 +72,23 @@ small, .small { font-size: var(--fs-small); }
 /* FAQ accordion (details/summary) */
 .faq { border-top: 1px solid var(--ttl-border); }
 .faq__item { border-bottom: 1px solid var(--ttl-border); }
-.faq__q { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--ttl-near-black); }
+.faq__q { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 700; color: var(--ttl-near-black); }
 .faq__q::-webkit-details-marker { display: none; }
 .faq__chev { flex: none; width: 20px; height: 20px; color: var(--blue); transition: transform var(--dur-med) var(--ease); }
 .faq__item[open] .faq__chev { transform: rotate(180deg); }
-.faq__a { overflow: hidden; padding: 0 0 20px; max-width: var(--measure); }
+.faq__a { overflow: hidden; padding: 0 0 16px; max-width: var(--measure); }
 .faq__a > :last-child { margin-bottom: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .btn:hover, .card--lift:hover { transform: none; }
+}
+
+/* Scroll reveal (src/components/ScrollReveal.tsx). JS adds .rv to below-fold targets after mount,
+   then .rv-in when they enter the viewport, and removes both when the transition ends.
+   No JS, or reduced motion: nothing is hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  .rv { opacity: 0; transform: translate3d(0, 24px, 0); }
+  .rv.rv-in { opacity: 1; transform: none; transition: opacity var(--dur-reveal) var(--ease-out-expo) var(--rv-delay, 0ms), transform var(--dur-reveal) var(--ease-out-expo) var(--rv-delay, 0ms); }
 }
