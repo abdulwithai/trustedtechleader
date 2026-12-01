@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { DM_Sans, JetBrains_Mono, Sora } from 'next/font/google';
 import { SITE } from '@/lib/site';
 import Tracking from '@/components/Tracking';
+import AttributionTracker from '@/components/AttributionTracker';
 import '@/styles/tokens.css';
 import '@/styles/global.css';
 import '@/styles/chrome.css';
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         {children}
         <Tracking />
+        <AttributionTracker />
       </body>
     </html>
   );
