@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import CTABand from '@/components/CTABand';
-import FAQ from '@/components/FAQ';
 import { SITE } from '@/lib/site';
 import type { IndustryPage, ServiceSlug } from '@/lib/industries/types';
 import { SERVICE_LABELS, industryHref, relatedIndustries, serviceHref } from './lib';
@@ -18,10 +17,13 @@ export function Crumbs({ name, tone = 'light' }: { name: string; tone?: 'light' 
   );
 }
 
-/** Four pain points as cards. Layouts restyle the list through the className. */
-export function PainList({ items, className = '' }: { items: IndustryPage['painPoints']; className?: string }) {
+/**
+ * Four pain points as cards. Layouts restyle the list through the className.
+ * `reveal` marks the list as a scroll-reveal group so the cards stagger in (global ScrollReveal).
+ */
+export function PainList({ items, className = '', reveal = false }: { items: IndustryPage['painPoints']; className?: string; reveal?: boolean }) {
   return (
-    <ul className={`ind-pain ${className}`.trim()}>
+    <ul className={`ind-pain ${className}`.trim()} data-reveal-group={reveal ? '' : undefined}>
       {items.map((p) => (
         <li className="ind-pain__item" key={p.t}>
           <h3 className="ind-pain__t">{p.t}</h3>
@@ -42,9 +44,9 @@ export function ServiceLink({ service }: { service: ServiceSlug }) {
 }
 
 /** Playbook: how each service applies to this industry, each card linking to its service page. */
-export function PlaybookList({ items, className = '' }: { items: IndustryPage['playbook']; className?: string }) {
+export function PlaybookList({ items, className = '', reveal = false }: { items: IndustryPage['playbook']; className?: string; reveal?: boolean }) {
   return (
-    <ul className={`ind-play ${className}`.trim()}>
+    <ul className={`ind-play ${className}`.trim()} data-reveal-group={reveal ? '' : undefined}>
       {items.map((p, i) => (
         <li className="ind-play__item" key={p.service}>
           <span className="ind-play__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -91,19 +93,34 @@ export function PullQuote({ quote, className = '' }: { quote: string; className?
   );
 }
 
-export function IndustryFaq({ items }: { items: IndustryPage['faqs'] }) {
-  return <FAQ items={items} className="ind-faq" />;
+/**
+ * Journey stages as an open strip: stage name, then the stage title as h3 and its text.
+ * Same content as JourneyStepper; layouts show one of the two per breakpoint (CSS display only).
+ */
+export function JourneyStrip({ stages, label, className = '' }: { stages: IndustryPage['journey']; label: string; className?: string }) {
+  return (
+    <ol className={`ind-strip ${className}`.trim()} aria-label={label}>
+      {stages.map((s, i) => (
+        <li className="ind-strip__item" key={`${i}-${s.stage}`}>
+          <span className="ind-strip__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span className="ind-strip__stage">{s.stage}</span>
+          <h3 className="ind-strip__t">{s.t}</h3>
+          <p className="ind-strip__d">{s.d}</p>
+        </li>
+      ))}
+    </ol>
+  );
 }
 
 /** Related industries from the index (links exist even before each page's data lands). */
-export function RelatedIndustries({ slugs, className = '' }: { slugs: string[]; className?: string }) {
+export function RelatedIndustries({ slugs, className = '', reveal = false }: { slugs: string[]; className?: string; reveal?: boolean }) {
   const items = relatedIndustries(slugs);
   if (items.length === 0) return null;
   return (
     <section aria-labelledby="ind-related-h" className={`ind-related ${className}`.trim()}>
       <div className="container">
         <h2 id="ind-related-h" className="ind-related__h">Related industries</h2>
-        <ul className="ind-related__list">
+        <ul className="ind-related__list" data-reveal-group={reveal ? '' : undefined}>
           {items.map((i) => (
             <li key={i.slug}>
               <Link className={`ind-related__card ind-accent--${i.accent}`} href={industryHref(i.slug)}>

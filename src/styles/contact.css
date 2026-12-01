@@ -1,5 +1,4 @@
 .contact-actions { margin-top: 24px; }
 .contact-links { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 32px; font-weight: 600; }
-.contact-agenda__title { margin-top: 56px; font-size: var(--fs-h3); }
-.contact-agenda { padding-left: 1.2em; display: grid; gap: 12px; max-width: var(--measure); }
-.contact-agenda li::marker { color: var(--ttl-terracotta-dark); font-weight: 700; }
+.contact-nowrap { white-space: nowrap; }
+.contact-agenda { margin-top: 32px; }

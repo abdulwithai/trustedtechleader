@@ -2,6 +2,7 @@ import Link from 'next/link';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
 import Button from '@/components/Button';
+import '@/styles/misc.css';
 
 export const metadata = { title: 'Page not found', robots: { index: false, follow: true } };
 
@@ -21,15 +22,11 @@ export default function NotFound() {
           The link may be old, or the page may have moved. Here are a few places you can go instead.
         </p>
 
-        <nav aria-label="Helpful links" style={{ marginTop: 32 }}>
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12, maxWidth: 420 }}>
+        <nav aria-label="Helpful links" className="nf-nav">
+          <ul className="nf-links" data-reveal-group="">
             {quickLinks.map((l) => (
               <li key={l.href}>
-                <Link
-                  href={l.href}
-                  className="card card--lift"
-                  style={{ display: 'block', textDecoration: 'none', color: 'var(--ttl-near-black)', fontWeight: 600, padding: '16px 20px' }}
-                >
+                <Link href={l.href} className="card card--lift nf-link">
                   {l.label} <span aria-hidden="true">&rarr;</span>
                 </Link>
               </li>
@@ -37,7 +34,7 @@ export default function NotFound() {
           </ul>
         </nav>
 
-        <div style={{ marginTop: 32 }}>
+        <div className="nf-actions">
           <Button href="/">Back to home</Button>
         </div>
       </Section>

@@ -1,0 +1,38 @@
+/* Miscellaneous page styles: 404 page and the legal pages (privacy, terms). */
+
+.nf-nav { margin-top: 32px; }
+.nf-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+}
+.nf-link {
+  display: block;
+  padding: var(--card-pad);
+  border-radius: var(--radius-card);
+  text-decoration: none;
+  color: var(--ttl-near-black);
+  font-weight: 600;
+}
+.nf-actions { margin-top: 32px; }
+
+/* Three quick links in one row on tablet and desktop. */
+@media (min-width: 720px) {
+  .nf-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Legal pages (privacy, terms): optional section index beside the text on desktop. */
+.legal-layout { display: grid; gap: 32px; }
+.legal-body { min-width: 0; max-width: 840px; }
+.legal-section { margin-top: 32px; }
+.legal-index { display: none; }
+.legal-index ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.legal-index a { color: var(--color-text-muted); text-decoration: none; font-size: var(--fs-small); }
+.legal-index a:hover { color: var(--ink); text-decoration: underline; }
+@media (min-width: 1024px) {
+  .legal-layout { grid-template-columns: 220px minmax(0, 1fr); gap: 64px; align-items: start; }
+  .legal-index { display: block; position: sticky; top: calc(var(--header-h) + 24px); }
+}

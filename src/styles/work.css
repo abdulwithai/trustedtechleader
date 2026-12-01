@@ -4,11 +4,12 @@
 .concept-banner__tag { font-family: var(--font-mono); font-size: var(--fs-small); font-weight: 700; letter-spacing: 0.12em; background: var(--ttl-terracotta-dark); color: #fff; padding: 4px 12px; border-radius: var(--radius); }
 .concept-banner p { margin: 0; max-width: none; font-size: 1rem; }
 
-.work-grid { display: grid; gap: var(--gutter); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); list-style: none; padding: 0; margin: 0; }
+/* Shared with the case-study index (CaseStudyFilter): keep these class names. */
+.work-grid { display: grid; gap: var(--grid-gap); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); list-style: none; padding: 0; margin: 0; }
 @media (max-width: 900px) { .work-grid { grid-template-columns: 1fr; } }
-.work-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 100%; }
-.work-card__body { padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-.work-card__body h3 { font-size: 1.5rem; margin: 0; }
+.work-card { display: flex; flex-direction: column; padding: 0; border-radius: var(--radius-card); overflow: hidden; height: 100%; }
+.work-card__body { padding: var(--card-pad); display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.work-card__body h3 { font-size: var(--fs-h3); margin: 0; }
 .work-card__body h3 a { color: var(--ttl-near-black); text-decoration: none; }
 .work-card__body h3 a::after { content: ''; position: absolute; inset: 0; }
 .work-card { position: relative; }
@@ -17,6 +18,15 @@
 .work-card__more { margin-top: auto; font-weight: 600; color: var(--color-link); }
 
 .case-hero { padding-block: 48px 40px; }
+
+/* Sample detail: all prose blocks sit in one section; each block is a ruled row. */
+.work-row + .work-row {
+  border-top: 1px solid var(--ttl-border);
+  padding-top: clamp(24px, 3vw, 40px);
+  margin-top: clamp(24px, 3vw, 40px);
+}
+.sample-block { margin-top: 24px; }
+.lb-split__body > .sample-block:first-child { margin-top: 0; }
 .case-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px 24px; margin: 0; padding: 20px 0; border-block: 1px solid var(--ttl-border); }
 .case-meta dt { font-family: var(--font-mono); font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); margin-bottom: 4px; }
 .case-meta dd { margin: 0; font-weight: 500; }

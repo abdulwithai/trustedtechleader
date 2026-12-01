@@ -1,15 +1,14 @@
 import Button from '@/components/Button';
+import FaqSplit from '@/components/layout/FaqSplit';
 import { SITE } from '@/lib/site';
 import type { IndustryPage } from '@/lib/industries/types';
 import HeroMedia from './HeroMedia';
 import JourneyStepper from './JourneyStepper';
-import Tabs from './Tabs';
 import ValueCalculator from './ValueCalculator';
 import { accentClass, detailMedia, heroMedia } from './lib';
 import {
   Crumbs,
   IndustryCta,
-  IndustryFaq,
   PlaybookList,
   PullQuote,
   RelatedIndustries,
@@ -19,7 +18,7 @@ import {
 
 /**
  * Editorial order: big pull quote opens chapter 01, pain as numbered essay chapters, journey,
- * playbook, technical in tabs, searches, calculator, FAQ.
+ * playbook, technical as an open grid, searches, calculator, FAQ.
  */
 export default function Editorial({ page }: { page: IndustryPage }) {
   const hero = heroMedia(page.slug);
@@ -78,7 +77,7 @@ export default function Editorial({ page }: { page: IndustryPage }) {
           <p className="ind-ed__num" aria-hidden="true">04</p>
           <div className="ind-ed__content">
             <h2 id="ed-ch4">How I apply it</h2>
-            <PlaybookList items={page.playbook} />
+            <PlaybookList items={page.playbook} reveal />
           </div>
         </section>
 
@@ -87,14 +86,14 @@ export default function Editorial({ page }: { page: IndustryPage }) {
           <div className="ind-ed__content">
             <h2 id="ed-ch5">{page.technical.heading}</h2>
             <p className="ind-ed__text">{page.technical.intro}</p>
-            <Tabs
-              label="Technical setup areas"
-              items={page.technical.items.map((item) => ({
-                key: item.label,
-                label: item.label,
-                panel: <p className="ind-ed__tabp">{item.detail}</p>,
-              }))}
-            />
+            <ul className="ind-ed__tech" data-reveal-group="">
+              {page.technical.items.map((item) => (
+                <li className="ind-ed__tech-item" key={item.label}>
+                  <h3 className="ind-ed__tech-t">{item.label}</h3>
+                  <p className="ind-ed__tech-d">{item.detail}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -124,13 +123,12 @@ export default function Editorial({ page }: { page: IndustryPage }) {
         <section className="ind-ed__ch" aria-labelledby="ed-ch8">
           <p className="ind-ed__num" aria-hidden="true">08</p>
           <div className="ind-ed__content">
-            <h2 id="ed-ch8">Questions</h2>
-            <IndustryFaq items={page.faqs} />
+            <FaqSplit title="Questions" titleId="ed-ch8" items={page.faqs} className="ind-ed__faq" />
           </div>
         </section>
       </div>
 
-      <RelatedIndustries slugs={page.related} />
+      <RelatedIndustries slugs={page.related} reveal />
       <IndustryCta serviceName={page.serviceName} />
     </div>
   );

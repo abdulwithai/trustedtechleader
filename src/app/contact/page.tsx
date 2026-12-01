@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
+import StepRow from '@/components/layout/StepRow';
 import { OG_IMAGE, SITE } from '@/lib/site';
 import '@/styles/contact.css';
 
@@ -15,12 +16,27 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/contact', images: [OG_IMAGE] },
 };
 
+const agenda = [
+  {
+    title: 'Where your leads come from today.',
+    body: 'Your social, ads, website forms and how you follow up.',
+  },
+  {
+    title: 'The first thing to fix.',
+    body: 'One or two changes that would make the biggest difference.',
+  },
+  {
+    title: 'Whether a plan fits.',
+    body: 'If one does, you get a short written proposal. If not, I’ll say so.',
+  },
+];
+
 export default function ContactPage() {
   return (
     <PageShell>
       <Section narrow>
         <p className="eyebrow">Contact</p>
-        <h1>Book a <span style={{ whiteSpace: "nowrap" }}>20-minute</span> call</h1>
+        <h1>Book a <span className="contact-nowrap">20-minute</span> call</h1>
         <p className="lead">
           Pick a time that suits you. I&rsquo;ll look at your current marketing and what to fix first. No pitch deck, no pressure.
         </p>
@@ -34,13 +50,11 @@ export default function ContactPage() {
             Prefer email? <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </li>
         </ul>
+      </Section>
 
-        <h2 className="contact-agenda__title">What we&rsquo;ll cover on the call</h2>
-        <ol className="contact-agenda">
-          <li><strong>Where your leads come from today.</strong> Your social, ads, website forms and how you follow up.</li>
-          <li><strong>The first thing to fix.</strong> One or two changes that would make the biggest difference.</li>
-          <li><strong>Whether a plan fits.</strong> If one does, you get a short written proposal. If not, I&rsquo;ll say so.</li>
-        </ol>
+      <Section aria-labelledby="contact-agenda-title">
+        <h2 id="contact-agenda-title">What we&rsquo;ll cover on the call</h2>
+        <StepRow steps={agenda} className="contact-agenda" />
       </Section>
     </PageShell>
   );
