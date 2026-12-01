@@ -280,7 +280,6 @@ export default function Page() {
       </div>
       <a className="btn btn-dark btn-lg" href={SITE.bookHref}>{SITE.bookLabel}</a> 
       </section>
-      <p className="container cs-footnote">Anonymized: described from the codebase; no client named; no metrics claimed.</p>
     </PageShell>
   );
 }
