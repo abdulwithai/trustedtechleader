@@ -335,8 +335,8 @@ export default function ManageBooking() {
           </h2>
           <p>
             {startIso
-              ? `The call on ${formatDateTime(startIso, zone, hour12)} will be removed and ${emailOn ? 'both of us will be notified' : "I'll be notified"}.`
-              : `The call will be removed and ${emailOn ? 'both of us will be notified' : "I'll be notified"}.`}
+              ? `The call on ${formatDateTime(startIso, zone, hour12)} will be removed and ${emailOn ? 'both of us will be notified' : "we'll be notified"}.`
+              : `The call will be removed and ${emailOn ? 'both of us will be notified' : "we'll be notified"}.`}
           </p>
           <div className="booking-field">
             <label htmlFor={`${uid}-reason`}>

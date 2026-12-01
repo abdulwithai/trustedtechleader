@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <PageShell className="cs-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"MCP server for AI-assisted video content workflow\",\"description\":\"An MCP server that lets an AI assistant run a multi-channel video pipeline, from research to script, visuals and voiceover.\",\"datePublished\":\"2026-10-25\",\"dateModified\":\"2026-11-29\",\"image\":\"https://trustedtechleader.com/assets/img/og-default.png\",\"articleSection\":\"AI & automation\",\"url\":\"https://trustedtechleader.com/case-studies/ai-video-content-workflow-mcp-server/\",\"mainEntityOfPage\":\"https://trustedtechleader.com/case-studies/ai-video-content-workflow-mcp-server/\",\"author\":{\"@type\":\"Person\",\"@id\":\"https://trustedtechleader.com/about/#person\",\"name\":\"Abdul Rahman\",\"url\":\"https://trustedtechleader.com/about/\"},\"publisher\":{\"@type\":\"Organization\",\"@id\":\"https://trustedtechleader.com/#organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com\"}}" }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"MCP server for AI-assisted video content workflow\",\"description\":\"An MCP server that lets an AI assistant run a multi-channel video pipeline, from research to script, visuals and voiceover.\",\"datePublished\":\"2026-10-25\",\"dateModified\":\"2026-11-29\",\"image\":\"https://trustedtechleader.com/assets/img/og-default.png\",\"articleSection\":\"AI & automation\",\"url\":\"https://trustedtechleader.com/case-studies/ai-video-content-workflow-mcp-server/\",\"mainEntityOfPage\":\"https://trustedtechleader.com/case-studies/ai-video-content-workflow-mcp-server/\",\"author\":{\"@type\":\"Organization\",\"@id\":\"https://trustedtechleader.com/#organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com\"},\"publisher\":{\"@type\":\"Organization\",\"@id\":\"https://trustedtechleader.com/#organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com\"}}" }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Past builds\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"MCP server for AI-assisted video content workflow\",\"item\":\"https://trustedtechleader.com/case-studies/ai-video-content-workflow-mcp-server/\"}]}" }} />
       <nav className="container cs-crumbs" aria-label="Breadcrumb">
       <ol>
@@ -373,11 +373,10 @@ export default function Page() {
       <section className="cs-cta" aria-labelledby="cta-title">
       <div>
       <h2 id="cta-title">Want the same care on your marketing?</h2>
-      <p className="body-sm">I put the same attention into your content, ads, CRM and automation. Tell me what you need on a 20-minute call.</p>
+      <p className="body-sm">We put the same attention into your content, ads, CRM and automation. Tell us what you need on a 20-minute call.</p>
       </div>
       <a className="btn btn-dark btn-lg" href={SITE.bookHref}>{SITE.bookLabel}</a> 
       </section>
-      <p className="container cs-footnote">Anonymized: described from the codebase; no client named; no metrics claimed.</p>
     </PageShell>
   );
 }

@@ -104,7 +104,7 @@
   list-style: none;
 }
 
-/* ---------- Why work with a founder (heading left, reasons right) ---------- */
+/* ---------- Why work with us (heading left, reasons right) ---------- */
 
 .hb-why-list {
   display: flex;
@@ -390,9 +390,19 @@
 
 .hb-founding-link {
   align-self: flex-start;
-  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 18px;
+  color: #FFFFFF;
+  text-decoration: underline;
   text-underline-offset: 6px;
+}
+.hb-founding-link:hover { color: #FFFFFF; }
+.hb-founding-link:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* ---------- Motion (only when the user has not asked for reduced motion) ---------- */

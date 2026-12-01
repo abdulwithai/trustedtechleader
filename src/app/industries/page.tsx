@@ -66,7 +66,7 @@ export default function IndustriesIndexPage() {
         <p className="ind-index__eyebrow">Industries</p>
         <h1>Marketing for the industry you run</h1>
         <p className="lead">
-          I act as the marketing team for US businesses in these industries: content that earns attention, ads behind the pieces
+          We act as the marketing team for US businesses in these industries: content that earns attention, ads behind the pieces
           that perform, a CRM and automations so no lead slips through, and your facts structured so ChatGPT, Claude and Gemini
           can describe you accurately when buyers ask for a recommendation. Pick your industry to see how that works for you.
         </p>
@@ -78,7 +78,7 @@ export default function IndustriesIndexPage() {
 
       <CTABand
         title="Not sure which industry fits?"
-        body="Tell me what you sell and who buys it. I will tell you how I would market it."
+        body="Tell us what you sell and who buys it. We will tell you how we would market it."
       />
     </PageShell>
   );

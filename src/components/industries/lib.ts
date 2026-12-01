@@ -3,7 +3,7 @@ import { INDUSTRY_INDEX, type Accent, type IndustryPage, type ServiceSlug } from
 
 /** Readable labels for playbook service links. Keys match ServiceSlug in types.ts. */
 export const SERVICE_LABELS: Record<ServiceSlug, string> = {
-  'web-design-and-build': 'Web design and build',
+  'web-design-and-build': 'Website design',
   seo: 'SEO',
   geo: 'GEO',
   aeo: 'AEO',

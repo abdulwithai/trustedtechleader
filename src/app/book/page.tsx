@@ -32,13 +32,13 @@ export default function BookPage() {
         <p className="eyebrow">Book a call</p>
         <h1>Book a free <span style={{ whiteSpace: "nowrap" }}>20-minute</span> call</h1>
         <p className="lead">
-          Pick a time that suits you. I&rsquo;ll look at your marketing and what to fix first. No pitch, no pressure.
+          Pick a time that suits you. We&rsquo;ll look at your marketing and what to fix first. No pitch, no pressure.
         </p>
 
         <div className="booking-card">
           <aside className="booking-host" aria-labelledby="booking-host-title">
             <h2 className="booking-host__title" id="booking-host-title">Free intro call</h2>
-            <p className="booking-host__with">with Abdul Rahman, Founder of TrustedTechLeader</p>
+            <p className="booking-host__with">with the TrustedTechLeader team</p>
 
             <ul className="booking-host__meta">
               <li>
@@ -74,7 +74,7 @@ export default function BookPage() {
             <ol className="booking-agenda">
               <li>Where your leads come from today</li>
               <li>The one or two fixes that matter most</li>
-              <li>Whether a plan fits. If not, I&rsquo;ll say so</li>
+              <li>Whether a plan fits. If not, we&rsquo;ll say so</li>
             </ol>
 
             <ul className="booking-host__trust">

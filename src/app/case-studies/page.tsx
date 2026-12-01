@@ -10,7 +10,7 @@ import '@/styles/case-studies-index.css';
 
 const title = 'Past builds';
 const description =
-  'Real builds by the founder of TrustedTechLeader in CRM, automation, data and web, described from the code or live site. No marketing claims or invented numbers.';
+  'Real builds by TrustedTechLeader in CRM, automation, data and web, described from the code or live site. No marketing claims or invented numbers.';
 
 export const metadata: Metadata = {
   title,
@@ -46,10 +46,10 @@ export default function CaseStudiesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collection) }} />
       <Section>
         <p className="eyebrow">Past builds</p>
-        <h1>Things I have built</h1>
+        <h1>Things we have built</h1>
         <p className="lead">
           Custom CRM, billing and operations systems, AI tools, mobile apps, law-firm sites and WordPress builds. These are not marketing
-          results. They show how I work with CRMs, automation and data, the same skills I use on your marketing. Each one is written up from
+          results. They show how we work with CRMs, automation and data, the same skills we use on your marketing. Each one is written up from
           the code or the public site, with no invented numbers.
         </p>
       </Section>
@@ -63,7 +63,7 @@ export default function CaseStudiesPage() {
       </Section>
       <CTABand
         title="Want the same care on your marketing?"
-        body="I put the same attention into your content, ads, CRM and automation. Tell me what you need."
+        body="We put the same attention into your content, ads, CRM and automation. Tell us what you need."
       />
     </PageShell>
   );

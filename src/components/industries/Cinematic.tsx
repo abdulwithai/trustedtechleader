@@ -46,11 +46,11 @@ export default function Cinematic({ page }: { page: IndustryPage }) {
       </section>
 
       <Section aria-labelledby="cin-play">
-        <h2 id="cin-play">How I apply it</h2>
+        <h2 id="cin-play">How we apply it</h2>
         <PlaybookList items={page.playbook} className="ind-cin__rail ind-cin__rail--play" reveal />
       </Section>
 
-      <section className="ind-cin__quote-band" aria-label="Founder note">
+      <section className="ind-cin__quote-band" aria-label="Note from TrustedTechLeader">
         <div className="container">
           <PullQuote quote={page.pullQuote} />
         </div>

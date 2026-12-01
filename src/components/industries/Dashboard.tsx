@@ -89,7 +89,7 @@ export default function Dashboard({ page }: { page: IndustryPage }) {
       <section className="ind-dash__sec" aria-labelledby="dash-play">
         <div className="container">
           <p className="ind-dash__label">Module 04 / playbook</p>
-          <h2 id="dash-play">How I apply it</h2>
+          <h2 id="dash-play">How we apply it</h2>
           <PlaybookList items={page.playbook} className="ind-dash__grid" reveal />
         </div>
       </section>

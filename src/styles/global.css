@@ -69,9 +69,6 @@ small, .small { font-size: var(--fs-small); }
 .btn--sm { min-height: 40px; padding: 0 18px; font-size: 0.9375rem; }
 .btn:focus-visible { outline-offset: 3px; }
 
-/* Founder portrait photo treatment */
-.founder-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--blue); background: var(--ttl-tint); }
-
 /* FAQ accordion (details/summary) */
 .faq { border-top: 1px solid var(--ttl-border); }
 .faq__item { border-bottom: 1px solid var(--ttl-border); }

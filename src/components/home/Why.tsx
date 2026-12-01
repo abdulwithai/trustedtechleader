@@ -3,8 +3,8 @@ import SplitLayout from '@/components/layout/SplitLayout';
 
 const REASONS = [
   {
-    title: 'You talk to the person doing the work.',
-    body: 'No account managers, no hand-offs. The person who makes your content, ads and automations is the person on your call.',
+    title: 'You talk to the people doing the work.',
+    body: 'No account managers, no hand-offs. The people who make your content, ads and automations are the people on your call.',
   },
   {
     title: 'Everything runs in your accounts.',
@@ -12,7 +12,7 @@ const REASONS = [
   },
   {
     title: 'A few things, done every month.',
-    body: 'I do not pile on extras. You get a clear list of deliverables and a short report so you can see what happened.',
+    body: 'We do not pile on extras. You get a clear list of deliverables and a short report so you can see what happened.',
   },
 ] as const;
 
@@ -23,7 +23,7 @@ export default function Why() {
         <SplitLayout
           head={
             <h2 id="why-h" className="hb-h2">
-              Why work with a founder
+              Why work with us
             </h2>
           }
         >

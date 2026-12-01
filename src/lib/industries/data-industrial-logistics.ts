@@ -11,11 +11,11 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
     accent: 'coral',
     metaTitle: 'Fuel and Oilfield Marketing: Local Pages, Calls and CRM',
     metaDescription:
-      'I build town pages, put ads behind pages already bringing calls, and track calls and quotes in your CRM. AI tools can describe your yard hours accurately.',
+      'We build town pages, put ads behind pages already bringing calls, and track calls and quotes in your CRM. AI tools can describe your yard hours accurately.',
     eyebrow: 'Fuel, diesel and oilfield suppliers',
     h1: 'Emergency service pages and call ads for fleets that need a fast call',
     lead:
-      'Breakdowns happen late, and the shop that answers first usually gets the job. Call-focused ads run behind the emergency pages already bringing calls, every call and fleet quote lands in your CRM with reminders, and I keep yard hours consistent so ChatGPT and Gemini can describe your service when fleets ask who can help.',
+      'Breakdowns happen late, and the shop that answers first usually gets the job. Call-focused ads run behind the emergency pages already bringing calls, every call and fleet quote lands in your CRM with reminders, and we keep yard hours consistent so ChatGPT and Gemini can describe your service when fleets ask who can help.',
     buyerContext:
       'Buyers here are fleet managers, farm and construction operators, plant maintenance leads and oilfield purchasing agents. Many search for a named service and a town, such as diesel injector repair near me, and they often need someone now. Fleet buyers also compare vendors on insurance, safety records and paperwork before they call.',
     painPoints: [
@@ -45,7 +45,7 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
       {
         service: 'seo',
         t: 'Local search for fuel and diesel terms',
-        d: 'Keyword work on terms such as diesel fuel delivery and diesel injector repair, matched to pages that describe the real service. I check which towns each page can honestly serve before I write it.',
+        d: 'Keyword work on terms such as diesel fuel delivery and diesel injector repair, matched to pages that describe the real service. We check which towns each page can honestly serve before we write it.',
       },
       {
         service: 'google-business-profile',
@@ -86,7 +86,7 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
         {
           label: 'Emergency page speed',
           detail:
-            'On the emergency page over a mobile connection, I aim for Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds on the call and form buttons, and Cumulative Layout Shift at or under 0.1. On your emergency and contact pages, leave the hero video out so the call button loads first.',
+            'On the emergency page over a mobile connection, we aim for Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds on the call and form buttons, and Cumulative Layout Shift at or under 0.1. On your emergency and contact pages, leave the hero video out so the call button loads first.',
         },
         {
           label: 'Call tracking with source data',
@@ -160,19 +160,19 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
     faqs: [
       {
         q: 'Do you work with fuel distributors that already have a website?',
-        a: 'Yes. Most of the work is cleaning up what is there: splitting one busy homepage into service and town pages, fixing phone and form tracking, and adding the fleet paperwork buyers look for. I only rebuild a site when the current one is holding back search.',
+        a: 'Yes. Most of the work is cleaning up what is there: splitting one busy homepage into service and town pages, fixing phone and form tracking, and adding the fleet paperwork buyers look for. We only rebuild a site when the current one is holding back search.',
       },
       {
         q: 'Can you put a 24/7 emergency number on the site?',
-        a: 'If the business answers 24/7, the number and hours go on the site and in the Google Business Profile. If it does not, I will not claim it. A clear after-hours message is better than a promise the team cannot keep.',
+        a: 'If the business answers 24/7, the number and hours go on the site and in the Google Business Profile. If it does not, we will not claim it. A clear after-hours message is better than a promise the team cannot keep.',
       },
       {
         q: 'How do you handle USDOT and FMCSA details on a fleet site?',
-        a: 'I can publish your USDOT and MC numbers, insurance details and a safety contact so a fleet manager can verify them quickly. I do not give legal or compliance advice, so your compliance team should review the wording on any regulatory page.',
+        a: 'We can publish your USDOT and MC numbers, insurance details and a safety contact so a fleet manager can verify them quickly. We do not give legal or compliance advice, so your compliance team should review the wording on any regulatory page.',
       },
       {
         q: 'Is oilfield supplier marketing different from fuel marketing?',
-        a: 'The search behavior is different. Oilfield buyers check quality systems, standards such as API Spec Q1 and vendor onboarding forms before they call. I build pages for those answers and keep every claim tied to what your company has documented.',
+        a: 'The search behavior is different. Oilfield buyers check quality systems, standards such as API Spec Q1 and vendor onboarding forms before they call. We build pages for those answers and keep every claim tied to what your company has documented.',
       },
     ],
     related: ['logistics', 'materials-handling', 'energy-renewables'],
@@ -187,11 +187,11 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
     accent: 'amber',
     metaTitle: 'Distributor Marketing: Catalog Pages and Quote Requests',
     metaDescription:
-      'I build category pages, put ads behind pages drawing quote requests, and track each request in your CRM. AI assistants can describe your catalog accurately.',
+      'We build category pages, put ads behind pages drawing quote requests, and track each request in your CRM. AI assistants can describe your catalog accurately.',
     eyebrow: 'Industrial and wholesale distributors',
     h1: 'Category pages and quote carts for buyers who search by part number',
     lead:
-      'Most buyers arrive with a part number, so the catalog and quote path need to be clear. Budget goes behind the category pages already drawing quote requests, every request is sent into your CRM with reminders, and I keep spec data consistent so AI assistants can find accurate specs when buyers ask for a supplier.',
+      'Most buyers arrive with a part number, so the catalog and quote path need to be clear. Budget goes behind the category pages already drawing quote requests, every request is sent into your CRM with reminders, and we keep spec data consistent so AI assistants can find accurate specs when buyers ask for a supplier.',
     buyerContext:
       'Buyers are maintenance, repair and operations leads, purchasing agents and contractors. They search by part number, spec or brand, such as stainless ball valve 316 distributor or bearing cross reference. They want pricing by quantity and lead time, and they compare two or three distributors before they request a quote.',
     painPoints: [
@@ -340,15 +340,15 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
       },
       {
         q: 'Will faceted navigation hurt our rankings?',
-        a: 'It can, if every filter combination is crawlable. I limit indexing to the useful combinations, set canonical tags on the rest, and check server logs to see where crawlers spend their time.',
+        a: 'It can, if every filter combination is crawlable. We limit indexing to the useful combinations, set canonical tags on the rest, and check server logs to see where crawlers spend their time.',
       },
       {
         q: 'Can you connect the quote cart to our ERP?',
-        a: 'Often, but it depends on the system. I will look at what your ERP or PIM can export or accept before I promise a sync. Until then, a structured CSV export and a clear quote form are a workable start.',
+        a: 'Often, but it depends on the system. We will look at what your ERP or PIM can export or accept before we promise a sync. Until then, a structured CSV export and a clear quote form are a workable start.',
       },
       {
         q: 'Do you write the product descriptions?',
-        a: 'I build the templates and spec fields, and I help write the top-selling descriptions. Your product team should check every technical claim against the manufacturer data sheet.',
+        a: 'We build the templates and spec fields, and we help write the top-selling descriptions. Your product team should check every technical claim against the manufacturer data sheet.',
       },
     ],
     related: ['materials-handling', 'packaging', 'logistics'],
@@ -363,11 +363,11 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
     accent: 'green',
     metaTitle: 'Solar and Battery Installer Marketing: Quotes and Follow-Up',
     metaDescription:
-      'I build city pages for solar and battery installers, put ads behind pages drawing quotes and track contracts in a CRM, so AI tools can describe your installs.',
+      'We build city pages for solar and battery installers, put ads behind pages drawing quotes and track contracts in a CRM, so AI tools can describe your installs.',
     eyebrow: 'Solar, storage and EV charging',
     h1: 'Installer marketing for the buyer who compares proposals for weeks',
     lead:
-      'Solar and EV buyers compare several proposals over weeks, and a quote left unanswered tends to lose out. Ads go behind the pages already drawing quote requests, CRM follow-up runs after every proposal, and I keep incentive facts dated so Claude and ChatGPT can describe your company when homeowners ask.',
+      'Solar and EV buyers compare several proposals over weeks, and a quote left unanswered tends to lose out. Ads go behind the pages already drawing quote requests, CRM follow-up runs after every proposal, and we keep incentive facts dated so Claude and ChatGPT can describe your company when homeowners ask.',
     buyerContext:
       'Homeowners, property managers, facilities leads and commercial energy buyers search by service and city, such as solar installer near me or commercial EV charger installation. They compare quotes side by side, read reviews and ask whether the installer handles utility interconnection paperwork. Commercial buyers want a site assessment before they discuss pricing.',
     painPoints: [
@@ -377,7 +377,7 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
       },
       {
         t: 'Incentive pages go stale',
-        d: 'Incentive rules change often. Pages that quote old figures hurt trust, so I write them in general terms and keep the sources and review dates in one place.',
+        d: 'Incentive rules change often. Pages that quote old figures hurt trust, so we write them in general terms and keep the sources and review dates in one place.',
       },
       {
         t: 'Interconnection and permits are open questions',
@@ -443,7 +443,7 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
         {
           label: 'Service page speed',
           detail:
-            'I aim for Largest Contentful Paint at or under 2.5 seconds on service pages with a hero photo, Interaction to Next Paint at or under 200 milliseconds on the quote form and calculator, and Cumulative Layout Shift at or under 0.1, so banners that load late do not move the page. On your own site, heavy hero video is best kept off mobile so pages load quickly on a phone.',
+            'We aim for Largest Contentful Paint at or under 2.5 seconds on service pages with a hero photo, Interaction to Next Paint at or under 200 milliseconds on the quote form and calculator, and Cumulative Layout Shift at or under 0.1, so banners that load late do not move the page. On your own site, heavy hero video is best kept off mobile so pages load quickly on a phone.',
         },
         {
           label: 'Offline conversion import from CRM to Google Ads',
@@ -512,11 +512,11 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
     faqs: [
       {
         q: 'Can you write about incentives on our pages?',
-        a: 'Yes, in general terms. Incentive rules change, so I keep pages current and link to the official program source rather than repeating amounts. Your team confirms eligibility with each customer.',
+        a: 'Yes, in general terms. Incentive rules change, so we keep pages current and link to the official program source rather than repeating amounts. Your team confirms eligibility with each customer.',
       },
       {
         q: 'Do you handle utility interconnection or permits?',
-        a: 'No. I can explain the typical steps on your pages and build a checklist for customers, but the filings are done by your team. I keep timeline language honest, since approval times vary by utility and city.',
+        a: 'No. We can explain the typical steps on your pages and build a checklist for customers, but the filings are done by your team. We keep timeline language honest, since approval times vary by utility and city.',
       },
       {
         q: 'Is the financing calculator accurate?',
@@ -539,11 +539,11 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
     accent: 'teal',
     metaTitle: 'Logistics Marketing: Lane Pages, Quotes and Carrier Leads',
     metaDescription:
-      'I build lane pages, put ads behind pages drawing quotes, and split shipper and carrier leads in your CRM. AI tools can describe your lanes accurately.',
+      'We build lane pages, put ads behind pages drawing quotes, and split shipper and carrier leads in your CRM. AI tools can describe your lanes accurately.',
     eyebrow: '3PLs, brokers and carriers',
     h1: 'Be the broker shippers call first: lane pages, ads and CRM follow-up',
     lead:
-      'Freight buyers judge brokers on speed and trust, so the lane pages must show both. Ads go behind the lane pages already drawing quotes, each form routes to its own CRM pipeline with automated follow-up, and I keep MC and USDOT numbers consistent so Gemini and ChatGPT can find them when shippers ask for a broker.',
+      'Freight buyers judge brokers on speed and trust, so the lane pages must show both. Ads go behind the lane pages already drawing quotes, each form routes to its own CRM pipeline with automated follow-up, and we keep MC and USDOT numbers consistent so Gemini and ChatGPT can find them when shippers ask for a broker.',
     buyerContext:
       'Shippers are logistics managers and procurement leads who search by mode and lane, such as LTL shipping from Dallas to Atlanta. Carriers and owner-operators search for freight brokers that load consistently or trucking companies with dedicated lanes. Both check MC and USDOT numbers before they trust a company, so those numbers need to appear early on the page.',
     painPoints: [
@@ -688,15 +688,15 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
     faqs: [
       {
         q: 'Should carriers and shippers be on the same website?',
-        a: 'They can share a domain, but I would separate the paths and forms. Mixing them confuses search engines and buyers, and muddies the CRM data. A shared header and footer is fine.',
+        a: 'They can share a domain, but we would separate the paths and forms. Mixing them confuses search engines and buyers, and muddies the CRM data. A shared header and footer is fine.',
       },
       {
         q: 'Do you create a page for every lane?',
-        a: 'Only for lanes you run regularly. Thin pages for lanes you do not serve hurt the site and set the wrong expectations. I start with your top lanes and add more as the data supports them.',
+        a: 'Only for lanes you run regularly. Thin pages for lanes you do not serve hurt the site and set the wrong expectations. We start with your top lanes and add more as the data supports them.',
       },
       {
         q: 'How do you show our FMCSA and DOT details?',
-        a: 'I publish the MC and USDOT numbers as text and link to the FMCSA record. I do not describe your authority or insurance status beyond what your documents confirm. Your compliance team should review any safety or regulatory wording.',
+        a: 'We publish the MC and USDOT numbers as text and link to the FMCSA record. We do not describe your authority or insurance status beyond what your documents confirm. Your compliance team should review any safety or regulatory wording.',
       },
       {
         q: 'Can you help with carrier recruiting?',
@@ -715,11 +715,11 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
     accent: 'violet',
     metaTitle: 'Forklift and Racking Dealer Marketing: Rental and Parts',
     metaDescription:
-      'I build rental and parts pages for dealers, put ads behind pages drawing quote requests, and add CRM pipelines. AI tools can describe your rentals accurately.',
+      'We build rental and parts pages for dealers, put ads behind pages drawing quote requests, and add CRM pipelines. AI tools can describe your rentals accurately.',
     eyebrow: 'Forklift, conveyor and racking dealers',
     h1: 'Rental and parts pages, ads and CRM follow-up for warehouse buyers',
     lead:
-      'Warehouse buyers rent, buy or repair, and each asks a different question. The rental and parts pages already drawing quote requests get the ad budget, leads flow into separate CRM pipelines with reminders, and I keep rental, parts and training facts consistent so AI assistants can describe you accurately when buyers ask who to contact.',
+      'Warehouse buyers rent, buy or repair, and each asks a different question. The rental and parts pages already drawing quote requests get the ad budget, leads flow into separate CRM pipelines with reminders, and we keep rental, parts and training facts consistent so AI assistants can describe you accurately when buyers ask who to contact.',
     buyerContext:
       'Warehouse managers, plant engineers and operations leads search for forklift rental near me, used reach trucks, racking inspection or conveyor repair. Many are deciding between renting and buying and want a clear comparison. Safety managers search for operator training requirements, so training content often brings in the first visit.',
     painPoints: [
@@ -864,19 +864,19 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
     faqs: [
       {
         q: 'Should rental and purchase be on one page?',
-        a: 'I would split them. Renters and buyers ask different questions, and each page can give a direct answer. A short comparison section can link to both.',
+        a: 'We would split them. Renters and buyers ask different questions, and each page can give a direct answer. A short comparison section can link to both.',
       },
       {
         q: 'Can you put our parts catalog on the site?',
-        a: 'Yes, if the parts list is accurate and kept up to date. I build it as crawlable HTML with model and part number, and the data should come from your parts system or a regular export.',
+        a: 'Yes, if the parts list is accurate and kept up to date. We build it as crawlable HTML with model and part number, and the data should come from your parts system or a regular export.',
       },
       {
         q: 'Do you write OSHA training content?',
-        a: 'I can write general educational content on the powered industrial truck standard, 29 CFR 1910.178, and link to the official text. Training requirements for a specific site are the employer\'s responsibility, so your safety team should review the page.',
+        a: 'We can write general educational content on the powered industrial truck standard, 29 CFR 1910.178, and link to the official text. Training requirements for a specific site are the employer\'s responsibility, so your safety team should review the page.',
       },
       {
         q: 'Will this help with manufacturer-branded pages?',
-        a: 'Sometimes. Dealer pages can rank for brand terms, but I keep the wording to what your dealership is authorized to say, and I use manufacturer names as text only where the relationship allows it.',
+        a: 'Sometimes. Dealer pages can rank for brand terms, but we keep the wording to what your dealership is authorized to say, and we use manufacturer names as text only where the relationship allows it.',
       },
     ],
     related: ['industrial', 'distribution', 'logistics'],
@@ -891,11 +891,11 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
     accent: 'coral',
     metaTitle: 'Packaging Marketing: Spec Pages, Samples and CRM',
     metaDescription:
-      'I build spec pages for makers, put ads behind pages drawing samples, and track samples to quotes in your CRM. AI tools can describe your specs accurately.',
+      'We build spec pages for makers, put ads behind pages drawing samples, and track samples to quotes in your CRM. AI tools can describe your specs accurately.',
     eyebrow: 'Packaging manufacturers',
     h1: 'Spec pages and sample follow-up for buyers who check board grade',
     lead:
-      'Before a run, packaging buyers want the board grade, the minimum order and a sample. Spec pages already drawing samples get the ad spend, each sample request connects to your CRM pipeline with follow-up, and I keep spec data consistent so AI assistants can find accurate numbers when buyers ask for a supplier.',
+      'Before a run, packaging buyers want the board grade, the minimum order and a sample. Spec pages already drawing samples get the ad spend, each sample request connects to your CRM pipeline with follow-up, and we keep spec data consistent so AI assistants can find accurate numbers when buyers ask for a supplier.',
     buyerContext:
       'Brand managers, operations leads and procurement teams search for terms such as custom corrugated boxes, flexible pouch manufacturer or contract packaging services. They check board grade, burst strength, minimum order quantity and lead time before they request a quote. Food and consumer product buyers also ask about food-contact compliance.',
     painPoints: [
@@ -976,7 +976,7 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
         {
           label: 'Product page speed',
           detail:
-            'On product pages with large photos, I measure Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds on the sample form, and Cumulative Layout Shift at or under 0.1 on spec tables. Images use modern formats with set dimensions.',
+            'On product pages with large photos, we measure Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint at or under 200 milliseconds on the sample form, and Cumulative Layout Shift at or under 0.1 on spec tables. Images use modern formats with set dimensions.',
         },
         {
           label: 'GA4 events for the sample funnel',
@@ -1040,11 +1040,11 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
     faqs: [
       {
         q: 'Should we publish every spec?',
-        a: 'Publish the specs buyers compare, such as board grade, dimensions, ECT or burst strength, and MOQ. Internal tolerances and proprietary process details can stay out of public pages. I can help you decide where that line sits.',
+        a: 'Publish the specs buyers compare, such as board grade, dimensions, ECT or burst strength, and MOQ. Internal tolerances and proprietary process details can stay out of public pages. We can help you decide where that line sits.',
       },
       {
         q: 'Do you write the compliance claims for food-contact packaging?',
-        a: 'No. I build the page structure and link to what your documentation supports, but the claims must come from your compliance team and supplier declarations. I will not write a claim the documents do not back up.',
+        a: 'No. We build the page structure and link to what your documentation supports, but the claims must come from your compliance team and supplier declarations. We will not write a claim the documents do not back up.',
       },
       {
         q: 'Can you publish MOQ on the site?',
@@ -1052,7 +1052,7 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
       },
       {
         q: 'Will search bring in sample requests?',
-        a: 'It can, when the spec pages match the terms buyers search for and the sample form is short. I cannot promise a volume of requests, but I can show you the sample funnel in GA4 so you can see where people drop out.',
+        a: 'It can, when the spec pages match the terms buyers search for and the sample form is short. We cannot promise a volume of requests, but we can show you the sample funnel in GA4 so you can see where people drop out.',
       },
     ],
     related: ['distribution', 'materials-handling', 'chemical-manufacturing'],

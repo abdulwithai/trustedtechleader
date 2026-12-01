@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <PageShell className="cs-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"AI textbook ingestion and study reader\",\"description\":\"Turns scanned textbook chapters into a searchable reader with AI answer cards, glossary links, figures, quizzes and flashcards.\",\"datePublished\":\"2026-10-25\",\"dateModified\":\"2026-11-29\",\"image\":\"https://trustedtechleader.com/case-studies/ai-textbook-study-reader/screen-1-glossary.jpg\",\"articleSection\":\"AI & automation\",\"url\":\"https://trustedtechleader.com/case-studies/ai-textbook-study-reader/\",\"mainEntityOfPage\":\"https://trustedtechleader.com/case-studies/ai-textbook-study-reader/\",\"author\":{\"@type\":\"Person\",\"@id\":\"https://trustedtechleader.com/about/#person\",\"name\":\"Abdul Rahman\",\"url\":\"https://trustedtechleader.com/about/\"},\"publisher\":{\"@type\":\"Organization\",\"@id\":\"https://trustedtechleader.com/#organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com\"}}" }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"AI textbook ingestion and study reader\",\"description\":\"Turns scanned textbook chapters into a searchable reader with AI answer cards, glossary links, figures, quizzes and flashcards.\",\"datePublished\":\"2026-10-25\",\"dateModified\":\"2026-11-29\",\"image\":\"https://trustedtechleader.com/case-studies/ai-textbook-study-reader/screen-1-glossary.jpg\",\"articleSection\":\"AI & automation\",\"url\":\"https://trustedtechleader.com/case-studies/ai-textbook-study-reader/\",\"mainEntityOfPage\":\"https://trustedtechleader.com/case-studies/ai-textbook-study-reader/\",\"author\":{\"@type\":\"Organization\",\"@id\":\"https://trustedtechleader.com/#organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com\"},\"publisher\":{\"@type\":\"Organization\",\"@id\":\"https://trustedtechleader.com/#organization\",\"name\":\"TrustedTechLeader\",\"url\":\"https://trustedtechleader.com\"}}" }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://trustedtechleader.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Past builds\",\"item\":\"https://trustedtechleader.com/case-studies/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"AI textbook ingestion and study reader\",\"item\":\"https://trustedtechleader.com/case-studies/ai-textbook-study-reader/\"}]}" }} />
       <nav className="container cs-crumbs" aria-label="Breadcrumb">
       <ol>
@@ -318,11 +318,10 @@ export default function Page() {
       <section className="cs-cta" aria-labelledby="cta-title">
       <div>
       <h2 id="cta-title">Want the same care on your marketing?</h2>
-      <p className="body-sm">I put the same attention into your content, ads, CRM and automation. Tell me what you need on a 20-minute call.</p>
+      <p className="body-sm">We put the same attention into your content, ads, CRM and automation. Tell us what you need on a 20-minute call.</p>
       </div>
       <a className="btn btn-dark btn-lg" href={SITE.bookHref}>{SITE.bookLabel}</a> 
       </section>
-      <p className="container cs-footnote">Anonymized: described from the codebase; no client named; no metrics claimed.</p>
     </PageShell>
   );
 }

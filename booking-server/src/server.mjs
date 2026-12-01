@@ -23,6 +23,7 @@ import {
   validateRescheduleInput,
   validateSlotsQuery,
 } from './validate.mjs';
+import { renderContactSlack, validateContactInput } from './contact.mjs';
 
 export const API_PREFIX = '/api/booking';
 export const MAX_BODY_BYTES = 16 * 1024;
@@ -149,7 +150,7 @@ async function readJsonBody(req) {
  *   log: ReturnType<typeof createLogger>,
  *   now?: () => number,
  *   googleAuth?: () => string,
- *   limits?: Record<'reads' | 'writes' | 'manage', { max: number, windowMs: number }> & { bookings?: { maxPerHour: number, maxPerDay: number } },
+ *   limits?: Record<'reads' | 'writes' | 'manage' | 'contact', { max: number, windowMs: number }> & { bookings?: { maxPerHour: number, maxPerDay: number } },
  *   slack?: { configured: boolean, send: (payload: { text: string, blocks: unknown[] }) => Promise<unknown> },
  *   turnstile?: { verify: (token: string, remoteIp?: string) => Promise<{ ok: true } | { ok: false, reason: string }> }
  * }} deps
@@ -162,6 +163,8 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
   const reads = createRateLimiter({ ...readLimit, now });
   const writes = createRateLimiter({ ...writeLimit, now });
   const manages = createRateLimiter({ ...manageLimit, now });
+  // The contact form posts to Slack, so it gets its own, stricter limit (separate from booking writes).
+  const contacts = createRateLimiter({ ...(limits.contact ?? { max: 3, windowMs: 10 * MINUTE_MS }), now });
   const bookingCap = createBookingCap({ ...(limits.bookings ?? config.bookingCap), now });
   const captcha = config.turnstile.enabled
     ? turnstile ?? createTurnstileVerifier({ secretKey: config.turnstile.secretKey })
@@ -171,6 +174,7 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
     reads.prune();
     writes.prune();
     manages.prune();
+    contacts.prune();
   }, MINUTE_MS);
   pruner.unref();
 
@@ -303,6 +307,26 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
         const input = validateRescheduleInput(body);
         const result = await service.reschedule(input);
         return { body: { ok: true, booking: result.booking } };
+      },
+    },
+    'POST /contact': {
+      limiter: contacts,
+      body: true,
+      run: async ({ body }) => {
+        // Honeypot: report success without validating or sending anything.
+        if (isHoneypotTripped(body)) return { body: { ok: true } };
+        const data = validateContactInput(body);
+        if (!slack?.configured) {
+          throw new ApiError(503, 'contact_unavailable', 'The contact form is temporarily unavailable. Please email us instead.');
+        }
+        try {
+          await slack.send(renderContactSlack(data));
+        } catch (err) {
+          // Logged without the message body or the email address.
+          log.error('Contact form Slack send failed', errorText(err));
+          throw new ApiError(502, 'contact_failed', 'We could not send your message. Please email us instead.');
+        }
+        return { body: { ok: true } };
       },
     },
   };

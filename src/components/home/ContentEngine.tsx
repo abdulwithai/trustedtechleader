@@ -130,7 +130,7 @@ export default function ContentEngine() {
             <span>Put ads behind it.</span>
           </h2>
           <p className="ha-ce-lead">
-            I make and post your content every week. Each month I pick the piece your audience responded to most, then turn
+            We make and post your content every week. Each month we pick the piece your audience responded to most, then turn
             it into a Meta ad, so your ad budget goes behind something already proven. Ad spend is paid by you, directly to
             Meta.
           </p>

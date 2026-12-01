@@ -12,6 +12,7 @@ import TierCard from '@/components/services/TierCard';
 import ServiceHeroMedia from '@/components/service-detail/ServiceHeroMedia';
 import { TIERS, STARTERS } from '@/components/services/data';
 import { SERVICE_PAGES, getServicePage } from '@/lib/service-pages';
+import { CASE_STUDIES, type CaseStudy } from '@/lib/case-studies';
 import { getImage, getVideo } from '@/lib/media';
 import { OG_IMAGE, SITE } from '@/lib/site';
 import '@/styles/services.css';
@@ -90,6 +91,10 @@ export default async function ServiceDetailPage({ params }: Props) {
   const starter = page.starterId ? STARTERS.find((s) => s.id === page.starterId) : undefined;
   const hasPlans = plans.length > 0 || Boolean(starter);
 
+  const relatedBuilds = (page.relatedBuilds ?? [])
+    .map((slug) => CASE_STUDIES.find((c) => c.slug === slug))
+    .filter((c): c is CaseStudy => Boolean(c));
+
   const mediaKey = `service/${page.slug}/hero`;
   const video = getVideo(mediaKey);
   const image = video ? undefined : getImage(mediaKey);
@@ -108,7 +113,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             <h1>{page.h1}</h1>
             <p className="lead">{page.lead}</p>
             <p className="svc-pillar-note">
-              This is one of {SERVICE_PAGES.length} services I run together, from the website and search to ads, content, AI and CRM.{' '}
+              This is one of {SERVICE_PAGES.length} services we run together, from the website and search to ads, content, AI and CRM.{' '}
               <a href="#one-partner">See how they fit</a>.
             </p>
             <div className="svc-actions">
@@ -116,7 +121,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               <Button href={hasPlans ? '#plans' : '#scoped-quote'} variant="secondary">See what&rsquo;s included</Button>
             </div>
             <p className="svc-hero-link">
-              <Link href="/industries/">See industries I work with</Link>
+              <Link href="/industries/">See industries we work with</Link>
             </p>
           </div>
           <ServiceHeroMedia video={video} image={image} label={page.navLabel} />
@@ -199,7 +204,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             </li>
           ))}
         </ol>
-        <h3 className="svc-tools-heading">Channels and tools I work in</h3>
+        <h3 className="svc-tools-heading">Channels and tools we work in</h3>
         <ul className="svc-tools" data-reveal-group="">
           {page.tools.map((t) => <li key={t}>{t}</li>)}
         </ul>
@@ -220,6 +225,32 @@ export default async function ServiceDetailPage({ params }: Props) {
               ))}
             </dl>
           </div>
+        </Section>
+      ) : null}
+
+      {relatedBuilds.length > 0 ? (
+        <Section aria-labelledby="builds-heading" className="svc-builds">
+          <div className="services-head">
+            <h2 id="builds-heading">Related past builds</h2>
+            <p className="svc-builds__intro">
+              Past builds that show this kind of work. Each is described from the code or the public site, with no invented numbers.
+            </p>
+          </div>
+          <CardGrid cols={3} as="ul" className="svc-builds__grid">
+            {relatedBuilds.map((b) => (
+              <li key={b.slug}>
+                <article className="card svc-builds__card">
+                  <h3 className="svc-builds__title">
+                    <Link href={`/case-studies/${b.slug}/`}>{b.title}</Link>
+                  </h3>
+                  <p>{b.summary}</p>
+                </article>
+              </li>
+            ))}
+          </CardGrid>
+          <p className="svc-builds__all">
+            <Link href="/case-studies/">See all past builds</Link>
+          </p>
         </Section>
       ) : null}
 
@@ -261,13 +292,6 @@ export default async function ServiceDetailPage({ params }: Props) {
           titleId="faq-heading"
           title="Questions about this service"
           items={faqItems}
-          footer={
-            page.sample ? (
-              <p className="svc-sample">
-                See a fictional sample: <Link href={page.sample.href}>{page.sample.label}</Link>
-              </p>
-            ) : undefined
-          }
         />
         <script
           type="application/ld+json"
@@ -280,7 +304,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         primaryHref={SITE.bookHref}
         primaryLabel={SITE.bookLabel}
         secondaryHref={`mailto:${SITE.email}`}
-        secondaryLabel="Email me instead"
+        secondaryLabel="Email us instead"
       />
     </PageShell>
   );

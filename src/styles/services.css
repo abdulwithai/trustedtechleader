@@ -31,6 +31,8 @@
 #services, #plans, #starters, #not-included, #terms, #faq { scroll-margin-top: calc(var(--header-h) + 16px); }
 
 .svc-group + .svc-group { margin-top: clamp(32px, 4vw, 48px); }
+/* Group heading row: full width, thin rule above, then the card grid (CardGrid cols=3). */
+.svc-group__head { border-top: 1px solid var(--ttl-border); padding-top: 20px; margin-bottom: clamp(20px, 2.5vw, 28px); }
 .svc-group__title { font-size: 1.25rem; color: var(--ttl-forest); margin: 0; }
 .svc-group__item { display: flex; min-width: 0; }
 

@@ -7,9 +7,8 @@ import '@/styles/misc.css';
 export const metadata = { title: 'Page not found', robots: { index: false, follow: true } };
 
 const quickLinks = [
-  { href: '/work', label: 'See the samples' },
   { href: '/services', label: 'Services' },
-  { href: '/contact', label: 'Contact me' },
+  { href: '/contact', label: 'Contact us' },
 ];
 
 export default function NotFound() {

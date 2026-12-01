@@ -6,7 +6,7 @@ const STEPS = [
   {
     when: 'Day 1',
     title: 'A 20-minute call',
-    body: 'Tell me about your business and what you need. I tell you honestly whether I can help.',
+    body: 'Tell us about your business and what you need. We tell you honestly whether we can help.',
     coral: false,
   },
   {

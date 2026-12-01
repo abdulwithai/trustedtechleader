@@ -10,25 +10,13 @@ import '@/styles/about.css';
 
 const title = 'About';
 const description =
-  'Abdul Rahman, founder of TrustedTechLeader. I create social posts and videos, run Meta and Google ads, and set up CRM and automations for US small businesses.';
+  'TrustedTechLeader is a marketing partner serving small businesses in the USA. We create social posts and videos, run Meta and Google ads, and set up CRM and automations.';
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/about/' },
   openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/about/', images: [OG_IMAGE] },
-};
-
-const person = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': `${SITE.url}/about/#person`,
-  name: 'Abdul Rahman',
-  jobTitle: 'Founder',
-  worksFor: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url },
-  url: `${SITE.url}/about/`,
-  image: `${SITE.url}/assets/img/abdul-rahman.jpg`,
-  ...(SITE.linkedin ? { sameAs: [SITE.linkedin] } : {}),
 };
 
 const values = [
@@ -59,66 +47,56 @@ const builds = [
 export default function AboutPage() {
   return (
     <PageShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }} />
-      <Section className="about-hero">
-        <div className="about-hero__grid">
-          <div>
-            <p className="eyebrow">About</p>
-            <h1>Hi, I&rsquo;m Abdul.</h1>
-            <p className="lead">
-              I started TrustedTechLeader to be the marketing partner small businesses actually need: someone who creates the content, runs
-              the ads, and builds the CRM and automations that turn attention into customers.
-            </p>
-          </div>
-          <img
-            src="/assets/img/abdul-rahman.jpg"
-            alt="Abdul Rahman, founder of TrustedTechLeader"
-            width={640}
-            height={800}
-            className="founder-photo"
-            loading="eager"
-            decoding="async"
-          />
-        </div>
+      <Section narrow className="about-hero">
+        <p className="eyebrow">About</p>
+        <h1>About TrustedTechLeader.</h1>
+        <p className="lead">
+          TrustedTechLeader is a marketing partner working with small businesses across the United States. We create the
+          content, run the ads, and build the CRM and automations that turn attention into customers.
+        </p>
       </Section>
 
       <Section aria-labelledby="what-i-do">
-        <SplitLayout head={<h2 id="what-i-do">What I do</h2>}>
+        <SplitLayout head={<h2 id="what-i-do">What we do</h2>}>
           <p>
-            TrustedTechLeader is done-for-you marketing for US small businesses. Each month I handle the parts that usually fall between
+            TrustedTechLeader is done-for-you marketing for US small businesses. Each month we handle the parts that usually fall between
             different people: social posts and short videos for Instagram, Facebook and TikTok, Meta and Google Search ads, the CRM where your
             leads live, and the automations that reply to a new lead right away instead of hours later.
           </p>
           <p>
-            That is also why I cover search and AI answers. Local and technical SEO, Google Business Profile, GEO and AEO help buyers find
-            your business and read accurate facts about it. I cannot promise rankings or recommendations from any search engine or assistant.
+            That is also why we cover search and AI answers. Local and technical SEO, Google Business Profile, GEO and AEO help buyers find
+            your business and read accurate facts about it. We cannot promise rankings or recommendations from any search engine or assistant.
           </p>
         </SplitLayout>
       </Section>
 
       <Section aria-labelledby="how-i-work">
-        <SplitLayout head={<h2 id="how-i-work">How I work</h2>}>
+        <SplitLayout head={<h2 id="how-i-work">How we work</h2>}>
           <p>
-            TrustedTechLeader is founder-led, so I am your point of contact. Questions about the posts, the videos, the ad campaigns and the
-            automations that follow up with your leads come straight to me.
+            Questions about the posts, the videos, the ad campaigns and the automations that follow up with your leads come straight to us.
           </p>
           <p>
             Every plan is quoted in writing after a free 20-minute call, and the first deliverables arrive within 7 days of kickoff. After that
             the rhythm stays the same: content goes out on a calendar you approve, ads are tuned and reported in plain English, and your CRM
             pipelines and lead routing are kept clean.
           </p>
+        </SplitLayout>
+      </Section>
+
+      <Section aria-labelledby="where">
+        <SplitLayout head={<h2 id="where">Where we work from</h2>}>
           <p>
-            I&rsquo;m based in Pakistan and work remotely with US clients, keeping US Eastern mornings and early afternoons open for calls.
-            Your social, ad, CRM and email accounts stay in your name, and software fees are paid by you directly to each provider.
+            We work remotely with clients across the United States, keeping US Eastern mornings and early afternoons open for calls. Your social,
+            ad, CRM and email accounts stay in your name, and software fees are paid by you directly to each provider.
           </p>
         </SplitLayout>
       </Section>
 
       <Section aria-labelledby="built">
-        <SplitLayout head={<h2 id="built">What I have built</h2>}>
+        <SplitLayout head={<h2 id="built">What we have built</h2>}>
           <p>
-            Alongside marketing, I have built software for other businesses. None of these builds is a marketing result. They show how I work
-            with CRMs, automation and data, which is the same toolkit I bring to your marketing. Each one is written up from the code or the
+            Alongside marketing, we have built software for other businesses. None of these builds is a marketing result. They show how we work
+            with CRMs, automation and data, which is the same toolkit we bring to your marketing. Each one is written up from the code or the
             public site.
           </p>
           <CardGrid cols={2} as="ul" className="about-builds">
@@ -155,19 +133,21 @@ export default function AboutPage() {
       <Section aria-labelledby="fit">
         <SplitLayout head={<h2 id="fit">Who it is for, and who it is not for</h2>}>
           <p>
-            I work best with small US businesses that sell a service and want more booked calls, such as trades, clinics and law firms. The{' '}
-            <Link href="/industries/">industry pages</Link> show how I approach each one.
+            We work best with small US businesses that sell a service and want more booked calls, such as trades, clinics and law firms. The{' '}
+            <Link href="/industries/">industry pages</Link> show how we approach each one.
           </p>
           <p>
-            I am a poor fit if you want on-location filming or photo shoots, TikTok ads, PR or influencer campaigns, or custom software. Those
-            are not part of the monthly plans. I would rather say so on the first call than sell you something you do not need.
+            We are a poor fit if you want on-location filming or photo shoots, TikTok ads, PR or influencer campaigns, or custom software. Those
+            are not part of the monthly plans. We would rather say so on the first call than sell you something you do not need.
           </p>
-          <p>I do not promise specific numbers. I will tell you what I would do, how I would quote it and how we would measure it.</p>
+          <p>
+            We do not promise specific numbers. We will tell you what we would do, how we would quote it and how we would measure it.
+          </p>
         </SplitLayout>
       </Section>
 
       <Section tone="tint" aria-labelledby="values">
-        <h2 id="values">What I stand for</h2>
+        <h2 id="values">What we stand for</h2>
         <CardGrid cols={3} as="ol" className="beliefs">
           {values.map(([t, d]) => (
             <li className="card belief" key={t}>
@@ -184,7 +164,7 @@ export default function AboutPage() {
         primaryHref={SITE.bookHref}
         primaryLabel={SITE.bookLabel}
         secondaryHref={`mailto:${SITE.email}`}
-        secondaryLabel="Email me instead"
+        secondaryLabel="Email us instead"
       />
     </PageShell>
   );
