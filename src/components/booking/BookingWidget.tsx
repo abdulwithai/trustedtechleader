@@ -149,7 +149,7 @@ export default function BookingWidget() {
   const [configError, setConfigError] = useState('');
   const [configTick, setConfigTick] = useState(0);
   // Display zone (always the visitor's own) and clock format, chosen in the slot picker. Shared by every step.
-  const { zone, hour12, changeHour12 } = useVisitorPrefs();
+  const { detectedZone, zone, changeZone, hour12, changeHour12 } = useVisitorPrefs();
   const [step, setStep] = useState<Step>('pick');
   const [picked, setPicked] = useState<string | null>(null);
   const [pickerRefresh, setPickerRefresh] = useState(0);
@@ -316,6 +316,8 @@ export default function BookingWidget() {
               onSelect={onPick}
               refreshKey={pickerRefresh}
               timeZone={zone}
+              onTimeZoneChange={changeZone}
+              detectedTimeZone={detectedZone}
               meetingMinutes={meetingMinutes}
               hour12={hour12}
               onHour12Change={changeHour12}

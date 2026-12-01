@@ -72,7 +72,7 @@ export default function ManageBooking() {
   const mounted = useRef(false);
 
   const [token, setToken] = useState<string | null>(null);
-  const { zone, hour12, changeHour12 } = useVisitorPrefs();
+  const { detectedZone, zone, changeZone, hour12, changeHour12 } = useVisitorPrefs();
   const [loadState, setLoadState] = useState<LoadState>('loading');
   const [loadError, setLoadError] = useState('');
   const [booking, setBooking] = useState<ManagedBooking | null>(null);
@@ -377,6 +377,8 @@ export default function ManageBooking() {
               setPendingStart(iso);
             }}
             timeZone={zone}
+            onTimeZoneChange={changeZone}
+            detectedTimeZone={detectedZone}
             meetingMinutes={config?.meetingMinutes}
             hour12={hour12}
             onHour12Change={changeHour12}

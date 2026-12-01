@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { errorMessage, fetchSlots } from './api';
-import { zoneDisplayName } from './timezones';
+import { buildZoneGroups, zoneDisplayName } from './timezones';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -120,6 +120,9 @@ type Props = {
   refreshKey?: number;
   /** Display time zone (the visitor's own), owned by the parent so the form and confirmation use the same one. */
   timeZone: string;
+  onTimeZoneChange: (zone: string) => void;
+  /** Visitor's detected zone, always present in the dropdown. */
+  detectedTimeZone: string;
   /** Length of one call in minutes, for the caption. */
   meetingMinutes?: number;
   /** 12-hour (am/pm) when true, 24-hour when false. Owned by the parent so every step matches. */
@@ -147,6 +150,8 @@ export default function SlotPicker({
   onSelect,
   refreshKey = 0,
   timeZone: displayTz,
+  onTimeZoneChange,
+  detectedTimeZone: detectedTz,
   meetingMinutes = 20,
   hour12,
   onHour12Change,
@@ -217,6 +222,13 @@ export default function SlotPicker({
     }
     return map;
   }, [slots, displayTz]);
+
+  const minuteStamp = Math.floor((nowMs ?? 0) / 60000);
+  // Nothing to label until the clock is read after mount, so skip the (large) build before then.
+  const zoneGroups = useMemo(
+    () => (nowMs === null ? [] : buildZoneGroups({ detected: detectedTz, selected: displayTz, now: new Date(nowMs), hour12 })),
+    [detectedTz, displayTz, hour12, minuteStamp],
+  );
 
   const isEnabled = (key: string) => Boolean(todayKey) && key >= todayKey && key <= maxKey && byDay.has(key);
 
@@ -430,10 +442,33 @@ export default function SlotPicker({
         )}
 
         <div className="booking-tz">
-          <p className="booking-tz__note">
+          <label className="booking-tz__label" htmlFor={`${uid}-tz`}>
             <GlobeIcon />
-            <span>Times in your time zone: {zoneDisplayName(displayTz)}</span>
-          </p>
+            <span>Time zone</span>
+          </label>
+          <select
+            id={`${uid}-tz`}
+            className="booking-tz__select"
+            value={displayTz}
+            onChange={(e) => {
+              // The chosen day was a civil date in the old zone, so it no longer means the same times. Drop it.
+              // The picked instant itself does not change, so the parent keeps it and shows it in the new zone.
+              setDay(null);
+              setFocusKey(null);
+              onTimeZoneChange(e.target.value);
+            }}
+          >
+            {zoneGroups.map((group) => (
+              <optgroup key={group.label} label={group.label}>
+                {group.options.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+          <p className="booking-tz__note">Times are shown in {zoneDisplayName(displayTz)}.</p>
 
           <fieldset className="booking-fmt">
             <legend className="visually-hidden">Time format</legend>
