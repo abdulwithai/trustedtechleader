@@ -13,6 +13,7 @@ import { createFileStore } from './store-file.mjs';
 import { createReminderJob } from './reminders.mjs';
 import { resolveCalendarIds } from './calendars.mjs';
 import { createAuthMonitor } from './auth-monitor.mjs';
+import { createTurnstileVerifier } from './turnstile.mjs';
 import {
   isHoneypotTripped,
   parseInstant,
@@ -29,6 +30,10 @@ const MINUTE_MS = 60_000;
 const LOOPBACK_ADDRESSES = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 const SHUTDOWN_GRACE_MS = 10_000;
 const TOKEN_HEADER = 'x-booking-token';
+const TURNSTILE_TOKEN_MAX = 2048;
+const CAPTCHA_FAILED_MESSAGE = 'Please complete the security check and try again.';
+const CAPTCHA_UNAVAILABLE_MESSAGE =
+  'The security check is temporarily unavailable. Please try again in a few minutes or email hello@trustedtechleader.com.';
 
 /**
  * Fixed-window rate limiter keyed by string (IP).
@@ -145,10 +150,12 @@ async function readJsonBody(req) {
  *   now?: () => number,
  *   googleAuth?: () => string,
  *   limits?: Record<'reads' | 'writes' | 'manage', { max: number, windowMs: number }> & { bookings?: { maxPerHour: number, maxPerDay: number } },
- *   slack?: { configured: boolean, send: (payload: { text: string, blocks: unknown[] }) => Promise<unknown> }
+ *   slack?: { configured: boolean, send: (payload: { text: string, blocks: unknown[] }) => Promise<unknown> },
+ *   turnstile?: { verify: (token: string, remoteIp?: string) => Promise<{ ok: true } | { ok: false, reason: string }> }
  * }} deps
+ *   `turnstile` is only used when config.turnstile.enabled. Defaults to a verifier built from config.
  */
-export function createHandler({ config, service, log, now = () => Date.now(), googleAuth = () => 'unknown', limits = {}, slack = null }) {
+export function createHandler({ config, service, log, now = () => Date.now(), googleAuth = () => 'unknown', limits = {}, slack = null, turnstile = null }) {
   const readLimit = limits.reads ?? { max: 30, windowMs: MINUTE_MS };
   const writeLimit = limits.writes ?? { max: 10, windowMs: 10 * MINUTE_MS };
   const manageLimit = limits.manage ?? { max: 30, windowMs: MINUTE_MS };
@@ -156,6 +163,9 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
   const writes = createRateLimiter({ ...writeLimit, now });
   const manages = createRateLimiter({ ...manageLimit, now });
   const bookingCap = createBookingCap({ ...(limits.bookings ?? config.bookingCap), now });
+  const captcha = config.turnstile.enabled
+    ? turnstile ?? createTurnstileVerifier({ secretKey: config.turnstile.secretKey })
+    : null;
   const allowed = new Set(config.allowedOrigins);
   const pruner = setInterval(() => {
     reads.prune();
@@ -165,7 +175,7 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
   pruner.unref();
 
   /**
-   * @typedef {{ url: URL, body: Record<string, unknown>, headers: http.IncomingHttpHeaders }} Ctx
+   * @typedef {{ url: URL, body: Record<string, unknown>, headers: http.IncomingHttpHeaders, ip: string }} Ctx
    * @typedef {{ limiter: ReturnType<typeof createRateLimiter> | null, body?: boolean, run: (ctx: Ctx) => Promise<{ status?: number, body: unknown }> }} Route
    */
   /** @type {Record<string, Route>} */
@@ -192,6 +202,8 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
           maxDaysAhead: config.availability.maxDaysAhead,
           // True when Resend is configured. The page only promises an emailed invite when this is true.
           emailEnabled: config.email.configured,
+          // Public site key for the Turnstile widget. Null when the CAPTCHA is off. The secret is never sent.
+          turnstileSiteKey: config.turnstile.enabled ? config.turnstile.siteKey : null,
         },
       }),
     },
@@ -215,7 +227,7 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
     'POST /book': {
       limiter: writes,
       body: true,
-      run: async ({ body }) => {
+      run: async ({ body, ip }) => {
         // Honeypot: a plausible fake success with no side effects.
         if (isHoneypotTripped(body)) {
           const submitted = typeof body.start === 'string' ? safeInstant(body.start) : null;
@@ -235,6 +247,21 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
           };
         }
         const input = validateBookInput(body);
+        // Checked before the cap is reserved, so a failed check never uses up a booking slot.
+        if (captcha) {
+          const token = body.turnstileToken;
+          if (typeof token !== 'string' || token.trim() === '' || token.length > TURNSTILE_TOKEN_MAX) {
+            throw new ApiError(400, 'captcha_failed', CAPTCHA_FAILED_MESSAGE);
+          }
+          // A verifier that throws is treated as unavailable (fail closed), never as a 500.
+          const verdict = await captcha.verify(token.trim(), ip).catch(() => ({ ok: false, reason: 'unavailable' }));
+          if (!verdict.ok) {
+            if (verdict.reason === 'unavailable') {
+              throw new ApiError(503, 'captcha_unavailable', CAPTCHA_UNAVAILABLE_MESSAGE);
+            }
+            throw new ApiError(400, 'captcha_failed', CAPTCHA_FAILED_MESSAGE);
+          }
+        }
         // Reserve after validation, before the booking is created. Refused requests are not recorded.
         const reservation = bookingCap.reserve();
         if (!reservation.allowed) {
@@ -338,7 +365,7 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
       }
 
       const body = def.body ? await readJsonBody(req) : {};
-      const result = await def.run({ url, body, headers: req.headers });
+      const result = await def.run({ url, body, headers: req.headers, ip: clientIp(req) });
       return sendJson(res, result.status ?? 200, result.body);
     } catch (err) {
       if (res.headersSent) return res.end();

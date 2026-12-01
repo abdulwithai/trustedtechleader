@@ -14,7 +14,8 @@ import {
   type BookedSlot,
   type BookingConfig,
 } from './api';
-import SlotPicker, { formatDateTime } from './SlotPicker';
+import SlotPicker, { formatRange } from './SlotPicker';
+import Turnstile, { type TurnstileHandle } from './Turnstile';
 import { useVisitorPrefs } from './timezones';
 
 type Step = 'pick' | 'details' | 'done';
@@ -58,12 +59,13 @@ type FieldProps = {
   id: string;
   label: string;
   required?: boolean;
+  optional?: boolean;
   error?: string;
   hint?: string;
   children: (describedBy: string | undefined) => ReactNode;
 };
 
-function Field({ id, label, required, error, hint, children }: FieldProps) {
+function Field({ id, label, required, optional, error, hint, children }: FieldProps) {
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
@@ -73,6 +75,7 @@ function Field({ id, label, required, error, hint, children }: FieldProps) {
         {label}
         {required ? <span aria-hidden="true"> *</span> : null}
         {required ? <span className="visually-hidden"> (required)</span> : null}
+        {optional ? <span className="booking-field__hint-inline"> (optional)</span> : null}
       </label>
       {hint ? (
         <p className="booking-field__hint" id={hintId}>
@@ -89,6 +92,52 @@ function Field({ id, label, required, error, hint, children }: FieldProps) {
   );
 }
 
+const STEP_LABELS = ['Time', 'Details', 'Confirmed'];
+
+function Icon({ children }: { children: ReactNode }) {
+  return (
+    <svg
+      className="booking-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {children}
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <Icon>
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </Icon>
+  );
+}
+
+function CalendarIcon() {
+  return (
+    <Icon>
+      <rect x="3" y="4.5" width="18" height="16" rx="2" />
+      <path d="M3 9.5h18M8 3v3M16 3v3" />
+    </Icon>
+  );
+}
+
+function LockIcon() {
+  return (
+    <Icon>
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
+    </Icon>
+  );
+}
+
 export default function BookingWidget() {
   const uid = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -98,8 +147,8 @@ export default function BookingWidget() {
   const [config, setConfig] = useState<BookingConfig | null>(null);
   const [configError, setConfigError] = useState('');
   const [configTick, setConfigTick] = useState(0);
-  // Display zone and clock format, chosen in the slot picker. Shared by every step.
-  const { detectedZone, zone, changeZone, hour12, changeHour12 } = useVisitorPrefs();
+  // Display zone (always the visitor's own) and clock format, chosen in the slot picker. Shared by every step.
+  const { zone, hour12, changeHour12 } = useVisitorPrefs();
   const [step, setStep] = useState<Step>('pick');
   const [picked, setPicked] = useState<string | null>(null);
   const [pickerRefresh, setPickerRefresh] = useState(0);
@@ -111,6 +160,11 @@ export default function BookingWidget() {
   const [formErrorCode, setFormErrorCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [booking, setBooking] = useState<BookedSlot | null>(null);
+  // Turnstile: only present when the server has the CAPTCHA on. Tokens are single-use.
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const captchaRef = useRef<TurnstileHandle>(null);
+  const captchaSiteKey = config?.turnstileSiteKey ?? null;
+  const captchaPending = Boolean(captchaSiteKey) && !captchaToken;
 
   useEffect(() => {
     let active = true;
@@ -152,7 +206,7 @@ export default function BookingWidget() {
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!picked || submitting || !zone) return;
+    if (!picked || submitting || !zone || captchaPending) return;
 
     const found = validateBooking(values);
     setErrors(found);
@@ -175,12 +229,16 @@ export default function BookingWidget() {
         need: values.need.trim(),
         timezone: zone,
         hp: honeypot,
+        turnstileToken: captchaToken ?? undefined,
       });
       setBooking(res.booking);
       setStep('done');
       const w = window as unknown as { dataLayer?: { push?: (item: unknown) => unknown } };
       if (w.dataLayer && typeof w.dataLayer.push === 'function') w.dataLayer.push({ event: 'booking_complete' });
     } catch (err) {
+      // Tokens are single-use: any failed submit needs a fresh check before the next try.
+      setCaptchaToken(null);
+      captchaRef.current?.reset();
       if (isStaleSlotError(err)) {
         setNotice(errorMessage(err));
         setPicked(null);
@@ -210,18 +268,39 @@ export default function BookingWidget() {
     );
   }
 
+  const stepIndex = step === 'pick' ? 0 : step === 'details' ? 1 : 2;
+  const meetingMinutes = config?.meetingMinutes ?? 20;
   const confirmedStart = validInstant(booking?.start) ? booking.start : null;
   const manageUrl = booking?.manageUrl && /^(https?:\/\/|\/)/.test(booking.manageUrl) ? booking.manageUrl : null;
   const emailOn = isEmailEnabled(config);
   const calendarUrl =
-    booking && confirmedStart ? googleCalendarUrl(confirmedStart, booking.end, config?.meetingMinutes ?? 30, booking.meetLink) : null;
+    booking && confirmedStart ? googleCalendarUrl(confirmedStart, booking.end, config?.meetingMinutes ?? 20, booking.meetLink) : null;
 
   return (
     <div className="booking-widget" id={`${uid}-widget`}>
+      <ol className="booking-steps" aria-label="Booking progress">
+        {STEP_LABELS.map((label, i) => {
+          const done = i < stepIndex;
+          const current = i === stepIndex;
+          const classes = ['booking-steps__item', done && 'is-done', current && 'is-current'].filter(Boolean).join(' ');
+          return (
+            <li key={label} className={classes} aria-current={current ? 'step' : undefined}>
+              <span className="booking-steps__dot" aria-hidden="true">
+                {done ? <CheckIcon /> : i + 1}
+              </span>
+              <span className="booking-steps__label">
+                {label}
+                {done ? <span className="visually-hidden"> (completed)</span> : null}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+
       {step === 'pick' && (
         <section aria-labelledby={`${uid}-h-pick`} className="booking-step">
           <h2 className="booking-step__title" id={`${uid}-h-pick`} {...headingProps}>
-            1. Choose a time
+            Select a date and time
           </h2>
           {notice ? (
             <div className="booking-alert" role="alert">
@@ -235,8 +314,7 @@ export default function BookingWidget() {
               onSelect={onPick}
               refreshKey={pickerRefresh}
               timeZone={zone}
-              onTimeZoneChange={changeZone}
-              detectedTimeZone={detectedZone}
+              meetingMinutes={meetingMinutes}
               hour12={hour12}
               onHour12Change={changeHour12}
             />
@@ -251,11 +329,14 @@ export default function BookingWidget() {
       {step === 'details' && picked && (
         <section aria-labelledby={`${uid}-h-details`} className="booking-step">
           <h2 className="booking-step__title" id={`${uid}-h-details`} {...headingProps}>
-            2. Your details
+            Enter your details
           </h2>
           <div className="booking-summary">
-            <p>
-              <strong>Selected time:</strong> {formatDateTime(picked, zone, hour12)}
+            <p className="booking-summary__time">
+              <CalendarIcon />
+              <span>
+                <strong>Selected time:</strong> {formatRange(picked, meetingMinutes, zone, hour12)}
+              </span>
             </p>
             <button type="button" className="btn btn--secondary btn--sm" onClick={() => setStep('pick')}>
               Change time
@@ -263,95 +344,100 @@ export default function BookingWidget() {
           </div>
 
           <form className="booking-form" onSubmit={onSubmit} noValidate>
-            <Field id={`${uid}-name`} label="Name" required error={errors.name}>
-              {(describedBy) => (
-                <input
-                  id={`${uid}-name`}
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  maxLength={100}
-                  required
-                  aria-required="true"
-                  aria-invalid={Boolean(errors.name)}
-                  aria-describedby={describedBy}
-                  value={values.name}
-                  onChange={update('name')}
-                  ref={(el) => {
-                    fieldRefs.current.name = el;
-                  }}
-                />
-              )}
-            </Field>
+            <div className="booking-form__row">
+              <Field id={`${uid}-name`} label="Name" required error={errors.name}>
+                {(describedBy) => (
+                  <input
+                    id={`${uid}-name`}
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    maxLength={100}
+                    required
+                    aria-required="true"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={describedBy}
+                    value={values.name}
+                    onChange={update('name')}
+                    ref={(el) => {
+                      fieldRefs.current.name = el;
+                    }}
+                  />
+                )}
+              </Field>
 
-            <Field id={`${uid}-email`} label="Email" required error={errors.email}>
-              {(describedBy) => (
-                <input
-                  id={`${uid}-email`}
-                  name="email"
-                  type="email"
-                  inputMode="email"
-                  autoComplete="email"
-                  maxLength={200}
-                  required
-                  aria-required="true"
-                  aria-invalid={Boolean(errors.email)}
-                  aria-describedby={describedBy}
-                  value={values.email}
-                  onChange={update('email')}
-                  ref={(el) => {
-                    fieldRefs.current.email = el;
-                  }}
-                />
-              )}
-            </Field>
+              <Field id={`${uid}-email`} label="Email" required error={errors.email}>
+                {(describedBy) => (
+                  <input
+                    id={`${uid}-email`}
+                    name="email"
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    maxLength={200}
+                    required
+                    aria-required="true"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={describedBy}
+                    value={values.email}
+                    onChange={update('email')}
+                    ref={(el) => {
+                      fieldRefs.current.email = el;
+                    }}
+                  />
+                )}
+              </Field>
+            </div>
 
-            <Field id={`${uid}-company`} label="Company" error={errors.company}>
-              {(describedBy) => (
-                <input
-                  id={`${uid}-company`}
-                  name="company"
-                  type="text"
-                  autoComplete="organization"
-                  maxLength={150}
-                  aria-invalid={Boolean(errors.company)}
-                  aria-describedby={describedBy}
-                  value={values.company}
-                  onChange={update('company')}
-                  ref={(el) => {
-                    fieldRefs.current.company = el;
-                  }}
-                />
-              )}
-            </Field>
+            <div className="booking-form__row">
+              <Field id={`${uid}-company`} label="Company" optional error={errors.company}>
+                {(describedBy) => (
+                  <input
+                    id={`${uid}-company`}
+                    name="company"
+                    type="text"
+                    autoComplete="organization"
+                    maxLength={150}
+                    aria-invalid={Boolean(errors.company)}
+                    aria-describedby={describedBy}
+                    value={values.company}
+                    onChange={update('company')}
+                    ref={(el) => {
+                      fieldRefs.current.company = el;
+                    }}
+                  />
+                )}
+              </Field>
 
-            <Field id={`${uid}-website`} label="Website" hint="Optional" error={errors.website}>
-              {(describedBy) => (
-                <input
-                  id={`${uid}-website`}
-                  name="website"
-                  type="text"
-                  inputMode="url"
-                  autoComplete="url"
-                  maxLength={200}
-                  placeholder="yourcompany.com"
-                  aria-invalid={Boolean(errors.website)}
-                  aria-describedby={describedBy}
-                  value={values.website}
-                  onChange={update('website')}
-                  ref={(el) => {
-                    fieldRefs.current.website = el;
-                  }}
-                />
-              )}
-            </Field>
+              <Field id={`${uid}-website`} label="Website" optional error={errors.website}>
+                {(describedBy) => (
+                  <input
+                    id={`${uid}-website`}
+                    name="website"
+                    type="text"
+                    inputMode="url"
+                    autoComplete="url"
+                    maxLength={200}
+                    placeholder="yourcompany.com"
+                    aria-invalid={Boolean(errors.website)}
+                    aria-describedby={describedBy}
+                    value={values.website}
+                    onChange={update('website')}
+                    ref={(el) => {
+                      fieldRefs.current.website = el;
+                    }}
+                  />
+                )}
+              </Field>
+            </div>
 
             <Field id={`${uid}-need`} label="What do you need help with?" required error={errors.need}>
               {(describedBy) => (
                 <textarea
                   id={`${uid}-need`}
                   name="need"
-                  rows={4}
+                  rows={3}
+                  placeholder="e.g. We get leads from Facebook ads but struggle to follow up quickly."
                   maxLength={1000}
                   required
                   aria-required="true"
@@ -393,14 +479,21 @@ export default function BookingWidget() {
               </div>
             ) : null}
 
+            {captchaSiteKey ? (
+              <Turnstile ref={captchaRef} siteKey={captchaSiteKey} onToken={setCaptchaToken} />
+            ) : null}
+
             <div className="booking-form__actions">
-              <button type="submit" className="btn btn--primary" disabled={submitting} aria-busy={submitting}>
-                {submitting ? 'Booking your call…' : 'Book this time'}
+              <button type="submit" className="btn btn--primary" disabled={submitting || captchaPending} aria-busy={submitting}>
+                {submitting ? 'Booking your call…' : 'Confirm booking'}
               </button>
+              {captchaPending ? <p className="booking-form__note">Complete the security check above to book.</p> : null}
               <p className="booking-form__note">
+                <LockIcon />
                 {emailOn
                   ? 'You will get a calendar invite by email. Your details go only to me, to prepare for the call.'
-                  : 'Your details go only to me, to prepare for the call.'}
+                  : 'Your details go only to me, to prepare for the call.'}{' '}
+                <a href="/privacy/">Privacy policy</a>
               </p>
             </div>
           </form>
@@ -410,13 +503,22 @@ export default function BookingWidget() {
       {step === 'done' && booking && (
         <section aria-labelledby={`${uid}-h-done`} className="booking-step booking-confirm">
           <h2 className="booking-step__title" id={`${uid}-h-done`} {...headingProps}>
-            3. You&rsquo;re booked
+            <span className="booking-success-icon" aria-hidden="true">
+              <CheckIcon />
+            </span>
+            You&rsquo;re booked
           </h2>
-          {confirmedStart ? (
-            <p>
-              Your call is set for <strong>{formatDateTime(confirmedStart, zone, hour12)}</strong>.
-            </p>
-          ) : null}
+          <div className="booking-confirm__card">
+            {confirmedStart ? (
+              <p className="booking-confirm__when">
+                <CalendarIcon />
+                <span>
+                  Your call is set for <strong>{formatRange(confirmedStart, meetingMinutes, zone, hour12)}</strong>.
+                </span>
+              </p>
+            ) : null}
+            <p className="booking-confirm__what">{meetingMinutes}-minute online call with Abdul Rahman</p>
+          </div>
           {emailOn ? (
             <p>
               Check your email for the calendar invite
