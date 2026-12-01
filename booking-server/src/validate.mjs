@@ -127,6 +127,96 @@ function requireObject(body) {
   return /** @type {Record<string, unknown>} */ (body);
 }
 
+const SOURCE_PATH_MAX = 200;
+const SOURCE_UTM_MAX = 100;
+const SOURCE_PAGES_MAX = 10;
+/** Stored source JSON must fit the Google private property limit (1024 characters) with headroom. */
+export const SOURCE_JSON_MAX = 900;
+const SOURCE_UTM_KEYS = ['source', 'medium', 'campaign', 'term', 'content'];
+const SOURCE_CLICK_IDS = ['gclid', 'fbclid', 'msclkid'];
+
+/**
+ * Single-line text: control characters and line breaks removed, trimmed, cut to `max` characters.
+ * Non-strings give ''.
+ * @param {unknown} value
+ * @param {number} max
+ */
+function sourceText(value, max) {
+  if (typeof value !== 'string') return '';
+  const text = cleanText(value).replace(/[\r\n\t]+/g, ' ').replace(/ {2,}/g, ' ').trim();
+  return Array.from(text).slice(0, max).join('');
+}
+
+/**
+ * Visitor attribution from POST /book (sent by src/lib/attribution.ts). Only the known keys are read.
+ * Malformed parts are dropped silently: attribution never rejects a booking. Returns null when nothing is left.
+ * @param {unknown} raw
+ * @returns {{ landing: string, referrer: string, bookFrom: string, utm: Record<string, string>, clickId: string, pages: string[] } | null}
+ */
+export function normalizeSource(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const body = /** @type {Record<string, unknown>} */ (raw);
+  const utmRaw = body.utm && typeof body.utm === 'object' && !Array.isArray(body.utm)
+    ? /** @type {Record<string, unknown>} */ (body.utm)
+    : {};
+  /** @type {Record<string, string>} */
+  const utm = {};
+  for (const key of SOURCE_UTM_KEYS) {
+    const value = sourceText(utmRaw[key], SOURCE_UTM_MAX);
+    if (value) utm[key] = value;
+  }
+  const pages = Array.isArray(body.pages)
+    ? body.pages.map((p) => sourceText(p, SOURCE_PATH_MAX)).filter(Boolean).slice(0, SOURCE_PAGES_MAX)
+    : [];
+  const clickId = SOURCE_CLICK_IDS.includes(/** @type {string} */ (body.clickId)) ? /** @type {string} */ (body.clickId) : '';
+  const source = {
+    landing: sourceText(body.landing, SOURCE_PATH_MAX),
+    referrer: sourceText(body.referrer, SOURCE_PATH_MAX),
+    bookFrom: sourceText(body.bookFrom, SOURCE_PATH_MAX),
+    utm,
+    clickId,
+    pages,
+  };
+  const hasContent = source.landing || source.referrer || source.bookFrom || clickId || pages.length || Object.keys(utm).length;
+  return hasContent ? source : null;
+}
+
+/**
+ * Compact JSON for the Google private property ttlSource. When too long, the oldest pages go first,
+ * then utm, then the referrer and landing text, so the result always fits SOURCE_JSON_MAX.
+ * @param {NonNullable<ReturnType<typeof normalizeSource>>} source
+ * @returns {string}
+ */
+export function sourceToJson(source) {
+  const s = { ...source, utm: { ...source.utm }, pages: [...source.pages] };
+  const fits = () => JSON.stringify(s).length <= SOURCE_JSON_MAX;
+  while (!fits() && s.pages.length) s.pages.shift();
+  if (!fits()) s.utm = {};
+  if (!fits()) {
+    s.referrer = '';
+    s.landing = '';
+    s.bookFrom = '';
+  }
+  return JSON.stringify(s);
+}
+
+/**
+ * Reads a stored source: a JSON string (Google private property) or an object (file store).
+ * Anything invalid gives null, so old or damaged records still load.
+ * @param {unknown} raw
+ */
+export function parseStoredSource(raw) {
+  let value = raw;
+  if (typeof raw === 'string') {
+    try {
+      value = JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  }
+  return normalizeSource(value);
+}
+
 /**
  * Validates POST /book.
  * @param {unknown} input
@@ -142,7 +232,10 @@ export function validateBookInput(input) {
   const need = readString(body, 'need', { min: 1, max: 1000 });
   const timezone = readString(body, 'timezone', { min: 1, max: 64, singleLine: true });
   if (!isValidTimezone(timezone)) throw new ValidationError('timezone must be a valid IANA timezone, e.g. Europe/Berlin');
-  return { startMs, name, email, company, website, need, timezone };
+  const source = normalizeSource(body.source);
+  return source
+    ? { startMs, name, email, company, website, need, timezone, source }
+    : { startMs, name, email, company, website, need, timezone };
 }
 
 /**

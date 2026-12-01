@@ -74,7 +74,7 @@ function appearsEurope(): boolean {
 }
 
 // Best guess of the visitor's current analytics state, shown when the banner is reopened
-function analyticsOn(): boolean {
+export function analyticsOn(): boolean {
   const saved = stored();
   if (saved) return saved === 'granted';
   if (gpcOptOut()) return false;

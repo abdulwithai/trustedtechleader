@@ -12,6 +12,8 @@ export type BookingConfig = {
   maxDaysAhead: number;
   /** Whether the service sends invite and reschedule emails. Missing or false means OFF: do not promise email. */
   emailEnabled?: boolean;
+  /** Public Turnstile site key. Null or missing means no CAPTCHA: render nothing extra. */
+  turnstileSiteKey?: string | null;
 };
 
 /** Fields can be null for the honeypot's fake success response. */
@@ -20,6 +22,19 @@ export type BookedSlot = {
   end: string | null;
   meetLink: string | null;
   manageUrl: string | null;
+};
+
+/**
+ * Where the visitor came from and what they viewed this session, sent only when analytics is not opted out.
+ * Owner-only: the server drops malformed parts and never shows this to the visitor. See src/lib/attribution.ts.
+ */
+export type BookSource = {
+  landing: string;
+  referrer: string;
+  bookFrom: string;
+  utm?: Partial<Record<'source' | 'medium' | 'campaign' | 'term' | 'content', string>>;
+  clickId?: '' | 'gclid' | 'fbclid' | 'msclkid';
+  pages: string[];
 };
 
 export type BookInput = {
@@ -31,6 +46,9 @@ export type BookInput = {
   need: string;
   timezone: string;
   hp?: string;
+  /** Turnstile token. Single-use, so a new one is needed after every failed submit. */
+  turnstileToken?: string;
+  source?: BookSource;
 };
 
 /** Cancelled bookings can come back as tombstones with start, end, name and email all null. */
@@ -52,6 +70,8 @@ const MESSAGES: Record<string, string> = {
   too_late: 'This call is about to start or has already passed, so it can no longer be changed. Email us if you need help.',
   already_cancelled: 'This call was already canceled.',
   booking_limit: `You already have upcoming calls booked with this email. Use your 'Manage your booking' link to reschedule, or email us at ${SITE.email}.`,
+  captcha_failed: 'Please complete the security check and try again.',
+  captcha_unavailable: `The security check is temporarily unavailable. Please try again in a few minutes or email us at ${SITE.email}.`,
   network: 'We could not reach the booking service. Check your connection and try again.',
 };
 

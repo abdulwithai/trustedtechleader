@@ -1,9 +1,10 @@
 import { visitorZone } from './timezones.mjs';
+import { parseStoredSource } from './validate.mjs';
 
 /**
  * Helpers that turn Google Calendar events into booking data.
  * Booking state lives in each event's private extendedProperties:
- *   ttlBooking, ttlTokenHash, ttlReminder24, ttlReminder1, ttlTimezone
+ *   ttlBooking, ttlTokenHash, ttlReminder24, ttlReminder1, ttlTimezone, ttlSource (attribution JSON)
  */
 
 export const DESCRIPTION_NEED_HEADING = 'What they need help with:';
@@ -97,6 +98,8 @@ export function eventToData(event, { ownerTimezone, ownerLocalTimezone = null, o
     meetLink: meetLinkFrom(event),
     previousStartMs,
     reason: reason || '',
+    // Owner-only attribution from the private ttlSource property (never in visitor messages).
+    source: parseStoredSource(props.ttlSource),
   };
 }
 

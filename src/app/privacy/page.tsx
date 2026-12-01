@@ -38,7 +38,7 @@ const sections: LegalBlockGroup[] = [
         ul: [
           'Email. If you email us, we receive your email address, your name if you include it, and the content of your message. We use it to reply and to talk about your business.',
           'Contact form. If you use the contact form on this site, we receive the details you enter, such as your name, email address, phone number, company and message. Phone number and company are optional. We use these details to reply to you. Your message is delivered to us through a private team messaging workspace (Slack).',
-          'Booking a call. When you book a free 20-minute call, we collect your name, email address, company (optional), website (optional), the time you choose, your time zone and what you need help with. We use these details to prepare for the call and to show it to you in your local time.',
+          'Booking a call. When you book a free 20-minute call, we collect your name, email address, company (optional), website (optional), the time you choose, your time zone and what you need help with. We use these details to prepare for the call and to show it to you in your local time. If you have not opted out of analytics, the booking request also includes the page you came from, the first page you landed on, the pages you viewed during your visit, any campaign tags in the link you followed and the name (not the value) of any ad click identifier in that link. We keep these with the booking and show them only to the site owner, to understand how visitors find the site. They are not included in your confirmation or in any email to you.',
           'Client information. When we set up systems for a client, such as a CRM, lead forms or follow-up messages, we handle the contact details of that client’s customers on the client’s behalf and under our agreement with the client.',
         ],
       },
@@ -84,7 +84,7 @@ const sections: LegalBlockGroup[] = [
         p: 'For visitors in other regions, analytics is on by default. You can turn it off at any time with “Your privacy choices” in the site footer. Turning analytics off stops new analytics cookies from being set. Cookies that were already set remain until they expire or you delete them in your browser. Google may still receive limited, cookieless measurement signals under Google Consent Mode.',
       },
       {
-        p: 'Your choice is saved in your browser’s local storage under the key ttl_consent. Clearing site data in your browser resets it. Your choice applies to the browser and device you use.',
+        p: 'Your choice is saved in your browser’s local storage under the key ttl_consent. Clearing site data in your browser resets it. Your choice applies to the browser and device you use. If you have not opted out of analytics, the site also keeps a short record in your browser’s session storage (key ttl_attr) of the page you came from, the pages you view during the visit and any campaign tags in the link you followed. It stays in your browser, is removed when you close the tab, and is sent to us only if you book a call.',
       },
       {
         p: 'Global Privacy Control. Our site reads the Global Privacy Control (GPC) signal sent by your browser. If the signal is on and you have not made a choice on this site, we treat it as an opt-out of analytics. If you later make a choice on this site, your choice applies. We do not currently respond to the Do Not Track browser setting.',

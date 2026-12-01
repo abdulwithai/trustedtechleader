@@ -52,7 +52,7 @@ export function formatTime(iso: string, timeZone: string, hour12 = true): string
     timeZone,
   })
     .format(new Date(iso))
-    .replace(/[  ]/g, ' ');
+    .replace(/[\u00a0\u202f]/g, ' ');
 }
 
 /** "Monday, December 1, 2026, 10:00 AM EST" in the given time zone. */
@@ -73,8 +73,42 @@ export function formatDateTime(iso: string, timeZone: string, hour12 = true): st
     timeZone,
   })
     .format(date)
-    .replace(/[  ]/g, ' ');
+    .replace(/[\u00a0\u202f]/g, ' ');
   return `${day}, ${time}`;
+}
+
+/**
+ * "Wednesday, December 2 · 7:30 – 7:50 PM (GMT+5)" for a call that starts at `iso` and lasts `minutes`, in the given zone.
+ * The AM/PM marker is dropped from the start when both ends fall in the same half of the day.
+ */
+export function formatRange(iso: string, minutes: number, timeZone: string, hour12 = true): string {
+  try {
+    return rangeText(iso, minutes, timeZone, hour12);
+  } catch (err) {
+    // Invalid instant or zone: show nothing rather than break the step.
+    if (err instanceof RangeError) return '';
+    throw err;
+  }
+}
+
+function rangeText(iso: string, minutes: number, timeZone: string, hour12: boolean): string {
+  const start = new Date(iso);
+  const end = new Date(start.getTime() + minutes * 60_000);
+  const day = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone }).format(start);
+  const clock = (date: Date) =>
+    new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hourCycle: hour12 ? 'h12' : 'h23', timeZone })
+      .format(date)
+      .replace(/[\u00a0\u202f]/g, ' ');
+  const period = (date: Date) =>
+    new Intl.DateTimeFormat('en-US', { hour: 'numeric', hourCycle: 'h12', timeZone })
+      .formatToParts(date)
+      .find((p) => p.type === 'dayPeriod')?.value;
+  const zoneName = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'short' })
+    .formatToParts(end)
+    .find((p) => p.type === 'timeZoneName')?.value;
+  const sameHalf = hour12 && period(start) === period(end);
+  const startText = sameHalf ? clock(start).replace(/\s?[AP]M$/i, '') : clock(start);
+  return `${day} · ${startText} – ${clock(end)}${zoneName ? ` (${zoneName})` : ''}`;
 }
 
 type Props = {
@@ -84,11 +118,13 @@ type Props = {
   onSelect: (iso: string) => void;
   /** Change this to force a reload of slots (for example after a slot was taken). */
   refreshKey?: number;
-  /** Display time zone, owned by the parent so the form and confirmation use the same one. */
+  /** Display time zone (the visitor's own), owned by the parent so the form and confirmation use the same one. */
   timeZone: string;
   onTimeZoneChange: (zone: string) => void;
   /** Visitor's detected zone, always present in the dropdown. */
   detectedTimeZone: string;
+  /** Length of one call in minutes, for the caption. */
+  meetingMinutes?: number;
   /** 12-hour (am/pm) when true, 24-hour when false. Owned by the parent so every step matches. */
   hour12: boolean;
   onHour12Change: (hour12: boolean) => void;
@@ -98,7 +134,16 @@ type Props = {
 
 type Status = 'loading' | 'ready' | 'error';
 
-/** Month calendar of open days plus a time list for the chosen day. Times display in a selectable time zone. */
+function GlobeIcon() {
+  return (
+    <svg className="booking-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+    </svg>
+  );
+}
+
+/** Month calendar of open days plus a time list for the chosen day. Times display in the visitor's zone. */
 export default function SlotPicker({
   maxDaysAhead,
   selected = null,
@@ -107,6 +152,7 @@ export default function SlotPicker({
   timeZone: displayTz,
   onTimeZoneChange,
   detectedTimeZone: detectedTz,
+  meetingMinutes = 20,
   hour12,
   onHour12Change,
   token,
@@ -131,7 +177,7 @@ export default function SlotPicker({
     setCursor(dayKey(new Date(now), displayTz).slice(0, 7));
   }, []);
 
-  // Refresh the clock once a minute so the local times in the zone dropdown stay current.
+  // Refresh the clock once a minute so today's highlight moves on at midnight.
   useEffect(() => {
     const id = window.setInterval(() => setNowMs(Date.now()), 60000);
     return () => window.clearInterval(id);
@@ -371,6 +417,10 @@ export default function SlotPicker({
         )}
 
         {status === 'ready' && timesForDay.length > 0 && (
+          <p className="booking-times__caption">{meetingMinutes}-minute call</p>
+        )}
+
+        {status === 'ready' && timesForDay.length > 0 && (
           <ul className="booking-times__list">
             {timesForDay.map((iso) => (
               <li key={iso}>
@@ -392,9 +442,13 @@ export default function SlotPicker({
         )}
 
         <div className="booking-tz">
-          <label htmlFor={`${uid}-tz`}>Time zone</label>
+          <label className="booking-tz__label" htmlFor={`${uid}-tz`}>
+            <GlobeIcon />
+            <span>Time zone</span>
+          </label>
           <select
             id={`${uid}-tz`}
+            className="booking-tz__select"
             value={displayTz}
             onChange={(e) => {
               // The chosen day was a civil date in the old zone, so it no longer means the same times. Drop it.
@@ -414,9 +468,10 @@ export default function SlotPicker({
               </optgroup>
             ))}
           </select>
+          <p className="booking-tz__note">Times are shown in {zoneDisplayName(displayTz)}.</p>
 
           <fieldset className="booking-fmt">
-            <legend>Time format</legend>
+            <legend className="visually-hidden">Time format</legend>
             <div className="booking-fmt__options">
               <label>
                 <input type="radio" name={`${uid}-fmt`} checked={hour12} onChange={() => onHour12Change(true)} />
@@ -428,8 +483,6 @@ export default function SlotPicker({
               </label>
             </div>
           </fieldset>
-
-          <p className="booking-tz__note">Times are shown in {zoneDisplayName(displayTz)}.</p>
         </div>
       </div>
     </div>
