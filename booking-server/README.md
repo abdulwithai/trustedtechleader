@@ -140,7 +140,7 @@ Prefix `/api/booking`. All responses are JSON. Errors look like `{ "error": "<co
 | `GET /health` | `{ ok, google, email, slack, storage, googleAuth }` | Never rate limited. `storage` is `file` or `google`. `googleAuth` is `ok`, `error` or `unknown` (Google mode only) |
 | `GET /config` | Meeting length, owner name, max days ahead, `emailEnabled` (true when Resend is configured, so the page only promises an emailed invite when it is true), `turnstileSiteKey` (public key when Turnstile is on, else null) | |
 | `GET /slots?from=YYYY-MM-DD&to=YYYY-MM-DD` | Free slot starts (UTC ISO strings) | Max 31 days. Google mode caches 60 s. Optional `X-Booking-Token` header (below) |
-| `POST /book` | Create booking (201) | Body: `start`, `name`, `email`, `company?`, `website?`, `need`, `timezone`, `hp?`, and `turnstileToken` when Turnstile is on |
+| `POST /book` | Create booking (201) | Body: `start`, `name`, `email`, `company?`, `website?`, `need`, `timezone`, `hp?`, `source?` (visitor attribution, see below), and `turnstileToken` when Turnstile is on |
 | `POST /manage` | Booking details, body `{ token }` | 404 `not_found` if unknown. `status` is `confirmed` or `cancelled` |
 | `POST /cancel` | Cancel (`{ token, reason? }`) | The booking is kept with status cancelled (not deleted). 410 `too_late` if already started, 409 `already_cancelled` |
 | `POST /reschedule` | Move booking (`{ token, start }`) | 410 `too_late`, 409 `already_cancelled`, 409 `slot_taken` |
@@ -152,6 +152,34 @@ Manage links look like `https://<PUBLIC_SITE_URL>/book/manage/#token=<token>`. T
 **`X-Booking-Token` on `GET /slots`.** The reschedule picker sends the token. If it is valid for an upcoming, confirmed booking, that booking is ignored when computing busy time. Its own time and buffer-adjacent times stay available. Results are not cached in that case. An invalid or unknown token is silently ignored.
 
 Limits: body max 16 KB, `application/json` required for POST, 30 GET requests per minute per IP, 30 `/manage` requests per minute per IP, 10 writes per 10 minutes per IP (429 `rate_limited`). Honeypot: a non-empty `hp` returns a fake 200 (`start` as submitted, `manageUrl` = `<PUBLIC_SITE_URL>/book/`) and does nothing.
+
+## Visitor attribution (owner only)
+
+The booking form sends an optional `source` object: where the visitor came from and which pages they viewed in that browser session. It is only there to show the owner how visitors find the site.
+
+Payload (every key optional; unknown keys are ignored):
+
+```json
+{
+  "landing": "/services/seo/",
+  "referrer": "https://www.google.com/search",
+  "bookFrom": "/industries/hvac/",
+  "utm": { "source": "newsletter", "medium": "email", "campaign": "spring", "term": "", "content": "" },
+  "clickId": "gclid",
+  "pages": ["/services/seo/", "/industries/hvac/", "/book/"]
+}
+```
+
+- `landing`, `referrer`, `bookFrom` and each `pages` entry: strings, max 200 characters. `utm` values: max 100 characters each. Control characters and line breaks are removed.
+- `clickId`: only `gclid`, `fbclid` or `msclkid` (the name of the ad click id, never its value). Any other value is dropped.
+- `pages`: at most 10 entries, the most recent pages of the session, ending with the booking page.
+- Anything malformed is dropped silently. Attribution never rejects a booking, and `source` is never required.
+
+Storage: in the Google event's private extended property `ttlSource` (compact JSON, kept under 900 characters; the oldest pages are dropped first if needed) or, in file mode, in the booking record's `source` field. Reschedules and cancellations keep it.
+
+Where it shows: the owner Slack message (an "Origin" section) and the owner email (an "Origin:" block) for booked, rescheduled and cancelled bookings. Not in reminders. Not in visitor emails, the visitor calendar invite (ICS), the Google event description, or any API response. When there is no source, owner messages are unchanged.
+
+Privacy: the frontend (`src/lib/attribution.ts`) records and sends nothing when the visitor has opted out of analytics (`ttl_consent` is `denied`, Global Privacy Control is on, or the visitor is in an opt-in region with no saved choice). The record is kept in `sessionStorage` under `ttl_attr` for the browser session only. Values are escaped for Slack and HTML and cut to length before they are shown.
 
 ## Reminders
 

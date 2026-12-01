@@ -24,6 +24,19 @@ export type BookedSlot = {
   manageUrl: string | null;
 };
 
+/**
+ * Where the visitor came from and what they viewed this session, sent only when analytics is not opted out.
+ * Owner-only: the server drops malformed parts and never shows this to the visitor. See src/lib/attribution.ts.
+ */
+export type BookSource = {
+  landing: string;
+  referrer: string;
+  bookFrom: string;
+  utm?: Partial<Record<'source' | 'medium' | 'campaign' | 'term' | 'content', string>>;
+  clickId?: '' | 'gclid' | 'fbclid' | 'msclkid';
+  pages: string[];
+};
+
 export type BookInput = {
   start: string;
   name: string;
@@ -35,6 +48,7 @@ export type BookInput = {
   hp?: string;
   /** Turnstile token. Single-use, so a new one is needed after every failed submit. */
   turnstileToken?: string;
+  source?: BookSource;
 };
 
 /** Cancelled bookings can come back as tombstones with start, end, name and email all null. */

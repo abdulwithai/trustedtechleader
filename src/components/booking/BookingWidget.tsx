@@ -17,6 +17,7 @@ import {
 import SlotPicker, { formatDateTime } from './SlotPicker';
 import Turnstile, { type TurnstileHandle } from './Turnstile';
 import { useVisitorPrefs } from './timezones';
+import { getAttribution } from '@/lib/attribution';
 
 type Step = 'pick' | 'details' | 'done';
 
@@ -182,6 +183,7 @@ export default function BookingWidget() {
         timezone: zone,
         hp: honeypot,
         turnstileToken: captchaToken ?? undefined,
+        source: getAttribution(),
       });
       setBooking(res.booking);
       setStep('done');

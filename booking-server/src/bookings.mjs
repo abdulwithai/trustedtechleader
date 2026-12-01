@@ -74,6 +74,8 @@ export function notificationData(b, { ownerTimezone, ownerLocalTimezone = null, 
     meetLink: b.meetLink ?? null,
     previousStartMs,
     reason: reason || '',
+    // Owner-only attribution (see templates.mjs). Never used for visitor emails, ICS or API responses.
+    source: b.source ?? null,
   };
 }
 
@@ -320,10 +322,10 @@ export function createBookingService({
     },
 
     /**
-     * @param {{ startMs: number, name: string, email: string, company: string, website: string, need: string, timezone: string }} input
+     * @param {{ startMs: number, name: string, email: string, company: string, website: string, need: string, timezone: string, source?: ReturnType<typeof import('./validate.mjs').normalizeSource> }} input
      */
     async book(input) {
-      const { startMs, name, email: visitorEmail, company, website, need, timezone } = input;
+      const { startMs, name, email: visitorEmail, company, website, need, timezone, source } = input;
       const emailLower = visitorEmail.toLowerCase();
       const token = generateManageToken();
       const endMs = startMs + av.meetingMinutes * MIN_MS;
@@ -342,6 +344,7 @@ export function createBookingService({
           website,
           need,
           timezone,
+          source: source ?? null,
           tokenHash: hashToken(token),
           manageUrl,
           meetLink: config.storage.meetingLink,

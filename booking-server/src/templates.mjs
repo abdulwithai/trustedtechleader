@@ -165,6 +165,30 @@ function ownerDetails(d) {
   ].filter(([, value]) => value);
 }
 
+/** Length-capped single line. Attribution values come from the visitor's browser, so they are always cut. @param {unknown} value @param {number} max */
+function clip(value, max) {
+  return Array.from(oneLine(value)).slice(0, max).join('');
+}
+
+/**
+ * Where the visitor came from and what they viewed, for owner messages only. Empty when there is no
+ * attribution (older bookings, or the visitor opted out of analytics). `max` caps each value's length.
+ * @param {ReturnType<typeof import('./events.mjs').eventToData>} d
+ * @returns {{ label: string, text: string, max: number }[]}
+ */
+function originLines(d) {
+  const source = d.source;
+  if (!source) return [];
+  const campaign = ['source', 'medium', 'campaign'].map((key) => source.utm[key]).filter(Boolean).join(' / ');
+  return [
+    { label: 'Came from', text: source.referrer || 'Direct', max: 300 },
+    { label: 'Landing page', text: source.landing, max: 300 },
+    { label: 'Viewed', text: source.pages.join(' > '), max: 1000 },
+    { label: 'Campaign', text: campaign, max: 300 },
+    { label: 'Click id', text: source.clickId, max: 300 },
+  ].filter(({ text }) => text);
+}
+
 /**
  * Labelled owner time lines, in display order: Customer, OWNER_TIMEZONE (only when it differs),
  * OWNER_LOCAL_TIMEZONE (only when it differs from both). Owner-only: never used for visitor messages.
@@ -196,6 +220,7 @@ export function renderOwnerEmail(kind, d) {
   const need = kind === 'booked' || kind === 'rescheduled' ? String(d.need ?? '').trim() : '';
   const reason = oneLine(d.reason);
   const details = ownerDetails(d);
+  const origin = kind === 'reminder1' ? [] : originLines(d);
 
   const textLines = [
     headline,
@@ -205,6 +230,7 @@ export function renderOwnerEmail(kind, d) {
     ...(reason ? [`Reason given: ${reason}`] : []),
     '',
     ...details.map(([label, value]) => `${label}: ${value}`),
+    ...(origin.length ? ['', 'Origin:', ...origin.map(({ label, text, max }) => `${label}: ${clip(text, max)}`)] : []),
     ...(need ? ['', 'What they need help with:', need] : []),
   ];
 
@@ -214,12 +240,19 @@ export function renderOwnerEmail(kind, d) {
       ? `<p style="margin:0 0 8px;"><strong>Website:</strong> <a href="${escapeHtml(website)}">${escapeHtml(value)}</a></p>`
       : row(label, value);
   });
+  const originHtml = origin.length
+    ? [
+        `<p style="margin:12px 0 4px;"><strong>Origin:</strong></p>`,
+        ...origin.map(({ label, text, max }) => row(label, clip(text, max))),
+      ]
+    : [];
   const htmlInner = [
     `<h2 style="margin:0 0 12px;font-size:18px;">${escapeHtml(headline)}</h2>`,
     ...times.map(({ label, text }) => row(label, text)),
     kind !== 'cancelled' && meet ? button(meet, 'Open meeting link') : '',
     reason ? row('Reason given', reason) : '',
     ...detailHtml,
+    ...originHtml,
     need
       ? [
           `<p style="margin:12px 0 4px;"><strong>What they need help with:</strong></p>`,
@@ -273,6 +306,12 @@ export function renderSlack(kind, d) {
   const reason = oneLine(d.reason);
   if (reason) {
     blocks.push({ type: 'section', text: { type: 'mrkdwn', text: `*Reason given:*\n${slackText(reason, SLACK_SECTION_MAX - 40)}` } });
+  }
+  const origin = kind === 'reminder1' ? [] : originLines(d);
+  if (origin.length) {
+    // Each value is clipped to its own limit; the largest total stays well under SLACK_SECTION_MAX.
+    const originText = origin.map(({ label, text, max }) => `*${label}:* ${slackText(text, max)}`).join('\n');
+    blocks.push({ type: 'section', text: { type: 'mrkdwn', text: `*Origin*\n${originText}` } });
   }
   if (meet && kind !== 'cancelled') {
     blocks.push({ type: 'section', text: { type: 'mrkdwn', text: `<${escapeSlack(meet)}|Join meeting>` } });
