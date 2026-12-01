@@ -76,24 +76,33 @@ export default function ServicesSection() {
     <section id="services" aria-labelledby="services-h" className="ha-root ha-services">
       <div className="ha-services-inner">
         <header className="ha-services-head">
-          <div className="ha-services-intro">
-            <h2 id="services-h" className="ha-services-h2">
-              Everything you need to grow, from one partner
-            </h2>
+          <h2 id="services-h" className="ha-services-h2">
+            Everything you need to grow, from one partner
+          </h2>
+          <div className="ha-services-aside">
             <p className="ha-services-lead">Content, ads, search, your website, CRM and automation, in one place.</p>
+            <span className="ha-services-pill">{total} services</span>
           </div>
-          <span className="ha-services-pill">{total} services</span>
         </header>
 
-        <div className="ha-svc-grid" data-reveal-group>
+        <div className="ha-svc-groups">
           {GROUPED.map((g) => (
-            <article key={g.title} className="ha-svc-card">
+            <article key={g.title} className="ha-svc-row">
               <div className="ha-svc-head">
-                <span className="ha-svc-ico">{g.icon}</span>
-                <h3 className="ha-svc-title">{g.title}</h3>
+                <div className="ha-svc-headline">
+                  <span className="ha-svc-ico">{g.icon}</span>
+                  <h3 className="ha-svc-title">{g.title}</h3>
+                </div>
+                <Link className="ha-svc-more" href="/services">
+                  Learn more
+                  <span className="visually-hidden"> about {g.title}</span>
+                  <svg className="ha-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                    <path d={ARROW_PATH} />
+                  </svg>
+                </Link>
               </div>
 
-              <ul className="ha-svc-list">
+              <ul className="ha-svc-list" data-reveal-group="">
                 {g.services.map((s) => (
                   <li key={s.slug} className="ha-svc-item">
                     <Link className="ha-svc-chip" href={`/services/${s.slug}`}>
@@ -103,16 +112,6 @@ export default function ServicesSection() {
                   </li>
                 ))}
               </ul>
-
-              <div className="ha-svc-foot">
-                <Link className="ha-svc-more" href="/services">
-                  Learn more
-                  <span className="visually-hidden"> about {g.title}</span>
-                  <svg className="ha-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                    <path d={ARROW_PATH} />
-                  </svg>
-                </Link>
-              </div>
             </article>
           ))}
         </div>

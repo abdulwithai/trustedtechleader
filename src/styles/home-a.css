@@ -880,39 +880,42 @@
 .ha-s-tm .ha-k5 { left: 36%; top: 41%; height: 36%; }
 .ha-s-tm .ha-k6 { left: 63.5%; }
 
-/* ---------- services (grouped grid, one card per discipline) ---------- */
+/* ---------- services (three discipline groups, each a heading-left row with its services on the right) ---------- */
 .ha-services { padding: var(--section-y) clamp(20px, 4vw, 40px); }
 .ha-services-inner {
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: clamp(24px, 3vw, 32px);
+  gap: 20px;
 }
 .ha-services-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 16px;
+}
+@media (min-width: 900px) {
+  .ha-services-head { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 24px 48px; }
 }
 .ha-services-h2 {
+  margin: 0;
   font-family: var(--ha-display);
   font-weight: 700;
   font-size: var(--fs-h2);
   line-height: 1.08;
   letter-spacing: -0.035em;
   color: #0E1530;
-  max-width: 22ch;
 }
-.ha-services-intro {
+.ha-services-aside {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
   min-width: 0;
 }
 .ha-services-lead {
-  max-width: 60ch;
+  max-width: 40ch;
   font-size: 16px;
   line-height: 1.5;
   color: var(--ttl-stone-text);
@@ -930,67 +933,73 @@
   font-weight: 700;
   letter-spacing: 0.02em;
 }
-.ha-svc-grid {
+.ha-svc-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-}
-@media (min-width: 640px) {
-  .ha-svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 1024px) {
-  .ha-svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-.ha-svc-card {
-  display: flex;
-  flex-direction: column;
+  gap: 14px;
   min-width: 0;
-  overflow: hidden;
-  background: #FFFFFF;
-  border: 1.5px solid var(--ttl-border);
-  border-radius: 12px;
-  box-shadow: var(--shadow-card);
+  padding: 16px 0;
+  border-top: 1.5px solid var(--ttl-border);
+}
+@media (min-width: 900px) {
+  .ha-svc-row { grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: start; }
 }
 .ha-svc-head {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+.ha-svc-headline {
+  display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 20px;
-  background: #0E1530;
-  color: #FFFFFF;
+  min-width: 0;
 }
 .ha-svc-ico {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.1);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #0E1530;
   color: #FFFFFF;
 }
 .ha-svc-title {
+  margin: 0;
   font-family: var(--ha-display);
   font-weight: 700;
   font-size: var(--fs-h3);
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: #FFFFFF;
+  color: #0E1530;
 }
 .ha-svc-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  flex: 1 1 auto;
-  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 20px;
+  min-width: 0;
 }
-.ha-svc-item { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+@media (min-width: 640px) {
+  .ha-svc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* 2 columns: a lone last item spans the row instead of sitting alone on its own line. */
+@media (min-width: 640px) and (max-width: 1179px) {
+  .ha-svc-list > :last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; }
+}
+@media (min-width: 1180px) {
+  .ha-svc-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ha-svc-row { grid-template-columns: 280px minmax(0, 1fr); }
+}
+.ha-svc-item { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
 .ha-svc-chip {
   display: inline-flex;
   align-items: center;
-  min-height: 28px;
-  padding: 4px 12px;
+  min-height: 36px;
+  padding: 6px 14px;
   border-radius: var(--radius-pill);
   background: #E7EBFF;
   color: #2F4BFF;
@@ -1006,7 +1015,6 @@
   line-height: 1.45;
   color: var(--ttl-stone-text);
 }
-.ha-svc-foot { padding: 14px 20px 16px; border-top: 1px solid #E2DFD7; }
 .ha-svc-more {
   display: inline-flex;
   align-items: center;
@@ -1028,9 +1036,7 @@
 
 /* ---------- motion (only when the user has not asked for reduced motion) ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .ha-cta,
-  .ha-svc-card { transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.18s ease; }
-  .ha-svc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); }
+  .ha-cta { transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.18s ease; }
   .ha-cta .ha-arr { transition: transform 0.2s ease; }
   .ha-cta:hover .ha-arr { transform: translateX(5px); }
   .ha-step-title,
