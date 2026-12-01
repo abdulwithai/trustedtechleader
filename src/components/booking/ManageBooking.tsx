@@ -248,7 +248,7 @@ export default function ManageBooking() {
 
   const emailOn = isEmailEnabled(config);
   const rescheduleCalendarUrl = newBooking
-    ? googleCalendarUrl(newBooking.start, newBooking.end, config?.meetingMinutes ?? 30, newBooking.meetLink)
+    ? googleCalendarUrl(newBooking.start, newBooking.end, config?.meetingMinutes ?? 20, newBooking.meetLink)
     : null;
   const showMeet = Boolean(booking.meetLink) && !isCancelled;
   const hasDetails = Boolean(startIso || booking.name || booking.email || showMeet);
@@ -379,6 +379,7 @@ export default function ManageBooking() {
             timeZone={zone}
             onTimeZoneChange={changeZone}
             detectedTimeZone={detectedZone}
+            meetingMinutes={config?.meetingMinutes}
             hour12={hour12}
             onHour12Change={changeHour12}
             token={token ?? undefined}
