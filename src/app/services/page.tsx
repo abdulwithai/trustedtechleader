@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
 import CTABand from '@/components/CTABand';
+import SplitLayout from '@/components/layout/SplitLayout';
+import CardGrid from '@/components/layout/CardGrid';
 import Link from 'next/link';
 import { SERVICE_PAGES, type ServicePage } from '@/lib/service-pages';
 import { getImage } from '@/lib/media';
@@ -64,34 +66,41 @@ export default function ServicesPage() {
         </div>
         {SERVICE_GROUPS.map((group) => (
           <div className="svc-group" key={group.id}>
-            <h3 className="svc-group__title" id={`${group.id}-heading`}>{group.title}</h3>
-            <ul className="svc-grid" aria-labelledby={`${group.id}-heading`}>
-              {group.slugs.map((slug) => {
-                const s = serviceFor(slug);
-                const img = cardImage(s.slug);
-                return (
-                  <li className="svc-grid__item" key={s.slug}>
-                    <article className="card card--lift svc-card">
-                      {img ? (
-                        <div className="svc-card__media">
-                          <img src={img.src} alt="" width={img.width} height={img.height} loading="lazy" decoding="async" />
+            <SplitLayout
+              head={
+                <>
+                  <h3 className="svc-group__title" id={`${group.id}-heading`}>{group.title}</h3>
+                </>
+              }
+            >
+              <CardGrid cols={3} as="ul" aria-labelledby={`${group.id}-heading`}>
+                {group.slugs.map((slug) => {
+                  const s = serviceFor(slug);
+                  const img = cardImage(s.slug);
+                  return (
+                    <li className="svc-group__item" key={s.slug}>
+                      <article className="card card--lift svc-card">
+                        {img ? (
+                          <div className="svc-card__media">
+                            <img src={img.src} alt="" width={img.width} height={img.height} loading="lazy" decoding="async" />
+                          </div>
+                        ) : null}
+                        <div className="svc-card__body">
+                          <h4 className="svc-card__title">{s.navLabel}</h4>
+                          <p className="svc-card__summary">{s.summary}</p>
+                          <p className="svc-card__tag">{s.planIds.length > 0 ? 'In monthly plans' : 'Scoped and quoted'}</p>
+                          <p className="svc-card__cta">
+                            <Link className="svc-card__link" href={`/services/${s.slug}/`}>
+                              See the service<span className="visually-hidden"> about {s.navLabel}</span>
+                            </Link>
+                          </p>
                         </div>
-                      ) : null}
-                      <div className="svc-card__body">
-                        <h4 className="svc-card__title">{s.navLabel}</h4>
-                        <p className="svc-card__summary">{s.summary}</p>
-                        <p className="svc-card__tag">{s.planIds.length > 0 ? 'In monthly plans' : 'Scoped and quoted'}</p>
-                        <p className="svc-card__cta">
-                          <Link className="svc-card__link" href={`/services/${s.slug}/`}>
-                            See the service<span className="visually-hidden"> about {s.navLabel}</span>
-                          </Link>
-                        </p>
-                      </div>
-                    </article>
-                  </li>
-                );
-              })}
-            </ul>
+                      </article>
+                    </li>
+                  );
+                })}
+              </CardGrid>
+            </SplitLayout>
           </div>
         ))}
       </Section>

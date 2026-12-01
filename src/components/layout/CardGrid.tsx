@@ -8,6 +8,7 @@ type CardGridProps = {
   className?: string;
   children: ReactNode;
   'aria-label'?: string;
+  'aria-labelledby'?: string;
 };
 
 /**
@@ -20,6 +21,7 @@ export default function CardGrid({
   className = '',
   children,
   'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
 }: CardGridProps) {
   const classes = `lb-grid lb-grid--${cols}${className ? ` ${className}` : ''}`;
   const isList = Tag === 'ul' || Tag === 'ol';
@@ -30,6 +32,7 @@ export default function CardGrid({
       data-reveal-group=""
       role={isList ? 'list' : undefined}
       aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {children}
     </Tag>

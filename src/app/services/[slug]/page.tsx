@@ -4,7 +4,9 @@ import { notFound } from 'next/navigation';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
 import Button from '@/components/Button';
-import FAQ from '@/components/FAQ';
+import FaqSplit from '@/components/layout/FaqSplit';
+import SplitLayout from '@/components/layout/SplitLayout';
+import CardGrid from '@/components/layout/CardGrid';
 import CTABand from '@/components/CTABand';
 import TierCard from '@/components/services/TierCard';
 import ServiceHeroMedia from '@/components/service-detail/ServiceHeroMedia';
@@ -122,19 +124,18 @@ export default async function ServiceDetailPage({ params }: Props) {
       </Section>
 
       <Section tone="tint" aria-labelledby="problem-heading" className="svc-problem-section">
-        <div className="services-head">
-          <h2 id="problem-heading">{page.problem.heading}</h2>
-        </div>
-        <ul className="tier__list tier__list--check svc-problem">
-          {page.problem.points.map((p) => <li key={p}>{p}</li>)}
-        </ul>
+        <SplitLayout head={<h2 id="problem-heading">{page.problem.heading}</h2>}>
+          <ul className="tier__list tier__list--check svc-problem">
+            {page.problem.points.map((p) => <li key={p}>{p}</li>)}
+          </ul>
+        </SplitLayout>
       </Section>
 
       <Section aria-labelledby="deliverables-heading">
         <div className="services-head">
           <h2 id="deliverables-heading">{page.deliverables.heading}</h2>
         </div>
-        <ul className="guarantees svc-deliverables">
+        <CardGrid cols={4} as="ul" className="svc-deliverables">
           {page.deliverables.items.map((g) => (
             <li key={g.t}>
               <div className="card guarantee">
@@ -143,7 +144,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               </div>
             </li>
           ))}
-        </ul>
+        </CardGrid>
         {page.industryNote ? (
           <p className="svc-industry-note">
             <strong>Industry note.</strong> {page.industryNote}
@@ -160,7 +161,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           </p>
         </div>
         <nav aria-label="All services">
-          <ul className="svc-related">
+          <CardGrid cols={4} as="ul" className="svc-related">
             {SERVICE_PAGES.map((s) => {
               const isCurrent = s.slug === page.slug;
               return (
@@ -179,7 +180,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 </li>
               );
             })}
-          </ul>
+          </CardGrid>
         </nav>
         <p className="svc-compare">
           <Link href="/services/">Compare all services</Link>
@@ -190,7 +191,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         <div className="services-head">
           <h2 id="how-heading">How it works</h2>
         </div>
-        <ol className="svc-steps">
+        <ol className="svc-steps" data-reveal-group="">
           {page.process.map((s) => (
             <li key={s.t}>
               <h3>{s.t}</h3>
@@ -199,7 +200,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           ))}
         </ol>
         <h3 className="svc-tools-heading">Channels and tools I work in</h3>
-        <ul className="svc-tools">
+        <ul className="svc-tools" data-reveal-group="">
           {page.tools.map((t) => <li key={t}>{t}</li>)}
         </ul>
       </Section>
@@ -256,15 +257,18 @@ export default async function ServiceDetailPage({ params }: Props) {
       </Section>
 
       <Section aria-labelledby="faq-heading">
-        <div className="services-head">
-          <h2 id="faq-heading">Questions about this service</h2>
-        </div>
-        {page.sample ? (
-          <p className="svc-sample">
-            See a fictional sample: <Link href={page.sample.href}>{page.sample.label}</Link>
-          </p>
-        ) : null}
-        <FAQ items={faqItems} />
+        <FaqSplit
+          titleId="faq-heading"
+          title="Questions about this service"
+          items={faqItems}
+          footer={
+            page.sample ? (
+              <p className="svc-sample">
+                See a fictional sample: <Link href={page.sample.href}>{page.sample.label}</Link>
+              </p>
+            ) : undefined
+          }
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, '\\u003c') }}
