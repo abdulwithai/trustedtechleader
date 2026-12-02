@@ -174,7 +174,7 @@ export const HOME_SERVICES: IndustryPage[] = [
         a: 'Yes, where your category and state qualify. Google handles the license, insurance and background screening. We set up the service areas, budget and lead preferences, and we review the leads with you each month so you can dispute the ones that do not fit.',
       },
     ],
-    related: ['hvac', 'plumbing', 'electricians'],
+    related: ['hvac', 'plumbing', 'energy-renewables'],
   },
   {
     slug: 'hvac',
@@ -348,7 +348,7 @@ export const HOME_SERVICES: IndustryPage[] = [
         a: 'AEO means structuring answers so they can appear in featured snippets, voice results and FAQ-style searches, such as how often to change a filter. GEO means making your company easy for AI assistants to cite when someone asks who to call in your city. The same pages serve both. We do not promise a citation rate in any AI tool.',
       },
     ],
-    related: ['roofing', 'plumbing', 'electricians'],
+    related: ['roofing', 'plumbing', 'energy-renewables'],
   },
   {
     slug: 'plumbing',

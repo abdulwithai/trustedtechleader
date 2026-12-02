@@ -879,7 +879,7 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
         a: 'Sometimes. Dealer pages can rank for brand terms, but we keep the wording to what your dealership is authorized to say, and we use manufacturer names as text only where the relationship allows it.',
       },
     ],
-    related: ['industrial', 'distribution', 'logistics'],
+    related: ['oem', 'distribution', 'logistics'],
   },
   {
     slug: 'packaging',
