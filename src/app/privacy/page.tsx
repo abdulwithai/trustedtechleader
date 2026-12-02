@@ -6,7 +6,7 @@ import '@/styles/misc.css';
 
 const title = 'Privacy Policy';
 const description =
-  'How we collect, use and share information from visitors to this site, people who email us or use the contact form, and anyone who books a call, including cookies and your choices.';
+  'How we collect, use and share information from site visitors, people who email us or use our contact form, anyone who books a call, and your cookie choices.';
 
 export const metadata: Metadata = {
   title,
