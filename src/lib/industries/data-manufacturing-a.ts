@@ -611,7 +611,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
         a: 'They may, if your product facts are published in plain text and stay consistent across your site and third-party listings. We cannot promise a specific recommendation, but we can make sure the accurate facts are where those tools look.',
       },
     ],
-    related: ['industrial', 'finishing-plating', 'chemical-manufacturing'],
+    related: ['industrial', 'tube-pipe-fabrication', 'chemical-manufacturing'],
   },
   {
     slug: 'finishing-plating',
