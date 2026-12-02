@@ -6,11 +6,20 @@ import CTABand from '@/components/CTABand';
 import SplitLayout from '@/components/layout/SplitLayout';
 import CardGrid from '@/components/layout/CardGrid';
 import { OG_IMAGE, SITE } from '@/lib/site';
+import { ORGANIZATION_REF, jsonLdHtml, pageSchema } from '@/lib/structured-data';
 import '@/styles/about.css';
 
 const title = 'About';
 const description =
   'TrustedTechLeader is a marketing partner for US small businesses. We create social posts and videos, run Meta and Google ads, and set up CRM and automations.';
+
+const aboutJsonLd = pageSchema({
+  type: 'AboutPage',
+  path: '/about/',
+  title,
+  description,
+  extra: { about: ORGANIZATION_REF },
+});
 
 export const metadata: Metadata = {
   title,
@@ -47,6 +56,7 @@ const builds = [
 export default function AboutPage() {
   return (
     <PageShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(aboutJsonLd)} />
       <Section narrow className="about-hero">
         <p className="eyebrow">About</p>
         <h1>About TrustedTechLeader.</h1>

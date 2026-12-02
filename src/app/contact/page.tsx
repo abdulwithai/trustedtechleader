@@ -4,11 +4,14 @@ import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
 import ContactForm from '@/components/contact/ContactForm';
 import { OG_IMAGE, SITE } from '@/lib/site';
+import { jsonLdHtml, pageSchema } from '@/lib/structured-data';
 import '@/styles/contact.css';
 
 const title = 'Contact';
 const description =
   'Tell us about your business and where your marketing feels stuck. Content, ads, CRM and automation for US small businesses. We reply by email.';
+
+const contactJsonLd = pageSchema({ type: 'ContactPage', path: '/contact/', title, description });
 
 export const metadata: Metadata = {
   title,
@@ -35,6 +38,7 @@ const agenda = [
 export default function ContactPage() {
   return (
     <PageShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(contactJsonLd)} />
       <Section className="contact-page">
         <div className="contact-split">
           <div className="contact-intro">
