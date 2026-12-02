@@ -179,7 +179,7 @@ export const MANUFACTURING_B: IndustryPage[] = [
         a: "It can reach buyers who are ready to send work, but we cannot promise a number of leads or a cost per quote. We set up offline conversion tracking so you can see which searches led to quotes and to won orders.",
       },
     ],
-    related: ["manufacturing", "equipment-manufacturing", "finishing-plating"],
+    related: ["manufacturing", "oem", "tube-pipe-fabrication"],
   },
   {
     slug: "manufacturing",
@@ -355,7 +355,7 @@ export const MANUFACTURING_B: IndustryPage[] = [
         a: "No. The form collects the drawing and the quote details. Your team reviews every request, decides whether to quote, and sets the price and lead time.",
       },
     ],
-    related: ["job-shops", "equipment-manufacturing", "electronics-manufacturing"],
+    related: ["job-shops", "oem", "electronics-manufacturing"],
   },
   {
     slug: "oem",
