@@ -9,7 +9,7 @@ import ServicesSection from '@/components/home/ServicesSection';
 import Why from '@/components/home/Why';
 import How from '@/components/home/How';
 import Founding from '@/components/home/Founding';
-import HomeFaq from '@/components/home/HomeFaq';
+import HomeFaq, { FAQS } from '@/components/home/HomeFaq';
 import { OG_IMAGE, SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -27,25 +27,48 @@ export const metadata: Metadata = {
 
 const sameAs: string[] = [SITE.linkedin, SITE.instagram].filter((u) => u.length > 0);
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
+const organization = {
+  '@type': ['Organization', 'ProfessionalService'],
   '@id': `${SITE.url}/#organization`,
   name: SITE.name,
   url: SITE.url,
   logo: `${SITE.url}/apple-touch-icon.png`,
+  image: `${SITE.url}${OG_IMAGE}`,
   email: SITE.email,
   slogan: SITE.tagline,
   description: SITE.defaultDescription,
-  areaServed: 'US',
+  areaServed: { '@type': 'Country', name: 'United States' },
   knowsAbout: ['Social media content', 'Meta and Google Search ads', 'CRM setup', 'Marketing automation'],
   ...(sameAs.length > 0 ? { sameAs } : {}),
 };
 
+const website = {
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  url: SITE.url,
+  name: SITE.name,
+  description: SITE.defaultDescription,
+  inLanguage: 'en-US',
+  publisher: { '@id': `${SITE.url}/#organization` },
+};
+
+// Mirrors the visible FAQ section (answers are plain strings), as Google requires for FAQ markup.
+const faqPage = {
+  '@type': 'FAQPage',
+  '@id': `${SITE.url}/#faq`,
+  mainEntity: FAQS.filter((f) => typeof f.a === 'string').map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a as string },
+  })),
+};
+
+const jsonLd = { '@context': 'https://schema.org', '@graph': [organization, website, faqPage] };
+
 export default function Home() {
   return (
     <PageShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <Hero />
       <Reels />
       <Tools />
