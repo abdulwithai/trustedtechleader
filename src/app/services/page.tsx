@@ -39,7 +39,7 @@ function serviceFor(slug: string): ServicePage {
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: '/services' },
+  alternates: { canonical: '/services/' },
   openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/services', images: [OG_IMAGE] },
 };
 
