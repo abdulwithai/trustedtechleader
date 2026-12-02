@@ -1,9 +1,9 @@
 import { ValidationError } from './errors.mjs';
 import { cleanText } from './validate.mjs';
-import { oneLine, slackText, SLACK_FIELD_MAX, SLACK_SECTION_MAX, SLACK_TEXT_MAX } from './templates.mjs';
+import { escapeHtml, oneLine, slackText, SLACK_FIELD_MAX, SLACK_SECTION_MAX, SLACK_TEXT_MAX } from './templates.mjs';
 
 /**
- * Contact form (POST /api/booking/contact). Submissions go to the Slack channel only; nothing is stored.
+ * Contact form (POST /api/booking/contact). Submissions go to Slack and to the owner notification emails; nothing is stored.
  */
 
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/;
@@ -83,4 +83,39 @@ export function renderContactSlack(data) {
     text: slackText(oneLine(`New contact form message from ${data.name}`), SLACK_TEXT_MAX),
     blocks,
   };
+}
+
+/**
+ * Plain-text + HTML email for a contact form message, sent to the owner notification addresses.
+ * Every visitor value is HTML-escaped. Single-line fields are collapsed so they cannot break headers or layout.
+ * @param {ReturnType<typeof validateContactInput>} data
+ */
+export function renderContactEmail(data) {
+  const subject = oneLine(`New contact form message from ${data.name}`).slice(0, 200);
+  const rows = [
+    ['Name', data.name],
+    ['Email', data.email],
+    ['Phone', data.phone],
+    ['Company', data.company],
+  ].filter(([, value]) => value);
+  const text = [
+    'New contact form message',
+    '',
+    ...rows.map(([label, value]) => `${label}: ${oneLine(value)}`),
+    '',
+    'Message:',
+    data.message,
+    '',
+    'Reply to this email to answer them directly.',
+  ].join(String.fromCharCode(10));
+  const html = [
+    '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1a1a1a;">',
+    '<h2 style="margin:0 0 12px;font-size:18px;">New contact form message</h2>',
+    ...rows.map(([label, value]) => `<p style="margin:4px 0;"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(oneLine(value))}</p>`),
+    `<p style="margin:16px 0 4px;"><strong>Message:</strong></p>`,
+    `<p style="margin:0;white-space:pre-wrap;">${escapeHtml(data.message)}</p>`,
+    '<p style="margin:16px 0 0;font-size:13px;color:#666;">Reply to this email to answer them directly.</p>',
+    '</div>',
+  ].join(String.fromCharCode(10));
+  return { subject, text, html };
 }

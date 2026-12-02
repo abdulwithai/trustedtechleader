@@ -23,7 +23,8 @@ import {
   validateRescheduleInput,
   validateSlotsQuery,
 } from './validate.mjs';
-import { renderContactSlack, validateContactInput } from './contact.mjs';
+import { renderContactEmail, renderContactSlack, validateContactInput } from './contact.mjs';
+import { ownerRecipients } from './config.mjs';
 
 export const API_PREFIX = '/api/booking';
 export const MAX_BODY_BYTES = 16 * 1024;
@@ -152,11 +153,12 @@ async function readJsonBody(req) {
  *   googleAuth?: () => string,
  *   limits?: Record<'reads' | 'writes' | 'manage' | 'contact', { max: number, windowMs: number }> & { bookings?: { maxPerHour: number, maxPerDay: number } },
  *   slack?: { configured: boolean, send: (payload: { text: string, blocks: unknown[] }) => Promise<unknown> },
+ *   email?: { configured: boolean, send: (msg: any) => Promise<unknown> },
  *   turnstile?: { verify: (token: string, remoteIp?: string) => Promise<{ ok: true } | { ok: false, reason: string }> }
  * }} deps
  *   `turnstile` is only used when config.turnstile.enabled. Defaults to a verifier built from config.
  */
-export function createHandler({ config, service, log, now = () => Date.now(), googleAuth = () => 'unknown', limits = {}, slack = null, turnstile = null }) {
+export function createHandler({ config, service, log, now = () => Date.now(), googleAuth = () => 'unknown', limits = {}, slack = null, email = null, turnstile = null }) {
   const readLimit = limits.reads ?? { max: 30, windowMs: MINUTE_MS };
   const writeLimit = limits.writes ?? { max: 10, windowMs: 10 * MINUTE_MS };
   const manageLimit = limits.manage ?? { max: 30, windowMs: MINUTE_MS };
@@ -316,14 +318,28 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
         // Honeypot: report success without validating or sending anything.
         if (isHoneypotTripped(body)) return { body: { ok: true } };
         const data = validateContactInput(body);
-        if (!slack?.configured) {
+        const recipients = ownerRecipients(config);
+        const emailReady = Boolean(email?.configured && recipients.length);
+        if (!slack?.configured && !emailReady) {
           throw new ApiError(503, 'contact_unavailable', 'The contact form is temporarily unavailable. Please email us instead.');
         }
-        try {
-          await slack.send(renderContactSlack(data));
-        } catch (err) {
-          // Logged without the message body or the email address.
-          log.error('Contact form Slack send failed', errorText(err));
+        // Slack and email are independent: the message counts as delivered if either one gets through.
+        /** @type {[string, () => Promise<unknown>][]} */
+        const tasks = [];
+        if (slack?.configured) tasks.push(['Slack', () => slack.send(renderContactSlack(data))]);
+        if (emailReady) {
+          tasks.push(['email', () => email.send({
+            to: recipients.length === 1 ? recipients[0] : recipients,
+            ...renderContactEmail(data),
+            replyTo: data.email,
+          })]);
+        }
+        const results = await Promise.allSettled(tasks.map(([, fn]) => fn()));
+        // Logged without the message body or the email address.
+        results.forEach((r, i) => {
+          if (r.status === 'rejected') log.error(`Contact form ${tasks[i][0]} send failed`, errorText(r.reason));
+        });
+        if (!results.some((r) => r.status === 'fulfilled')) {
           throw new ApiError(502, 'contact_failed', 'We could not send your message. Please email us instead.');
         }
         return { body: { ok: true } };
@@ -440,7 +456,12 @@ export async function main() {
         refreshToken: config.google.refreshToken,
       })
     : null;
-  const email = createEmailNotifier({ apiKey: config.email.apiKey, from: config.email.from });
+  const email = createEmailNotifier({
+    apiKey: config.email.apiKey,
+    from: config.email.from,
+    transport: config.email.transport,
+    sendmailPath: config.email.sendmailPath,
+  });
   const slack = createSlackNotifier({ webhookUrl: config.slack.webhookUrl });
 
   if (google) {
@@ -471,14 +492,14 @@ export async function main() {
     log.info('Storage mode: file (Google not configured). Bookings are stored in ' + store.file + '; no calendar sync.');
     if (!config.storage.meetingLink) log.warn('MEETING_LINK is not set; confirmation emails will have no meeting link');
   }
-  if (!email.configured) log.warn('Email (RESEND_API_KEY / EMAIL_FROM) is not configured; emails are skipped');
+  if (!email.configured) log.warn('Email (EMAIL_FROM, plus RESEND_API_KEY or EMAIL_TRANSPORT=sendmail) is not configured; emails are skipped');
   if (!slack.configured) log.warn('Slack (SLACK_WEBHOOK_URL) is not configured; Slack messages are skipped');
   if (!config.owner.email) log.warn('OWNER_EMAIL is not set; owner emails are skipped');
   log.info(`Owner time zone (WORKING_HOURS are in this zone): ${config.owner.timezone}`);
 
   const reminders = createReminderJob({ config, store, email, slack, log });
 
-  const server = createServer({ config, service, log, slack, googleAuth: () => authMonitor.status() });
+  const server = createServer({ config, service, log, slack, email, googleAuth: () => authMonitor.status() });
   await new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(config.port, config.host, () => resolve(undefined));

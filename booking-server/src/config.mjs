@@ -144,6 +144,13 @@ export function parseConfig(env = {}) {
 
   const ownerEmail = strVar(env, 'OWNER_EMAIL');
   if (ownerEmail && !isValidEmail(ownerEmail)) throw new ConfigError('OWNER_EMAIL must be a valid email address');
+  // Everyone who gets lead notifications (bookings, reminders, contact form): OWNER_EMAIL plus NOTIFY_EMAILS.
+  const extraNotify = strVar(env, 'NOTIFY_EMAILS').split(',').map((s) => s.trim()).filter(Boolean);
+  for (const addr of extraNotify) {
+    if (!isValidEmail(addr)) throw new ConfigError('NOTIFY_EMAILS must be a comma-separated list of valid email addresses');
+  }
+  const seen = new Set();
+  const notifyEmails = [ownerEmail, ...extraNotify].filter((a) => a && !seen.has(a.toLowerCase()) && seen.add(a.toLowerCase()));
 
   const clientId = strVar(env, 'GOOGLE_CLIENT_ID');
   const clientSecret = strVar(env, 'GOOGLE_CLIENT_SECRET');
@@ -155,6 +162,9 @@ export function parseConfig(env = {}) {
 
   const resendKey = strVar(env, 'RESEND_API_KEY');
   const emailFrom = strVar(env, 'EMAIL_FROM');
+  // 'sendmail' uses the server's own mail system (Postfix); no API key needed. Default 'resend' keeps old setups working.
+  const emailTransport = strVar(env, 'EMAIL_TRANSPORT', 'resend') || 'resend';
+  if (!['resend', 'sendmail'].includes(emailTransport)) throw new ConfigError('EMAIL_TRANSPORT must be "resend" or "sendmail"');
 
   const slackUrl = strVar(env, 'SLACK_WEBHOOK_URL');
   if (slackUrl && !slackUrl.startsWith('https://')) throw new ConfigError('SLACK_WEBHOOK_URL must be an https URL');
@@ -174,6 +184,7 @@ export function parseConfig(env = {}) {
     owner: {
       name: strVar(env, 'OWNER_NAME', 'Trusted Tech Leader'),
       email: ownerEmail,
+      notifyEmails,
       timezone,
       localTimezone,
     },
@@ -194,7 +205,9 @@ export function parseConfig(env = {}) {
       workingHours: parseWorkingHours(env.WORKING_HOURS),
     },
     email: {
-      configured: Boolean(resendKey && emailFrom),
+      configured: Boolean(emailFrom && (emailTransport === 'sendmail' || resendKey)),
+      transport: emailTransport,
+      sendmailPath: strVar(env, 'SENDMAIL_PATH', '/usr/sbin/sendmail') || '/usr/sbin/sendmail',
       apiKey: resendKey,
       from: emailFrom,
     },
@@ -226,6 +239,11 @@ export function parseConfig(env = {}) {
     /** Non-fatal configuration problems, logged as warnings at startup. */
     warnings,
   };
+}
+
+/** Addresses that receive lead notifications. Falls back to OWNER_EMAIL for hand-built configs. @param {any} config */
+export function ownerRecipients(config) {
+  return config.owner.notifyEmails?.length ? config.owner.notifyEmails : [config.owner.email].filter(Boolean);
 }
 
 /**
