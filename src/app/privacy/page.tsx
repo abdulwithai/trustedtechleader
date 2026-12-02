@@ -2,16 +2,19 @@ import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
 import { OG_IMAGE, SITE } from '@/lib/site';
+import { jsonLdHtml, pageSchema } from '@/lib/structured-data';
 import '@/styles/misc.css';
 
 const title = 'Privacy Policy';
 const description =
   'How we collect, use and share information from site visitors, people who email us or use our contact form, anyone who books a call, and your cookie choices.';
 
+const privacyJsonLd = pageSchema({ type: 'WebPage', path: '/privacy/', title, description });
+
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: '/privacy' },
+  alternates: { canonical: '/privacy/' },
   openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/privacy', images: [OG_IMAGE] },
 };
 
@@ -198,6 +201,7 @@ function slug(s: string) {
 export default function PrivacyPage() {
   return (
     <PageShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(privacyJsonLd)} />
       <Section>
         <div className="legal-head">
           <p className="eyebrow">Legal</p>

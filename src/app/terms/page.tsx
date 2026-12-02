@@ -2,16 +2,19 @@ import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
 import { OG_IMAGE, SITE } from '@/lib/site';
+import { jsonLdHtml, pageSchema } from '@/lib/structured-data';
 import '@/styles/misc.css';
 
 const title = 'Terms of Service';
 const description =
   'Terms for our marketing and business-systems services and this website: scope, fees, cancellation, your responsibilities, account ownership and liability.';
 
+const termsJsonLd = pageSchema({ type: 'WebPage', path: '/terms/', title, description });
+
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: '/terms' },
+  alternates: { canonical: '/terms/' },
   openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/terms', images: [OG_IMAGE] },
 };
 
@@ -201,6 +204,7 @@ function slug(s: string) {
 export default function TermsPage() {
   return (
     <PageShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(termsJsonLd)} />
       <Section>
         <div className="legal-head">
           <p className="eyebrow">Legal</p>
