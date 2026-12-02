@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { SERVICE_PAGES, type ServicePage } from '@/lib/service-pages';
 import { getImage } from '@/lib/media';
 import { OG_IMAGE, SITE } from '@/lib/site';
+import { absoluteUrl, jsonLdHtml, pageSchema } from '@/lib/structured-data';
 import '@/styles/services.css';
 
 const title = 'Services';
@@ -36,6 +37,25 @@ function serviceFor(slug: string): ServicePage {
   return page;
 }
 
+/* Ten services in the order the index shows them. */
+const serviceSlugs = SERVICE_GROUPS.flatMap((group) => group.slugs);
+const servicesJsonLd = pageSchema({
+  type: 'CollectionPage',
+  path: '/services/',
+  title,
+  description,
+  extra: {
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: serviceSlugs.length,
+      itemListElement: serviceSlugs.map((slug, i) => {
+        const s = serviceFor(slug);
+        return { '@type': 'ListItem', position: i + 1, name: s.navLabel, url: absoluteUrl(`/services/${s.slug}/`) };
+      }),
+    },
+  },
+});
+
 export const metadata: Metadata = {
   title,
   description,
@@ -46,6 +66,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <PageShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(servicesJsonLd)} />
       <Section className="services-hero services-hero--index">
         <p className="eyebrow">Services</p>
         <h1>Websites, search, ads, content, CRM and AI. One partner.</h1>

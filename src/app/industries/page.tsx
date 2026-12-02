@@ -8,11 +8,14 @@ import GroupFilter from '@/components/industries/GroupFilter';
 import { heroMedia } from '@/components/industries/lib';
 import { GROUP_LABELS, INDUSTRY_INDEX, type IndustryGroup } from '@/lib/industries/types';
 import { OG_IMAGE, SITE } from '@/lib/site';
+import { jsonLdHtml, pageSchema } from '@/lib/structured-data';
 import '@/styles/industries.css';
 
 const title = 'Marketing by industry';
 const description =
   'Done-for-you marketing for US roofers, dentists, law firms and manufacturers: content, ads on what performs, CRM, automation and accurate AI assistant answers.';
+
+const industriesJsonLd = pageSchema({ type: 'CollectionPage', path: '/industries/', title, description });
 
 export const metadata: Metadata = {
   title,
@@ -62,6 +65,7 @@ const GROUPS = (Object.keys(GROUP_LABELS) as IndustryGroup[])
 export default function IndustriesIndexPage() {
   return (
     <PageShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(industriesJsonLd)} />
       <Section className="ind-index__hero">
         <p className="ind-index__eyebrow">Industries</p>
         <h1>Marketing for the industry you run</h1>

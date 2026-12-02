@@ -4,11 +4,14 @@ import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
 import BookingWidget from '@/components/booking/BookingWidget';
 import { OG_IMAGE, SITE } from '@/lib/site';
+import { jsonLdHtml, pageSchema } from '@/lib/structured-data';
 import '@/styles/booking.css';
 
 const title = 'Book a call';
 const description =
   'Book a free 20-minute call to look at your current marketing and what to fix first. Pick a time that suits you. No pitch deck.';
+
+const bookJsonLd = pageSchema({ type: 'WebPage', path: '/book/', title, description });
 
 export const metadata: Metadata = {
   title,
@@ -28,6 +31,7 @@ function Icon({ children }: { children: ReactNode }) {
 export default function BookPage() {
   return (
     <PageShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(bookJsonLd)} />
       <Section className="booking-page">
         <p className="eyebrow">Book a call</p>
         <h1>Book a free <span style={{ whiteSpace: "nowrap" }}>20-minute</span> call</h1>
