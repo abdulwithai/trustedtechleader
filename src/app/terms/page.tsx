@@ -11,7 +11,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: '/terms' },
+  alternates: { canonical: '/terms/' },
   openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/terms', images: [OG_IMAGE] },
 };
 
