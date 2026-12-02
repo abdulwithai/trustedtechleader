@@ -22,14 +22,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost(slug);
   if (!post) return {};
   const url = `/blog/${post.slug}/`;
+  const metaTitle = post.metaTitle ?? post.title;
   return {
-    title: post.title,
+    title: metaTitle,
     description: post.description,
     alternates: { canonical: url },
     openGraph: {
       type: 'article',
       siteName: SITE.name,
-      title: `${post.title} | ${SITE.name}`,
+      title: `${metaTitle} | ${SITE.name}`,
       description: post.description,
       url,
       images: [OG_IMAGE],

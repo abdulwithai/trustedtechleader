@@ -399,7 +399,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     navLabel: 'Paid ads (Meta and Google)',
     metaTitle: 'Meta and Google Ads Management for Small Businesses',
     metaDescription:
-      'Facebook, Instagram and Google Search ad campaigns set up and tuned every month, with a plain-English report. You pay ad spend directly. Clear monthly management.',
+      'Facebook, Instagram and Google Search ad campaigns set up and tuned every month, with a plain-English report. You pay ad spend directly. Clear management.',
     eyebrow: 'Paid ads',
     h1: 'Meta and Google ads, run by someone who reports in plain English.',
     lead: 'We set up and manage your Facebook, Instagram and Google Search campaigns, tune them every month and tell you what is working in words you can use.',
@@ -449,7 +449,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     navLabel: 'Social media content',
     metaTitle: 'Social Media Content Management for Small Businesses',
     metaDescription:
-      'Posts, carousels and short videos made, scheduled and posted to Instagram, Facebook and TikTok. You approve each month. Quoted after a free call, for US businesses.',
+      'Posts, carousels and short videos made, scheduled and posted to Instagram, Facebook and TikTok. You approve each month. Quoted after a free call for US firms.',
     eyebrow: 'Social media content',
     h1: 'Social content that shows up every week, without you doing it.',
     lead: 'We plan, make and post your posts, carousels and short videos. You approve the calendar once a month and get back to running the business.',
