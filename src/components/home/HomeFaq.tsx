@@ -4,7 +4,7 @@ import type { FAQItem } from '@/components/FAQ';
 
 // The design's first item ("Do I need to film anything?") has only a [CONFIRM] placeholder as its answer,
 // so it is left out until the real answer is supplied.
-const FAQS: FAQItem[] = [
+export const FAQS: FAQItem[] = [
   {
     q: 'Which platforms do you post to?',
     a: 'Instagram, Facebook and TikTok. Short videos are made for Reels, TikTok and Shorts. You approve the content calendar first.',
