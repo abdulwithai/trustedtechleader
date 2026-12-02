@@ -10,6 +10,8 @@ export type BlogBlock =
 export type BlogPost = {
   slug: string;
   title: string;
+  /** Optional <title> when the H1 is too long for a 60-character title tag. Falls back to title. */
+  metaTitle?: string;
   /** Meta description and card summary. Keep at or under 160 characters. */
   description: string;
   category: string;
@@ -42,6 +44,7 @@ const SOURCE_POSTS: BlogPostSource[] = [
   {
     slug: 'seo-geo-aeo-small-business',
     title: 'SEO, GEO and AEO: what each one does for a small business',
+    metaTitle: 'SEO, GEO and AEO for small businesses',
     description:
       'SEO, GEO and AEO explained in plain language: how each one works, where they overlap, and what a small business should fix first.',
     category: 'Search',
@@ -115,6 +118,7 @@ const SOURCE_POSTS: BlogPostSource[] = [
   {
     slug: 'google-business-profile-checklist',
     title: 'A Google Business Profile checklist for local service businesses',
+    metaTitle: 'Google Business Profile checklist',
     description:
       'A practical checklist for keeping your Google Business Profile accurate: name, categories, hours, services, photos, reviews and details that match your website.',
     category: 'Google Business Profile',
@@ -191,6 +195,7 @@ const SOURCE_POSTS: BlogPostSource[] = [
   {
     slug: 'questions-before-hiring-a-marketing-partner',
     title: 'What to ask before you hire a marketing partner',
+    metaTitle: 'Questions to ask a marketing partner',
     description:
       'Eight areas to cover before you hire a marketing partner: scope, account ownership, term, costs, reporting, measurement, how you exit and how you communicate.',
     category: 'Hiring',
@@ -275,6 +280,7 @@ const SOURCE_POSTS: BlogPostSource[] = [
   {
     slug: 'how-a-month-to-month-marketing-plan-works',
     title: 'How a month-to-month marketing plan works',
+    metaTitle: 'How month-to-month marketing plans work',
     description:
       'A step-by-step look at a month-to-month marketing plan: the free call, kickoff, the monthly cycle, who pays for what, account ownership and how to end it.',
     category: 'Planning',
