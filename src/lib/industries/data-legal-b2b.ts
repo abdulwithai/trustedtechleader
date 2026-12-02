@@ -864,7 +864,7 @@ export const LEGAL_B2B: IndustryPage[] = [
     accent: 'amber',
     metaTitle: 'Professional Services Marketing: Expertise and Referrals',
     metaDescription:
-      'We build expertise pages and case studies, put ads behind pages drawing inquiries, and add CRM referral nurture. AI assistants can describe your firm accurately.',
+      'We build expertise pages and case studies, put ads behind pages drawing inquiries, and add CRM referral nurture. AI tools can describe your firm accurately.',
     eyebrow: 'Accounting, consulting and engineering firms',
     h1: 'Be the name partners refer: expertise pages and referral follow-up',
     lead: 'Referrals decide who gets hired, so your site must back up the people who send buyers. Ad budget goes behind the expertise pages and case studies already drawing inquiries, while we connect every lead to a CRM with referral nurture and keep firm details consistent so ChatGPT, Claude and Gemini can describe you to buyers.',

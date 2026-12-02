@@ -10,7 +10,7 @@ import '@/styles/about.css';
 
 const title = 'About';
 const description =
-  'TrustedTechLeader is a marketing partner serving small businesses in the USA. We create social posts and videos, run Meta and Google ads, and set up CRM and automations.';
+  'TrustedTechLeader is a marketing partner for US small businesses. We create social posts and videos, run Meta and Google ads, and set up CRM and automations.';
 
 export const metadata: Metadata = {
   title,
