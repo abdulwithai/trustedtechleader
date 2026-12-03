@@ -19,7 +19,7 @@ export const MANUFACTURING_B: IndustryPage[] = [
     eyebrow: "CNC and job shops",
     h1: "Quote ads and process pages for buyers who send a print first",
     lead:
-      "New work at a job shop usually starts with an RFQ, and the first quote often decides the account. We build process pages, ads go behind the pages already pulling quote requests, automate CRM follow-up and reorder reminders, and keep facts consistent so ChatGPT and Claude can describe the shop when buyers ask who to call.",
+      "New work at a job shop usually starts with an RFQ, and the first quote often decides the account. We build process pages, ads go behind the pages already pulling quote requests, automate CRM follow-up and reorder reminders, and process facts stay consistent across pages, so an assistant asked who takes small runs has accurate process details to cite.",
     buyerContext:
       "Buyers are design engineers, buyers and procurement staff who need a part made to a print and a shop that holds the tolerance. They search by process and material, such as “5-axis CNC milling aluminum 6061 supplier” or “wire EDM stainless tooling”, and they check certifications before they call. A new account often starts with a small quote and grows into repeat orders, so the first contact matters.",
     painPoints: [
@@ -195,7 +195,7 @@ export const MANUFACTURING_B: IndustryPage[] = [
     eyebrow: "Manufacturers selling to engineers",
     h1: "Standards pages and RFQ follow-up for engineers who research for weeks",
     lead:
-      "Engineers compare manufacturers on process, standards and quality, and that research takes months. We build plant and standards pages, ads go behind the pages engineers already read, a CRM tracks each RFQ to purchase order, and facts stay consistent so Gemini, Claude and ChatGPT can describe your plant when buyers ask who to use.",
+      "Engineers compare manufacturers on process, standards and quality, and that research takes months. We build plant and standards pages, ads go behind the pages engineers already read, a CRM tracks each RFQ to purchase order, and plant and standards facts stay consistent across pages, so an assistant asked which manufacturer to use has the same details to weigh.",
     buyerContext:
       "Buyers are design engineers, quality staff and procurement teams. They search by process, material, standard and part family, and they check a plant’s capabilities, quality system and capacity before they shortlist. Sales cycles run for months, and once a supplier is qualified, the same part can ship for years.",
     painPoints: [
@@ -371,7 +371,7 @@ export const MANUFACTURING_B: IndustryPage[] = [
     eyebrow: "Equipment OEMs",
     h1: "Model and parts pages for owners and dealers who search by number",
     lead:
-      "Dealers search for line cards and part numbers, owners for a model or the nearest dealer. We build model, parts and locator pages, ads go behind pages already bringing visits, leads are routed by territory with reminders, and facts stay consistent so ChatGPT and Gemini can describe your dealers when buyers ask who to call.",
+      "Dealers search for line cards and part numbers, owners for a model or the nearest dealer. We build model, parts and locator pages, ads go behind pages already bringing visits, leads are routed by territory with reminders, and locator details stay consistent across pages, so an owner asking an assistant for the nearest dealer has current details to cite.",
     buyerContext:
       "An OEM site serves two audiences. Dealers and distributors search for product lines, part numbers and training, while end users search for a model, a service fix or the nearest dealer. Both groups search with model and part numbers, so the site has to be organized around those identifiers.",
     painPoints: [
@@ -547,7 +547,7 @@ export const MANUFACTURING_B: IndustryPage[] = [
     eyebrow: "Tube and pipe fabricators",
     h1: "Bend-data pages and spool RFQ follow-up for piping engineers",
     lead:
-      "Piping engineers check bend radius, wall range and material grade first, so those numbers belong up front. We build bend-data and process pages, ads go behind pages already drawing RFQs, a CRM pipeline runs reorder reminders, and bend data stays accurate so ChatGPT, Claude or Gemini can describe the shop when buyers ask for a fabricator.",
+      "Piping engineers check bend radius, wall range and material grade first, so those numbers belong up front. We build bend-data and process pages, ads go behind pages already drawing RFQs, a CRM pipeline runs reorder reminders, and bend data stays accurate across pages, so a buyer asking an assistant for a fabricator has matching bend figures on hand.",
     buyerContext:
       "Buyers are mechanical and piping engineers, fabrication managers and procurement staff, often working on structural, process or equipment projects. They search by process and standard, such as “mandrel bending stainless tube” or “ASME B31.3 pipe spool fabrication”. Many jobs require material certificates and traceability, which they check before sending a drawing.",
     painPoints: [
@@ -723,7 +723,7 @@ export const MANUFACTURING_B: IndustryPage[] = [
     eyebrow: "Welding and fabrication shops",
     h1: "Welding marketing for buyers who check codes before they call",
     lead:
-      "Welding buyers ask about codes and inspection before price. We build code and process pages that answer them, ads go behind work already drawing RFQs, a CRM record runs for each job, and qualification facts stay consistent so ChatGPT, Claude and Gemini can describe the shop when buyers ask who can do the work.",
+      "Welding buyers ask about codes and inspection before price. We build code and process pages that answer them, ads go behind work already drawing RFQs, a CRM record runs for each job, and code qualification facts stay consistent across pages, so an assistant asked who is qualified has accurate code details on file.",
     buyerContext:
       "Buyers are structural and mechanical engineers, general contractors, OEM sourcing teams and maintenance managers. They search by process, code and material, for example “AWS D1.1 structural steel fabrication” or “robotic MIG welding weldments”. Qualification records and inspection scope often decide the shortlist before price does.",
     painPoints: [

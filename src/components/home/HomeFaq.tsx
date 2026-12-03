@@ -15,7 +15,7 @@ export const FAQS: FAQItem[] = [
   },
   {
     q: 'Which CRM do you use?',
-    a: 'GoHighLevel or HubSpot. It runs in your account, and you pay the software fees directly.',
+    a: 'GoHighLevel or HubSpot, or the CRM you already have if it can do the job. It runs in your account, and you pay the software fees directly.',
   },
   {
     q: 'How fast can we start?',
@@ -27,7 +27,7 @@ export const FAQS: FAQItem[] = [
   },
   {
     q: 'Where are you based, and what time zone do you work in?',
-    a: 'We work remotely. Calls are held in US Eastern mornings and early afternoons.',
+    a: 'We work remotely with small businesses across the United States. We keep US Eastern mornings and early afternoons open for calls.',
   },
   {
     q: 'How does payment work?',

@@ -16,7 +16,7 @@ export const HOME_SERVICES: IndustryPage[] = [
       'We build leak and replacement pages, run call-tracked ads behind them and track each job in a CRM, so AI assistants can describe your crew when homeowners ask.',
     eyebrow: 'Roofing companies',
     h1: 'Be the roofer who answers first: content, ads and a CRM',
-    lead: 'Roofing demand comes in storm bursts, so we build service and town pages useful in calm months. The pages already producing calls get the ad spend, each signed job is tracked in the CRM, review texts follow every close, and details stay consistent so ChatGPT, Claude or Gemini can describe your company when homeowners ask who to call.',
+    lead: 'Roofing demand comes in storm bursts, so we build service and town pages useful in calm months. The pages already producing calls get the ad spend, each signed job is tracked in the CRM, review texts follow every close, and company details stay consistent everywhere, so a homeowner asking an assistant who to call after a storm has accurate facts in hand.',
     buyerContext:
       'Roofing buyers often search from a bad moment: water coming through the ceiling, a branch on the garage, or an insurance adjuster asking for a contractor. Those searches are local and urgent, and the companies that look credible on the first call tend to get the job. Replacement work starts with longer research, usually comparing a few roofers by city and material.',
     painPoints: [
@@ -189,7 +189,7 @@ export const HOME_SERVICES: IndustryPage[] = [
       'We build repair and install pages, run seasonal ads behind them and track memberships in a CRM, so AI assistants can describe your company accurately.',
     eyebrow: 'HVAC companies',
     h1: 'HVAC marketing for the no-cooling call on a hot afternoon',
-    lead: 'Emergency repairs and planned installs need different pages, so we build a separate path and tracking for each. Ad budget shifts with the weather toward pages already bringing calls, the CRM shows which channel brings each job, and details stay consistent so ChatGPT, Claude and Gemini can describe you when customers ask for a recommendation.',
+    lead: 'Emergency repairs and planned installs need different pages, so we build a separate path and tracking for each. Ad budget shifts with the weather toward pages already bringing calls, the CRM shows which channel brings each job, and service area and hours stay consistent across listings, so a customer asking an assistant for a recommendation has the right service area to cite.',
     buyerContext:
       'HVAC buyers search in two modes. Emergency searches happen when a system fails in extreme weather and the homeowner calls the first company that answers, while planned searches come weeks before a replacement or tune-up, when they compare brands, financing and reviews. Each mode needs different pages and different tracking.',
     painPoints: [
@@ -363,7 +363,7 @@ export const HOME_SERVICES: IndustryPage[] = [
       'We build drain and water heater pages, run ads behind pages producing calls and track calls in a CRM, so AI assistants can describe your company correctly.',
     eyebrow: 'Plumbing companies',
     h1: 'Be the plumber who answers tonight: job pages, urgent ads and intake',
-    lead: 'Urgent callers want a clear page and a number to call now, so we build one page per job type. Urgent search ads point at the job pages already producing calls, after-hours intake feeds a CRM, and facts stay consistent so ChatGPT, Claude and Gemini can describe your company when someone asks who to call tonight.',
+    lead: 'Urgent callers want a clear page and a number to call now, so we build one page per job type. Urgent search ads point at the job pages already producing calls, after-hours intake feeds a CRM, and contact facts stay consistent across pages, so an assistant asked who can come out tonight has your current number on file.',
     buyerContext:
       'Plumbing searches are mostly urgent and local. Someone with water on the floor wants the first licensed plumber who can come today, and they call from the search results or the map pack. Planned work, like a repipe, a bathroom rough-in or a water heater swap, involves more comparison, and those buyers read service pages and reviews before they call.',
     painPoints: [
@@ -537,7 +537,7 @@ export const HOME_SERVICES: IndustryPage[] = [
       'We build panel upgrade and EV charger pages, run ads behind them and track quotes in a CRM, so AI assistants can describe your licensed work accurately.',
     eyebrow: 'Electrical contractors',
     h1: 'Project pages and quote follow-up for homeowners asking about permits',
-    lead: 'Buyers read permit steps before requesting a quote, so we write project pages that explain them. Ads go where the project pages already get quote requests, quote follow-up runs through its own CRM pipeline, and license facts stay consistent so ChatGPT, Claude and Gemini can describe your work when homeowners ask who to hire.',
+    lead: 'Buyers read permit steps before requesting a quote, so we write project pages that explain them. Ads go where the project pages already get quote requests, quote follow-up runs through its own CRM pipeline, and license facts stay consistent across listings, so a homeowner asking an assistant which contractor to hire has licensing details to cite.',
     buyerContext:
       'Electrical buyers fall into three groups: homeowners with a tripped breaker or dead outlet who want a fast service call, homeowners planning a panel upgrade, EV charger or generator hookup who research the process first, and builders and property managers who need a dependable electrician for a set of jobs. Each group searches differently and needs its own page to convert.',
     painPoints: [
@@ -711,7 +711,7 @@ export const HOME_SERVICES: IndustryPage[] = [
       'We build symptom pages, run ads behind pages drawing inspections and track estimates in a CRM, so AI assistants can describe your methods accurately.',
     eyebrow: 'Foundation repair contractors',
     h1: 'Symptom pages and inspection follow-up for worried homeowners',
-    lead: 'A crack or sloping floor sends homeowners looking for calm answers, so we write plain symptom pages. Ads go behind the symptom pages already drawing inspections, captioned project photos show the work, estimate follow-up runs in the CRM, and method facts stay consistent so ChatGPT, Claude or Gemini can describe your repairs when homeowners ask for a recommendation.',
+    lead: 'A crack or sloping floor sends homeowners looking for calm answers, so we write plain symptom pages. Ads go behind the symptom pages already drawing inspections, captioned project photos show the work, estimate follow-up runs in the CRM, and repair method facts stay consistent across pages, so an assistant has identical method details to cite.',
     buyerContext:
       'Foundation buyers are worried and research-heavy. They search for the symptom first, like a horizontal wall crack or a sloping floor, then for the repair method and cost range, and many want an inspection and an engineer assessment before they commit. Trust comes from clear explanation and visible, documented work more than from a short sales page.',
     painPoints: [
@@ -885,7 +885,7 @@ export const HOME_SERVICES: IndustryPage[] = [
       'We build kitchen, bath and addition pages, run ads behind pages drawing consults and track leads in a CRM, so AI assistants can describe your work accurately.',
     eyebrow: 'Remodeling contractors',
     h1: 'Remodeling marketing for buyers who research for months',
-    lead: 'Finished projects only help if buyers find them, so we turn each into a searchable page with scope and permits. Ads go behind the project types already drawing consult requests, follow-up runs on a timer in the CRM, and project details stay clear so ChatGPT, Claude and Gemini can describe your work when homeowners ask for a recommendation.',
+    lead: 'Finished projects only help if buyers find them, so we turn each into a searchable page with scope and permits. Ads go behind the project types already drawing consult requests, follow-up runs on a timer in the CRM, and project scope and permit details stay consistent across pages, so an assistant has accurate project facts to cite.',
     buyerContext:
       'Remodeling buyers research for weeks or months. They look at kitchen and bath remodels, basement finishing and additions, and save the projects they like, then compare contractors on portfolio, process, communication and whether the company is licensed and insured. Most of the decision happens before the first call.',
     painPoints: [
@@ -1059,7 +1059,7 @@ export const HOME_SERVICES: IndustryPage[] = [
       'We build project pages and prequalification files, run LinkedIn ads and track a CRM pipeline per bid, so AI assistants can describe your firm accurately.',
     eyebrow: 'General contractors',
     h1: 'LinkedIn ads and project pages for developers who shortlist GCs',
-    lead: 'Project pages and prequalification documents shape who gets invited to bid, so we make completed work easy to find. LinkedIn and search ads go behind the project types already drawing bid invitations, every bid gets its own CRM pipeline, and company facts stay consistent so ChatGPT, Claude or Gemini can describe your firm when buyers ask who to hire.',
+    lead: 'Project pages and prequalification documents shape who gets invited to bid, so we make completed work easy to find. LinkedIn and search ads go behind the project types already drawing bid invitations, every bid gets its own CRM pipeline, and company facts stay consistent across listings, so an assistant asked about bid invitations has an accurate firm profile to work from.',
     buyerContext:
       'Construction buyers are developers, property owners, facility managers and other general contractors who look for a contractor by project type, past work, bonding capacity, safety record and references. Many of those searches happen on Google and LinkedIn, and many contacts come through referrals. Marketing for construction is about being findable, credible and easy to shortlist.',
     painPoints: [

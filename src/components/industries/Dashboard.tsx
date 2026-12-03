@@ -7,6 +7,7 @@ import ValueCalculator from './ValueCalculator';
 import { accentClass, detailMedia, heroMedia } from './lib';
 import FaqSplit from '@/components/layout/FaqSplit';
 import { Crumbs, IndustryCta, JourneyStrip, PainList, PlaybookList, PullQuote, RelatedIndustries, SchemaChips, SearchQueries } from './Parts';
+import Headline from './Headline';
 
 /** Console look on dark ink: a status bar, labelled tiles, and the value calculator prominent near the top. */
 export default function Dashboard({ page }: { page: IndustryPage }) {
@@ -15,7 +16,7 @@ export default function Dashboard({ page }: { page: IndustryPage }) {
   const kpis: [string, number][] = [
     ['Pain points', page.painPoints.length],
     ['Services in play', page.playbook.length],
-    ['Schema types', page.schemaTypes.length],
+    ['Markup types we add', page.schemaTypes.length],
     ['Example searches', page.searchQueries.length],
   ];
 
@@ -32,7 +33,7 @@ export default function Dashboard({ page }: { page: IndustryPage }) {
           <div className="ind-dash__copy">
             <Crumbs name={page.navLabel} tone="dark" />
             <p className="ind-eyebrow ind-eyebrow--dark">{page.eyebrow}</p>
-            <h1 id="dash-h1">{page.h1}</h1>
+            <h1 id="dash-h1"><Headline text={page.h1} /></h1>
             <p className="ind-dash__lead">{page.lead}</p>
             <div className="ind-actions">
               <Button href={SITE.bookHref}>{SITE.bookLabel}</Button>

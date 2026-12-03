@@ -69,3 +69,7 @@
 
 /* Related posts */
 #more-heading { margin-bottom: 24px; }
+
+/* Related links at the end of a post */
+.blog-related { margin-top: 2em; }
+.blog-related__title { margin: 0 0 0.4em; font-weight: 700; }

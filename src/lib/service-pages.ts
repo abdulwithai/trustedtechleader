@@ -95,7 +95,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     faqs: [
       {
         q: 'How long does a website take?',
-        a: 'It depends on the number of pages and how much content you already have. The fixed quote includes a timeline, and nothing starts until you approve it.',
+        a: 'It depends on the number of pages and how much content you already have. Websites are scoped and quoted per project after a free call, and nothing starts until you approve the quote.',
       },
       {
         q: 'Can you build on WordPress or Webflow?',
@@ -441,6 +441,14 @@ export const SERVICE_PAGES: ServicePage[] = [
         q: 'Do you guarantee leads?',
         a: 'No. Results depend on your market, budget and offer. We will tell you honestly what we see and what we would change.',
       },
+      {
+        q: 'Who owns the ad accounts?',
+        a: 'Everything runs in accounts you own, so your Meta and Google ad accounts stay in your name. The platform bills the ad spend to you.',
+      },
+      {
+        q: 'Do you approve the ads before they go live?',
+        a: 'Yes. You approve the ads before anything goes live, and we adjust the campaigns each month after that.',
+      },
     ],
   },
   {
@@ -488,6 +496,14 @@ export const SERVICE_PAGES: ServicePage[] = [
       {
         q: 'How many posts do I get?',
         a: 'The Social plan includes 12 posts or carousels and 8 short videos a month. Full-Stack includes 16 posts or carousels and 12 short videos.',
+      },
+      {
+        q: 'Do I have to approve every post?',
+        a: 'You approve the monthly calendar once, and you can ask for changes first. Nothing goes out without your OK.',
+      },
+      {
+        q: 'What is in the Content Starter Pack?',
+        a: 'A 30-day content calendar, 12 posts with captions and 4 short videos, ready to post. It is a starter project, separate from the monthly plans.',
       },
     ],
   },
@@ -615,6 +631,14 @@ export const SERVICE_PAGES: ServicePage[] = [
         q: 'Can you work with the CRM I already have?',
         a: 'Yes, if it can do the job. We will tell you after the walkthrough if it cannot.',
       },
+      {
+        q: 'Who gets which lead?',
+        a: 'We map your lead sources and who gets what in the Design step, so each lead is routed to the right person before the build starts.',
+      },
+      {
+        q: 'What does the CRM & Automation Setup include?',
+        a: 'A CRM pipeline, a lead capture form, an instant reply, a 3-step follow-up, a review request and a walkthrough with a how-to. Monthly upkeep is included in the Growth and Full-Stack plans.',
+      },
     ],
   },
   {
@@ -661,10 +685,17 @@ export const SERVICE_PAGES: ServicePage[] = [
       'ai-video-content-workflow-mcp-server',
     ],
     faqs: [
-      faq('How fast do we start?'),
       {
         q: 'How many automations are included?',
         a: 'Growth includes up to 2 new or changed automations a month. Full-Stack includes up to 4. The CRM & Automation Setup starter includes an instant reply, a 3-step follow-up and a review request.',
+      },
+      {
+        q: 'How do you test an automation before it goes live?',
+        a: 'We build it in your accounts and test it end to end before it goes live. Each automation is mapped step by step in plain English during Design.',
+      },
+      {
+        q: 'Do text follow-ups need extra setup?',
+        a: 'For US business texting, yes. Carrier registration is required and can add days, so we start it early in the build.',
       },
     ],
   },

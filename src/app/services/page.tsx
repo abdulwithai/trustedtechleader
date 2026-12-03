@@ -5,6 +5,7 @@ import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
 import CTABand from '@/components/CTABand';
 import CardGrid from '@/components/layout/CardGrid';
+import FaqSplit from '@/components/layout/FaqSplit';
 import Link from 'next/link';
 import { SERVICE_PAGES, type ServicePage } from '@/lib/service-pages';
 import { getImage } from '@/lib/media';
@@ -12,7 +13,7 @@ import { OG_IMAGE, SITE } from '@/lib/site';
 import { absoluteUrl, jsonLdHtml, pageSchema } from '@/lib/structured-data';
 import '@/styles/services.css';
 
-const title = 'Services';
+const title = 'Marketing Services for Small Business';
 const description =
   'Websites, search, ads, content, CRM, automation and AI systems for US small businesses. Monthly plans or quoted projects after a free 20-minute call.';
 
@@ -55,6 +56,36 @@ const servicesJsonLd = pageSchema({
     },
   },
 });
+
+/* Visible FAQ and its FAQPage JSON-LD come from this one array, so the two always match. */
+const faqs: { q: string; a: string }[] = [
+  {
+    q: 'How does pricing work?',
+    a: 'Every plan is quoted in writing after a free 20-minute call. Monthly plans run month to month. Websites, SEO, GEO, AEO, Google Business Profile and AI systems are scoped and quoted per project.',
+  },
+  {
+    q: 'How fast do we start?',
+    a: 'For monthly plans and starter projects, the first deliverables arrive within 7 days of kickoff. Websites, SEO, GEO, AEO and AI systems are scoped separately, with their own timeline in the quote.',
+  },
+  {
+    q: 'Who is it for?',
+    a: 'Small businesses across the United States that want a done-for-you marketing partner. We work remotely.',
+  },
+  {
+    q: 'What is not included?',
+    a: 'On-location filming, TikTok ads, and PR or influencer campaigns are not part of the monthly plans. We tell you on the first call if one of these is what you need.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 
 export const metadata: Metadata = {
   title,
@@ -118,6 +149,11 @@ export default function ServicesPage() {
             </CardGrid>
           </div>
         ))}
+      </Section>
+
+      <Section aria-labelledby="faq-heading">
+        <FaqSplit titleId="faq-heading" title="Questions about our services" items={faqs} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(faqJsonLd)} />
       </Section>
 
       <CTABand
