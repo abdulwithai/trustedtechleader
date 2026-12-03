@@ -17,6 +17,7 @@ import {
   SchemaChips,
   SearchQueries,
 } from './Parts';
+import Headline from './Headline';
 
 /**
  * Split order: buyer context with detail photo, technical definition list, pain, playbook,
@@ -44,7 +45,7 @@ export default function Split({ page }: { page: IndustryPage }) {
         <div className="ind-split__copy">
           <Crumbs name={page.navLabel} />
           <p className="ind-eyebrow">{page.eyebrow}</p>
-          <h1 id="split-h1">{page.h1}</h1>
+          <h1 id="split-h1"><Headline text={page.h1} /></h1>
           <p className="ind-lede">{page.lead}</p>
           <div className="ind-actions">
             <Button href={SITE.bookHref}>{SITE.bookLabel}</Button>

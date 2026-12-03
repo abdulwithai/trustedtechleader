@@ -1,12 +1,10 @@
 import { SITE } from '@/lib/site';
 
-/** Site Organization node. Defined once in src/app/page.tsx; other pages reference it by @id only. */
-export const ORGANIZATION_REF = {
-  '@type': 'Organization',
-  '@id': `${SITE.url}/#organization`,
-  name: SITE.name,
-  url: SITE.url,
-} as const;
+/**
+ * Pure reference to the site Organization node. The full node (name, url, logo) is defined once, in src/app/page.tsx,
+ * under the same @id. Other pages reference it by @id only, so no page redefines the Organization.
+ */
+export const ORGANIZATION_REF: { '@id': string } = { '@id': `${SITE.url}/#organization` };
 
 /** Absolute URL for a route path such as '/about/'. */
 export const absoluteUrl = (path: string): string => `${SITE.url}${path}`;

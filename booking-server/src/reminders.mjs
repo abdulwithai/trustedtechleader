@@ -1,5 +1,6 @@
 import { notificationData } from './bookings.mjs';
 import { renderOwnerEmail, renderSlack, renderVisitorEmail } from './templates.mjs';
+import { ownerRecipients } from './config.mjs';
 import { errorText } from './logger.mjs';
 
 const HOUR_MS = 3_600_000;
@@ -28,7 +29,7 @@ const isDone = (value) => value === '1' || value === GAVE_UP;
  */
 export function createReminderJob({ config, store, email, slack, log, now = () => Date.now() }) {
   const intervalMs = config.reminders.intervalMinutes * 60_000;
-  const ownerEmail = config.owner.email;
+  const ownerEmail = (() => { const r = ownerRecipients(config); return r.length > 1 ? r : (r[0] ?? ''); })();
   const ownerTimezone = config.owner.timezone;
   const ownerLocalTimezone = config.owner.localTimezone;
   const ownerName = config.owner.name;

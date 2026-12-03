@@ -59,12 +59,21 @@ export function PlaybookList({ items, className = '', reveal = false }: { items:
   );
 }
 
-/** schema.org types as code chips, e.g. "@type": "RoofingContractor". */
+/** "MedicalClinic" -> "Medical Clinic", "FAQPage" -> "FAQ Page": readable labels for schema.org type names. */
+function schemaLabel(type: string): string {
+  return type.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').replace(/ (And|Of|For|The)(?= |$)/g, (m) => m.toLowerCase());
+}
+
+/**
+ * schema.org types as plain-language chips, e.g. "Roofing Contractor".
+ * These are the markup types we set up on the client's own site. This page emits only
+ * BreadcrumbList, Service and FAQPage JSON-LD.
+ */
 export function SchemaChips({ types, className = '' }: { types: string[]; className?: string }) {
   return (
-    <ul className={`ind-schema ${className}`.trim()} aria-label="schema.org types for this page">
+    <ul className={`ind-schema ${className}`.trim()} aria-label="Markup we add to your site">
       {types.map((t) => (
-        <li key={t}><code>{`"@type": "${t}"`}</code></li>
+        <li key={t}><span>{schemaLabel(t)}</span></li>
       ))}
     </ul>
   );

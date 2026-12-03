@@ -5,6 +5,7 @@ import CTABand from '@/components/CTABand';
 import CaseStudyFilter from '@/components/case-studies/CaseStudyFilter';
 import { CASE_STUDIES, CASE_STUDY_CATEGORIES } from '@/lib/case-studies';
 import { OG_IMAGE, SITE } from '@/lib/site';
+import { jsonLdHtml } from '@/lib/structured-data';
 import '@/styles/work.css';
 import '@/styles/case-studies-index.css';
 
@@ -42,8 +43,8 @@ const collection = {
 export default function CaseStudiesPage() {
   return (
     <PageShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collection) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(breadcrumb)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(collection)} />
       <Section>
         <p className="eyebrow">Past builds</p>
         <h1>Things we have built</h1>

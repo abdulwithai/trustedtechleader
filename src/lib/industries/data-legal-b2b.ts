@@ -17,7 +17,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       'We write case pages, put ads behind pages already drawing calls, and add missed-call text-back. AI assistants can describe your firm accurately when people ask.',
     eyebrow: 'Personal injury firms',
     h1: 'Be the injury firm that answers first: case pages, ads and intake',
-    lead: 'Injured people search late and call whoever replies first. Ads go behind the case pages that already pull calls, missed-call text-back feeds your CRM, and we keep firm facts consistent so ChatGPT, Claude or Gemini have accurate material when someone asks who to call.',
+    lead: 'Injured people search late and call whoever replies first. Ads go behind the case pages that already pull calls, missed-call text-back feeds your CRM, and firm facts stay consistent across pages, so an assistant asked who to call after an injury has accurate details to cite.',
     buyerContext:
       'People searching after a crash, fall or workplace injury usually type the injury type plus a city, such as "car accident lawyer" or "slip and fall attorney near me". Many of them compare two or three firms on the same afternoon and call the first one that responds. Most of the search volume sits in the Google local pack, Google Maps and paid search, so your listing, reviews and call speed matter as much as the page itself.',
     painPoints: [
@@ -186,7 +186,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       'We write county pages, put ads behind pages drawing calls, and track each inquiry in your CRM. Facts stay accurate so Claude and Gemini can describe the firm.',
     eyebrow: 'Family law firms',
     h1: 'Matter pages and discreet intake for divorce and custody searchers',
-    lead: 'Someone going through a separation reads slowly and decides carefully. The pages already bringing consultations get the ad budget, while we write plain county pages, track each inquiry in your CRM, and keep facts consistent so ChatGPT, Claude and Gemini can describe the firm when someone asks for a lawyer.',
+    lead: 'Someone going through a separation reads slowly and decides carefully. The pages already bringing consultations get the ad budget, while we write plain county pages, track each inquiry in your CRM, and firm facts stay consistent across county pages, so an assistant asked for a family lawyer has a clear firm profile to cite.',
     buyerContext:
       'People looking for family law help often search in the middle of a separation, a custody dispute or a support question. Searches tend to be specific, such as "divorce lawyer in [city]" or "child custody attorney near me", and many visitors are on a shared phone or computer. They are reading slowly and deciding whether they feel safe contacting a firm.',
     painPoints: [
@@ -522,7 +522,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       'We build practice hubs and attorney pages, put ads behind pages drawing matters, and route intake into your CRM. AI tools can describe each attorney accurately.',
     eyebrow: 'Multi-practice law firms',
     h1: 'Practice pages and tracked intake for clients who search by problem',
-    lead: 'One page for every practice leaves visitors guessing which attorney fits. Ad spend follows the practice pages already bringing matters, each intake lands in your CRM with alerts, and we keep firm facts accurate so ChatGPT and Gemini can describe the right attorney when clients ask who handles their problem.',
+    lead: 'One page for every practice leaves visitors guessing which attorney fits. Ad spend follows the practice pages already bringing matters, each intake lands in your CRM with alerts, and firm facts stay accurate across pages, so a client asking an assistant who handles their problem has the right attorney listed.',
     buyerContext:
       'Law firm buyers search by practice area and location, and increasingly ask AI assistants for recommendations. Clients also check attorney bios, office pages and reviews before calling. A firm with several practices needs each area to stand on its own while the firm as a whole stays easy to understand.',
     painPoints: [
@@ -867,7 +867,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       'We build expertise pages and case studies, put ads behind pages drawing inquiries, and add CRM referral nurture. AI tools can describe your firm accurately.',
     eyebrow: 'Accounting, consulting and engineering firms',
     h1: 'Be the name partners refer: expertise pages and referral follow-up',
-    lead: 'Referrals decide who gets hired, so your site must back up the people who send buyers. Ad budget goes behind the expertise pages and case studies already drawing inquiries, while we connect every lead to a CRM with referral nurture and keep firm details consistent so ChatGPT, Claude and Gemini can describe you to buyers.',
+    lead: 'Referrals decide who gets hired, so your site must back up the people who send buyers. Ad budget goes behind the expertise pages and case studies already drawing inquiries, while we connect every lead to a CRM with referral nurture and firm details stay consistent in every listing, so an assistant asked about the firm has the same facts to weigh.',
     buyerContext:
       'B2B buyers at professional services firms often search for a specific problem, such as "outsourced bookkeeping for construction companies" or "fractional CFO for SaaS". They check the firm’s people, its work and its approach before they reach out, and many of them first hear about the firm from a referral. The site has to support both paths.',
     painPoints: [
@@ -1034,7 +1034,7 @@ export const LEGAL_B2B: IndustryPage[] = [
       'We build integration pages, put ads behind the ones driving trials, and send trial events to your CRM. AI tools can describe your product accurately.',
     eyebrow: 'Software and SaaS companies',
     h1: 'SaaS marketing for the buyer who compares for weeks before a trial',
-    lead: 'Buyers compare integration and pricing pages for weeks before a trial. Ad budget goes behind the integration pages already driving trials, trial and demo events flow into your CRM and onboarding emails, and we keep facts consistent so ChatGPT, Claude and Gemini can describe your company and product accurately when buyers ask for a tool.',
+    lead: 'Buyers compare integration and pricing pages for weeks before a trial. Ad budget goes behind the integration pages already driving trials, trial and demo events flow into your CRM and onboarding emails, and product facts stay consistent across pages, so a buyer asking an assistant to compare tools has accurate specifics to check.',
     buyerContext:
       'B2B software buyers search by job to be done, by integration and by alternative. They often start with comparison queries, then read documentation, then check pricing and security pages before requesting a demo or starting a trial. The path is long and mostly research-driven, so the site has to serve each step.',
     painPoints: [

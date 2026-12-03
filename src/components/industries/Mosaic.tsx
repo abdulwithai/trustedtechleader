@@ -17,6 +17,7 @@ import {
   SearchQueries,
   ServiceLink,
 } from './Parts';
+import Headline from './Headline';
 
 /**
  * Mosaic order: bento hero, one combined bento grid (pain, playbook, quote, searches and photo tiles
@@ -87,7 +88,7 @@ export default function Mosaic({ page }: { page: IndustryPage }) {
         <div className="ind-mos__tile ind-mos__tile--copy">
           <Crumbs name={page.navLabel} />
           <p className="ind-eyebrow">{page.eyebrow}</p>
-          <h1 id="mos-h1">{page.h1}</h1>
+          <h1 id="mos-h1"><Headline text={page.h1} /></h1>
           <p className="ind-lede">{page.lead}</p>
           <div className="ind-actions">
             <Button href={SITE.bookHref}>{SITE.bookLabel}</Button>
@@ -97,7 +98,7 @@ export default function Mosaic({ page }: { page: IndustryPage }) {
           <HeroMedia media={hero} className="ind-mos__frame" />
         </figure>
         <div className="ind-mos__tile ind-mos__tile--schema">
-          <p className="ind-mos__label">Schema</p>
+          <p className="ind-mos__label">Markup we add to your site</p>
           <SchemaChips types={page.schemaTypes} />
         </div>
         <div className="ind-mos__tile ind-mos__tile--queries">

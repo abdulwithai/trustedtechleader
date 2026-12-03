@@ -273,6 +273,7 @@ export default function ContentEngine() {
                         Average
                       </span>
                     </p>
+                    <p className="ha-muted13">Illustrative example, not measured results</p>
                   </div>
                 </div>
               </div>

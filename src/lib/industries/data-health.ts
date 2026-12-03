@@ -16,7 +16,7 @@ export const HEALTH: IndustryPage[] = [
       'We build treatment pages, run ads behind pages already getting calls and track inquiries in a CRM, so AI assistants can describe your practice accurately.',
     eyebrow: 'Dental offices',
     h1: 'Be the dentist patients book first: treatment pages, ads and a CRM',
-    lead: 'Patients compare offices on reviews and booking ease, so we build treatment pages that answer their questions. Ad budget goes behind the pages already bringing calls, every request lands in a CRM with consent-based recall texts, and listings stay accurate so ChatGPT, Claude and Gemini can describe your practice when patients ask who to see.',
+    lead: 'Patients compare offices on reviews and booking ease, so we build treatment pages that answer their questions. Ad budget goes behind the pages already bringing calls, every request lands in a CRM with consent-based recall texts, and listings stay consistent, so an assistant asked who to see has accurate practice details to draw on.',
     buyerContext:
       'Most dental patients choose from a short list of nearby results and the map pack, then check reviews and whether booking is easy. Searches are usually for a specific need, like an emergency dentist, Invisalign provider or dental implants in a named town. Insurance network status is a common deciding factor, so it has to be stated clearly on the site.',
     painPoints: [
@@ -189,7 +189,7 @@ export const HEALTH: IndustryPage[] = [
       'We build braces and aligner pages, run ads behind consult pages drawing requests and track them in a CRM, so AI assistants can describe your office accurately.',
     eyebrow: 'Orthodontic offices',
     h1: 'Consult pages and follow-up for parents who compare costs first',
-    lead: 'Families weighing braces or aligners want clear costs and an easy consult request. We point search ads at the consult pages already drawing requests, a short form feeds one CRM with a named owner, and office details stay consistent so ChatGPT, Claude and Gemini can describe your office when parents ask for a recommendation.',
+    lead: 'Families weighing braces or aligners want clear costs and an easy consult request. We point search ads at the consult pages already drawing requests, a short form feeds one CRM with a named owner, and office details stay consistent online, so a parent asking an AI assistant has the same office facts on hand.',
     buyerContext:
       'Parents often research on a phone in the evening, comparing a few offices on reviews, price clarity and how easy it is to book a free consult. Adults looking at clear aligners tend to read treatment pages and before and after photos more closely. Financing and insurance questions come up early in most searches.',
     painPoints: [
@@ -362,7 +362,7 @@ export const HEALTH: IndustryPage[] = [
       'We add named reviewers to condition pages, run ads that stick to facts and track inquiries in a CRM, so AI assistants can describe the practice correctly.',
     eyebrow: 'Clinics and physician groups',
     h1: 'Reviewed condition pages and ads for patients who search by symptom',
-    lead: 'Readers want to know who wrote a health page and when, so we add named reviewers. Ads that stick to facts run toward pages already drawing inquiries, leads flow into a CRM with recall texts free of clinical detail, and details stay consistent so ChatGPT, Claude and Gemini can describe the practice when patients ask for a recommendation.',
+    lead: 'Readers want to know who wrote a health page and when, so we add named reviewers. Ads that stick to facts run toward pages already drawing inquiries, leads flow into a CRM with recall texts free of clinical detail, and reviewer names and credentials stay consistent with each page, which gives an AI assistant one consistent set of facts.',
     buyerContext:
       'Patients search for a doctor who takes their insurance, is taking new patients and is close to home. Many search for a symptom or condition first and then look for a practice. Google treats health content as YMYL, so author credentials, review dates and clear sourcing matter as much as keywords.',
     painPoints: [
@@ -535,7 +535,7 @@ export const HEALTH: IndustryPage[] = [
       'We build treatment pages that explain each visit, run ads behind them and track consults in a CRM, so AI assistants can describe your clinic accurately.',
     eyebrow: 'Medical aesthetics',
     h1: 'Consult follow-up for clients who ask who performs each treatment',
-    lead: 'Before booking, clients look for who is treating them and what aftercare involves. Ads reach the treatment pages already drawing consults, rebooking reminders go to consented clients, we track every consult in a CRM, and clinic facts stay consistent so ChatGPT, Claude and Gemini can describe the clinic when clients ask for a recommendation.',
+    lead: 'Before booking, clients look for who is treating them and what aftercare involves. Ads reach the treatment pages already drawing consults, rebooking reminders go to consented clients, we track every consult in a CRM, and clinic facts stay consistent, so a client asking an assistant who treats them can quote the same aftercare details.',
     buyerContext:
       'Med spa clients search by treatment, like Botox near me or laser hair removal in a named area, and they compare several spas on price, reviews and before and after photos. Because these treatments are medical, the site has to explain who performs them and under what supervision.',
     painPoints: [
@@ -708,7 +708,7 @@ export const HEALTH: IndustryPage[] = [
       'We build procedure pages with recovery detail, put ads behind them and track consults in a CRM, so AI assistants can describe your surgeons correctly.',
     eyebrow: 'Surgeon practices',
     h1: 'Plastic surgery marketing for patients who compare surgeons first',
-    lead: 'Patients read credentials and recovery details closely, so we build procedure pages that cover them first. Search ads go behind the procedure pages already drawing consults, each consult is logged in a CRM, and facts stay consistent so ChatGPT, Claude or Gemini can describe your practice accurately when patients ask for a recommendation.',
+    lead: 'Patients read credentials and recovery details closely, so we build procedure pages that cover them first. Search ads go behind the procedure pages already drawing consults, each consult is logged in a CRM, and credential and recovery facts stay consistent across pages, so an assistant patients ask has matching credential details on file.',
     buyerContext:
       'Patients researching a procedure often spend weeks comparing surgeons. They search by procedure and city, read reviews closely, check board certification and study galleries carefully. Financing, recovery time and the consult process are common questions before anyone calls.',
     painPoints: [
@@ -881,7 +881,7 @@ export const HEALTH: IndustryPage[] = [
       'We build condition pages without cure claims, run local ads behind them and track bookings in a CRM, so AI assistants can describe what your clinic offers.',
     eyebrow: 'Chiropractic clinics',
     h1: 'Condition pages and local ads for patients planning a first visit',
-    lead: 'Insurance and first-visit questions come up early, so we write condition pages that explain both without cure language. Local ads go to condition pages already drawing calls, booking and intake feed a CRM with steady review requests, and clinic details stay consistent so ChatGPT, Claude and Gemini can describe the clinic accurately when patients ask for a recommendation.',
+    lead: 'Insurance and first-visit questions come up early, so we write condition pages that explain both without cure language. Local ads go to condition pages already drawing calls, booking and intake feed a CRM with steady review requests, and clinic details stay consistent in every listing, so a patient asking an assistant about insurance has accurate insurance details on file.',
     buyerContext:
       'Patients search by problem and location, like neck pain chiropractor in a named town, sciatica or care after a car accident. They look at reviews, whether the clinic takes their insurance or accepts self-pay, and how soon they can be seen. Many are comparing a chiropractor with physical therapy, so the site should explain the difference honestly.',
     painPoints: [
@@ -1054,7 +1054,7 @@ export const HEALTH: IndustryPage[] = [
       'We build location pages, run ads checked against compliance review and track referrals in one CRM, so AI assistants can describe each location accurately.',
     eyebrow: 'Provider groups',
     h1: 'Location pages and checked ads for groups that run many offices',
-    lead: 'Each office runs from the same templates, so we build shared location pages with local detail. Ads cleared by compliance go to location pages already drawing inquiries, referrals flow into one CRM, and provider data stays consistent so ChatGPT, Claude and Gemini can describe each location when patients ask for a recommendation.',
+    lead: 'Each office runs from the same templates, so we build shared location pages with local detail. Ads cleared by compliance go to location pages already drawing inquiries, referrals flow into one CRM, and provider data stays consistent across locations, so an assistant asked which site to use has the right hours on file.',
     buyerContext:
       'Healthcare marketing buyers are usually practice managers, marketing directors or group owners. They need results across several locations, referral sources and service lines, and they carry more risk than most marketers do, from HIPAA and tracking to platform health ad rules. Their decision makers want evidence of process, not promises.',
     painPoints: [

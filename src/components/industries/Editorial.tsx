@@ -15,6 +15,7 @@ import {
   SchemaChips,
   SearchQueries,
 } from './Parts';
+import Headline from './Headline';
 
 /**
  * Editorial order: big pull quote opens chapter 01, pain as numbered essay chapters, journey,
@@ -29,7 +30,7 @@ export default function Editorial({ page }: { page: IndustryPage }) {
       <header className="ind-ed__hero">
         <Crumbs name={page.navLabel} tone="dark" />
         <p className="ind-eyebrow ind-eyebrow--dark">{page.eyebrow}</p>
-        <h1 className="ind-ed__h1">{page.h1}</h1>
+        <h1 className="ind-ed__h1"><Headline text={page.h1} /></h1>
         <div className="ind-ed__deck">
           <p className="ind-ed__lead">{page.lead}</p>
           <div className="ind-actions">

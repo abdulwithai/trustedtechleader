@@ -15,6 +15,7 @@ import { SERVICE_PAGES, getServicePage } from '@/lib/service-pages';
 import { CASE_STUDIES, type CaseStudy } from '@/lib/case-studies';
 import { getImage, getVideo } from '@/lib/media';
 import { OG_IMAGE, SITE } from '@/lib/site';
+import { ORGANIZATION_REF } from '@/lib/structured-data';
 import '@/styles/services.css';
 import '@/styles/service-detail.css';
 
@@ -72,7 +73,7 @@ export default async function ServiceDetailPage({ params }: Props) {
     serviceType: page.navLabel,
     url,
     description: page.metaDescription,
-    provider: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url },
+    provider: ORGANIZATION_REF,
     areaServed: { '@type': 'Country', name: 'United States' },
   };
 

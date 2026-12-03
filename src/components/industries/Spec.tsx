@@ -8,6 +8,7 @@ import JourneyStepper from './JourneyStepper';
 import ValueCalculator from './ValueCalculator';
 import { SERVICE_LABELS, accentClass, heroMedia, serviceHref } from './lib';
 import { Crumbs, IndustryCta, JourneyStrip, PainList, PullQuote, RelatedIndustries, SchemaChips, SearchQueries } from './Parts';
+import Headline from './Headline';
 
 /**
  * Spec order: sheet metadata and schema chips, technical spec table, RFQ flow diagram, playbook matrix,
@@ -29,7 +30,7 @@ export default function Spec({ page }: { page: IndustryPage }) {
         <div className="ind-spec__copy">
           <Crumbs name={page.navLabel} />
           <p className="ind-spec__doc">DOC {page.slug.toUpperCase()} / REV A</p>
-          <h1 id="spec-h1">{page.h1}</h1>
+          <h1 id="spec-h1"><Headline text={page.h1} /></h1>
           <p className="ind-lede">{page.lead}</p>
           <div className="ind-actions">
             <Button href={SITE.bookHref}>{SITE.bookLabel}</Button>
@@ -49,7 +50,7 @@ export default function Spec({ page }: { page: IndustryPage }) {
             ))}
           </dl>
           <div className="ind-spec__sheet-foot">
-            <p className="ind-spec__code">SCHEMA</p>
+            <p className="ind-spec__code">MARKUP WE ADD</p>
             <SchemaChips types={page.schemaTypes} className="ind-spec__schema" />
           </div>
           <div className="ind-spec__sheet-foot">

@@ -28,7 +28,7 @@ npm run lint     # type check
 
 ## Deploy
 
-`npm run build` writes the static site to `out/`. Production deploys from the `production` branch: `.github/workflows/deploy-production.yml` SSHes to the VPS and runs `/opt/trustedtechleader/deploy.sh`. `public/_headers` (security headers, cache rules) is copied into `out/`.
+`npm run build` writes the static site to `out/`. Production deploys from the `production` branch: `.github/workflows/deploy-production.yml` SSHes to the VPS and runs `/opt/trustedtechleader/deploy.sh`. `public/_headers` is copied into `out/`, but it is not what production serves. Live security headers (CSP) and cache rules come from the nginx config on the VPS, which is not in this repo. When you change `public/_headers`, mirror the change in that nginx config by hand.
 
 ## Contact and booking
 

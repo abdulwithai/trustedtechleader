@@ -6,16 +6,17 @@ import CTABand from '@/components/CTABand';
 import CardGrid from '@/components/layout/CardGrid';
 import { BLOG_POSTS, blogUrl, formatBlogDate } from '@/lib/blog';
 import { OG_IMAGE, SITE } from '@/lib/site';
+import { ORGANIZATION_REF, jsonLdHtml } from '@/lib/structured-data';
 import '@/styles/blog.css';
 
-const title = 'Blog';
+const title = 'Marketing Blog for Small Businesses';
 const description =
   'Plain-language marketing notes for US small businesses: SEO, GEO and AEO, Google Business Profile, hiring a marketing partner and how a monthly plan works.';
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: '/blog/' },
+  alternates: { canonical: '/blog/', types: { 'application/rss+xml': '/blog/feed.xml' } },
   openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/blog/', images: [OG_IMAGE] },
 };
 
@@ -36,7 +37,7 @@ const blog = {
   name: `${title} | ${SITE.name}`,
   description,
   inLanguage: 'en-US',
-  publisher: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url },
+  publisher: ORGANIZATION_REF,
   blogPost: BLOG_POSTS.map((post) => ({
     '@type': 'BlogPosting',
     headline: post.title,
@@ -44,14 +45,17 @@ const blog = {
     url: blogUrl(post.slug),
     datePublished: post.datePublished,
     dateModified: post.dateModified,
+    author: { ...ORGANIZATION_REF, name: SITE.name },
+    publisher: { ...ORGANIZATION_REF, name: SITE.name },
+    image: `${SITE.url}${OG_IMAGE}`,
   })),
 };
 
 export default function BlogIndexPage() {
   return (
     <PageShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, '\\u003c') }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blog).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(breadcrumb)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(blog)} />
 
       <Section narrow className="blog-hero">
         <p className="eyebrow">Blog</p>

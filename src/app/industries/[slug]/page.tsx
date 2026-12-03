@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import PageShell from '@/components/PageShell';
 import { INDUSTRY_PAGES, getIndustryPage, type IndustryPage, type LayoutFamily } from '@/lib/industries';
 import { OG_IMAGE, SITE } from '@/lib/site';
+import { ORGANIZATION_REF } from '@/lib/structured-data';
 import Cinematic from '@/components/industries/Cinematic';
 import Split from '@/components/industries/Split';
 import Editorial from '@/components/industries/Editorial';
@@ -36,6 +37,49 @@ const LAYOUTS: Record<LayoutFamily, ComponentType<{ page: IndustryPage }>> = {
 /** JSON-LD is escaped so "<" in copy cannot close the script tag. */
 const ld = (data: unknown) => ({ __html: JSON.stringify(data).replace(/</g, '\\u003c') });
 
+const BRAND_SUFFIX = ` | ${SITE.name}`;
+const MAX_TITLE_LENGTH = 60;
+
+const TITLE_STOPWORDS = new Set([
+  'for', 'and', 'to', 'of', 'the', 'a', 'an', 'in', 'with', 'local', 'multi-site', 'by', 'on', 'at', 'your',
+]);
+
+/** Drops trailing stopwords/modifiers and trailing punctuation so a title never dangles. */
+function trimDanglingWords(text: string): string {
+  const words = text.trim().split(/\s+/);
+  while (words.length > 1) {
+    const last = words[words.length - 1].replace(/[\s:,;.\-–—]+$/, '').toLowerCase();
+    if (!TITLE_STOPWORDS.has(last)) break;
+    words.pop();
+  }
+  return words.join(' ').replace(/[\s:,;\-–—]+$/, '');
+}
+
+/**
+ * Page title without the brand. The layout template appends " | TrustedTechLeader", so the rendered title is at most
+ * 60 chars and keeps the brand, which means the base title is at most 40 chars. Rules, in order:
+ * 1. metaTitle already fits: use it.
+ * 2. Prefix up to and including the word "Marketing", if it fits.
+ * 3. Text before the first colon or spaced dash, if it fits.
+ * 4. Cut at the last whole word that fits, then drop trailing stopwords and modifiers.
+ */
+function industryTitle(metaTitle: string): string {
+  const room = MAX_TITLE_LENGTH - BRAND_SUFFIX.length;
+  if (metaTitle.length <= room) return metaTitle;
+  const marketing = metaTitle.match(/^.*?\bMarketing\b/);
+  if (marketing && marketing[0].length <= room) return trimDanglingWords(marketing[0]);
+  const beforeSeparator = metaTitle.split(/:|\s[-–—]\s/)[0].trim();
+  if (beforeSeparator.length <= room) return trimDanglingWords(beforeSeparator);
+  const words = metaTitle.split(/\s+/);
+  let cut = '';
+  for (const word of words) {
+    const next = cut ? `${cut} ${word}` : word;
+    if (next.length > room) break;
+    cut = next;
+  }
+  return trimDanglingWords(cut);
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page = getIndustryPage(slug);
@@ -43,8 +87,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const hero = heroMedia(page.slug);
   const image = hero ? (hero.type === 'video' ? hero.poster : hero.src) : OG_IMAGE;
   const { metaTitle, metaDescription: description } = page;
-  // Keep the "| TrustedTechLeader" suffix when the title fits in 60 chars with it.
-  const title = metaTitle.length + 20 > 60 ? { absolute: metaTitle } : metaTitle;
+  const title = industryTitle(metaTitle);
   return {
     title,
     description,
@@ -52,7 +95,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: 'website',
       siteName: SITE.name,
-      title: `${metaTitle} | ${SITE.name}`,
+      title: `${title} | ${SITE.name}`,
       description,
       url: `/industries/${page.slug}/`,
       images: [image],
@@ -85,7 +128,7 @@ export default async function IndustryDetailPage({ params }: Props) {
     serviceType: 'Marketing',
     url,
     description: page.metaDescription,
-    provider: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url },
+    provider: ORGANIZATION_REF,
     areaServed: { '@type': 'Country', name: 'United States' },
   };
 

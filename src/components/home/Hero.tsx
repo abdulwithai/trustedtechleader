@@ -27,8 +27,8 @@ export default function Hero() {
         <div className="ha-hero-grid">
           <div className="ha-hero-copy ha-rise2">
             <p className="ha-hero-sub">
-              We make your social content, run your ads, set up your CRM and automate your follow-ups. You talk straight to
-              the people doing the work.
+              TrustedTechLeader is a done-for-you marketing partner for US small businesses. We make your social content, run
+              your ads, set up your CRM and automate your follow-ups. You talk straight to the people doing the work.
             </p>
             <div className="ha-hero-actions">
               <Button href={SITE.bookHref} className="ha-cta">
