@@ -1,11 +1,11 @@
 # TrustedTechLeader
 
-> Done-for-you marketing fulfillment partner for US small businesses: social media posts and short videos for Instagram, Facebook and TikTok, Meta and Google Search ads, CRM setup and management (GoHighLevel or HubSpot), and lead follow-up automations. Free 20-minute consultation. Serving clients across the USA.
+> TrustedTechLeader (also written Trusted Tech Leader, or TTL) is a done-for-you marketing partner for US small businesses. We make social media posts and short videos for Instagram, Facebook and TikTok, run Meta and Google Search ads, set up and manage CRMs (GoHighLevel or HubSpot), build lead follow-up automations, and also offer websites, SEO, GEO, AEO, Google Business Profile and AI systems. Free 20-minute consultation. Serving clients across the USA.
 
 ## Pages
 
 - [Home](https://trustedtechleader.com/): What we do, why one partner, how it works, and how to book a free consultation.
-- [Services](https://trustedtechleader.com/services/): Lists all services (websites, SEO, GEO, AEO, Google Business Profile, paid ads, social content, CRM, automation, AI systems) plus monthly plans, starter projects and FAQ.
+- [Services](https://trustedtechleader.com/services/): Lists all ten services, which are in monthly plans and which are quoted per project, how pricing and timelines work, and a short FAQ.
 - [Social media content](https://trustedtechleader.com/services/social-media-content/): Posts, carousels and short videos made, scheduled and posted to Instagram, Facebook and TikTok. Client approves the calendar. Quoted after a free call.
 - [Paid ads (Meta and Google)](https://trustedtechleader.com/services/paid-ads/): Facebook, Instagram and Google Search campaigns set up and tuned monthly, with a plain-English report. Ad spend is paid directly to the platform.
 - [CRM setup and management](https://trustedtechleader.com/services/crm-setup-and-management/): GoHighLevel or HubSpot set up around how the client sells, with pipelines and lead routing kept clean monthly. Accounts stay in the client's name.
@@ -107,6 +107,6 @@
 - Services: website design, SEO, GEO, AEO, Google Business Profile, paid ads (Meta and Google Search), social content, AI systems, CRM setup and management, marketing automation.
 - Pricing: every plan and project is scoped and quoted after a free 20-minute consultation.
 - Videos are edited from short phone clips the client films, or made from stock footage, AI tools, motion graphics and voiceover. No on-location filming or photo shoots.
-- Not included: on-location filming or photo shoots, TikTok ads, PR or influencer campaigns, custom software.
-- First deliverables within 7 days of kickoff.
+- Not included: on-location filming or photo shoots, TikTok ads, PR or influencer campaigns. Custom software is not part of the monthly plans, and past builds are shown as examples only, not a current service.
+- First deliverables within 7 days of kickoff for monthly plans and starter projects. Websites, SEO and AI systems are scoped separately, with their own timelines.
 - Contact: hello@trustedtechleader.com

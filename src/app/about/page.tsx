@@ -9,7 +9,7 @@ import { OG_IMAGE, SITE } from '@/lib/site';
 import { ORGANIZATION_REF, jsonLdHtml, pageSchema } from '@/lib/structured-data';
 import '@/styles/about.css';
 
-const title = 'About';
+const title = 'About Our US Marketing Partner';
 const description =
   'TrustedTechLeader is a marketing partner for US small businesses. We create social posts and videos, run Meta and Google ads, and set up CRM and automations.';
 

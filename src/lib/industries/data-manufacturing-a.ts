@@ -14,7 +14,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
       'We build material pages, put ads behind ones drawing RFQs, and automate CRM follow-up. Facts stay consistent so AI assistants can describe you accurately.',
     eyebrow: '3D printing and additive manufacturing',
     h1: 'Spec pages, RFQ ads and follow-up for engineers who check first',
-    lead: 'Engineers pick a printing partner by checking material and tolerance pages before they upload a file. We build those pages, ads go behind the ones already drawing RFQs, CRM reminders follow each quote, and facts stay consistent so ChatGPT, Claude and Gemini can describe your shop when engineers ask for a recommendation.',
+    lead: 'Engineers pick a printing partner by checking material and tolerance pages before they upload a file. We build those pages, ads go behind the ones already drawing RFQs, CRM reminders follow each quote, and tolerance facts stay consistent across pages, so an assistant asked for a printing partner has the right limits to cite.',
     buyerContext:
       'The buyers are product engineers, design engineers and purchasing managers qualifying a service bureau for a prototype run or a short production batch. They search by process and material, such as SLS nylon PA12 or DMLS 316L stainless, and they often start with a part already modeled in CAD. Most of them compare three or four shops before they send a file.',
     painPoints: [
@@ -164,7 +164,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
       'We build grade pages, put ads behind grades drawing samples, and automate CRM follow-up. Accurate facts help ChatGPT and Claude describe you when asked.',
     eyebrow: 'Chemical manufacturers and formulators',
     h1: 'Grade pages and sample follow-up for buyers who ask for the SDS first',
-    lead: 'Buyers qualify a chemical supplier on grade, certificate and SDS over months of trials. We build grade pages that answer those checks, ads go behind the grades already drawing samples, CRM follow-up runs through each trial, and accurate facts are on record for when someone asks ChatGPT, Claude or Gemini for a supplier.',
+    lead: 'Buyers qualify a chemical supplier on grade, certificate and SDS over months of trials. We build grade pages that answer those checks, ads go behind the grades already drawing samples, CRM follow-up runs through each trial, and grade facts stay consistent across pages, so an AI tool asked for a supplier has them to cite.',
     buyerContext:
       'The buyer is a purchasing manager, process engineer or quality lead qualifying a supplier for a specific grade. Searches use product names, CAS numbers, grades and compliance terms, such as sds for a product or reach registered supplier. The cycle is long because a new supplier must pass qualification, and the documents buyers need are often buried in a PDF library.',
     painPoints: [
@@ -318,7 +318,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
       'We build IPC capability pages, put ads behind processes drawing RFQs, and automate CRM follow-up. Gemini and ChatGPT can get accurate material when buyers ask.',
     eyebrow: 'Electronics manufacturing services',
     h1: 'Electronics marketing for the engineer who checks IPC class first',
-    lead: 'EMS buyers check IPC class, board limits and certifications before sending a bill of materials. Ads go behind processes already drawing RFQs, we set up CRM follow-up through each pilot build, and facts stay accurate so Gemini and ChatGPT can describe the shop when buyers ask who to call.',
+    lead: 'EMS buyers check IPC class, board limits and certifications before sending a bill of materials. Ads go behind processes already drawing RFQs, we set up CRM follow-up through each pilot build, and IPC class facts stay consistent across pages, so a buyer asking which EMS shop to call can see the IPC class listed.',
     buyerContext:
       'The buyer is a hardware engineer, supply chain manager or procurement lead sourcing PCB assembly, box build or cable harness work for a new product or a transfer from another manufacturer. They search by standard and process, such as pcb assembly ipc class 3 or enig pcb assembly, and they expect to share Gerber files, a BOM and a pick-and-place file. The evaluation runs for weeks, and quality systems are reviewed before any purchase order.',
     painPoints: [
@@ -472,7 +472,7 @@ export const MANUFACTURING_A: IndustryPage[] = [
       'We build model pages, put ads behind models drawing quotes, and automate CRM follow-up. Specs stay accurate so AI assistants can describe each model.',
     eyebrow: 'Industrial equipment manufacturers',
     h1: 'Be the machine maker with model pages engineers can check',
-    lead: 'Plant engineers start with the spec sheet, not the brochure. We build model pages and datasheets that let buyers compare your machines, put ads behind models already drawing quote requests, run CRM follow-up on each quote, and keep specs consistent so ChatGPT, Claude and Gemini can describe each model when buyers ask for options.',
+    lead: 'Plant engineers start with the spec sheet, not the brochure. We build model pages and datasheets that let buyers compare your machines, put ads behind models already drawing quote requests, run CRM follow-up on each quote, and model specs stay consistent with each datasheet, so an assistant asked for options has the same specs to weigh.',
     buyerContext:
       'The buyers are plant engineers, maintenance managers, procurement leads and OEM sourcing teams. They search by machine type, capacity, voltage or standard, such as palletizer 1200 kg capacity or three phase 480v conveyor. Many arrive through a distributor or integrator, and they often ask for a quote, a demo and a reference call before a purchase.',
     painPoints: [

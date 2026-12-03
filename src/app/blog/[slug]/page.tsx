@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
 import CTABand from '@/components/CTABand';
 import CardGrid from '@/components/layout/CardGrid';
-import { BLOG_POSTS, blogUrl, formatBlogDate, getPost, type BlogBlock } from '@/lib/blog';
+import { BLOG_POSTS, blogUrl, formatBlogDate, getPost, type BlogBlock, type InlineLink } from '@/lib/blog';
 import { OG_IMAGE, SITE } from '@/lib/site';
 import '@/styles/blog.css';
 
@@ -48,10 +49,51 @@ function headingId(text: string): string {
     .replace(/^-|-$/g, '');
 }
 
+/** Splits paragraph text around its inline links. Links whose text is missing are skipped. */
+function renderInline(text: string, links: InlineLink[] = []) {
+  const found = links
+    .map((link) => ({ ...link, at: text.indexOf(link.text) }))
+    .filter((link) => link.at >= 0)
+    .sort((a, b) => a.at - b.at);
+  const nodes: ReactNode[] = [];
+  let cursor = 0;
+  found.forEach((link, i) => {
+    if (link.at < cursor) return;
+    nodes.push(text.slice(cursor, link.at));
+    nodes.push(
+      link.external ? (
+        <a key={i} href={link.href} target="_blank" rel="noopener">
+          {link.text}
+        </a>
+      ) : (
+        <Link key={i} href={link.href}>
+          {link.text}
+        </Link>
+      ),
+    );
+    cursor = link.at + link.text.length;
+  });
+  nodes.push(text.slice(cursor));
+  return nodes;
+}
+
 function renderBlock(block: BlogBlock, index: number) {
   switch (block.type) {
     case 'p':
-      return <p key={index}>{block.text}</p>;
+      return <p key={index}>{renderInline(block.text, block.links)}</p>;
+    case 'related':
+      return (
+        <nav key={index} aria-label="Related pages" className="blog-related">
+          <p className="blog-related__title">Related</p>
+          <ul>
+            {block.items.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href}>{item.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      );
     case 'h2':
       return <h2 key={index} id={headingId(block.text)}>{block.text}</h2>;
     case 'h3':
@@ -100,8 +142,8 @@ export default async function BlogPostPage({ params }: Props) {
     url,
     inLanguage: 'en-US',
     articleSection: post.category,
-    author: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url },
-    publisher: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url },
+    author: { '@id': `${SITE.url}/#organization`, name: SITE.name },
+    publisher: { '@id': `${SITE.url}/#organization`, name: SITE.name },
     image: `${SITE.url}${OG_IMAGE}`,
   };
 

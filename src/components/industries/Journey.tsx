@@ -7,6 +7,7 @@ import ValueCalculator from './ValueCalculator';
 import { accentClass, detailMedia, heroMedia } from './lib';
 import FaqSplit from '@/components/layout/FaqSplit';
 import { Crumbs, IndustryCta, PainList, PlaybookList, PullQuote, RelatedIndustries, SchemaChips, SearchQueries } from './Parts';
+import Headline from './Headline';
 
 /** Photo collage hero, then the interactive journey stepper as the centrepiece. */
 export default function Journey({ page }: { page: IndustryPage }) {
@@ -19,7 +20,7 @@ export default function Journey({ page }: { page: IndustryPage }) {
         <div className="ind-jrn__copy">
           <Crumbs name={page.navLabel} />
           <p className="ind-eyebrow">{page.eyebrow}</p>
-          <h1 id="jrn-h1">{page.h1}</h1>
+          <h1 id="jrn-h1"><Headline text={page.h1} /></h1>
           <p className="ind-lede">{page.lead}</p>
           <div className="ind-actions">
             <Button href={SITE.bookHref}>{SITE.bookLabel}</Button>

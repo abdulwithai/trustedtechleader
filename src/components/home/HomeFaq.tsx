@@ -4,7 +4,7 @@ import type { FAQItem } from '@/components/FAQ';
 
 // The design's first item ("Do I need to film anything?") has only a [CONFIRM] placeholder as its answer,
 // so it is left out until the real answer is supplied.
-const FAQS: FAQItem[] = [
+export const FAQS: FAQItem[] = [
   {
     q: 'Which platforms do you post to?',
     a: 'Instagram, Facebook and TikTok. Short videos are made for Reels, TikTok and Shorts. You approve the content calendar first.',
@@ -15,7 +15,7 @@ const FAQS: FAQItem[] = [
   },
   {
     q: 'Which CRM do you use?',
-    a: 'GoHighLevel or HubSpot. It runs in your account, and you pay the software fees directly.',
+    a: 'GoHighLevel or HubSpot, or the CRM you already have if it can do the job. It runs in your account, and you pay the software fees directly.',
   },
   {
     q: 'How fast can we start?',
@@ -27,7 +27,7 @@ const FAQS: FAQItem[] = [
   },
   {
     q: 'Where are you based, and what time zone do you work in?',
-    a: 'We work remotely. Calls are held in US Eastern mornings and early afternoons.',
+    a: 'We work remotely with small businesses across the United States. We keep US Eastern mornings and early afternoons open for calls.',
   },
   {
     q: 'How does payment work?',

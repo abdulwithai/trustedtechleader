@@ -18,6 +18,7 @@ import {
   SchemaChips,
   SearchQueries,
 } from './Parts';
+import Headline from './Headline';
 
 /**
  * Cinematic order: full-bleed hero, playbook rail, full-bleed pull quote, pain rail, journey,
@@ -36,7 +37,7 @@ export default function Cinematic({ page }: { page: IndustryPage }) {
         <div className="ind-cin__inner">
           <Crumbs name={page.navLabel} tone="dark" />
           <p className="ind-eyebrow ind-eyebrow--dark">{page.eyebrow}</p>
-          <h1 id="cin-h1" className="ind-cin__h1">{page.h1}</h1>
+          <h1 id="cin-h1" className="ind-cin__h1"><Headline text={page.h1} /></h1>
           <p className="ind-cin__lead">{page.lead}</p>
           <div className="ind-actions">
             <Button href={SITE.bookHref}>{SITE.bookLabel}</Button>

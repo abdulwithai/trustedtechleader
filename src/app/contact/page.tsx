@@ -7,7 +7,7 @@ import { OG_IMAGE, SITE } from '@/lib/site';
 import { jsonLdHtml, pageSchema } from '@/lib/structured-data';
 import '@/styles/contact.css';
 
-const title = 'Contact';
+const title = 'Contact Us About Your Marketing';
 const description =
   'Tell us about your business and where your marketing feels stuck. Content, ads, CRM and automation for US small businesses. We reply by email.';
 

@@ -15,7 +15,7 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
     eyebrow: 'Fuel, diesel and oilfield suppliers',
     h1: 'Emergency service pages and call ads for fleets that need a fast call',
     lead:
-      'Breakdowns happen late, and the shop that answers first usually gets the job. Call-focused ads run behind the emergency pages already bringing calls, every call and fleet quote lands in your CRM with reminders, and we keep yard hours consistent so ChatGPT and Gemini can describe your service when fleets ask who can help.',
+      'Breakdowns happen late, and the shop that answers first usually gets the job. Call-focused ads run behind the emergency pages already bringing calls, every call and fleet quote lands in your CRM with reminders, and yard hours stay consistent across listings, so a fleet asking an assistant for emergency help has current hours on record.',
     buyerContext:
       'Buyers here are fleet managers, farm and construction operators, plant maintenance leads and oilfield purchasing agents. Many search for a named service and a town, such as diesel injector repair near me, and they often need someone now. Fleet buyers also compare vendors on insurance, safety records and paperwork before they call.',
     painPoints: [
@@ -367,7 +367,7 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
     eyebrow: 'Solar, storage and EV charging',
     h1: 'Installer marketing for the buyer who compares proposals for weeks',
     lead:
-      'Solar and EV buyers compare several proposals over weeks, and a quote left unanswered tends to lose out. Ads go behind the pages already drawing quote requests, CRM follow-up runs after every proposal, and we keep incentive facts dated so Claude and ChatGPT can describe your company when homeowners ask.',
+      'Solar and EV buyers compare several proposals over weeks, and a quote left unanswered tends to lose out. Ads go behind the pages already drawing quote requests, CRM follow-up runs after every proposal, and incentive dates are kept current on every page, so an assistant comparing quotes has the same dates to weigh.',
     buyerContext:
       'Homeowners, property managers, facilities leads and commercial energy buyers search by service and city, such as solar installer near me or commercial EV charger installation. They compare quotes side by side, read reviews and ask whether the installer handles utility interconnection paperwork. Commercial buyers want a site assessment before they discuss pricing.',
     painPoints: [
@@ -543,7 +543,7 @@ export const INDUSTRIAL_LOGISTICS: IndustryPage[] = [
     eyebrow: '3PLs, brokers and carriers',
     h1: 'Be the broker shippers call first: lane pages, ads and CRM follow-up',
     lead:
-      'Freight buyers judge brokers on speed and trust, so the lane pages must show both. Ads go behind the lane pages already drawing quotes, each form routes to its own CRM pipeline with automated follow-up, and we keep MC and USDOT numbers consistent so Gemini and ChatGPT can find them when shippers ask for a broker.',
+      'Freight buyers judge brokers on speed and trust, so the lane pages must show both. Ads go behind the lane pages already drawing quotes, each form routes to its own CRM pipeline with automated follow-up, and MC and USDOT numbers stay consistent across listings, so a shipper asking an assistant for a broker has the same authority numbers to check.',
     buyerContext:
       'Shippers are logistics managers and procurement leads who search by mode and lane, such as LTL shipping from Dallas to Atlanta. Carriers and owner-operators search for freight brokers that load consistently or trucking companies with dedicated lanes. Both check MC and USDOT numbers before they trust a company, so those numbers need to appear early on the page.',
     painPoints: [
