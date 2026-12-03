@@ -7,6 +7,7 @@ import { visitorZone } from './timezones.mjs';
 import { errorText } from './logger.mjs';
 import { initialReminderFlags } from './flags.mjs';
 import { buildIcs } from './ics.mjs';
+import { ownerRecipients } from './config.mjs';
 
 const MIN_MS = 60_000;
 const DAY_MS = 86_400_000;
@@ -280,10 +281,11 @@ export function createBookingService({
           attachments,
         })]);
       }
-      if (config.owner.email) {
+      const recipients = ownerRecipients(config);
+      if (recipients.length) {
         const attachments = attachFiles ? [inviteAttachment(kind, data, false)].filter(Boolean) : undefined;
         tasks.push(['email:owner', () => email.send({
-          to: config.owner.email,
+          to: recipients.length === 1 ? recipients[0] : recipients,
           ...renderOwnerEmail(kind, data),
           replyTo: data.email || undefined,
           attachments,

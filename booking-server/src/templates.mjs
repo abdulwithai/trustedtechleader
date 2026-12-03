@@ -79,6 +79,16 @@ function button(href, text) {
   return `<p style="margin:16px 0;"><a href="${escapeHtml(href)}" style="background:#1d4ed8;color:#ffffff;padding:10px 16px;border-radius:6px;text-decoration:none;display:inline-block;">${escapeHtml(text)}</a></p>`;
 }
 
+/** "Add to Google Calendar" link for a booking. Null when the times are unusable. @param {any} d @param {string | null} meet */
+function googleCalendarUrl(d, meet) {
+  if (!Number.isFinite(d.startMs) || !Number.isFinite(d.endMs) || d.endMs <= d.startMs) return null;
+  const stamp = (ms) => new Date(ms).toISOString().slice(0, 19).replace(/[-:]/g, '') + 'Z';
+  const title = `Discovery call with ${d.ownerName || 'Trusted Tech Leader'}`;
+  const parts = ['action=TEMPLATE', `text=${encodeURIComponent(title)}`, `dates=${stamp(d.startMs)}/${stamp(d.endMs)}`];
+  if (meet) parts.push(`details=${encodeURIComponent(`Join the video call: ${meet}`)}`);
+  return `https://calendar.google.com/calendar/render?${parts.join('&')}`;
+}
+
 /**
  * Email to the visitor.
  * @param {'confirmed' | 'rescheduled' | 'cancelled' | 'reminder24' | 'reminder1'} kind
@@ -92,6 +102,7 @@ export function renderVisitorEmail(kind, d, extra = {}) {
   const when = formatVisitorWhen(d.startMs, d.timezone);
   const meet = safeHttpUrl(d.meetLink);
   const manage = safeHttpUrl(extra.manageUrl);
+  const addToCalendar = kind === 'confirmed' || kind === 'rescheduled' ? googleCalendarUrl(d, meet) : null;
   const copy = {
     confirmed: {
       subject: `Your call with ${owner} is confirmed`,
@@ -123,6 +134,7 @@ export function renderVisitorEmail(kind, d, extra = {}) {
     '',
     ...(showTimes ? [`When: ${when}`] : [`Was scheduled for: ${when}`]),
     ...(meet && kind !== 'cancelled' ? ['', `Meeting link: ${meet}`] : []),
+    ...(addToCalendar ? ['', `Add to Google Calendar: ${addToCalendar}`] : []),
     ...(manage && (kind === 'confirmed' || kind === 'rescheduled') ? ['', `Need to change it? ${manage}`] : []),
     '',
     `See you there,`,
@@ -134,6 +146,9 @@ export function renderVisitorEmail(kind, d, extra = {}) {
     `<p>${escapeHtml(copy.intro)}</p>`,
     showTimes ? row('When', when) : row('Was scheduled for', when),
     meet && kind !== 'cancelled' ? button(meet, 'Join meeting') : '',
+    addToCalendar
+      ? `<p style="margin:16px 0 0;font-size:14px;"><a href="${escapeHtml(addToCalendar)}">Add to Google Calendar</a></p>`
+      : '',
     manage && (kind === 'confirmed' || kind === 'rescheduled')
       ? `<p style="margin:16px 0 0;font-size:14px;">Need to change it? <a href="${escapeHtml(manage)}">Reschedule or cancel</a>.</p>`
       : '',
