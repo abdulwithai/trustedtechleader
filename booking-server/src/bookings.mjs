@@ -16,6 +16,8 @@ const CACHE_TTL_MS = 60_000;
 const CACHE_MAX_ENTRIES = 100;
 /** Maximum upcoming, non-cancelled bookings per visitor email. */
 export const MAX_UPCOMING_PER_EMAIL = 2;
+/** ZOHO_MEETING_LINKS: longest wait for Zoho before a booking goes out with MEETING_LINK instead. */
+export const MEETING_LINK_TIMEOUT_MS = 8_000;
 
 /** Manage token: 32 random bytes, base64url (43 chars). The raw token is never stored. */
 export function generateManageToken() {
@@ -47,6 +49,13 @@ export function createMutex() {
       }
     });
   };
+}
+
+/** Error name and short code only, for logs. The message is left out because it may contain visitor data. @param {unknown} reason */
+function hookErrorSummary(reason) {
+  const name = reason instanceof Error ? reason.name : 'non-Error rejection';
+  const code = typeof reason?.code === 'string' && /^[\w.-]{1,60}$/.test(reason.code) ? ` ${reason.code}` : '';
+  return `${name}${code}`;
 }
 
 const VISITOR_KIND = { booked: 'confirmed', rescheduled: 'rescheduled', cancelled: 'cancelled' };
@@ -81,6 +90,26 @@ export function notificationData(b, { ownerTimezone, ownerLocalTimezone = null, 
 }
 
 /**
+ * Side-effect hook for booking changes (Zoho Calendar sync, CRM, ...). Register hooks in createBookingService({ hooks }).
+ *
+ * Contract:
+ * - Each method is optional. It is called as hook.onBooked(bookingId, data) (also onRescheduled, onCancelled).
+ * - `bookingId` is the booking id (booking.id). `data` is a shallow copy of notificationData() (see above) plus
+ *   `sequence` for reschedule and cancel. It never contains the manage token or manage URL.
+ * - Hooks run after the change is saved and after notifications were attempted. They are fire-and-forget:
+ *   the API response does not wait for them, and a throw or rejection never changes the result.
+ *   Failures are logged with log.error (method name and error text only).
+ * - A hook must not assume ordering between hooks or between two changes to the same booking. Keep work idempotent
+ *   where it can (for example, keep the mapping of bookingId to external id, and update it on each call).
+ *
+ * @typedef {{
+ *   onBooked?: (bookingId: string, data: object) => unknown,
+ *   onRescheduled?: (bookingId: string, data: object) => unknown,
+ *   onCancelled?: (bookingId: string, data: object) => unknown,
+ * }} BookingHook
+ */
+
+/**
  * Booking use cases. Storage is either Google Calendar or the local file store (see store-*.mjs).
  * Every state change (book, cancel, reschedule) re-reads the booking inside the in-process lock,
  * so two concurrent requests cannot both succeed.
@@ -91,7 +120,9 @@ export function notificationData(b, { ownerTimezone, ownerLocalTimezone = null, 
  *   slack: { configured: boolean, send: (payload: any) => Promise<unknown> },
  *   log: ReturnType<typeof import('./logger.mjs').createLogger>,
  *   now?: () => number,
- *   uuid?: () => string
+ *   uuid?: () => string,
+ *   hooks?: BookingHook[],
+ *   meetingLinkTimeoutMs?: number
  * }} deps
  */
 export function createBookingService({
@@ -102,6 +133,8 @@ export function createBookingService({
   log,
   now = () => Date.now(),
   uuid = randomUUID,
+  hooks = [],
+  meetingLinkTimeoutMs = MEETING_LINK_TIMEOUT_MS,
 }) {
   const av = config.availability;
   const tz = config.owner.timezone;
@@ -112,6 +145,13 @@ export function createBookingService({
   const host = new URL(config.publicSiteUrl).hostname;
   /** @type {Map<string, { at: number, busy: { start: number, end: number }[] }>} */
   const busyCache = new Map();
+  // ZOHO_MEETING_LINKS: the Zoho Calendar sync hook is the one with createNow. Found by that marker, so server.mjs
+  // needs no change. Without it, bookings keep MEETING_LINK.
+  const meetingSync = config.zohoCalendar?.meetingLinks ? (hooks.find((h) => typeof h?.createNow === 'function') ?? null) : null;
+  if (config.zohoCalendar?.meetingLinks && !meetingSync) {
+    log.warn('ZOHO_MEETING_LINKS is on but no Zoho Calendar sync is registered; visitors get MEETING_LINK');
+  }
+  meetingSync?.enableMeetingLinks?.();
 
   const notFound = () => new ApiError(404, 'not_found', 'We could not find that booking. The link may be incorrect.');
   const slotTaken = () => new ApiError(409, 'slot_taken', 'Sorry, that time is no longer available. Please choose another slot.');
@@ -263,6 +303,27 @@ export function createBookingService({
   }
 
   /**
+   * Runs one hook method on every hook that has it. Not awaited by callers; never throws.
+   * @param {'onBooked' | 'onRescheduled' | 'onCancelled'} method
+   * @param {string} bookingId
+   * @param {object} data
+   */
+  function fireHooks(method, bookingId, data) {
+    const tasks = [];
+    for (const hook of hooks) {
+      if (typeof hook?.[method] !== 'function') continue;
+      tasks.push(Promise.resolve().then(() => hook[method](bookingId, { ...data })));
+    }
+    if (!tasks.length) return;
+    Promise.allSettled(tasks).then((results) => {
+      for (const result of results) {
+        // Name and code only: a hook error message may contain visitor data.
+        if (result.status === 'rejected') log.error(`Booking hook failed (${method}): ${hookErrorSummary(result.reason)}`);
+      }
+    });
+  }
+
+  /**
    * Sends visitor + owner email and the Slack message. Never throws.
    * @param {'booked' | 'rescheduled' | 'cancelled'} kind
    * @param {ReturnType<typeof notificationData> & { manageUrl?: string }} data
@@ -271,6 +332,9 @@ export function createBookingService({
     /** @type {[string, () => Promise<unknown>][]} */
     const tasks = [];
     const attachFiles = store.kind === 'file';
+    // With Zoho Calendar sync on, the owner's event is created through the API; Zoho Mail also auto-adds emailed .ics
+    // invites (verified live), so attaching the owner copy too would put each booking on the calendar twice.
+    const ownerCalendarViaZoho = Boolean(config.zohoCalendar?.enabled);
     if (email.configured) {
       if (data.email) {
         const attachments = attachFiles ? [inviteAttachment(kind, data, true)].filter(Boolean) : undefined;
@@ -283,7 +347,7 @@ export function createBookingService({
       }
       const recipients = ownerRecipients(config);
       if (recipients.length) {
-        const attachments = attachFiles ? [inviteAttachment(kind, data, false)].filter(Boolean) : undefined;
+        const attachments = attachFiles && !ownerCalendarViaZoho ? [inviteAttachment(kind, data, false)].filter(Boolean) : undefined;
         tasks.push(['email:owner', () => email.send({
           to: recipients.length === 1 ? recipients[0] : recipients,
           ...renderOwnerEmail(kind, data),
@@ -301,6 +365,31 @@ export function createBookingService({
         log.error(`Notification failed (${tasks[i][0]}, ${kind})`, result.reason instanceof Error ? result.reason : errorText(result.reason));
       }
     });
+  }
+
+  /**
+   * ZOHO_MEETING_LINKS: creates the booking's Zoho Calendar event (with its Zoho Meeting) and returns the guest link.
+   * Waits at most meetingLinkTimeoutMs. On timeout or error returns null, so the caller keeps MEETING_LINK, and logs
+   * a warning without personal data. The sync records a late result but never creates the event a second time.
+   * @param {string} bookingId @param {ReturnType<typeof notificationData>} data
+   * @returns {Promise<string | null>}
+   */
+  async function zohoMeetingLink(bookingId, data) {
+    let timer;
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(Object.assign(new Error('timeout'), { code: 'timeout' })), meetingLinkTimeoutMs);
+      timer.unref?.();
+    });
+    try {
+      const { meetLink } = await Promise.race([meetingSync.createNow(bookingId, data), timeout]);
+      if (meetLink) return meetLink;
+      log.warn('Zoho Meeting link missing from the Zoho response; visitors get MEETING_LINK');
+    } catch (err) {
+      log.warn(`Zoho Meeting link unavailable (${hookErrorSummary(err)}); visitors get MEETING_LINK`);
+    } finally {
+      clearTimeout(timer);
+    }
+    return null;
   }
 
   return {
@@ -336,7 +425,7 @@ export function createBookingService({
       const booking = await runExclusive(async () => {
         await assertBookable(startMs);
         await assertUnderEmailLimit(emailLower);
-        return store.create({
+        const created = await store.create({
           startMs,
           endMs,
           name,
@@ -353,17 +442,31 @@ export function createBookingService({
           flags: initialReminderFlags(startMs, now()),
           uuid,
         });
+        store.invalidate?.();
+        return created;
       });
 
-      const data = notificationData(booking, { ownerTimezone: tz, ownerLocalTimezone: localTz, ownerName });
+      // The Zoho Meeting link must exist before the emails go out, so the event is created first (see zohoMeetingLink).
+      const zohoLink = meetingSync
+        ? await zohoMeetingLink(booking.id, notificationData(booking, { ownerTimezone: tz, ownerLocalTimezone: localTz, ownerName }))
+        : null;
+      if (zohoLink) {
+        // Best effort: the booking must not fail over the link. Emails already carry the Zoho link either way.
+        await store.update(booking.id, { meetLink: zohoLink }).catch(() => {
+          log.warn('Could not save the Zoho Meeting link on the booking; reminders may show MEETING_LINK');
+        });
+      }
+      const meetLink = zohoLink ?? booking.meetLink ?? null;
+      const data = notificationData({ ...booking, meetLink }, { ownerTimezone: tz, ownerLocalTimezone: localTz, ownerName });
       await notify('booked', { ...data, manageUrl });
+      fireHooks('onBooked', booking.id, data);
 
       return {
         ok: true,
         booking: {
           start: iso(startMs),
           end: iso(endMs),
-          meetLink: booking.meetLink ?? null,
+          meetLink,
           manageUrl,
         },
       };
@@ -390,10 +493,12 @@ export function createBookingService({
         }
         const sequence = (booking.sequence ?? 0) + 1;
         await store.update(booking.id, { status: 'cancelled', cancelReason: reason || '', sequence }, { notify: true });
+        store.invalidate?.();
         return { booking, sequence };
       });
       const data = notificationData(result.booking, { ownerTimezone: tz, ownerLocalTimezone: localTz, ownerName, reason });
       await notify('cancelled', { ...data, sequence: result.sequence });
+      fireHooks('onCancelled', snapshot.id, { ...data, sequence: result.sequence });
       return { ok: true };
     },
 
@@ -418,6 +523,7 @@ export function createBookingService({
           { startMs, endMs, sequence, timezone: before.timezone, flags: initialReminderFlags(startMs, now()) },
           { notify: true },
         );
+        store.invalidate?.();
         return { before, updated, sequence };
       });
       const manageUrl = manageUrlFor(token);
@@ -428,6 +534,7 @@ export function createBookingService({
         previousStartMs: result.before.startMs,
       });
       await notify('rescheduled', { ...data, manageUrl, sequence: result.sequence });
+      fireHooks('onRescheduled', result.before.id, { ...data, sequence: result.sequence });
       return {
         ok: true,
         booking: {

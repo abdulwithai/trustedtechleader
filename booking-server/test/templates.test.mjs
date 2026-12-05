@@ -9,6 +9,8 @@ import {
   renderVisitorEmail,
   safeHttpUrl,
 } from '../src/templates.mjs';
+import { notificationData } from '../src/bookings.mjs';
+import { normalizeSource } from '../src/validate.mjs';
 
 test('escapeHtml escapes all HTML-significant characters', () => {
   assert.equal(escapeHtml(`<script>alert("x")&'</script>`), '&lt;script&gt;alert(&quot;x&quot;)&amp;&#39;&lt;/script&gt;');
@@ -54,6 +56,21 @@ test('visitor email HTML escapes user-supplied values', () => {
   assert.ok(mail.html.includes('&lt;img'));
   assert.match(mail.text, /Meeting link: https:\/\/meet\.google\.com/);
   assert.match(mail.subject, /confirmed/);
+});
+
+test('owner email shows the visitor address as a mailto link and never promises a reply', () => {
+  const mail = renderOwnerEmail('booked', { ...data, email: 'jane@example.com' });
+  assert.match(mail.text, /^Email them at jane@example\.com$/m);
+  assert.ok(mail.html.includes('href="mailto:jane@example.com"'));
+  assert.ok(mail.html.includes('Email them at jane@example.com'));
+  assert.doesNotMatch(mail.text + mail.html, /reply/i);
+});
+
+test('owner email: an address that is not a plain address gets no mailto link', () => {
+  const mail = renderOwnerEmail('booked', { ...data, email: '"><script>alert(1)</script>@x.com' });
+  assert.ok(!mail.html.includes('<script>'));
+  assert.ok(!mail.html.includes('mailto:'));
+  assert.ok(!/Email them at/.test(mail.text));
 });
 
 test('owner email escapes intake answers and never links a javascript: website', () => {
@@ -262,4 +279,52 @@ test('the owner local zone is printed only in owner messages', () => {
     const mail = renderVisitorEmail(kind, owner, { manageUrl: data.manageUrl });
     assert.ok(!(mail.text + mail.html + mail.subject).includes('Your local time'), kind);
   }
+});
+
+function originOf(d) {
+  return { owner: renderOwnerEmail('booked', d).text, slack: renderSlack('booked', d) };
+}
+
+function bookedData(source) {
+  return notificationData(
+    { id: 'x', startMs: Date.parse('2026-12-07T14:00:00Z'), endMs: Date.parse('2026-12-07T14:20:00Z'), name: 'Jane', email: 'jane@example.com', source, timezone: 'America/Chicago' },
+    { ownerTimezone: 'America/New_York', ownerName: 'Owner' },
+  );
+}
+
+test('owner email and Slack show the link from and ref tags', () => {
+  const d = bookedData(normalizeSource({ from: 'pricing', ref: 'linkedin-post', landing: '/services/seo/', pages: ['/services/seo/'] }));
+  const { owner, slack } = originOf(d);
+  assert.match(owner, /^Link from: pricing$/m);
+  assert.match(owner, /^Link ref: linkedin-post$/m);
+  const originText = slack.blocks.find((b) => b.text?.text?.startsWith('*Origin*'))?.text.text ?? '';
+  assert.match(originText, /\*Link from:\* pricing/);
+  assert.match(originText, /\*Link ref:\* linkedin-post/);
+});
+
+test('a source without from or ref shows no link lines', () => {
+  const d = bookedData(normalizeSource({ landing: '/services/seo/', pages: ['/services/seo/'] }));
+  const { owner, slack } = originOf(d);
+  assert.equal(owner.includes('Link from'), false);
+  assert.equal(owner.includes('Link ref'), false);
+  assert.equal(JSON.stringify(slack).includes('Link'), false);
+});
+
+test('hostile from and ref are escaped in Slack and stay plain text in the owner email', () => {
+  const d = bookedData(normalizeSource({ from: '<b>&x</b>', ref: '<script>alert(1)</script>', landing: '/a/' }));
+  const { owner, slack } = originOf(d);
+  const json = JSON.stringify(slack);
+  assert.equal(json.includes('<b>'), false);
+  assert.equal(json.includes('<script>'), false);
+  assert.ok(json.includes('&lt;b&gt;&amp;x&lt;/b&gt;'));
+  assert.ok(json.includes('&lt;script&gt;'));
+  assert.match(owner, /^Link from: <b>&x<\/b>$/m);
+});
+
+test('from and ref never reach visitor emails', () => {
+  const d = bookedData(normalizeSource({ from: 'marker-from', ref: 'marker-ref' }));
+  const visitor = renderVisitorEmail('confirmed', d);
+  const text = `${visitor.text}${visitor.html ?? ''}${visitor.subject ?? ''}`;
+  assert.equal(text.includes('marker-from'), false);
+  assert.equal(text.includes('marker-ref'), false);
 });

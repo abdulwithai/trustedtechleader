@@ -19,6 +19,7 @@ const generous = {
   reads: { max: 1000, windowMs: 60_000 },
   writes: { max: 1000, windowMs: 60_000 },
   manage: { max: 1000, windowMs: 60_000 },
+  contact: { max: 1000, windowMs: 60_000 },
 };
 
 after(async () => {
@@ -38,7 +39,7 @@ function fakeVerifier(verdictFor = (token) => (token === GOOD ? { ok: true } : {
 }
 
 /** Starts a booking server on a temp dir. Captures every log line at debug level. */
-async function startServer({ env = {}, turnstile = null, limits = {} } = {}) {
+async function startServer({ env = {}, turnstile = null, limits = {}, slack = null } = {}) {
   const dataDir = await mkdtemp(join(tmpdir(), 'ttl-turnstile-test-'));
   dirs.push(dataDir);
   const config = parseConfig({ ALLOWED_ORIGINS: 'https://trustedtechleader.com', DATA_DIR: dataDir, ...env });
@@ -46,9 +47,9 @@ async function startServer({ env = {}, turnstile = null, limits = {} } = {}) {
   const log = createLogger({ level: 'debug', write: (line) => logLines.push(String(line)) });
   const store = await createFileStore({ dataDir });
   const email = { configured: false, send: async () => {} };
-  const slack = { configured: false, send: async () => {} };
-  const service = createBookingService({ config, store, email, slack, log });
-  const server = createServer({ config, service, log, limits: { ...generous, ...limits }, turnstile });
+  const slackStub = slack ?? { configured: false, send: async () => {} };
+  const service = createBookingService({ config, store, email, slack: slackStub, log });
+  const server = createServer({ config, service, log, limits: { ...generous, ...limits }, turnstile, slack: slackStub });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}/api/booking`;
   return {
@@ -270,7 +271,7 @@ test('enabled: an unavailable check is 503 captcha_unavailable with the email fa
     assert.equal(body.error, 'captcha_unavailable');
     assert.equal(
       body.message,
-      'The security check is temporarily unavailable. Please try again in a few minutes or email hello@trustedtechleader.com.',
+      'The security check is temporarily unavailable. Please try again in a few minutes or email abdul@trustedtechleader.com.',
     );
   } finally {
     await srv.close();
@@ -412,6 +413,99 @@ test('enabled: the secret and the token never appear in responses or logs', asyn
     assert.ok(logs.length > 0, 'the 503 was logged');
     assert.ok(!logs.includes(SECRET_KEY), 'secret not in logs');
     assert.ok(!logs.includes(leakToken), 'token not in logs');
+  } finally {
+    await srv.close();
+  }
+});
+
+// ---- HTTP: contact form and CRM forms -------------------------------------
+
+/** A Slack stub that records each message. Contact is delivered through Slack here (no email, no CRM). */
+function fakeSlack() {
+  const sent = [];
+  return { configured: true, sent, send: async (payload) => { sent.push(payload); return {}; } };
+}
+
+const contactBody = (extra = {}) => ({
+  name: 'Contact Tester',
+  email: 'contact@example.com',
+  message: 'Hello, I would like to talk about a project.',
+  consent: true,
+  ...extra,
+});
+
+test('contact, CAPTCHA on: a missing token is 400 captcha_failed and nothing is sent', async () => {
+  const verifier = fakeVerifier();
+  const slack = fakeSlack();
+  const srv = await startServer({ env: enabledEnv, turnstile: verifier, slack });
+  try {
+    const res = await fetch(`${srv.base}/contact`, json(contactBody()));
+    assert.equal(res.status, 400);
+    assert.equal((await res.json()).error, 'captcha_failed');
+    assert.equal(verifier.calls.length, 0, 'no verification without a token');
+    assert.equal(slack.sent.length, 0, 'nothing is sent to Slack');
+  } finally {
+    await srv.close();
+  }
+});
+
+test('contact, CAPTCHA on: a valid token delivers the message and the verifier gets the token', async () => {
+  const verifier = fakeVerifier();
+  const slack = fakeSlack();
+  const srv = await startServer({ env: enabledEnv, turnstile: verifier, slack });
+  try {
+    const res = await fetch(`${srv.base}/contact`, json(contactBody({ turnstileToken: GOOD })));
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { ok: true });
+    assert.equal(verifier.calls.length, 1);
+    assert.equal(verifier.calls[0].token, GOOD);
+    assert.equal(slack.sent.length, 1);
+  } finally {
+    await srv.close();
+  }
+});
+
+test('contact, CAPTCHA on: an unavailable check is 503 captcha_unavailable and nothing is sent', async () => {
+  const slack = fakeSlack();
+  const srv = await startServer({
+    env: enabledEnv,
+    turnstile: fakeVerifier(() => ({ ok: false, reason: 'unavailable' })),
+    slack,
+  });
+  try {
+    const res = await fetch(`${srv.base}/contact`, json(contactBody({ turnstileToken: GOOD })));
+    assert.equal(res.status, 503);
+    assert.equal((await res.json()).error, 'captcha_unavailable');
+    assert.equal(slack.sent.length, 0);
+  } finally {
+    await srv.close();
+  }
+});
+
+test('contact, CAPTCHA on: a tripped honeypot gets the fake success and never calls the verifier', async () => {
+  const verifier = fakeVerifier();
+  const slack = fakeSlack();
+  const srv = await startServer({ env: enabledEnv, turnstile: verifier, slack });
+  try {
+    const res = await fetch(`${srv.base}/contact`, json(contactBody({ hp: 'http://spam.example' })));
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { ok: true });
+    assert.equal(verifier.calls.length, 0);
+    assert.equal(slack.sent.length, 0);
+  } finally {
+    await srv.close();
+  }
+});
+
+test('contact, CAPTCHA off: the message is delivered without a token and the verifier is never called', async () => {
+  const verifier = fakeVerifier();
+  const slack = fakeSlack();
+  const srv = await startServer({ turnstile: verifier, slack });
+  try {
+    const res = await fetch(`${srv.base}/contact`, json(contactBody()));
+    assert.equal(res.status, 200);
+    assert.equal(verifier.calls.length, 0);
+    assert.equal(slack.sent.length, 1);
   } finally {
     await srv.close();
   }

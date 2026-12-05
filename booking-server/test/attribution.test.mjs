@@ -120,6 +120,8 @@ test('validateBookInput keeps a valid source and normalizes it', () => {
     landing: '/services/seo/',
     referrer: 'https://www.google.com/search',
     bookFrom: '/industries/hvac/',
+    from: '',
+    ref: '',
     utm: { source: 'newsletter', medium: 'email', campaign: 'spring-launch' },
     clickId: 'gclid',
     pages: ['/services/seo/', '/industries/hvac/', '/book/'],

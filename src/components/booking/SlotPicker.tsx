@@ -1,11 +1,30 @@
 'use client';
 
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { errorMessage, fetchSlots } from './api';
 import { buildZoneGroups, zoneDisplayName } from './timezones';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+/** Monday-first week. `short` is the one-letter header, `long` the full name for screen readers. */
+const WEEKDAYS = [
+  { short: 'M', long: 'Monday' },
+  { short: 'T', long: 'Tuesday' },
+  { short: 'W', long: 'Wednesday' },
+  { short: 'T', long: 'Thursday' },
+  { short: 'F', long: 'Friday' },
+  { short: 'S', long: 'Saturday' },
+  { short: 'S', long: 'Sunday' },
+];
+
+/** Position of a civil date key in a Monday-first week: Monday 0 ... Sunday 6. */
+function mondayIndex(key: string): number {
+  return (new Date(`${key}T12:00:00Z`).getUTCDay() + 6) % 7;
+}
+
+/** "09:30 am" style: pad a single-digit hour so every time lines up. */
+function padHour(text: string): string {
+  return text.replace(/^(\d):/, '0$1:');
+}
 
 /** YYYY-MM-DD for an instant, as seen in the given time zone. */
 export function dayKey(date: Date, timeZone: string): string {
@@ -130,6 +149,8 @@ type Props = {
   onHour12Change: (hour12: boolean) => void;
   /** Manage token when rescheduling, so the booking's own slot counts as free. */
   token?: string;
+  /** Optional heading, rendered as the first item of the picker (the booking card puts it in the calendar column). */
+  heading?: ReactNode;
 };
 
 type Status = 'loading' | 'ready' | 'error';
@@ -156,6 +177,7 @@ export default function SlotPicker({
   hour12,
   onHour12Change,
   token,
+  heading,
 }: Props) {
   const uid = useId();
   const [nowMs, setNowMs] = useState<number | null>(null);
@@ -235,7 +257,7 @@ export default function SlotPicker({
   // Calendar cells for the visible month, padded to whole weeks.
   const weeks = useMemo(() => {
     if (!cursor) return [] as (string | null)[][];
-    const lead = new Date(`${cursor}-01T12:00:00Z`).getUTCDay();
+    const lead = mondayIndex(`${cursor}-01`);
     const cells: (string | null)[] = Array.from({ length: lead }, () => null);
     for (let d = 1; d <= daysInMonth(cursor); d++) cells.push(`${cursor}-${String(d).padStart(2, '0')}`);
     while (cells.length % 7 !== 0) cells.push(null);
@@ -272,7 +294,7 @@ export default function SlotPicker({
   }
 
   const timesForDay = day ? byDay.get(day) ?? [] : [];
-  const monthLabel = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+  const monthLabel = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(
     new Date(`${cursor}-01T12:00:00Z`),
   );
 
@@ -290,12 +312,14 @@ export default function SlotPicker({
     const steps: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
     let next: string | null = null;
     if (event.key in steps) next = addDays(key, steps[event.key]);
-    else if (event.key === 'Home') next = addDays(key, -new Date(`${key}T12:00:00Z`).getUTCDay());
-    else if (event.key === 'End') next = addDays(key, 6 - new Date(`${key}T12:00:00Z`).getUTCDay());
+    else if (event.key === 'Home') next = addDays(key, -mondayIndex(key));
+    else if (event.key === 'End') next = addDays(key, 6 - mondayIndex(key));
     else if (event.key === 'PageUp' || event.key === 'PageDown') {
       const months = event.key === 'PageUp' ? -1 : 1;
       const target = shiftMonth(key.slice(0, 7), months);
-      if (target >= minMonth && target <= maxMonth) next = `${target}-${key.slice(8, 10)}`;
+      // Keep the same day of month, clamped to the target month's length (Jan 31 to Feb 28/29).
+      const day = Math.min(Number(key.slice(8, 10)), daysInMonth(target));
+      if (target >= minMonth && target <= maxMonth) next = `${target}-${String(day).padStart(2, '0')}`;
     }
     if (next) {
       event.preventDefault();
@@ -319,6 +343,7 @@ export default function SlotPicker({
 
   return (
     <div className="booking-picker">
+      {heading}
       <div className="booking-cal">
         <div className="booking-cal__head">
           <button
@@ -347,8 +372,8 @@ export default function SlotPicker({
         <div role="grid" aria-labelledby={`${uid}-month`} className="booking-cal__grid">
           <div role="row" className="booking-cal__row booking-cal__row--head">
             {WEEKDAYS.map((w) => (
-              <div role="columnheader" key={w} className="booking-cal__weekday">
-                {w}
+              <div role="columnheader" key={w.long} className="booking-cal__weekday" aria-label={w.long}>
+                <abbr title={w.long}>{w.short}</abbr>
               </div>
             ))}
           </div>
@@ -390,9 +415,52 @@ export default function SlotPicker({
         </div>
       </div>
 
+      <div className="booking-tz">
+        <label className="booking-tz__label" htmlFor={`${uid}-tz`}>
+          <GlobeIcon />
+          <span>Time zone</span>
+        </label>
+        <select
+          id={`${uid}-tz`}
+          className="booking-tz__select"
+          value={displayTz}
+          onChange={(e) => {
+            // The chosen day was a civil date in the old zone, so it no longer means the same times. Drop it.
+            // The picked instant itself does not change, so the parent keeps it and shows it in the new zone.
+            setDay(null);
+            setFocusKey(null);
+            onTimeZoneChange(e.target.value);
+          }}
+        >
+          {zoneGroups.map((group) => (
+            <optgroup key={group.label} label={group.label}>
+              {group.options.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+        <p className="booking-tz__note">Times are shown in {zoneDisplayName(displayTz)}.</p>
+
+        <fieldset className="booking-fmt">
+          <legend className="visually-hidden">Time format</legend>
+          <div className="booking-fmt__options">
+            <label>
+              <input type="radio" name={`${uid}-fmt`} checked={hour12} onChange={() => onHour12Change(true)} />
+              <span>am/pm</span>
+            </label>
+            <label>
+              <input type="radio" name={`${uid}-fmt`} checked={!hour12} onChange={() => onHour12Change(false)} />
+              <span>24h</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
       <div className="booking-times" aria-labelledby={`${uid}-times`}>
         <h3 className="booking-times__title" id={`${uid}-times`}>
-          {day ? formatDayLabel(day) : 'Choose a day'}
+          {day ? formatDayLabel(day) : 'Select a day'}
         </h3>
 
         {status === 'loading' && (
@@ -420,6 +488,7 @@ export default function SlotPicker({
           <p className="booking-times__caption">{meetingMinutes}-minute call</p>
         )}
 
+        <div className="booking-times__body">
         {status === 'ready' && timesForDay.length > 0 && (
           <ul className="booking-times__list">
             {timesForDay.map((iso) => (
@@ -430,7 +499,7 @@ export default function SlotPicker({
                   aria-pressed={selected === iso}
                   onClick={() => onSelect(iso)}
                 >
-                  {formatTime(iso, displayTz, hour12)}
+                  {padHour(formatTime(iso, displayTz, hour12))}
                 </button>
               </li>
             ))}
@@ -440,50 +509,8 @@ export default function SlotPicker({
         {status === 'ready' && !slots.length && (
           <p className="booking-status">No open times this month. Try the next month.</p>
         )}
-
-        <div className="booking-tz">
-          <label className="booking-tz__label" htmlFor={`${uid}-tz`}>
-            <GlobeIcon />
-            <span>Time zone</span>
-          </label>
-          <select
-            id={`${uid}-tz`}
-            className="booking-tz__select"
-            value={displayTz}
-            onChange={(e) => {
-              // The chosen day was a civil date in the old zone, so it no longer means the same times. Drop it.
-              // The picked instant itself does not change, so the parent keeps it and shows it in the new zone.
-              setDay(null);
-              setFocusKey(null);
-              onTimeZoneChange(e.target.value);
-            }}
-          >
-            {zoneGroups.map((group) => (
-              <optgroup key={group.label} label={group.label}>
-                {group.options.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-          <p className="booking-tz__note">Times are shown in {zoneDisplayName(displayTz)}.</p>
-
-          <fieldset className="booking-fmt">
-            <legend className="visually-hidden">Time format</legend>
-            <div className="booking-fmt__options">
-              <label>
-                <input type="radio" name={`${uid}-fmt`} checked={hour12} onChange={() => onHour12Change(true)} />
-                <span>am/pm</span>
-              </label>
-              <label>
-                <input type="radio" name={`${uid}-fmt`} checked={!hour12} onChange={() => onHour12Change(false)} />
-                <span>24h</span>
-              </label>
-            </div>
-          </fieldset>
         </div>
+
       </div>
     </div>
   );

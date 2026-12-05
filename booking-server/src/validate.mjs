@@ -134,6 +134,8 @@ const SOURCE_PAGES_MAX = 10;
 export const SOURCE_JSON_MAX = 900;
 const SOURCE_UTM_KEYS = ['source', 'medium', 'campaign', 'term', 'content'];
 const SOURCE_CLICK_IDS = ['gclid', 'fbclid', 'msclkid'];
+/** Free-form tags from the booking link: `from` (where the link was placed) and `ref` (campaign or partner tag). */
+export const SOURCE_TAG_MAX = 100;
 
 /**
  * Single-line text: control characters and line breaks removed, trimmed, cut to `max` characters.
@@ -151,7 +153,7 @@ function sourceText(value, max) {
  * Visitor attribution from POST /book (sent by src/lib/attribution.ts). Only the known keys are read.
  * Malformed parts are dropped silently: attribution never rejects a booking. Returns null when nothing is left.
  * @param {unknown} raw
- * @returns {{ landing: string, referrer: string, bookFrom: string, utm: Record<string, string>, clickId: string, pages: string[] } | null}
+ * @returns {{ landing: string, referrer: string, bookFrom: string, from: string, ref: string, utm: Record<string, string>, clickId: string, pages: string[] } | null}
  */
 export function normalizeSource(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
@@ -173,17 +175,20 @@ export function normalizeSource(raw) {
     landing: sourceText(body.landing, SOURCE_PATH_MAX),
     referrer: sourceText(body.referrer, SOURCE_PATH_MAX),
     bookFrom: sourceText(body.bookFrom, SOURCE_PATH_MAX),
+    from: sourceText(body.from, SOURCE_TAG_MAX),
+    ref: sourceText(body.ref, SOURCE_TAG_MAX),
     utm,
     clickId,
     pages,
   };
-  const hasContent = source.landing || source.referrer || source.bookFrom || clickId || pages.length || Object.keys(utm).length;
+  const hasContent = source.landing || source.referrer || source.bookFrom || source.from || source.ref || clickId || pages.length || Object.keys(utm).length;
   return hasContent ? source : null;
 }
 
 /**
  * Compact JSON for the Google private property ttlSource. When too long, the oldest pages go first,
- * then utm, then the referrer and landing text, so the result always fits SOURCE_JSON_MAX.
+ * then utm, then the referrer, landing and bookFrom text, then the from and ref tags, so the result always
+ * fits SOURCE_JSON_MAX.
  * @param {NonNullable<ReturnType<typeof normalizeSource>>} source
  * @returns {string}
  */
@@ -196,6 +201,11 @@ export function sourceToJson(source) {
     s.referrer = '';
     s.landing = '';
     s.bookFrom = '';
+  }
+  // Last resort: the two tags are at most 200 characters, so this never removes them in practice.
+  if (!fits()) {
+    s.from = '';
+    s.ref = '';
   }
   return JSON.stringify(s);
 }
