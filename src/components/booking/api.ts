@@ -203,6 +203,68 @@ export function googleCalendarUrl(
   return `https://calendar.google.com/calendar/render?${parts.join('&')}`;
 }
 
+function calendarRange(
+  start: string | null | undefined,
+  end: string | null | undefined,
+  meetingMinutes: number,
+): { startMs: number; endMs: number } | null {
+  const startMs = start ? new Date(start).getTime() : NaN;
+  if (!Number.isFinite(startMs) || startMs <= Date.UTC(2000, 0, 1)) return null;
+  const parsedEnd = end ? new Date(end).getTime() : NaN;
+  const endMs = Number.isFinite(parsedEnd) && parsedEnd > startMs ? parsedEnd : startMs + meetingMinutes * 60_000;
+  return { startMs, endMs };
+}
+
+/** Outlook.com or Microsoft 365 "add event" link. Same inputs and rules as googleCalendarUrl. */
+export function outlookCalendarUrl(
+  kind: 'personal' | 'work',
+  start: string | null | undefined,
+  end: string | null | undefined,
+  meetingMinutes: number,
+  meetLink: string | null | undefined,
+): string | null {
+  const range = calendarRange(start, end, meetingMinutes);
+  if (!range) return null;
+  const parts = [
+    'path=/calendar/action/compose',
+    'rru=addevent',
+    `subject=${encodeURIComponent(CALENDAR_TITLE)}`,
+    `startdt=${encodeURIComponent(new Date(range.startMs).toISOString())}`,
+    `enddt=${encodeURIComponent(new Date(range.endMs).toISOString())}`,
+  ];
+  if (meetLink) parts.push(`body=${encodeURIComponent(`Join the video call: ${meetLink}`)}`);
+  const host = kind === 'work' ? 'outlook.office.com' : 'outlook.live.com';
+  return `https://${host}/calendar/0/deeplink/compose?${parts.join('&')}`;
+}
+
+/** iCalendar (.ics) text for Apple Calendar and any other app. Returns null when the start is not a real instant. */
+export function buildIcs(
+  start: string | null | undefined,
+  end: string | null | undefined,
+  meetingMinutes: number,
+  meetLink: string | null | undefined,
+): string | null {
+  const range = calendarRange(start, end, meetingMinutes);
+  if (!range) return null;
+  const uid = `${range.startMs}-${Math.random().toString(36).slice(2, 10)}@trustedtechleader.com`;
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//TrustedTechLeader//Booking//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    `UID:${uid}`,
+    `DTSTAMP:${calendarStamp(Date.now())}`,
+    `DTSTART:${calendarStamp(range.startMs)}`,
+    `DTEND:${calendarStamp(range.endMs)}`,
+    `SUMMARY:${CALENDAR_TITLE}`,
+  ];
+  if (meetLink) lines.push(`DESCRIPTION:Join the video call: ${meetLink}`, `URL:${meetLink}`);
+  lines.push('END:VEVENT', 'END:VCALENDAR');
+  return `${lines.join('\r\n')}\r\n`;
+}
+
 /**
  * Slot start times (UTC ISO strings) between two YYYY-MM-DD dates, inclusive.
  * The API caps each request at 31 days, so longer ranges are split into windows.

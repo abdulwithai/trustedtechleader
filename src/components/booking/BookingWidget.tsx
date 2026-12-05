@@ -14,6 +14,7 @@ import {
   type BookedSlot,
   type BookingConfig,
 } from './api';
+import AddToCalendar from './AddToCalendar';
 import SlotPicker, { formatRange } from './SlotPicker';
 import Turnstile, { type TurnstileHandle } from './Turnstile';
 import BookingFooter from './BookingFooter';
@@ -653,13 +654,10 @@ export default function BookingWidget() {
               {emailOn ? '.' : null}
             </p>
           ) : null}
-          {!emailOn && calendarUrl ? (
-            <p>
-              <a className="btn btn--secondary" href={calendarUrl} target="_blank" rel="noopener noreferrer">
-                Add to calendar
-                <span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            </p>
+          {calendarUrl && confirmedStart ? (
+            <div className="booking-confirm__cal">
+              <AddToCalendar start={confirmedStart} end={booking.end} meetingMinutes={meetingMinutes} meetLink={booking.meetLink} />
+            </div>
           ) : null}
         </section>
       )}

@@ -14,6 +14,7 @@ import {
   type BookingConfig,
   type ManagedBooking,
 } from './api';
+import AddToCalendar from './AddToCalendar';
 import SlotPicker, { formatDateTime } from './SlotPicker';
 import { useVisitorPrefs } from './timezones';
 
@@ -441,13 +442,10 @@ export default function ManageBooking() {
               </a>
             </p>
           ) : null}
-          {!emailOn && rescheduleCalendarUrl ? (
-            <p>
-              <a className="btn btn--secondary" href={rescheduleCalendarUrl} target="_blank" rel="noopener noreferrer">
-                Add to calendar
-                <span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            </p>
+          {rescheduleCalendarUrl && newBooking ? (
+            <div className="booking-confirm__cal">
+              <AddToCalendar start={newBooking.start} end={newBooking.end} meetingMinutes={config?.meetingMinutes ?? 20} meetLink={newBooking.meetLink} />
+            </div>
           ) : null}
         </section>
       )}
