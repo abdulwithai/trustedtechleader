@@ -76,6 +76,10 @@
 .contact-form__alert p { margin: 0; }
 .contact-form__alert p + p { margin-top: 6px; }
 
+.contact-form__captcha { min-height: 65px; margin: 0 0 16px; }
+.contact-form__captcha .booking-status { color: var(--color-text-muted); margin: 8px 0; }
+.contact-form__captcha .booking-field__error { margin: 0; color: #b42318; font-size: var(--fs-small); font-weight: 600; }
+
 .contact-form__submit { justify-self: start; }
 .contact-form__submit:disabled { opacity: 0.7; cursor: progress; }
 

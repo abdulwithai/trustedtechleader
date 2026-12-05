@@ -132,3 +132,20 @@ test('a valid OWNER_LOCAL_TIMEZONE has no warning; an unset one is silent', () =
   assert.equal(parseConfig({}).owner.localTimezone, null);
   assert.equal(parseConfig({ OWNER_LOCAL_TIMEZONE: '   ' }).owner.localTimezone, null);
 });
+
+test('with Zoho Calendar sync on, the owner email carries no .ics (the API creates the event) but the visitor keeps theirs', async () => {
+  const { config, service, email } = await setup();
+  config.zohoCalendar = { ...(config.zohoCalendar ?? {}), enabled: true };
+  await service.book(bookInput);
+  const visitor = email.sent.find((m) => m.to === VISITOR);
+  const owner = email.sent.find((m) => m.to === OWNER);
+  assert.equal(visitor.attachments?.length, 1, 'visitor still gets the calendar invite');
+  assert.ok(!owner.attachments || owner.attachments.length === 0, 'owner copy would duplicate the Zoho API event');
+});
+
+test('without Zoho Calendar sync, the owner email still carries its .ics', async () => {
+  const { service, email } = await setup();
+  await service.book(bookInput);
+  const owner = email.sent.find((m) => m.to === OWNER);
+  assert.equal(owner.attachments?.length, 1);
+});

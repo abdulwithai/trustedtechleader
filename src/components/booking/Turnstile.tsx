@@ -58,10 +58,16 @@ type Props = {
   /** Receives the token once verified, and null when it expires, errors or the widget is removed. */
   onToken: (token: string | null) => void;
   ref?: Ref<TurnstileHandle>;
+  /** Wrapper class. Defaults to the booking form's class. */
+  className?: string;
 };
 
-/** Cloudflare Turnstile (managed mode), rendered explicitly inside the booking form. */
-export default function Turnstile({ siteKey, onToken, ref }: Props) {
+/**
+ * Cloudflare Turnstile (managed mode), rendered explicitly.
+ * Shared by the booking, contact and CRM forms. The booking-* status and error classes come from booking.css,
+ * so pages outside /book need matching rules in their own stylesheet.
+ */
+export default function Turnstile({ siteKey, onToken, ref, className = 'booking-captcha' }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const apiRef = useRef<TurnstileApi | null>(null);
   const widgetId = useRef<string | null>(null);
@@ -118,7 +124,7 @@ export default function Turnstile({ siteKey, onToken, ref }: Props) {
   }, [siteKey]);
 
   return (
-    <div className="booking-captcha">
+    <div className={className}>
       <div ref={container} />
       {status === 'loading' ? (
         <p className="booking-status" role="status">

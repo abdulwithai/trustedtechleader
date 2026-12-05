@@ -97,16 +97,6 @@ small, .small { font-size: var(--fs-small); }
 }
 
 /* Layout blocks (src/components/layout/*) */
-/* SectionHead: eyebrow + title + intro, optional aside on the right at desktop. */
-.lb-head { display: grid; grid-template-columns: minmax(0, 1fr); margin-bottom: clamp(24px, 3vw, 40px); }
-.lb-head__main { min-width: 0; }
-.lb-head__main > .eyebrow { margin-bottom: 10px; }
-.lb-head h2, .lb-head h3 { margin: 0; }
-.lb-head__intro { margin: 12px 0 0; max-width: 60ch; color: var(--color-text-muted); font-size: var(--fs-lead); }
-.lb-head__aside { min-width: 0; }
-@media (min-width: 900px) {
-  .lb-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px 48px; }
-}
 
 /* SplitLayout: head column + body column. Sticky head at desktop when requested. */
 .lb-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 3vw, 32px); }
@@ -141,23 +131,6 @@ ul.lb-grid, ol.lb-grid { list-style: none; padding: 0; margin: 0; }
   .lb-grid--4 > :last-child:nth-child(4n+1):not(:first-child) { grid-column: 1 / -1; }
 }
 
-/* StepRow: numbered steps. */
-.lb-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--grid-gap); list-style: none; padding: 0; margin: 0; }
-@media (min-width: 640px) {
-  .lb-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 1024px) {
-  .lb-steps { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-}
-.lb-step { min-width: 0; border-top: 2px solid var(--ink); padding-top: 16px; }
-.lb-step__num { display: block; font-family: var(--font-mono); font-size: var(--fs-small); color: var(--blue); font-weight: 700; }
-.lb-step__title { font-size: 1.125rem; margin: 8px 0 6px; }
-.lb-step__body { font-size: var(--fs-card); color: var(--color-text-muted); margin: 0; }
-
 /* FaqSplit: FAQ accordion sits in the body column; H2 uses the standard h2 scale. */
 .lb-faq h2 { font-size: var(--fs-h2); }
 
-/* ChipList: wrapping row of tags/links. */
-.lb-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
-.lb-chip { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: var(--radius-pill); border: 1px solid var(--ttl-border); background: var(--ttl-white); font-size: var(--fs-small); font-weight: 600; color: var(--ink); text-decoration: none; }
-a.lb-chip:hover { background: #D6DEFF; color: var(--blue-hover); }

@@ -53,7 +53,7 @@ test('health reports file storage and needs no Google', async () => {
   const res = await fetch(`${base}/health`);
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), {
-    ok: true, google: false, email: false, slack: false, storage: 'file', googleAuth: 'unknown',
+    ok: true, google: false, email: false, slack: false, storage: 'file', zohoCalendar: false, crm: false, googleAuth: 'unknown',
   });
 });
 
@@ -211,9 +211,10 @@ test('CORS echoes only allowed origins, allows the X-Booking-Token header, and a
   assert.match(preflight.headers.get('access-control-allow-headers'), /X-Booking-Token/);
 });
 
-test('clientIp trusts X-Forwarded-For only from loopback, first hop', () => {
+test('clientIp trusts X-Forwarded-For only from loopback, last hop', () => {
   const fake = (remote, xff) => ({ socket: { remoteAddress: remote }, headers: xff ? { 'x-forwarded-for': xff } : {} });
-  assert.equal(clientIp(fake('127.0.0.1', '203.0.113.5, 10.0.0.1')), '203.0.113.5');
+  assert.equal(clientIp(fake('127.0.0.1', '203.0.113.5, 10.0.0.1')), '10.0.0.1');
+  assert.equal(clientIp(fake('127.0.0.1', 'forged, 203.0.113.7')), '203.0.113.7');
   assert.equal(clientIp(fake('::ffff:127.0.0.1', '203.0.113.6')), '203.0.113.6');
   assert.equal(clientIp(fake('198.51.100.9', '203.0.113.5')), '198.51.100.9');
   assert.equal(clientIp(fake('127.0.0.1', undefined)), '127.0.0.1');

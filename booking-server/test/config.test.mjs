@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ConfigError, describeConfig, parseConfig, parseWorkingHours } from '../src/config.mjs';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { ConfigError, describeConfig, loadConfig, parseConfig, parseWorkingHours } from '../src/config.mjs';
 
 test('defaults boot without any variables and report integrations as not configured', () => {
   const config = parseConfig({});
@@ -76,4 +79,132 @@ test('WORKING_HOURS parsing: valid, unknown day, bad window, inverted window, ba
   assert.throws(() => parseWorkingHours('{"mon":"09:00-17:00"}'), /array/);
   assert.throws(() => parseWorkingHours('[1,2]'), /JSON object/);
   assert.throws(() => parseWorkingHours('{mon:'), /valid JSON/);
+});
+
+test('EMAIL_TRANSPORT=zoho needs all three Zoho credentials', () => {
+  assert.throws(() => parseConfig({ EMAIL_TRANSPORT: 'zoho', EMAIL_FROM: 'a@b.com' }), (err) => err instanceof ConfigError && /ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET and ZOHO_REFRESH_TOKEN/.test(err.message));
+  assert.throws(() => parseConfig({ EMAIL_TRANSPORT: 'zoho', ZOHO_CLIENT_ID: 'a', ZOHO_CLIENT_SECRET: 'b' }), /ZOHO_REFRESH_TOKEN/);
+});
+
+test('unknown EMAIL_TRANSPORT names all three transports', () => {
+  assert.throws(() => parseConfig({ EMAIL_TRANSPORT: 'pigeon' }), /"resend", "sendmail" or "zoho"/);
+});
+
+test('zoho transport: configured with credentials and EMAIL_FROM, with default datacenter URLs', () => {
+  const config = parseConfig({
+    EMAIL_TRANSPORT: 'zoho',
+    EMAIL_FROM: 'booking@trustedtechleader.com',
+    ZOHO_CLIENT_ID: 'cid',
+    ZOHO_CLIENT_SECRET: 'csec',
+    ZOHO_REFRESH_TOKEN: 'rtok',
+  });
+  assert.equal(config.email.transport, 'zoho');
+  assert.equal(config.email.configured, true);
+  assert.equal(config.zoho.configured, true);
+  assert.equal(config.zoho.accountsUrl, 'https://accounts.zoho.com');
+  assert.equal(config.zoho.mailApiUrl, 'https://mail.zoho.com');
+  assert.equal(config.zoho.mailAccountId, '');
+});
+
+test('zoho transport: no EMAIL_FROM means email is not configured', () => {
+  const config = parseConfig({ EMAIL_TRANSPORT: 'zoho', ZOHO_CLIENT_ID: 'a', ZOHO_CLIENT_SECRET: 'b', ZOHO_REFRESH_TOKEN: 'c' });
+  assert.equal(config.email.configured, false);
+  assert.equal(config.zoho.configured, true);
+});
+
+test('zoho credentials alone do not switch the default transport', () => {
+  const config = parseConfig({ ZOHO_CLIENT_ID: 'a', ZOHO_CLIENT_SECRET: 'b', ZOHO_REFRESH_TOKEN: 'c', EMAIL_FROM: 'x@y.com' });
+  assert.equal(config.email.transport, 'resend');
+  assert.equal(config.email.configured, false);
+});
+
+test('zoho URLs must be https; trailing slashes are dropped; account id must be numeric', () => {
+  assert.throws(() => parseConfig({ ZOHO_ACCOUNTS_URL: 'http://accounts.zoho.com' }), /ZOHO_ACCOUNTS_URL must be an https URL/);
+  assert.throws(() => parseConfig({ ZOHO_MAIL_API_URL: 'not a url' }), /ZOHO_MAIL_API_URL must be an absolute https URL/);
+  assert.equal(parseConfig({ ZOHO_MAIL_API_URL: 'https://mail.zoho.eu/' }).zoho.mailApiUrl, 'https://mail.zoho.eu');
+  assert.throws(() => parseConfig({ ZOHO_MAIL_ACCOUNT_ID: 'abc' }), /ZOHO_MAIL_ACCOUNT_ID must be numeric/);
+  assert.equal(parseConfig({ ZOHO_MAIL_ACCOUNT_ID: '123456789' }).zoho.mailAccountId, '123456789');
+});
+
+test('describeConfig never includes Zoho secrets', () => {
+  const config = parseConfig({
+    EMAIL_TRANSPORT: 'zoho',
+    EMAIL_FROM: 'booking@trustedtechleader.com',
+    ZOHO_CLIENT_ID: 'zoho-client-id-x',
+    ZOHO_CLIENT_SECRET: 'zoho-client-secret-x',
+    ZOHO_REFRESH_TOKEN: 'zoho-refresh-token-x',
+  });
+  const text = JSON.stringify(describeConfig(config));
+  for (const secret of ['zoho-client-id-x', 'zoho-client-secret-x', 'zoho-refresh-token-x']) {
+    assert.ok(!text.includes(secret), `leaked ${secret}`);
+  }
+  assert.equal(JSON.parse(text).zoho, true);
+});
+
+// --- CRM settings ---
+
+const CRM_HASH = 'scrypt$16384$8$1$c2FsdHNhbHRzYWx0$aGFzaGhhc2hoYXNoaGFzaGhhc2g';
+const CRM_SECRET = 'a'.repeat(48);
+
+test('CRM is off by default and describeConfig reports it as a boolean', () => {
+  const config = parseConfig({});
+  assert.equal(config.crm.enabled, false);
+  assert.equal(config.crm.passwordHash, null);
+  assert.equal(config.crm.sessionSecret, null);
+  assert.equal(config.crm.cookieSecure, true);
+  assert.equal(describeConfig(config).crm, false);
+});
+
+test('CRM is enabled only when hash and secret are both set; cookieSecure defaults to true', () => {
+  const config = parseConfig({ CRM_PASSWORD_HASH: CRM_HASH, CRM_SESSION_SECRET: CRM_SECRET });
+  assert.equal(config.crm.enabled, true);
+  assert.equal(config.crm.passwordHash, CRM_HASH);
+  assert.equal(config.crm.sessionSecret, CRM_SECRET);
+  assert.equal(config.crm.cookieSecure, true);
+  assert.equal(describeConfig(config).crm, true);
+});
+
+test('CRM_COOKIE_SECURE is a strict boolean', () => {
+  const off = parseConfig({ CRM_PASSWORD_HASH: CRM_HASH, CRM_SESSION_SECRET: CRM_SECRET, CRM_COOKIE_SECURE: 'false' });
+  assert.equal(off.crm.cookieSecure, false);
+  assert.throws(() => parseConfig({ CRM_COOKIE_SECURE: 'no' }), /CRM_COOKIE_SECURE must be "true" or "false"/);
+});
+
+test('CRM hash and secret must be set together', () => {
+  assert.throws(() => parseConfig({ CRM_PASSWORD_HASH: CRM_HASH }), (err) => err instanceof ConfigError && /CRM_SESSION_SECRET/.test(err.message));
+  assert.throws(() => parseConfig({ CRM_SESSION_SECRET: CRM_SECRET }), (err) => err instanceof ConfigError && /CRM_PASSWORD_HASH/.test(err.message));
+});
+
+test('CRM hash must be a scrypt hash and the session secret at least 32 characters', () => {
+  assert.throws(() => parseConfig({ CRM_PASSWORD_HASH: 'plain-password', CRM_SESSION_SECRET: CRM_SECRET }), /must start with scrypt\$/);
+  assert.throws(() => parseConfig({ CRM_PASSWORD_HASH: CRM_HASH, CRM_SESSION_SECRET: 'short' }), /at least 32 characters/);
+});
+
+test('describeConfig never includes the CRM hash or secret', () => {
+  const text = JSON.stringify(describeConfig(parseConfig({ CRM_PASSWORD_HASH: CRM_HASH, CRM_SESSION_SECRET: CRM_SECRET })));
+  assert.ok(!text.includes(CRM_HASH));
+  assert.ok(!text.includes(CRM_SECRET));
+});
+
+test('loadConfig reads a .env file: $ in the CRM hash is kept literally, and ENV_FILE can point elsewhere', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'ttl-config-env-'));
+  const file = join(dir, 'test.env');
+  await writeFile(file, `CRM_PASSWORD_HASH=${CRM_HASH}\nCRM_SESSION_SECRET=${CRM_SECRET}\n`);
+  const saved = { hash: process.env.CRM_PASSWORD_HASH, secret: process.env.CRM_SESSION_SECRET, envFile: process.env.ENV_FILE };
+  delete process.env.CRM_PASSWORD_HASH;
+  delete process.env.CRM_SESSION_SECRET;
+  try {
+    const config = loadConfig({ envFile: file });
+    assert.equal(config.envFileLoaded, true);
+    assert.equal(config.crm.passwordHash, CRM_HASH);
+    // ENV_FILE overrides the default file; a missing file means nothing is loaded.
+    process.env.ENV_FILE = join(dir, 'missing.env');
+    assert.equal(loadConfig().envFileLoaded, false);
+  } finally {
+    for (const [name, value] of [['CRM_PASSWORD_HASH', saved.hash], ['CRM_SESSION_SECRET', saved.secret], ['ENV_FILE', saved.envFile]]) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+    await rm(dir, { recursive: true, force: true });
+  }
 });

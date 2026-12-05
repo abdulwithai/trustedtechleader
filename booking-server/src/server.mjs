@@ -1,12 +1,16 @@
 import http from 'node:http';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { describeConfig, loadConfig } from './config.mjs';
 import { ApiError } from './errors.mjs';
 import { createLogger, errorText } from './logger.mjs';
 import { createGoogleClient } from './google.mjs';
 import { createEmailNotifier } from './notify-email.mjs';
+import { createZohoAuth } from './zoho-auth.mjs';
+import { createZohoCalendar, withZohoBusy } from './zoho-calendar.mjs';
+import { createZohoCalendarSync } from './zoho-calendar-sync.mjs';
 import { createSlackNotifier } from './notify-slack.mjs';
 import { createBookingService } from './bookings.mjs';
+import { clientIp } from './client-ip.mjs';
 import { createBookingCap } from './booking-cap.mjs';
 import { createGoogleStore } from './store-google.mjs';
 import { createFileStore } from './store-file.mjs';
@@ -25,17 +29,21 @@ import {
 } from './validate.mjs';
 import { renderContactEmail, renderContactSlack, validateContactInput } from './contact.mjs';
 import { ownerRecipients } from './config.mjs';
+import { createCrmHandler, CRM_PREFIX, crmEventFromBooking, crmEventFromContact } from './crm/handler.mjs';
+import { createLeadStore } from './crm/store.mjs';
+import { collectPublicRoutes, FEATURE_JOB_DRAIN_MS, loadFeatures, startFeatureJobs, stopFeatureJobs } from './features/index.mjs';
 
 export const API_PREFIX = '/api/booking';
+/** Directory of the CRM web UI (booking-server/crm-ui), resolved from this file. */
+const CRM_UI_DIR = fileURLToPath(new URL('../crm-ui/', import.meta.url));
 export const MAX_BODY_BYTES = 16 * 1024;
 const MINUTE_MS = 60_000;
-const LOOPBACK_ADDRESSES = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 const SHUTDOWN_GRACE_MS = 10_000;
 const TOKEN_HEADER = 'x-booking-token';
 const TURNSTILE_TOKEN_MAX = 2048;
 const CAPTCHA_FAILED_MESSAGE = 'Please complete the security check and try again.';
 const CAPTCHA_UNAVAILABLE_MESSAGE =
-  'The security check is temporarily unavailable. Please try again in a few minutes or email hello@trustedtechleader.com.';
+  'The security check is temporarily unavailable. Please try again in a few minutes or email abdul@trustedtechleader.com.';
 
 /**
  * Fixed-window rate limiter keyed by string (IP).
@@ -68,20 +76,7 @@ export function createRateLimiter({ max, windowMs, now = () => Date.now() }) {
   };
 }
 
-/**
- * Client IP. X-Forwarded-For is trusted (first hop only) only when the TCP peer is loopback,
- * i.e. the reverse proxy on the same machine.
- * @param {http.IncomingMessage} req
- */
-export function clientIp(req) {
-  const remote = req.socket.remoteAddress ?? '';
-  if (LOOPBACK_ADDRESSES.has(remote)) {
-    const forwarded = req.headers['x-forwarded-for'];
-    const first = String(forwarded ?? '').split(',')[0]?.trim();
-    if (first) return first.slice(0, 64);
-  }
-  return remote || 'unknown';
-}
+export { clientIp };
 
 /**
  * @param {http.ServerResponse} res
@@ -151,37 +146,83 @@ async function readJsonBody(req) {
  *   log: ReturnType<typeof createLogger>,
  *   now?: () => number,
  *   googleAuth?: () => string,
- *   limits?: Record<'reads' | 'writes' | 'manage' | 'contact', { max: number, windowMs: number }> & { bookings?: { maxPerHour: number, maxPerDay: number } },
+ *   limits?: Record<'reads' | 'writes' | 'manage' | 'contact' | 'chat' | 'chatPoll' | 'forms', { max: number, windowMs: number }> & { bookings?: { maxPerHour: number, maxPerDay: number } },
  *   slack?: { configured: boolean, send: (payload: { text: string, blocks: unknown[] }) => Promise<unknown> },
  *   email?: { configured: boolean, send: (msg: any) => Promise<unknown> },
- *   turnstile?: { verify: (token: string, remoteIp?: string) => Promise<{ ok: true } | { ok: false, reason: string }> }
+ *   turnstile?: { verify: (token: string, remoteIp?: string) => Promise<{ ok: true } | { ok: false, reason: string }> },
+ *   crm?: { handler: (req: http.IncomingMessage, res: http.ServerResponse, url: URL) => Promise<boolean>, leadStore: { recordEvent: (input: object) => Promise<unknown> } } | null,
+ *   featureRoutes?: Record<string, { limiter: 'reads' | 'writes' | 'contact' | 'chat' | 'chatPoll' | 'forms' | 'none', body?: boolean, run: Function }>
  * }} deps
  *   `turnstile` is only used when config.turnstile.enabled. Defaults to a verifier built from config.
+ *   `crm` is null when the CRM is off. /crm requests go to crm.handler; contact messages are also recorded as leads.
+ *   `featureRoutes` is the merged public routes of the feature plug-ins (see src/features). A key that
+ *   collides with a built-in route throws. Each route's run gets `verifyCaptcha(body)` in its ctx.
  */
-export function createHandler({ config, service, log, now = () => Date.now(), googleAuth = () => 'unknown', limits = {}, slack = null, email = null, turnstile = null }) {
+export function createHandler({ config, service, log, now = () => Date.now(), googleAuth = () => 'unknown', limits = {}, slack = null, email = null, turnstile = null, crm = null, featureRoutes = {} }) {
   const readLimit = limits.reads ?? { max: 30, windowMs: MINUTE_MS };
   const writeLimit = limits.writes ?? { max: 10, windowMs: 10 * MINUTE_MS };
   const manageLimit = limits.manage ?? { max: 30, windowMs: MINUTE_MS };
+  const contactLimit = limits.contact ?? { max: 3, windowMs: 10 * MINUTE_MS };
+  // Feature limiters (src/features): chat messages per IP, the chat poll (one widget polls about every 4 s),
+  // and form submissions. Each is separate, so a chat cannot use up the booking or contact allowance.
+  const chatLimit = limits.chat ?? { max: 60, windowMs: 10 * MINUTE_MS };
+  const chatPollLimit = limits.chatPoll ?? { max: 40, windowMs: MINUTE_MS };
+  const formLimit = limits.forms ?? { max: 10, windowMs: 10 * MINUTE_MS };
   const reads = createRateLimiter({ ...readLimit, now });
   const writes = createRateLimiter({ ...writeLimit, now });
   const manages = createRateLimiter({ ...manageLimit, now });
   // The contact form posts to Slack, so it gets its own, stricter limit (separate from booking writes).
-  const contacts = createRateLimiter({ ...(limits.contact ?? { max: 3, windowMs: 10 * MINUTE_MS }), now });
+  const contacts = createRateLimiter({ ...contactLimit, now });
+  const chats = createRateLimiter({ ...chatLimit, now });
+  const chatPolls = createRateLimiter({ ...chatPollLimit, now });
+  const formSubmits = createRateLimiter({ ...formLimit, now });
+  /** Each limiter with its window, for the Retry-After header. */
+  const limiterWindows = new Map([
+    [reads, readLimit],
+    [writes, writeLimit],
+    [manages, manageLimit],
+    [contacts, contactLimit],
+    [chats, chatLimit],
+    [chatPolls, chatPollLimit],
+    [formSubmits, formLimit],
+  ]);
   const bookingCap = createBookingCap({ ...(limits.bookings ?? config.bookingCap), now });
   const captcha = config.turnstile.enabled
     ? turnstile ?? createTurnstileVerifier({ secretKey: config.turnstile.secretKey })
     : null;
+
+  /**
+   * Server-side Turnstile check for the booking, contact and CRM forms. A no-op when the CAPTCHA is off.
+   * Reads `turnstileToken` from the body. Throws ApiError 400 captcha_failed, or 503 captcha_unavailable when
+   * the verifier cannot be reached (fail closed).
+   * @param {Record<string, unknown>} body
+   * @param {string} ip
+   */
+  async function requireCaptcha(body, ip) {
+    if (!captcha) return;
+    const token = body.turnstileToken;
+    if (typeof token !== 'string' || token.trim() === '' || token.length > TURNSTILE_TOKEN_MAX) {
+      throw new ApiError(400, 'captcha_failed', CAPTCHA_FAILED_MESSAGE);
+    }
+    // A verifier that throws is treated as unavailable (fail closed), never as a 500.
+    const verdict = await captcha.verify(token.trim(), ip).catch(() => ({ ok: false, reason: 'unavailable' }));
+    if (!verdict.ok) {
+      if (verdict.reason === 'unavailable') {
+        throw new ApiError(503, 'captcha_unavailable', CAPTCHA_UNAVAILABLE_MESSAGE);
+      }
+      throw new ApiError(400, 'captcha_failed', CAPTCHA_FAILED_MESSAGE);
+    }
+  }
+
   const allowed = new Set(config.allowedOrigins);
   const pruner = setInterval(() => {
-    reads.prune();
-    writes.prune();
-    manages.prune();
-    contacts.prune();
+    for (const limiter of limiterWindows.keys()) limiter.prune();
   }, MINUTE_MS);
   pruner.unref();
 
   /**
-   * @typedef {{ url: URL, body: Record<string, unknown>, headers: http.IncomingHttpHeaders, ip: string }} Ctx
+   * @typedef {{ url: URL, body: Record<string, unknown>, headers: http.IncomingHttpHeaders, ip: string, verifyCaptcha: (body: Record<string, unknown>) => Promise<void> }} Ctx
+   *   verifyCaptcha runs the Turnstile check (no-op when the CAPTCHA is off). Feature routes call it after validation.
    * @typedef {{ limiter: ReturnType<typeof createRateLimiter> | null, body?: boolean, run: (ctx: Ctx) => Promise<{ status?: number, body: unknown }> }} Route
    */
   /** @type {Record<string, Route>} */
@@ -195,6 +236,8 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
           email: config.email.configured,
           slack: config.slack.configured,
           storage: config.storage.mode,
+          zohoCalendar: config.zohoCalendar?.enabled === true,
+          crm: config.crm?.enabled === true,
           googleAuth: config.google.configured ? googleAuth() : 'unknown',
         },
       }),
@@ -254,20 +297,7 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
         }
         const input = validateBookInput(body);
         // Checked before the cap is reserved, so a failed check never uses up a booking slot.
-        if (captcha) {
-          const token = body.turnstileToken;
-          if (typeof token !== 'string' || token.trim() === '' || token.length > TURNSTILE_TOKEN_MAX) {
-            throw new ApiError(400, 'captcha_failed', CAPTCHA_FAILED_MESSAGE);
-          }
-          // A verifier that throws is treated as unavailable (fail closed), never as a 500.
-          const verdict = await captcha.verify(token.trim(), ip).catch(() => ({ ok: false, reason: 'unavailable' }));
-          if (!verdict.ok) {
-            if (verdict.reason === 'unavailable') {
-              throw new ApiError(503, 'captcha_unavailable', CAPTCHA_UNAVAILABLE_MESSAGE);
-            }
-            throw new ApiError(400, 'captcha_failed', CAPTCHA_FAILED_MESSAGE);
-          }
-        }
+        await requireCaptcha(body, ip);
         // Reserve after validation, before the booking is created. Refused requests are not recorded.
         const reservation = bookingCap.reserve();
         if (!reservation.allowed) {
@@ -278,7 +308,7 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
           throw new ApiError(
             429,
             'booking_capacity',
-            'We are receiving a lot of bookings right now. Please try again later or email hello@trustedtechleader.com.',
+            'We are receiving a lot of bookings right now. Please try again later or email abdul@trustedtechleader.com.',
             { 'retry-after': String(reservation.retryAfterSeconds) },
           );
         }
@@ -314,16 +344,18 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
     'POST /contact': {
       limiter: contacts,
       body: true,
-      run: async ({ body }) => {
+      run: async ({ body, ip }) => {
         // Honeypot: report success without validating or sending anything.
         if (isHoneypotTripped(body)) return { body: { ok: true } };
         const data = validateContactInput(body);
+        await requireCaptcha(body, ip);
         const recipients = ownerRecipients(config);
         const emailReady = Boolean(email?.configured && recipients.length);
-        if (!slack?.configured && !emailReady) {
+        const crmReady = Boolean(crm?.leadStore);
+        if (!slack?.configured && !emailReady && !crmReady) {
           throw new ApiError(503, 'contact_unavailable', 'The contact form is temporarily unavailable. Please email us instead.');
         }
-        // Slack and email are independent: the message counts as delivered if either one gets through.
+        // Slack, email and the CRM are independent: the message counts as delivered if any one of them gets through.
         /** @type {[string, () => Promise<unknown>][]} */
         const tasks = [];
         if (slack?.configured) tasks.push(['Slack', () => slack.send(renderContactSlack(data))]);
@@ -333,6 +365,16 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
             ...renderContactEmail(data),
             replyTo: data.email,
           })]);
+        }
+        if (crmReady) {
+          tasks.push(['CRM', async () => {
+            try {
+              return await crm.leadStore.recordEvent(crmEventFromContact(data));
+            } catch (err) {
+              // The store error message can echo field values, so only the error type is kept.
+              throw new Error(`lead not recorded (${/** @type {any} */ (err)?.name ?? 'error'})`);
+            }
+          }]);
         }
         const results = await Promise.allSettled(tasks.map(([, fn]) => fn()));
         // Logged without the message body or the email address.
@@ -346,6 +388,14 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
       },
     },
   };
+
+  // Feature public routes: limiter names map to the limiters above ('none' = no limit). A built-in key cannot be reused.
+  const featureLimiters = { reads, writes, contact: contacts, chat: chats, chatPoll: chatPolls, forms: formSubmits, none: null };
+  for (const [key, def] of Object.entries(featureRoutes)) {
+    if (Object.hasOwn(routes, key)) throw new Error(`Feature route collides with a built-in route: ${key}`);
+    if (!Object.hasOwn(featureLimiters, def.limiter)) throw new Error(`Feature route ${key} has an unknown limiter`);
+    routes[key] = { limiter: featureLimiters[def.limiter], body: def.body === true, run: def.run };
+  }
 
   /**
    * One Slack alert when the booking cap first trips. Fire-and-forget: a Slack failure is logged and
@@ -361,12 +411,19 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
   }
 
   return async function handle(req, res) {
+    // The CRM has its own headers and no CORS: it is served same-origin under /crm only.
+    if (crm?.handler) {
+      const target = new URL(req.url ?? '/', 'http://localhost');
+      if (target.pathname === CRM_PREFIX || target.pathname.startsWith(`${CRM_PREFIX}/`)) {
+        return crm.handler(req, res, target);
+      }
+    }
     res.setHeader('Vary', 'Origin');
     const origin = req.headers.origin;
     if (origin && allowed.has(origin)) {
       res.setHeader('Access-Control-Allow-Origin', origin);
       res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Booking-Token');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Booking-Token, X-Chat-Token');
       res.setHeader('Access-Control-Max-Age', '600');
     }
 
@@ -393,7 +450,7 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
       }
 
       if (def.limiter && !def.limiter.take(clientIp(req))) {
-        const limit = def.limiter === writes ? writeLimit : def.limiter === manages ? manageLimit : readLimit;
+        const limit = limiterWindows.get(def.limiter) ?? readLimit;
         const windowSeconds = Math.ceil(limit.windowMs / 1000);
         return sendError(
           res,
@@ -405,7 +462,8 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
       }
 
       const body = def.body ? await readJsonBody(req) : {};
-      const result = await def.run({ url, body, headers: req.headers, ip: clientIp(req) });
+      const ip = clientIp(req);
+      const result = await def.run({ url, body, headers: req.headers, ip, verifyCaptcha: (b) => requireCaptcha(b, ip) });
       return sendJson(res, result.status ?? 200, result.body);
     } catch (err) {
       if (res.headersSent) return res.end();
@@ -418,6 +476,20 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
       log.error(`${key || 'request'} unexpected error`, errorText(err));
       return sendError(res, 500, 'internal_error', 'Something went wrong. Please try again.');
     }
+  };
+}
+
+/**
+ * Booking hook that writes booking changes to the CRM as timeline events on the lead (matched by email).
+ * The service logs hook failures (see BookingHook in bookings.mjs), so a store error never reaches the visitor.
+ * @param {{ recordEvent: (input: object) => Promise<unknown> }} leadStore
+ * @returns {import('./bookings.mjs').BookingHook}
+ */
+export function createCrmBookingHook(leadStore) {
+  return {
+    onBooked: (_id, data) => leadStore.recordEvent(crmEventFromBooking('booked', /** @type {any} */ (data))),
+    onRescheduled: (_id, data) => leadStore.recordEvent(crmEventFromBooking('rescheduled', /** @type {any} */ (data))),
+    onCancelled: (_id, data) => leadStore.recordEvent(crmEventFromBooking('cancelled', /** @type {any} */ (data))),
   };
 }
 
@@ -456,11 +528,23 @@ export async function main() {
         refreshToken: config.google.refreshToken,
       })
     : null;
+  // shared with Zoho Calendar sync: one token cache for the whole process
+  const zohoAuth = config.zoho.configured
+    ? createZohoAuth({
+        clientId: config.zoho.clientId,
+        clientSecret: config.zoho.clientSecret,
+        refreshToken: config.zoho.refreshToken,
+        accountsUrl: config.zoho.accountsUrl,
+      })
+    : null;
   const email = createEmailNotifier({
     apiKey: config.email.apiKey,
     from: config.email.from,
     transport: config.email.transport,
     sendmailPath: config.email.sendmailPath,
+    zoho: zohoAuth
+      ? { auth: zohoAuth, mailApiUrl: config.zoho.mailApiUrl, accountId: config.zoho.mailAccountId || undefined }
+      : undefined,
   });
   const slack = createSlackNotifier({ webhookUrl: config.slack.webhookUrl });
 
@@ -480,32 +564,95 @@ export async function main() {
   const store = google
     ? createGoogleStore({ google, config, log })
     : await createFileStore({ dataDir: config.storage.dataDir });
-  const service = createBookingService({ config, store, email, slack, log });
+  // Zoho Calendar (file mode only; see config.zohoCalendar). Sync is a booking hook; busy blocking wraps the store.
+  const zohoCalendarOn = config.zohoCalendar.enabled || config.zohoCalendar.blockBusy;
+  const zohoCalendar = zohoCalendarOn && zohoAuth
+    ? createZohoCalendar({
+        auth: zohoAuth,
+        apiUrl: config.zohoCalendar.apiUrl,
+        calendarUid: config.zohoCalendar.calendarUid || undefined,
+        ownerEmail: config.owner.email || undefined,
+        log,
+      })
+    : null;
+  // CRM lead store (leads.json in DATA_DIR). Off unless CRM_PASSWORD_HASH and CRM_SESSION_SECRET are set.
+  const leadStore = config.crm.enabled ? await createLeadStore({ dataDir: config.storage.dataDir }) : null;
+  // Feature plug-ins (src/features) build on the lead store, so they load only when the CRM is on.
+  const features = leadStore
+    ? await loadFeatures({
+        config,
+        leadStore,
+        email,
+        log,
+        dataDir: config.storage.dataDir,
+        now: () => Date.now(),
+        publicSiteUrl: config.publicSiteUrl,
+      })
+    : [];
+  const featureRoutes = collectPublicRoutes(features);
+  const crm = leadStore
+    ? {
+        leadStore,
+        handler: createCrmHandler({
+          leadStore,
+          passwordHash: config.crm.passwordHash,
+          sessionSecret: config.crm.sessionSecret,
+          cookieSecure: config.crm.cookieSecure,
+          uiDir: CRM_UI_DIR,
+          log,
+          extraRoutes: features.flatMap((feature) => feature.crmRoutes ?? []),
+          uiScripts: features.map((feature) => feature.uiScript).filter(Boolean),
+        }),
+      }
+    : null;
+  const hooks = [];
+  if (config.zohoCalendar.enabled && zohoCalendar) {
+    hooks.push(createZohoCalendarSync({ calendar: zohoCalendar, dataDir: config.storage.dataDir, log }));
+  }
+  if (leadStore) hooks.push(createCrmBookingHook(leadStore));
+  for (const feature of features) {
+    if (feature.bookingHook) hooks.push(feature.bookingHook);
+  }
+  const serviceStore = config.zohoCalendar.blockBusy && zohoCalendar ? withZohoBusy(store, { calendar: zohoCalendar, log }) : store;
+  const service = createBookingService({ config, store: serviceStore, email, slack, log, hooks });
   const authMonitor = createAuthMonitor({ google, slack, log });
 
   log.info('Booking server configuration', describeConfig(config));
+  if (config.zohoCalendar.enabled && zohoCalendar) log.info(`Zoho Calendar sync: on (calendar ${config.zohoCalendar.calendarUid || 'default'})`);
+  if (zohoCalendar && config.zohoCalendar.blockBusy) log.info('Zoho Calendar busy blocking: on');
+  if (crm) log.info(`CRM: on at ${CRM_PREFIX} (proxy crm.trustedtechleader.com here)`);
+  if (features.length) log.info(`Features loaded: ${features.map((feature) => feature.name).join(', ')}`);
   for (const warning of config.warnings ?? []) log.warn(warning);
   if (!config.envFileLoaded) log.info('No booking-server/.env file loaded; using process environment only');
   if (google) {
     log.info('Storage mode: google (Google Calendar is the source of truth)');
   } else {
-    log.info('Storage mode: file (Google not configured). Bookings are stored in ' + store.file + '; no calendar sync.');
-    if (!config.storage.meetingLink) log.warn('MEETING_LINK is not set; confirmation emails will have no meeting link');
+    const zohoSyncOn = Boolean(config.zohoCalendar.enabled);
+    log.info('Storage mode: file (Google not configured). Bookings are stored in ' + store.file + (zohoSyncOn
+      ? '; no Google Calendar sync (Zoho Calendar sync is on)'
+      : '; no calendar sync.'));
+    if (config.zohoCalendar.meetingLinks) {
+      log.info('ZOHO_MEETING_LINKS is on: each booking gets its own Zoho Meeting link; MEETING_LINK is the fallback');
+      if (!config.storage.meetingLink) log.info('MEETING_LINK is not set; bookings that fall back to it will have no meeting link');
+    } else if (!config.storage.meetingLink) {
+      log.warn('MEETING_LINK is not set; confirmation emails will have no meeting link');
+    }
   }
-  if (!email.configured) log.warn('Email (EMAIL_FROM, plus RESEND_API_KEY or EMAIL_TRANSPORT=sendmail) is not configured; emails are skipped');
+  if (!email.configured) log.warn('Email is not configured (EMAIL_FROM, plus RESEND_API_KEY, EMAIL_TRANSPORT=sendmail, or EMAIL_TRANSPORT=zoho with ZOHO_* credentials); emails are skipped');
   if (!slack.configured) log.warn('Slack (SLACK_WEBHOOK_URL) is not configured; Slack messages are skipped');
   if (!config.owner.email) log.warn('OWNER_EMAIL is not set; owner emails are skipped');
   log.info(`Owner time zone (WORKING_HOURS are in this zone): ${config.owner.timezone}`);
 
   const reminders = createReminderJob({ config, store, email, slack, log });
 
-  const server = createServer({ config, service, log, slack, email, googleAuth: () => authMonitor.status() });
+  const server = createServer({ config, service, log, slack, email, crm, googleAuth: () => authMonitor.status(), featureRoutes });
   await new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(config.port, config.host, () => resolve(undefined));
   });
   log.info(`Listening on http://${config.host}:${config.port}${API_PREFIX}`);
   reminders.start();
+  const featureJobs = startFeatureJobs(features, { log });
   // Verified in the background so a slow Google response never delays startup.
   if (google) {
     void authMonitor.check();
@@ -519,9 +666,13 @@ export async function main() {
     log.info(`${signal} received, shutting down`);
     reminders.stop();
     authMonitor.stop();
-    server.close(() => process.exit(0));
+    // A feature job in progress (e.g. a campaign send) gets up to FEATURE_JOB_DRAIN_MS to finish before exit.
+    const featureDrain = stopFeatureJobs(featureJobs, { timeoutMs: FEATURE_JOB_DRAIN_MS });
+    server.close(() => {
+      void featureDrain.then(() => process.exit(0));
+    });
     server.closeIdleConnections?.();
-    setTimeout(() => process.exit(0), SHUTDOWN_GRACE_MS).unref();
+    setTimeout(() => process.exit(0), SHUTDOWN_GRACE_MS + FEATURE_JOB_DRAIN_MS).unref();
   };
   process.once('SIGTERM', () => shutdown('SIGTERM'));
   process.once('SIGINT', () => shutdown('SIGINT'));

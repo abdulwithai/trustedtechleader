@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { SITE } from '@/lib/site';
+import { fetchConfig } from '@/components/booking/api';
+import Turnstile, { type TurnstileHandle } from '@/components/booking/Turnstile';
 
 // Same API base as the booking widget, defined locally so this form does not depend on the booking components.
 const API_BASE = process.env.NEXT_PUBLIC_BOOKING_API ?? '/api/booking';
@@ -57,6 +59,23 @@ export default function ContactForm() {
   }, [status]);
   const [serverError, setServerError] = useState('');
   const inFlight = useRef(false);
+  // Turnstile: only shown when the server has the CAPTCHA on. Tokens are single-use.
+  const [captchaSiteKey, setCaptchaSiteKey] = useState<string | null>(null);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const captchaRef = useRef<TurnstileHandle>(null);
+  useEffect(() => {
+    let active = true;
+    fetchConfig()
+      .then((config) => {
+        if (active) setCaptchaSiteKey(config.turnstileSiteKey ?? null);
+      })
+      .catch(() => {
+        if (active) setCaptchaSiteKey(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const fieldId = (key: string) => `${id}-${key}`;
   const errorId = (key: FieldKey) => `${id}-${key}-error`;
@@ -74,6 +93,11 @@ export default function ContactForm() {
     const firstInvalid = FIELD_ORDER.find((key) => found[key]);
     if (firstInvalid) {
       document.getElementById(fieldId(firstInvalid))?.focus();
+      return;
+    }
+    if (captchaSiteKey && !captchaToken) {
+      setServerError('Please complete the security check.');
+      setStatus('error');
       return;
     }
 
@@ -94,6 +118,7 @@ export default function ContactForm() {
           message: values.message.trim(),
           consent: true,
           hp: values.hp,
+          turnstileToken: captchaToken ?? undefined,
         }),
         signal: controller.signal,
       });
@@ -108,9 +133,14 @@ export default function ContactForm() {
       } catch {
         // Keep the generic message when the body is not JSON.
       }
+      // Tokens are single-use: a failed submit needs a fresh check before the next try.
+      setCaptchaToken(null);
+      captchaRef.current?.reset();
       setServerError(message);
       setStatus('error');
     } catch {
+      setCaptchaToken(null);
+      captchaRef.current?.reset();
       setServerError(NETWORK_MESSAGE);
       setStatus('error');
     } finally {
@@ -262,6 +292,15 @@ export default function ContactForm() {
           onChange={(e) => setField('hp', e.target.value)}
         />
       </div>
+
+      {captchaSiteKey ? (
+        <Turnstile
+          ref={captchaRef}
+          siteKey={captchaSiteKey}
+          onToken={setCaptchaToken}
+          className="contact-form__captcha"
+        />
+      ) : null}
 
       <button className="btn btn--primary contact-form__submit" type="submit" disabled={busy} aria-busy={busy || undefined}>
         {busy ? 'Sending…' : 'Send message'}

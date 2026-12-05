@@ -59,7 +59,7 @@ Copy `.env.example` to `.env`. The variables that matter most:
 - `OWNER_TIMEZONE`: IANA name of the zone your `WORKING_HOURS` are written in. Default `America/New_York` (US Eastern). Set it to your own zone if you work elsewhere, for example `Asia/Karachi`. Visitors never see this zone (see Time zones below).
 - `OWNER_LOCAL_TIMEZONE`: optional IANA name of a second zone for you, for example `Asia/Karachi`. Owner emails and Slack only: it adds a "Your local time" line when its UTC offset differs from both the customer's and `OWNER_TIMEZONE`'s. Visitors never see it (not in emails, invites, `/config` or any API response). An invalid value is ignored with a startup warning.
 - `OWNER_EMAIL`, `OWNER_NAME`: owner notifications and the invite ORGANIZER.
-- `PUBLIC_SITE_URL`: builds manage links (`<PUBLIC_SITE_URL>/book/manage/#token=...`). For local frontend work, use `http://localhost:9100`.
+- `PUBLIC_SITE_URL`: the main site URL. Used for manage links, unsubscribe, forms and chat links. For local frontend work, use `http://localhost:9100`.
 - `DATA_DIR`: file storage directory. A relative path is resolved against the `booking-server/` folder (not the current directory), and the absolute path is logged at startup. Files are created owner-only (directory 0700, file 0600 on POSIX systems). In production use `/var/lib/ttl-booking`. It must survive deploys, and it must be backed up.
 - `MEETING_LINK` (optional, file mode): a meeting URL for emails and Slack. Google mode uses its own Meet link.
 - `WORKING_HOURS`: JSON keyed `mon`..`sun`, windows like `"09:00-17:00"` in `OWNER_TIMEZONE` (US Eastern by default). Keep it on one line.
@@ -82,6 +82,25 @@ The owner's zone (`OWNER_TIMEZONE`) only sets when `WORKING_HOURS` apply. It is 
 
 Without these, bookings still work and emails are skipped with a warning. File-mode invites are sent as Resend `attachments` (`filename: invite.ics`, base64 `content`, `content_type: text/calendar; charset=utf-8; method=REQUEST|CANCEL`). Check the attachment fields against the current Resend API reference, because this was not verified against the live API.
 
+### Email (Zoho Mail API)
+
+Use this instead of Resend when the mailbox is on Zoho. Set `EMAIL_TRANSPORT=zoho`.
+
+1. In api-console.zoho.com, create a **Self Client** (Zoho's server-based OAuth client). Copy its client ID and client secret into `ZOHO_CLIENT_ID` and `ZOHO_CLIENT_SECRET`.
+2. In the Self Client's **Generate Code** tab, enter the scopes `ZohoMail.messages.CREATE,ZohoMail.accounts.READ` and a short time duration. Generate the code.
+3. Exchange the code once for a refresh token with `POST https://accounts.zoho.com/oauth/v2/token` (`grant_type=authorization_code`, `client_id`, `client_secret`, `code`). Put the `refresh_token` in `ZOHO_REFRESH_TOKEN`. The code expires quickly, so do this right after step 2.
+4. Set `EMAIL_FROM` to a mailbox on that Zoho account, for example `TrustedTechLeader <booking@trustedtechleader.com>`. The server looks up the Zoho account whose addresses include this mailbox at startup. Set `ZOHO_MAIL_ACCOUNT_ID` to skip the lookup.
+5. For a non-US Zoho datacenter, set `ZOHO_ACCOUNTS_URL` and `ZOHO_MAIL_API_URL` to that datacenter's https hosts.
+
+The server refreshes the access token itself and retries once after a rejected token.
+
+Limits to know:
+- The Mail API has no reply-to field, so the visitor's address is not sent as reply-to over Zoho. Owner emails and contact form emails show the visitor's address as an "Email them at ..." mailto link instead, and do not ask you to reply. The same wording is used on every transport.
+- The `.ics` invite is uploaded as `application/octet-stream`, the only raw upload type Zoho accepts (`text/calendar` returns HTTP 415). Some mail apps therefore show the invite as a plain attachment instead of an RSVP card.
+- Every Zoho Mail HTTP call times out after 8 seconds. A send counts as failed unless Zoho's response also carries `status.code` 200.
+- Only the HTML body is sent (no plain-text part).
+- Zoho Mail's limit on external sends depends on account reputation. Expect roughly 50 to 500 emails per hour.
+
 ### Slack (optional)
 
 1. Create a Slack app (api.slack.com/apps), enable **Incoming Webhooks**, and add a webhook to the channel you want.
@@ -89,16 +108,57 @@ Without these, bookings still work and emails are skipped with a warning. File-m
 
 ### Cloudflare Turnstile (optional, anti-bot)
 
-Turnstile adds a CAPTCHA to the booking form. It turns on only when **both** variables are set:
+Turnstile adds a CAPTCHA to the booking form, the contact form and the public CRM form submissions (`POST /contact`, `POST /forms/submit`). It turns on only when **both** variables are set:
 
-1. In the Cloudflare dashboard, go to Turnstile, choose **Add widget**, and add the hostname `trustedtechleader.com` (the widget works on that domain only). Pick the **Managed** mode.
+1. In the Cloudflare dashboard, go to Turnstile, choose **Add widget**, and add the hostname `trustedtechleader.com`. Pick the **Managed** mode.
 2. Put the **Site key** in `TURNSTILE_SITE_KEY` (public: the server sends it to the page through `GET /config`) and the **Secret key** in `TURNSTILE_SECRET_KEY` (private: never logged, never returned).
 3. Restart the service.
 
 - Unset (or both empty) means off. Behavior is exactly as before, and `/config` returns `turnstileSiteKey: null`.
 - Setting only one of the two is a startup error, so a half-configured CAPTCHA cannot go live by accident.
-- Fail closed: a missing or failed check on `POST /book` never creates a booking. A visitor who fails the check gets 400 `captcha_failed`. If Cloudflare cannot be reached (or the secret is wrong), they get 503 `captcha_unavailable` with the email fallback. A failed check does not use up the booking cap. Cancel, reschedule and manage are not affected.
+- Fail closed: a missing or failed check on `POST /book`, `POST /contact` or `POST /forms/submit` never creates a booking or sends or stores a message. A visitor who fails the check gets 400 `captcha_failed`. If Cloudflare cannot be reached (or the secret is wrong), they get 503 `captcha_unavailable` with the email fallback. A failed check does not use up the booking cap. Cancel, reschedule and manage are not affected.
 - Local testing only: Cloudflare publishes dummy keys that always pass (site `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`). Never use them in production.
+
+### Zoho Calendar sync (optional, file mode)
+
+Writes each booking to the owner's Zoho Calendar, so Zoho shows the call as busy. It does not add the visitor as an attendee: the visitor gets our own `.ics` invite, and Zoho sends nothing extra.
+
+Set `ZOHO_CALENDAR_SYNC=true`. It needs the `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET` and `ZOHO_REFRESH_TOKEN` values from the Zoho Mail section above. It is ignored (with a startup warning) in Google mode, because Google Calendar is then the calendar.
+
+Scopes on the refresh token, and what each feature needs:
+
+| Feature | Scopes |
+|---|---|
+| Create events on book | `ZohoCalendar.event.CREATE` |
+| Update on reschedule | `ZohoCalendar.event.UPDATE` (or `ZohoCalendar.event.ALL`) |
+| Delete on cancel | `ZohoCalendar.event.DELETE` (or `ZohoCalendar.event.ALL`) |
+| Fresh etag after a failed update or delete (one retry) | `ZohoCalendar.event.READ` (or `ZohoCalendar.event.ALL`) |
+| Default calendar lookup (when `ZOHO_CALENDAR_UID` is empty) | `ZohoCalendar.calendar.READ` |
+| Busy blocking (`ZOHO_CALENDAR_BLOCK_BUSY=true`) | `ZohoCalendar.freebusy.READ` (or `ZohoCalendar.freebusy.ALL`) |
+
+The current token has `ZohoCalendar.event.CREATE` and `ZohoCalendar.calendar.READ`. Without the update or delete scope, the server does what it can and logs a warning naming the missing scope:
+- Reschedule: a new event is created and the old one may remain. Delete it by hand in Zoho.
+- Cancel: the event is renamed `CANCELLED: ...` if `UPDATE` is granted. If neither is granted, it stays busy and the log says so.
+
+To add scopes, use the Self Client's **Generate Code** tab in api-console.zoho.com. Enter the full list, including the Zoho Mail scopes: `ZohoMail.messages.CREATE,ZohoMail.accounts.READ,ZohoCalendar.event.ALL,ZohoCalendar.calendar.READ,ZohoCalendar.freebusy.READ`. Generate a code, and exchange it for a new refresh token (step 3 of the Zoho Mail section). Put the new `refresh_token` in `ZOHO_REFRESH_TOKEN`, then restart the server. A token without the Zoho Mail scopes would break email.
+
+Other settings:
+- `ZOHO_CALENDAR_UID`: optional. Empty uses the default calendar.
+- `ZOHO_CALENDAR_API_URL`: `https://calendar.zoho.com` by default. Use your datacenter's https host.
+- `ZOHO_CALENDAR_BLOCK_BUSY=true`: merges Zoho busy times into availability (cached 60 s). If Zoho is down, bookings still work from file data only, and a warning is logged at most every 10 minutes. When a booking is rescheduled or shown in the picker, its own Zoho event is not counted as busy: Zoho busy intervals that lie inside its stored time are dropped. Bookings, reschedules and cancels clear the 60 s cache at once. A different Zoho event that lies entirely inside a booking's old slot is dropped as well, so a reschedule can land on that slot.
+
+Mapping: `DATA_DIR/zoho-calendar.json` maps each booking id to its Zoho `uid`, `etag` and `endMs`. Keep it with `bookings.json`. Entries whose event ended more than 30 days ago are removed on the next write (entries from before `endMs` was stored are kept). Calls for one booking run in order. If an update or delete fails for another reason than a missing scope or event, the server reads the event's current etag and retries once. Zoho failures never fail a booking request. They are logged without visitor data.
+
+#### Zoho Meeting links (`ZOHO_MEETING_LINKS`, optional)
+
+Set `ZOHO_MEETING_LINKS=true` together with `ZOHO_CALENDAR_SYNC=true` (startup error otherwise). Each new booking then gets a Zoho Meeting, created as part of its Zoho Calendar event. Zoho Meeting is included with the owner's Zoho Workplace plan; this was verified working on the owner's account on 2026-12-05. It uses the same calendar scopes as above, and the meeting is created with `conference: "zmeeting"`.
+
+- The guest join link (`https://meet.zoho.com/...` or `https://meeting.zoho.com/...`) is the link visitors get. It goes in the confirmation, reschedule and reminder emails, the owner email, Slack, and the `.ics` invite (`LOCATION`). The host-only start link is never sent to anyone.
+- The host starts the meeting from the Zoho Calendar event for that booking.
+- The event is created before the emails go out. If Zoho does not answer within 8 seconds, or fails, the booking goes out with `MEETING_LINK` instead, and a warning without personal data is logged. A booking is never refused because of Zoho. If the create is still running after the timeout, it finishes in the background and is recorded in the mapping, but no second event is created. Visitors keep `MEETING_LINK` for that booking.
+- Reschedule keeps the same meeting: the event is updated with the same conference setting, and the stored link is kept. Cancel deletes the event as before.
+- In Google mode the setting is ignored with a startup warning, because Google Calendar creates the Meet links.
+- Not yet verified live: that an update (reschedule) keeps the existing Zoho Meeting unchanged. Check one reschedule in Zoho Calendar after turning this on.
 
 ### Calendar invites (file mode)
 
@@ -131,6 +191,15 @@ Open the printed URL, sign in with the owner account, and approve. Paste the pri
 
 **Calendar ids.** `BOOKING_CALENDAR_ID` receives booking events. `BUSY_CALENDAR_IDS` lists calendars whose busy time blocks slots. The booking calendar is always checked too. At startup the service looks up each id, so `primary` and the owner's email count as the same calendar. If that lookup fails, it compares ids as plain strings and logs a warning. In that case, use the same id in both variables (the full email address works).
 
+### Campaigns (optional, CRM feature)
+
+Set in `.env` (all optional; defaults in `docs/campaigns.md`):
+
+- `CAMPAIGN_MAX_PER_HOUR`: emails sent per rolling hour, 1 to 300 (default 30).
+- `CAMPAIGN_SENDER_ADDRESS_LINE`: postal address in every email footer (CAN-SPAM). Empty means campaign and review emails are held, not sent.
+- `REVIEW_REQUEST_URL`: https link to your review page. Empty turns review requests off.
+- `REVIEW_REQUEST_DELAY_HOURS`: hours after a call ends before its review request goes out (default 2, 0 to 720).
+
 ## HTTP API
 
 Prefix `/api/booking`. All responses are JSON. Errors look like `{ "error": "<code>", "message": "<text>" }`.
@@ -147,7 +216,7 @@ Prefix `/api/booking`. All responses are JSON. Errors look like `{ "error": "<co
 
 Errors from `/book`: 400 `captcha_failed` (Turnstile on, token missing or rejected), 503 `captcha_unavailable` (Turnstile on, Cloudflare check unavailable; fail closed), 409 `slot_taken` (the slot is gone, or the start is outside the bookable window), 409 `booking_limit` (the email already has 2 upcoming calls), 400 `invalid_input` (malformed input only).
 
-Manage links look like `https://<PUBLIC_SITE_URL>/book/manage/#token=<token>`. The token is in the URL fragment, so it does not reach server or proxy logs or analytics. The frontend sends it to `POST /manage` in the body.
+Manage links look like `<PUBLIC_SITE_URL>/book/manage/#token=<token>`. The token is in the URL fragment, so it does not reach server or proxy logs or analytics. The frontend sends it to `POST /manage` in the body.
 
 **`X-Booking-Token` on `GET /slots`.** The reschedule picker sends the token. If it is valid for an upcoming, confirmed booking, that booking is ignored when computing busy time. Its own time and buffer-adjacent times stay available. Results are not cached in that case. An invalid or unknown token is silently ignored.
 
@@ -180,8 +249,8 @@ Create the service user, the data directory and the code location:
 ```bash
 sudo useradd --system --home /opt/trustedtechleader --shell /usr/sbin/nologin trustedtechleader
 sudo install -d -o trustedtechleader -g trustedtechleader -m 750 /var/lib/ttl-booking
-sudo install -o trustedtechleader -g trustedtechleader -m 600 /dev/null /opt/trustedtechleader/booking-server/.env
-# edit the .env file with production values, including DATA_DIR=/var/lib/ttl-booking
+# The production env file is /etc/ttl-booking/booking.env (outside the code directory, so deploys do not overwrite it).
+# Edit it with production values, including DATA_DIR=/var/lib/ttl-booking.
 ```
 
 `/etc/systemd/system/ttl-booking.service`:
@@ -194,8 +263,8 @@ Wants=network-online.target
 
 [Service]
 User=trustedtechleader
-WorkingDirectory=/opt/trustedtechleader/booking-server
-EnvironmentFile=/opt/trustedtechleader/booking-server/.env
+WorkingDirectory=/opt/trustedtechleader/repo/booking-server
+EnvironmentFile=/etc/ttl-booking/booking.env
 # Use the output of `which node`; Node 22 or newer is required.
 ExecStart=/usr/bin/node src/server.mjs
 Restart=always
@@ -219,7 +288,7 @@ nginx, inside the existing `server` block for trustedtechleader.com:
 location /api/booking/ {
     proxy_pass http://127.0.0.1:9300;          # no URI part, so the /api/booking prefix is kept
     proxy_set_header Host $host;
-    proxy_set_header X-Forwarded-For $remote_addr;   # replaces the header, so the first hop is the real client
+    proxy_set_header X-Forwarded-For $remote_addr;   # replaces the header, so the last hop is the real client
     proxy_set_header X-Forwarded-Proto $scheme;
     client_max_body_size 16k;
 }
@@ -237,18 +306,94 @@ handle /api/booking/* {
 
 The service trusts `X-Forwarded-For` only when the connection comes from loopback. The proxy must overwrite the header, as shown above.
 
-### Deploy script
+### Deploying (production)
 
-The GitHub Action SSHes into the VPS and runs `/opt/trustedtechleader/deploy.sh`. Add these lines to that script, after the static site is updated:
+Merging to the `production` branch runs `.github/workflows/deploy-production.yml`. It SSHes into the VPS and runs `/opt/trustedtechleader/deploy.sh`, which pulls `origin/production` into `/opt/trustedtechleader/repo`, builds the site into `/var/www/trustedtechleader.com`, runs `npm ci --omit=dev` in `booking-server`, runs `sudo systemctl restart ttl-booking`, and checks `127.0.0.1:9300/api/booking/health`.
 
-```bash
-cd /opt/trustedtechleader/booking-server && npm ci --omit=dev
-sudo systemctl restart ttl-booking
-```
+The CRM is the same Node process, served at `crm.trustedtechleader.com` through an nginx proxy to `127.0.0.1:9300/crm/`. One merge deploys both.
 
-The deploy user needs passwordless `sudo` for `systemctl restart ttl-booking` (or a narrow sudoers rule). `DATA_DIR` lives outside the code directory, so the deploy does not touch bookings.
+**Before merging**, add any new keys to `/etc/ttl-booking/booking.env`, because the restart does not add them. The keys this branch reads (values are not listed here):
 
-Important: `deploy.sh` and the reverse-proxy configuration on the VPS were not inspected while writing this README. The snippets above are examples to adapt, not verified against the live server.
+- `EMAIL_TRANSPORT=zoho`, `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN`, `ZOHO_MAIL_ACCOUNT_ID`, `ZOHO_MAIL_API_URL`, `ZOHO_ACCOUNTS_URL` (email)
+- `ZOHO_CALENDAR_SYNC`, `ZOHO_CALENDAR_UID`, `ZOHO_CALENDAR_API_URL`, `ZOHO_CALENDAR_BLOCK_BUSY`, `ZOHO_MEETING_LINKS` (calendar and meeting links)
+- `CRM_PASSWORD_HASH`, `CRM_SESSION_SECRET`, `CRM_COOKIE_SECURE` (CRM login)
+- `CAMPAIGN_MAX_PER_HOUR`, `CAMPAIGN_SENDER_ADDRESS_LINE` (campaigns)
+- `REVIEW_REQUEST_URL`, `REVIEW_REQUEST_DELAY_HOURS` (review requests)
+
+`DATA_DIR` (`/var/lib/ttl-booking`) lives outside the code directory, so the deploy does not touch bookings or leads. The deploy user needs passwordless `sudo` for `systemctl restart ttl-booking`.
+
+## CRM
+
+A small lead CRM for the owner, served by this same process under `/crm` (the UI is in `crm-ui/`). It is off unless `CRM_PASSWORD_HASH` and `CRM_SESSION_SECRET` are both set.
+
+What it does:
+
+- **Leads come from three places.** A booking (created, rescheduled or cancelled, through the booking hook in `src/server.mjs`), the contact form (`POST /api/booking/contact`), and manual entry in the UI.
+- **Matching is by email.** Each event finds the lead with the same email (case-insensitive). Existing fields are filled only when empty, and an existing lead's status is never changed by an event.
+- **Only a booking, a contact message or a manual entry creates a lead.** A cancelled or rescheduled booking for an email with no lead is ignored, so a lead you deleted does not come back.
+- **Statuses:** new, contacted, qualified, proposal, won, lost. Tags, value and next follow-up date are optional.
+- **Timeline and notes.** Each lead has a timeline: `created`, `booking.booked`, `booking.rescheduled`, `booking.cancelled`, `contact.message`, `note`, `status`, `edit`. Up to 500 entries are kept per lead.
+- **Attribution.** The booking's source (landing page, referrer, UTM, click id) is stored as `firstSource` and `lastSource`, owner-only.
+- **CSV export:** `GET /crm/api/leads.csv` (signed in). Cells that start with `=`, `+`, `-`, `@` or a tab are prefixed with a single quote so a spreadsheet does not run them as formulas. Plain phone-style numbers such as `+1 555 0100` are left as they are.
+- Storage is `leads.json` in `DATA_DIR`. Writes are atomic and the service refuses to start on a corrupt file.
+
+### Features
+
+The CRM features are plug-ins in `src/features/`. They load only when the CRM is on, and they share the lead store.
+
+- **Forms** ([docs/forms.md](docs/forms.md)): build forms in the CRM and embed them with `CrmForm`, or use the hosted page `/f/<slug>` on the site. Each submission becomes a lead. Public submissions use the `forms` limiter.
+- **Website chat** ([docs/chat.md](docs/chat.md)): a chat widget on the site, with an automatic bot and live replies in the CRM Inbox. Each visitor email becomes a lead. The widget sends its poll token in the `X-Chat-Token` header.
+- **Campaigns** ([docs/campaigns.md](docs/campaigns.md)): email broadcasts, drip sequences and review requests. Every email has an unsubscribe link (the site's `/unsubscribe/` page) and the postal address (`CAMPAIGN_SENDER_ADDRESS_LINE`).
+- **Meeting links**: booked and rescheduled timeline entries get a `Meeting:` line with the booking's https meeting link (Google Meet, Zoho Meeting or `MEETING_LINK`). See `ZOHO_MEETING_LINKS` above.
+
+Setup:
+
+1. Generate the password hash and session secret. The password is typed (hidden) or piped in and is never stored:
+
+   ```bash
+   cd booking-server && npm run crm:password
+   ```
+
+2. Paste the two printed lines into the env file the service loads (production: `/etc/ttl-booking/booking.env`; local: `booking-server/.env`) as `CRM_PASSWORD_HASH=` and `CRM_SESSION_SECRET=`. Restart the service.
+
+   The hash contains `$` characters. The booking server reads `.env` with `process.loadEnvFile`, which uses the value literally, so an unquoted value or one in single quotes is correct. Shells and systemd unit files may expand `$`: do not put the hash in a shell command or in a systemd `EnvironmentFile` inside double quotes, and use single quotes or no quotes there.
+3. Check the startup log for `CRM: on at /crm`, and `GET /api/booking/health` should show `"crm": true`.
+4. For local testing over plain http, set `CRM_COOKIE_SECURE=false`. The session cookie is Secure by default, and a browser may refuse to store it over http. Use that setting for local testing only.
+
+Passwords are hashed with scrypt (N=2^17, r=8, p=1). Hashes made earlier with N=16384 still work. To upgrade one, run `npm run crm:password` again and restart.
+
+Sign-in is rate limited: 5 failed attempts per client IP and 100 overall in 15 minutes. Each attempt is counted before the password is checked, so parallel requests cannot get around the limit. A successful sign-in clears that IP's failures. The global cap is high so that someone hammering the form cannot lock the owner out for long.
+
+Sessions last 12 hours. Logout revokes the presented token on the server, so a copied cookie stops working straight away. Revocations are kept in memory only: a restart clears them, so a token copied before a restart is valid again until it expires (at most 12 hours). Changing `CRM_SESSION_SECRET` signs everyone out.
+
+Client IP: the rate limit uses the TCP peer address. When the peer is the local reverse proxy (loopback), it uses the last `X-Forwarded-For` entry. The proxy must overwrite the header with `proxy_set_header X-Forwarded-For $remote_addr;` (as in the snippet below), not append to a client-supplied value, or clients can pick their own bucket.
+
+Recommended extra layer: also restrict `crm.trustedtechleader.com` in nginx, with an IP allowlist (`allow` / `deny`) or HTTP basic auth. The password and rate limits do not keep strangers off the login form, and a global cap can still be used to hold the login closed for 15 minutes.
+
+### Production checklist
+
+- [ ] DNS: an A record `crm` pointing to the server IP (`crm.trustedtechleader.com`).
+- [ ] A separate nginx server block for `crm.trustedtechleader.com` that proxies to the same process. Example to adapt (the live nginx configuration was not inspected):
+
+  ```nginx
+  server {
+      listen 80;
+      server_name crm.trustedtechleader.com;
+      location / {
+          proxy_pass http://127.0.0.1:9300/crm/;   # trailing slash: /api/leads becomes /crm/api/leads
+          proxy_set_header Host $host;
+          proxy_set_header X-Forwarded-For $remote_addr;   # overwrite (do not use $proxy_add_x_forwarded_for): the last hop is the real client
+          proxy_set_header X-Forwarded-Proto $scheme;
+          client_max_body_size 64k;
+      }
+  }
+  ```
+
+- [ ] TLS: `sudo certbot --nginx -d crm.trustedtechleader.com`, then confirm the redirect to https.
+- [ ] `/crm` must NOT be exposed on the main `trustedtechleader.com` server block. The public site only proxies `/api/booking/`, so keep it that way. The CRM is reachable only through its own host.
+- [ ] `/etc/ttl-booking/booking.env` on the server: `CRM_PASSWORD_HASH`, `CRM_SESSION_SECRET`, and leave `CRM_COOKIE_SECURE` at its default (`true`) behind https.
+- [ ] Back up `leads.json` together with `bookings.json`. Both live in `DATA_DIR` (`/var/lib/ttl-booking` in the example above), so the same daily copy covers them. Leads hold personal data, so keep the backups private.
+- [ ] Smoke test: `https://crm.trustedtechleader.com/` shows the sign-in page, a wrong password is refused, and `https://trustedtechleader.com/crm/` is not served by the public site.
 
 ## Operations notes
 
@@ -259,7 +404,7 @@ Important: `deploy.sh` and the reverse-proxy configuration on the VPS were not i
 
 ## Go-live checklist
 
-1. `.env` on the server is filled in, including `OWNER_TIMEZONE` (default US Eastern; set it if `WORKING_HOURS` are in another zone), `OWNER_EMAIL`, `OWNER_NAME`, `WORKING_HOURS`, `PUBLIC_SITE_URL=https://trustedtechleader.com`, `DATA_DIR=/var/lib/ttl-booking`, and `MEETING_LINK` if you want one in emails.
+1. The production env file (`/etc/ttl-booking/booking.env`) is filled in, including `OWNER_TIMEZONE` (default US Eastern; set it if `WORKING_HOURS` are in another zone), `OWNER_EMAIL`, `OWNER_NAME`, `WORKING_HOURS`, `PUBLIC_SITE_URL=https://trustedtechleader.com`, `DATA_DIR=/var/lib/ttl-booking`, and `MEETING_LINK` if you want one in emails.
 2. Email is ready: the Resend domain is verified, `RESEND_API_KEY` and `EMAIL_FROM` use that domain, and `OWNER_EMAIL` is set (invites need it).
 3. Slack (optional): `SLACK_WEBHOOK_URL` is set and a test message reaches the channel.
 4. Google (optional): if you use it, `npm run auth` has been run, `GOOGLE_REFRESH_TOKEN` is set, and the OAuth consent screen is **In production**. Otherwise leave the `GOOGLE_*` values empty.
