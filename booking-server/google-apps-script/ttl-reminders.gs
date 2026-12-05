@@ -31,7 +31,7 @@
 const CALENDAR_ID = 'primary';        // Or the booking calendar ID (Calendar settings > Integrate calendar)
 const DRY_RUN = false;                // true = log only, send nothing and write nothing
 const SITE_NAME = 'TrustedTechLeader';
-const REPLY_TO = 'hello@trustedtechleader.com';
+const REPLY_TO = 'abdul@trustedtechleader.com';
 const MANAGE_HOST = 'trustedtechleader.com';  // Manage links must be on this host or a subdomain
 const FALLBACK_TZ = 'America/New_York';
 const SUMMARY_PREFIX = 'Discovery call:';
