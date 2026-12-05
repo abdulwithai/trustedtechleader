@@ -16,6 +16,7 @@ import {
 } from './api';
 import SlotPicker, { formatRange } from './SlotPicker';
 import Turnstile, { type TurnstileHandle } from './Turnstile';
+import BookingFooter from './BookingFooter';
 import { useVisitorPrefs } from './timezones';
 import { getAttribution } from '@/lib/attribution';
 
@@ -48,6 +49,28 @@ export function validateBooking(values: FormValues): FormErrors {
 }
 
 const FIELD_ORDER: (keyof FormValues)[] = ['name', 'email', 'company', 'website', 'need'];
+
+/** Same limits as validateBooking, so a prefilled value is never over the form's own limits. */
+const PREFILL_MAX: Record<keyof FormValues, number> = { name: 100, email: 200, company: 150, website: 200, need: 1000 };
+
+/**
+ * The visitor's own details from a booking link (?name=&email=&company=&website=&need=). Control characters
+ * are removed, text is trimmed and capped (UTF-16 length, as the form and server count it). Empty values are
+ * left out. The visitor can still edit every field, and nothing is submitted from here.
+ */
+export function prefillFrom(search: string): Partial<FormValues> {
+  const params = new URLSearchParams(search);
+  const out: Partial<FormValues> = {};
+  for (const key of FIELD_ORDER) {
+    const raw = params.get(key);
+    if (!raw) continue;
+    const text = raw.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s{2,}/g, ' ').trim().slice(0, PREFILL_MAX[key]);
+    // Do not keep a lone high surrogate left by the cut.
+    const value = text.replace(/[\uD800-\uDBFF]$/, '');
+    if (value) out[key] = value;
+  }
+  return out;
+}
 
 /** Confirmation values are only trusted when they parse as a real instant (the honeypot reply has nulls). */
 function validInstant(iso: string | null | undefined): iso is string {
@@ -182,6 +205,20 @@ export default function BookingWidget() {
     };
   }, [configTick]);
 
+  // Prefill the details from the booking link, into empty fields only. Runs once after mount, so the
+  // server-rendered page and the first client render match.
+  useEffect(() => {
+    const prefill = prefillFrom(window.location.search);
+    if (Object.keys(prefill).length === 0) return;
+    setValues((prev) => {
+      const next = { ...prev };
+      for (const key of FIELD_ORDER) {
+        if (!next[key] && prefill[key]) next[key] = prefill[key] as string;
+      }
+      return next;
+    });
+  }, []);
+
   // Move focus to the step heading on step change, but not on first render.
   useEffect(() => {
     if (!mounted.current) {
@@ -257,8 +294,77 @@ export default function BookingWidget() {
 
   const headingProps = { ref: headingRef, tabIndex: -1 } as const;
 
+  // Left column of the card: host, service and what to expect. Stays visible on every step.
+  const hostName = config?.ownerName?.trim() || SITE.name;
+  const hostMinutes = config?.meetingMinutes ?? 20;
+  const hostInitials = (() => {
+    const words = hostName.split(/\s+/).filter(Boolean);
+    if (words.length === 0) return 'TT';
+    if (words.length === 1) return Array.from(words[0]).slice(0, 2).join('').toUpperCase();
+    return `${Array.from(words[0])[0]}${Array.from(words[1])[0]}`.toUpperCase();
+  })();
+  const host = (
+    <aside className="book-host" aria-label="About this call">
+      <a className="book-host__back" href={SITE.url}>
+        <span aria-hidden="true">&larr;</span> Back
+      </a>
+      <div className="book-host__who">
+        <span className="book-avatar" aria-hidden="true">
+          {hostInitials}
+        </span>
+        <h2 className="book-host__name">{hostName}</h2>
+      </div>
+      <p className="book-host__service">
+        <span className="book-badge" aria-hidden="true">
+          FI
+        </span>
+        <span>Free intro call</span>
+      </p>
+      <p className="book-host__duration">
+        <Icon>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </Icon>
+        {hostMinutes} mins
+      </p>
+      <h3 className="book-host__subhead">What we&rsquo;ll cover</h3>
+      <ol className="booking-agenda">
+        <li>Where your leads come from today</li>
+        <li>The one or two fixes that matter most</li>
+        <li>Whether a plan fits. If not, we&rsquo;ll say so</li>
+      </ol>
+      <ul className="booking-host__trust">
+        <li>
+          <CheckIcon />
+          No payment or card needed
+        </li>
+        <li>
+          <CheckIcon />
+          Reschedule or cancel before the call
+        </li>
+      </ul>
+    </aside>
+  );
+
+  /** The whole booking card: host column, then the step content (columns 2 and 3), then the footer row. */
+  const card = (main: ReactNode) => (
+    <div className="book-card book-card--booking">
+      <div className="book-card__body">
+        {host}
+        <div className="book-panel">{main}</div>
+      </div>
+      <BookingFooter />
+    </div>
+  );
+
+  const pickHeading = (
+    <h2 className="booking-step__title booking-picker__heading" id={`${uid}-h-pick`} {...headingProps}>
+      Select date and time
+    </h2>
+  );
+
   if (configError) {
-    return (
+    return card(
       <div className="booking-widget">
         <div className="booking-alert" role="alert">
           <p>{configError}</p>
@@ -266,7 +372,7 @@ export default function BookingWidget() {
             Try again
           </button>
         </div>
-      </div>
+      </div>,
     );
   }
 
@@ -278,9 +384,10 @@ export default function BookingWidget() {
   const calendarUrl =
     booking && confirmedStart ? googleCalendarUrl(confirmedStart, booking.end, config?.meetingMinutes ?? 20, booking.meetLink) : null;
 
-  return (
+  return card(
     <div className="booking-widget" id={`${uid}-widget`}>
-      <ol className="booking-steps" aria-label="Booking progress">
+      {/* Visible step bar removed on the booking card; kept for screen readers. */}
+      <ol className="booking-steps visually-hidden" aria-label="Booking progress">
         {STEP_LABELS.map((label, i) => {
           const done = i < stepIndex;
           const current = i === stepIndex;
@@ -301,9 +408,6 @@ export default function BookingWidget() {
 
       {step === 'pick' && (
         <section aria-labelledby={`${uid}-h-pick`} className="booking-step">
-          <h2 className="booking-step__title" id={`${uid}-h-pick`} {...headingProps}>
-            Select a date and time
-          </h2>
           {notice ? (
             <div className="booking-alert" role="alert">
               <p>{notice}</p>
@@ -311,6 +415,7 @@ export default function BookingWidget() {
           ) : null}
           {config && zone ? (
             <SlotPicker
+              heading={pickHeading}
               maxDaysAhead={config.maxDaysAhead}
               selected={picked}
               onSelect={onPick}
@@ -323,9 +428,12 @@ export default function BookingWidget() {
               onHour12Change={changeHour12}
             />
           ) : (
-            <p className="booking-status" role="status">
-              Loading calendar&hellip;
-            </p>
+            <>
+              {pickHeading}
+              <p className="booking-status" role="status">
+                Loading calendar&hellip;
+              </p>
+            </>
           )}
         </section>
       )}

@@ -253,7 +253,7 @@ export async function createFileStore({ dataDir, now = () => Date.now(), uuid = 
     /**
      * Patches a booking. Supported keys: startMs, endMs, status, cancelReason, sequence, flags.
      * @param {string} id
-     * @param {{ startMs?: number, endMs?: number, status?: 'confirmed' | 'cancelled', cancelReason?: string, sequence?: number, flags?: Record<string, string> }} patch
+     * @param {{ startMs?: number, endMs?: number, status?: 'confirmed' | 'cancelled', cancelReason?: string, sequence?: number, meetLink?: string | null, flags?: Record<string, string> }} patch
      */
     async update(id, patch) {
       return mutate((list) => {
@@ -264,6 +264,7 @@ export async function createFileStore({ dataDir, now = () => Date.now(), uuid = 
         if (patch.status !== undefined) record.status = patch.status;
         if (patch.cancelReason !== undefined) record.cancelReason = patch.cancelReason;
         if (patch.sequence !== undefined) record.sequence = patch.sequence;
+        if (patch.meetLink !== undefined) record.meetLink = patch.meetLink;
         Object.assign(record, pickFlags(patch.flags));
         record.updatedAt = iso(now());
         return toBooking(record);

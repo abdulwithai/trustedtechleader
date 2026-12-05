@@ -14,6 +14,7 @@ import {
   validateSlotsQuery,
 } from '../src/validate.mjs';
 import { ApiError, ValidationError } from '../src/errors.mjs';
+import { normalizeSource, parseStoredSource, sourceToJson, SOURCE_JSON_MAX, SOURCE_TAG_MAX } from '../src/validate.mjs';
 
 const validBody = () => ({
   start: '2026-12-07T10:00:00Z',
@@ -152,4 +153,64 @@ test('validateManageInput requires a token in the body', () => {
 
 test('cleanText strips control characters but keeps newlines and tabs', () => {
   assert.equal(cleanText('a\u0000b\u0007c\nd\te  '), 'abc\nd\te');
+});
+
+test('from and ref are trimmed and capped at 100 characters', () => {
+  const out = normalizeSource({ from: '  pricing  ', ref: 'r'.repeat(300) });
+  assert.equal(out.from, 'pricing');
+  assert.equal(out.ref.length, SOURCE_TAG_MAX);
+  assert.equal(SOURCE_TAG_MAX, 100);
+});
+
+test('from and ref drop control characters and line breaks', () => {
+  const out = normalizeSource({ from: 'a\nb\tc\u0007d', ref: 'partner\r\nX' });
+  assert.equal(out.from, 'a b cd');
+  assert.equal(out.ref, 'partner X');
+});
+
+test('from and ref ignore junk types, and a tag alone counts as attribution', () => {
+  assert.equal(normalizeSource({ from: 42, ref: ['x'] }), null);
+  assert.equal(normalizeSource({ from: { a: 1 }, ref: null }), null);
+  const out = normalizeSource({ from: 7, ref: 'partner-x', landing: '/services/seo/' });
+  assert.equal(out.from, '');
+  assert.equal(out.ref, 'partner-x');
+});
+
+test('from and ref never carry name or email into the tracking source', () => {
+  const out = normalizeSource({ from: 'pricing', ref: 'linkedin', name: 'Jane Doe', email: 'jane@example.com' });
+  assert.equal('name' in out, false);
+  assert.equal('email' in out, false);
+  assert.equal(JSON.stringify(out).includes('jane@example.com'), false);
+  assert.equal(JSON.stringify(out).includes('Jane'), false);
+});
+
+test('validateBookInput keeps from and ref inside the source', () => {
+  const out = validateBookInput({ ...validBody(), source: { from: 'pricing', ref: 'linkedin-post', utm: { source: 'linkedin' } } });
+  assert.equal(out.source.from, 'pricing');
+  assert.equal(out.source.ref, 'linkedin-post');
+  assert.equal(out.source.utm.source, 'linkedin');
+});
+
+test('from and ref survive the stored JSON, and the 900-character cap still holds with everything at maximum', () => {
+  const huge = normalizeSource({
+    landing: 'a'.repeat(200),
+    referrer: 'r'.repeat(200),
+    bookFrom: 'b'.repeat(200),
+    from: 'f'.repeat(100),
+    ref: 'k'.repeat(100),
+    utm: { source: 's'.repeat(100), medium: 'm'.repeat(100), campaign: 'c'.repeat(100), term: 't'.repeat(100), content: 'x'.repeat(100) },
+    clickId: 'gclid',
+    pages: Array.from({ length: 10 }, () => 'p'.repeat(200)),
+  });
+  const json = sourceToJson(huge);
+  assert.ok(json.length <= SOURCE_JSON_MAX, `length ${json.length}`);
+  const back = parseStoredSource(json);
+  assert.equal(back.from, 'f'.repeat(100));
+  assert.equal(back.ref, 'k'.repeat(100));
+  assert.equal(back.clickId, 'gclid');
+});
+
+test('from and ref round-trip through the stored JSON unchanged', () => {
+  const normalized = normalizeSource({ from: 'pricing', ref: 'partner-x', landing: '/book/', pages: ['/book/'] });
+  assert.deepEqual(parseStoredSource(sourceToJson(normalized)), normalized);
 });

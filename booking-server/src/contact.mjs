@@ -1,6 +1,6 @@
 import { ValidationError } from './errors.mjs';
 import { cleanText } from './validate.mjs';
-import { escapeHtml, oneLine, slackText, SLACK_FIELD_MAX, SLACK_SECTION_MAX, SLACK_TEXT_MAX } from './templates.mjs';
+import { escapeHtml, oneLine, plainAddress, slackText, SLACK_FIELD_MAX, SLACK_SECTION_MAX, SLACK_TEXT_MAX } from './templates.mjs';
 
 /**
  * Contact form (POST /api/booking/contact). Submissions go to Slack and to the owner notification emails; nothing is stored.
@@ -98,6 +98,8 @@ export function renderContactEmail(data) {
     ['Phone', data.phone],
     ['Company', data.company],
   ].filter(([, value]) => value);
+  // Replies to this email are not reliable over every transport (Zoho Mail has no reply-to), so the address is shown as a link.
+  const mail = plainAddress(data.email);
   const text = [
     'New contact form message',
     '',
@@ -105,8 +107,7 @@ export function renderContactEmail(data) {
     '',
     'Message:',
     data.message,
-    '',
-    'Reply to this email to answer them directly.',
+    ...(mail ? ['', `Email them at ${mail}`] : []),
   ].join(String.fromCharCode(10));
   const html = [
     '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1a1a1a;">',
@@ -114,7 +115,9 @@ export function renderContactEmail(data) {
     ...rows.map(([label, value]) => `<p style="margin:4px 0;"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(oneLine(value))}</p>`),
     `<p style="margin:16px 0 4px;"><strong>Message:</strong></p>`,
     `<p style="margin:0;white-space:pre-wrap;">${escapeHtml(data.message)}</p>`,
-    '<p style="margin:16px 0 0;font-size:13px;color:#666;">Reply to this email to answer them directly.</p>',
+    mail
+      ? `<p style="margin:16px 0 0;font-size:16px;"><a href="mailto:${escapeHtml(mail)}" style="color:#1d4ed8;font-weight:bold;">Email them at ${escapeHtml(mail)}</a></p>`
+      : '',
     '</div>',
   ].join(String.fromCharCode(10));
   return { subject, text, html };

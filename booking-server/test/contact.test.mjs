@@ -3,7 +3,15 @@ import assert from 'node:assert/strict';
 import { createServer } from '../src/server.mjs';
 import { parseConfig } from '../src/config.mjs';
 import { createLogger } from '../src/logger.mjs';
-import { validateContactInput, renderContactSlack } from '../src/contact.mjs';
+import { validateContactInput, renderContactSlack, renderContactEmail } from '../src/contact.mjs';
+
+test('contact email shows the visitor address as a mailto link and never promises a reply', () => {
+  const mail = renderContactEmail({ name: 'Jane Doe', email: 'jane@example.com', phone: '', company: '', message: 'Hello there' });
+  assert.match(mail.text, /^Email them at jane@example\.com$/m);
+  assert.ok(mail.html.includes('href="mailto:jane@example.com"'));
+  assert.doesNotMatch(mail.text + mail.html, /reply/i);
+  assert.match(mail.subject, /Jane Doe/);
+});
 
 // No Slack webhook is reached: every Slack send is a fake that records its payload.
 const config = parseConfig({ ALLOWED_ORIGINS: 'https://trustedtechleader.com' });

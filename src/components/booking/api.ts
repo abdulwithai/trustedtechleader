@@ -35,6 +35,8 @@ export type BookSource = {
   utm?: Partial<Record<'source' | 'medium' | 'campaign' | 'term' | 'content', string>>;
   clickId?: '' | 'gclid' | 'fbclid' | 'msclkid';
   pages: string[];
+  from?: string;
+  ref?: string;
 };
 
 export type BookInput = {

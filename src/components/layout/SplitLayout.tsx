@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 type SplitLayoutProps = {
-  /** Left column content (usually a SectionHead or heading plus copy). */
+  /** Left column content (usually a heading plus copy). */
   head: ReactNode;
   /** Right column content. */
   children: ReactNode;

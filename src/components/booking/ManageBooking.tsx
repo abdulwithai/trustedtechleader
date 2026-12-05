@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import {
   BookingApiError,
@@ -48,7 +47,8 @@ function takeTokenFromLocation(): string {
   }
   if (fromUrl) {
     try {
-      window.history.replaceState(null, '', MANAGE_PATH);
+      // Keep the current path (/book/manage/ or a direct manage path), drop only the token.
+      window.history.replaceState(null, '', window.location.pathname || MANAGE_PATH);
     } catch {
       // URL cleanup is best effort.
     }
@@ -218,7 +218,7 @@ export default function ManageBooking() {
       <div className="booking-alert" role="alert">
         <p>This link is missing its booking token. Open the full "Manage your booking" link you saved when booking.</p>
         <p>
-          <Link href="/book/">Book a new call</Link>
+          <a href="/book/">Book a new call</a>
         </p>
       </div>
     );
@@ -229,7 +229,7 @@ export default function ManageBooking() {
       <div className="booking-alert" role="alert">
         <p>We could not find this booking. The link may be wrong, or the booking may have been removed.</p>
         <p>
-          <Link href="/book/">Book a new call</Link>
+          <a href="/book/">Book a new call</a>
         </p>
       </div>
     );
@@ -302,7 +302,7 @@ export default function ManageBooking() {
           {details}
           {isCancelled ? (
             <p>
-              Want to talk anyway? <Link href="/book/">Book a new time</Link>.
+              Want to talk anyway? <a href="/book/">Book a new time</a>.
             </p>
           ) : isPast ? (
             <p>This call has already started or passed, so it can no longer be changed. Email us if you need help.</p>
@@ -413,12 +413,12 @@ export default function ManageBooking() {
             <>
               <p>We have let the other side know. You will get a cancellation email shortly.</p>
               <p>
-                Want to talk later? <Link href="/book/">Book a new time</Link>.
+                Want to talk later? <a href="/book/">Book a new time</a>.
               </p>
             </>
           ) : (
             <p>
-              Your call is canceled. You can <Link href="/book/">book a new time</Link> any time.
+              Your call is canceled. You can <a href="/book/">book a new time</a> any time.
             </p>
           )}
         </section>

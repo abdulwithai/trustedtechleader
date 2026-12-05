@@ -45,6 +45,16 @@ export function oneLine(value) {
 }
 
 /**
+ * A single-line address that is safe to show and to use in a mailto link, or null. Same shape as the contact form check.
+ * @param {unknown} value
+ * @returns {string | null}
+ */
+export function plainAddress(value) {
+  const text = oneLine(value);
+  return /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/.test(text) ? text : null;
+}
+
+/**
  * Returns the URL only when it is http(s); otherwise null (blocks javascript: and similar).
  * @param {unknown} value
  * @returns {string | null}
@@ -200,6 +210,8 @@ function originLines(d) {
     { label: 'Landing page', text: source.landing, max: 300 },
     { label: 'Viewed', text: source.pages.join(' > '), max: 1000 },
     { label: 'Campaign', text: campaign, max: 300 },
+    { label: 'Link from', text: source.from, max: 100 },
+    { label: 'Link ref', text: source.ref, max: 100 },
     { label: 'Click id', text: source.clickId, max: 300 },
   ].filter(({ text }) => text);
 }
@@ -231,16 +243,20 @@ export function renderOwnerEmail(kind, d) {
     ...ownerTimeLines(d.startMs, d),
     ...(d.previousStartMs ? ownerTimeLines(d.previousStartMs, d, 'Previously, ') : []),
   ];
+  const mail = plainAddress(d.email);
   const meet = safeHttpUrl(d.meetLink);
   const need = kind === 'booked' || kind === 'rescheduled' ? String(d.need ?? '').trim() : '';
   const reason = oneLine(d.reason);
   const details = ownerDetails(d);
   const origin = kind === 'reminder1' ? [] : originLines(d);
 
+  // Replies to the owner's email are not reliable over every transport (Zoho Mail has no reply-to), so the
+  // visitor's address is shown as a link instead.
   const textLines = [
     headline,
     '',
     ...times.map(({ label, text }) => `${label}: ${text}`),
+    ...(mail ? [`Email them at ${mail}`] : []),
     ...(kind !== 'cancelled' && meet ? [`Meeting link: ${meet}`] : []),
     ...(reason ? [`Reason given: ${reason}`] : []),
     '',
@@ -264,6 +280,9 @@ export function renderOwnerEmail(kind, d) {
   const htmlInner = [
     `<h2 style="margin:0 0 12px;font-size:18px;">${escapeHtml(headline)}</h2>`,
     ...times.map(({ label, text }) => row(label, text)),
+    mail
+      ? `<p style="margin:12px 0 0;font-size:16px;"><a href="mailto:${escapeHtml(mail)}" style="color:#1d4ed8;font-weight:bold;">Email them at ${escapeHtml(mail)}</a></p>`
+      : '',
     kind !== 'cancelled' && meet ? button(meet, 'Open meeting link') : '',
     reason ? row('Reason given', reason) : '',
     ...detailHtml,

@@ -1,5 +1,6 @@
 # Deploys to trustedtechleader.com whenever code lands on the `production` branch.
 # Secrets needed: DEPLOY_SSH_KEY (private key for user `trustedtechleader` on the server), DEPLOY_HOST.
+# Optional: DEPLOY_KNOWN_HOSTS (output of `ssh-keyscan -H <host>`, verified out of band). When set, the host key is pinned to it.
 name: deploy-production
 
 on:
@@ -11,6 +12,9 @@ concurrency:
   group: deploy-production
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-24.04
@@ -20,9 +24,15 @@ jobs:
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
           install -m 700 -d ~/.ssh
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
-          ssh -i ~/.ssh/deploy_key "trustedtechleader@$DEPLOY_HOST" 'bash /opt/trustedtechleader/deploy.sh'
+          if [ -n "$DEPLOY_KNOWN_HOSTS" ]; then
+            printf '%s\n' "$DEPLOY_KNOWN_HOSTS" >> ~/.ssh/known_hosts
+          else
+            echo "::warning::DEPLOY_KNOWN_HOSTS is not set, so the server host key is not pinned (falling back to ssh-keyscan)."
+            ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+          fi
+          ssh -o StrictHostKeyChecking=yes -i ~/.ssh/deploy_key "trustedtechleader@$DEPLOY_HOST" 'bash /opt/trustedtechleader/deploy.sh'

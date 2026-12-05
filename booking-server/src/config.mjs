@@ -111,6 +111,38 @@ function strVar(env, name, fallback = '') {
 }
 
 /**
+ * Strict boolean: "true" or "false" (any case). Anything else is a ConfigError, so typos do not silently turn things off.
+ * @param {Record<string, string | undefined>} env
+ * @param {string} name
+ * @param {boolean} fallback
+ */
+function boolVar(env, name, fallback) {
+  const raw = strVar(env, name).toLowerCase();
+  if (raw === '') return fallback;
+  if (raw === 'true') return true;
+  if (raw === 'false') return false;
+  throw new ConfigError(`${name} must be "true" or "false"`);
+}
+
+/**
+ * Absolute https URL without trailing slashes.
+ * @param {Record<string, string | undefined>} env
+ * @param {string} name
+ * @param {string} fallback
+ */
+function httpsUrlVar(env, name, fallback) {
+  const raw = strVar(env, name, fallback).replace(/\/+$/, '');
+  let url;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new ConfigError(`${name} must be an absolute https URL`);
+  }
+  if (url.protocol !== 'https:') throw new ConfigError(`${name} must be an https URL`);
+  return raw;
+}
+
+/**
  * Parses configuration from an env-like object. Pure: never reads files.
  * Missing integration variables are allowed (the integration is reported as not configured).
  * Malformed values throw ConfigError.
@@ -128,7 +160,8 @@ export function parseConfig(env = {}) {
   }
 
   const originsRaw = strVar(env, 'ALLOWED_ORIGINS', siteOrigin);
-  const allowedOrigins = [...new Set(originsRaw.split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean))];
+  const originList = originsRaw.split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean);
+  const allowedOrigins = [...new Set(originList)];
 
   const timezone = strVar(env, 'OWNER_TIMEZONE', 'America/New_York');
   if (!isValidTimezone(timezone)) throw new ConfigError('OWNER_TIMEZONE must be a valid IANA timezone, e.g. Europe/Berlin');
@@ -164,7 +197,49 @@ export function parseConfig(env = {}) {
   const emailFrom = strVar(env, 'EMAIL_FROM');
   // 'sendmail' uses the server's own mail system (Postfix); no API key needed. Default 'resend' keeps old setups working.
   const emailTransport = strVar(env, 'EMAIL_TRANSPORT', 'resend') || 'resend';
-  if (!['resend', 'sendmail'].includes(emailTransport)) throw new ConfigError('EMAIL_TRANSPORT must be "resend" or "sendmail"');
+  if (!['resend', 'sendmail', 'zoho'].includes(emailTransport)) {
+    throw new ConfigError('EMAIL_TRANSPORT must be "resend", "sendmail" or "zoho"');
+  }
+
+  // Zoho (Mail API now, Calendar later). Credentials come from a Zoho "Self Client" (see README).
+  const zohoClientId = strVar(env, 'ZOHO_CLIENT_ID');
+  const zohoClientSecret = strVar(env, 'ZOHO_CLIENT_SECRET');
+  const zohoRefreshToken = strVar(env, 'ZOHO_REFRESH_TOKEN');
+  const zohoConfigured = Boolean(zohoClientId && zohoClientSecret && zohoRefreshToken);
+  const zohoAccountsUrl = httpsUrlVar(env, 'ZOHO_ACCOUNTS_URL', 'https://accounts.zoho.com');
+  const zohoMailApiUrl = httpsUrlVar(env, 'ZOHO_MAIL_API_URL', 'https://mail.zoho.com');
+  const zohoMailAccountId = strVar(env, 'ZOHO_MAIL_ACCOUNT_ID');
+  if (zohoMailAccountId && !/^\d+$/.test(zohoMailAccountId)) throw new ConfigError('ZOHO_MAIL_ACCOUNT_ID must be numeric');
+  if (emailTransport === 'zoho' && !zohoConfigured) {
+    throw new ConfigError('EMAIL_TRANSPORT=zoho needs ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET and ZOHO_REFRESH_TOKEN');
+  }
+
+  // Zoho Calendar (see zoho-calendar.mjs). Only in file mode: in Google mode Google Calendar is the calendar,
+  // so these flags are reported as ignored instead of writing to a second calendar.
+  const zohoSyncRequested = boolVar(env, 'ZOHO_CALENDAR_SYNC', false);
+  const zohoBlockBusyRequested = boolVar(env, 'ZOHO_CALENDAR_BLOCK_BUSY', false);
+  const zohoCalendarUid = strVar(env, 'ZOHO_CALENDAR_UID');
+  const zohoCalendarApiUrl = httpsUrlVar(env, 'ZOHO_CALENDAR_API_URL', 'https://calendar.zoho.com');
+  // ZOHO_MEETING_LINKS: each file-mode booking gets a Zoho Meeting, created as a Zoho Calendar event (needs the sync).
+  const zohoMeetingLinksRequested = boolVar(env, 'ZOHO_MEETING_LINKS', false);
+  if (zohoSyncRequested && !zohoConfigured) {
+    throw new ConfigError('ZOHO_CALENDAR_SYNC=true needs ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET and ZOHO_REFRESH_TOKEN');
+  }
+  if (zohoMeetingLinksRequested && !zohoSyncRequested) {
+    throw new ConfigError('ZOHO_MEETING_LINKS=true needs ZOHO_CALENDAR_SYNC=true (the Zoho Meeting is created with the calendar event)');
+  }
+  if (zohoBlockBusyRequested && !zohoConfigured) {
+    throw new ConfigError('ZOHO_CALENDAR_BLOCK_BUSY=true needs ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET and ZOHO_REFRESH_TOKEN');
+  }
+  if (zohoBlockBusyRequested && !ownerEmail) {
+    throw new ConfigError('ZOHO_CALENDAR_BLOCK_BUSY=true needs OWNER_EMAIL (Zoho free/busy is looked up per user)');
+  }
+  if (googleConfigured && (zohoSyncRequested || zohoBlockBusyRequested)) {
+    warnings.push('ZOHO_CALENDAR_SYNC and ZOHO_CALENDAR_BLOCK_BUSY are ignored in Google mode (Google Calendar is the calendar)');
+  }
+  if (googleConfigured && zohoMeetingLinksRequested) {
+    warnings.push('ZOHO_MEETING_LINKS is ignored in Google mode (Google Calendar creates the Meet links)');
+  }
 
   const slackUrl = strVar(env, 'SLACK_WEBHOOK_URL');
   if (slackUrl && !slackUrl.startsWith('https://')) throw new ConfigError('SLACK_WEBHOOK_URL must be an https URL');
@@ -174,6 +249,19 @@ export function parseConfig(env = {}) {
   const turnstileSecretKey = strVar(env, 'TURNSTILE_SECRET_KEY');
   if (Boolean(turnstileSiteKey) !== Boolean(turnstileSecretKey)) {
     throw new ConfigError('TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY must both be set, or both left empty to turn the CAPTCHA off');
+  }
+
+  // CRM (/crm, see src/crm). Login needs a password hash and a session secret; both or neither.
+  const crmHash = strVar(env, 'CRM_PASSWORD_HASH');
+  const crmSecret = strVar(env, 'CRM_SESSION_SECRET');
+  if (Boolean(crmHash) !== Boolean(crmSecret)) {
+    throw new ConfigError('CRM_PASSWORD_HASH and CRM_SESSION_SECRET must both be set, or both left empty to turn the CRM off');
+  }
+  if (crmHash && !crmHash.startsWith('scrypt$')) {
+    throw new ConfigError('CRM_PASSWORD_HASH must start with scrypt$ (generate one with: npm run crm:password)');
+  }
+  if (crmSecret && crmSecret.length < 32) {
+    throw new ConfigError('CRM_SESSION_SECRET must be at least 32 characters (generate one with: npm run crm:password)');
   }
 
   return {
@@ -205,11 +293,29 @@ export function parseConfig(env = {}) {
       workingHours: parseWorkingHours(env.WORKING_HOURS),
     },
     email: {
-      configured: Boolean(emailFrom && (emailTransport === 'sendmail' || resendKey)),
+      configured: Boolean(emailFrom && (emailTransport === 'sendmail' || (emailTransport === 'zoho' ? zohoConfigured : resendKey))),
       transport: emailTransport,
       sendmailPath: strVar(env, 'SENDMAIL_PATH', '/usr/sbin/sendmail') || '/usr/sbin/sendmail',
       apiKey: resendKey,
       from: emailFrom,
+    },
+    zoho: {
+      configured: zohoConfigured,
+      clientId: zohoClientId,
+      clientSecret: zohoClientSecret,
+      refreshToken: zohoRefreshToken,
+      accountsUrl: zohoAccountsUrl,
+      mailApiUrl: zohoMailApiUrl,
+      mailAccountId: zohoMailAccountId,
+    },
+    // enabled: bookings are written to Zoho Calendar (file mode only). blockBusy: Zoho busy times block slots.
+    // meetingLinks: the calendar events carry a Zoho Meeting, and its guest link goes to visitors (file mode only).
+    zohoCalendar: {
+      enabled: zohoSyncRequested && !googleConfigured,
+      blockBusy: zohoBlockBusyRequested && !googleConfigured,
+      meetingLinks: zohoMeetingLinksRequested && !googleConfigured,
+      calendarUid: zohoCalendarUid,
+      apiUrl: zohoCalendarApiUrl,
     },
     slack: {
       configured: Boolean(slackUrl),
@@ -223,6 +329,13 @@ export function parseConfig(env = {}) {
     },
     reminders: {
       intervalMinutes: intVar(env, 'REMINDER_INTERVAL_MINUTES', 5, { min: 1, max: 60 }),
+    },
+    // Secrets stay here only: describeConfig reports crm as a boolean.
+    crm: {
+      enabled: Boolean(crmHash && crmSecret),
+      passwordHash: crmHash || null,
+      sessionSecret: crmSecret || null,
+      cookieSecure: boolVar(env, 'CRM_COOKIE_SECURE', true),
     },
     // Global cap on new bookings (POST /book) across all clients. See booking-cap.mjs.
     bookingCap: {
@@ -251,7 +364,7 @@ export function ownerRecipients(config) {
  * Values already set in the real environment win over the file.
  * @param {{ env?: Record<string, string | undefined>, envFile?: string }} [options]
  */
-export function loadConfig({ env = process.env, envFile = ENV_FILE } = {}) {
+export function loadConfig({ env = process.env, envFile = process.env.ENV_FILE || ENV_FILE } = {}) {
   let envFileLoaded = false;
   if (env === process.env && existsSync(envFile)) {
     process.loadEnvFile(envFile);
@@ -282,7 +395,13 @@ export function describeConfig(config) {
     busyCalendarCount: config.google.busyCalendarIds.length,
     google: config.google.configured,
     email: config.email.configured,
+    emailTransport: config.email.transport,
+    zoho: config.zoho.configured,
+    zohoCalendarSync: config.zohoCalendar.enabled,
+    zohoCalendarBlockBusy: config.zohoCalendar.blockBusy,
+    zohoMeetingLinks: config.zohoCalendar.meetingLinks,
     slack: config.slack.configured,
+    crm: config.crm.enabled,
     turnstile: config.turnstile.enabled,
     meetingMinutes: config.availability.meetingMinutes,
     bufferMinutes: config.availability.bufferMinutes,

@@ -4,6 +4,7 @@ import { DM_Sans, JetBrains_Mono, Sora } from 'next/font/google';
 import { SITE } from '@/lib/site';
 import Tracking from '@/components/Tracking';
 import AttributionTracker from '@/components/AttributionTracker';
+import ChatWidget from '@/components/chat/ChatWidget';
 import '@/styles/tokens.css';
 import '@/styles/global.css';
 import '@/styles/chrome.css';
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         <Tracking />
         <AttributionTracker />
+        <ChatWidget />
       </body>
     </html>
   );

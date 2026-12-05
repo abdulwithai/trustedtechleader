@@ -165,7 +165,7 @@ test('hourly cap: the request over the limit gets 429 booking_capacity with Retr
   assert.equal(res.status, 429);
   const body = await res.json();
   assert.equal(body.error, 'booking_capacity');
-  assert.match(body.message, /hello@trustedtechleader\.com/);
+  assert.match(body.message, /abdul@trustedtechleader\.com/);
   // The clock is fixed, so the oldest counted booking leaves the hour exactly 3600 s from now.
   assert.equal(res.headers.get('retry-after'), '3600');
 });

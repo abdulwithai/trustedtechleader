@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node src/server.mjs",
     "test": "node --test \"test/*.test.mjs\"",
-    "auth": "node scripts/google-auth.mjs"
+    "auth": "node scripts/google-auth.mjs",
+    "crm:password": "node scripts/crm-password.mjs"
   },
   "dependencies": {
     "luxon": "^3.7.2"
