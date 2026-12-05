@@ -29,7 +29,7 @@ Open **Triggers** (clock icon), click the three dots next to `sendTtlReminders`,
 ## Things to know
 
 - **Daily limit:** a Google Workspace account can send about 1,500 emails per day through Apps Script. A free Gmail account can send about 100. Each start time uses up to 2 emails (a reschedule can trigger up to 2 more). Check **Remaining daily quota** in the Apps Script dashboard if you run many bookings.
-- **Sender:** emails show the name TrustedTechLeader, but they come from your Gmail address. Replies go to hello@trustedtechleader.com.
+- **Sender:** emails show the name TrustedTechLeader, but they come from your Gmail address. Replies go to abdul@trustedtechleader.com.
 - **Double emails:** the booking server sends its own reminders only if its email settings are filled in (`RESEND_API_KEY` and `EMAIL_FROM`). If those are not set, there is no duplicate. If they are set, either remove them from the booking server settings or accept that customers may get two reminders.
 - **Each reminder goes out once per call time.** The script records each send on the calendar event (private fields `ttlGasRem24` and `ttlGasRem1`, which hold the call time, plus `ttlGasSeen` and `ttlGasSeenStart`). Do not delete those fields by hand.
 - **Bookings made before setup:** a booking made before this script was installed is timed from its original creation time if it was rescheduled before the script first saw it.
