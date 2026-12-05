@@ -108,7 +108,7 @@ Limits to know:
 
 ### Cloudflare Turnstile (optional, anti-bot)
 
-Turnstile adds a CAPTCHA to the booking form. It turns on only when **both** variables are set:
+Turnstile adds a CAPTCHA to the booking form, the contact form and the public CRM form submissions (`POST /contact`, `POST /forms/submit`). It turns on only when **both** variables are set:
 
 1. In the Cloudflare dashboard, go to Turnstile, choose **Add widget**, and add the hostname `trustedtechleader.com`. Pick the **Managed** mode.
 2. Put the **Site key** in `TURNSTILE_SITE_KEY` (public: the server sends it to the page through `GET /config`) and the **Secret key** in `TURNSTILE_SECRET_KEY` (private: never logged, never returned).
@@ -116,7 +116,7 @@ Turnstile adds a CAPTCHA to the booking form. It turns on only when **both** var
 
 - Unset (or both empty) means off. Behavior is exactly as before, and `/config` returns `turnstileSiteKey: null`.
 - Setting only one of the two is a startup error, so a half-configured CAPTCHA cannot go live by accident.
-- Fail closed: a missing or failed check on `POST /book` never creates a booking. A visitor who fails the check gets 400 `captcha_failed`. If Cloudflare cannot be reached (or the secret is wrong), they get 503 `captcha_unavailable` with the email fallback. A failed check does not use up the booking cap. Cancel, reschedule and manage are not affected.
+- Fail closed: a missing or failed check on `POST /book`, `POST /contact` or `POST /forms/submit` never creates a booking or sends or stores a message. A visitor who fails the check gets 400 `captcha_failed`. If Cloudflare cannot be reached (or the secret is wrong), they get 503 `captcha_unavailable` with the email fallback. A failed check does not use up the booking cap. Cancel, reschedule and manage are not affected.
 - Local testing only: Cloudflare publishes dummy keys that always pass (site `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`). Never use them in production.
 
 ### Zoho Calendar sync (optional, file mode)

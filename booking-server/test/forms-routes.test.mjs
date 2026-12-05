@@ -8,6 +8,7 @@ import { parseConfig } from '../src/config.mjs';
 import { createLeadStore } from '../src/crm/store.mjs';
 import { createCrmHandler, CRM_PREFIX } from '../src/crm/handler.mjs';
 import { hashPassword } from '../src/crm/auth.mjs';
+import { ApiError } from '../src/errors.mjs';
 import { validateFeature } from '../src/features/index.mjs';
 import createFeature from '../src/features/forms/index.mjs';
 import { createFakeEmail, createCapturingLog } from './support/fake-google.mjs';
@@ -485,5 +486,81 @@ describe('the store survives a restart', () => {
     assert.equal(list.body.forms.length, 1);
     assert.equal(list.body.forms[0].submissionCount, 1);
     await rm(dataDir, { recursive: true, force: true });
+  });
+});
+
+describe('forms submit: the CAPTCHA hook (verifyCaptcha)', () => {
+  let dataDir;
+  let leadStore;
+  let email;
+  let feature;
+  const ROUTE_CTX = { url: new URL('http://localhost/'), headers: {}, ip: '203.0.113.9' };
+  const submitRun = () => feature.publicRoutes['POST /forms/submit'].run;
+  /** The CRM route for a method and a sample path, matched the way the server matches it. */
+  const crmRoute = (method, path) => feature.crmRoutes.find((r) => r.method === method && r.pattern.test(path));
+
+  before(async () => {
+    dataDir = await mkdtemp(join(tmpdir(), 'ttl-forms-captcha-'));
+    const config = parseConfig({ ALLOWED_ORIGINS: ORIGIN, DATA_DIR: dataDir, OWNER_TIMEZONE: 'UTC', OWNER_EMAIL: OWNER, PUBLIC_SITE_URL: ORIGIN });
+    leadStore = await createLeadStore({ dataDir });
+    email = createFakeEmail();
+    feature = validateFeature(await createFeature({
+      config, leadStore, email, log: createCapturingLog(), dataDir, now: () => NOW, publicSiteUrl: ORIGIN,
+    }), 'forms');
+    // Create the form through the feature's own CRM route, the same way the CRM does.
+    await crmRoute('POST', '/forms').run({ ...ROUTE_CTX, body: contactBody, params: [] });
+  });
+  after(async () => { await rm(dataDir, { recursive: true, force: true }); });
+
+  const submissionCount = async () => {
+    const id = (await crmRoute('GET', '/forms').run({ ...ROUTE_CTX, body: {}, params: [] })).body.forms[0].id;
+    const list = crmRoute('GET', `/forms/${id}/submissions`);
+    return (await list.run({ ...ROUTE_CTX, body: {}, params: ['', id] })).body.total;
+  };
+
+  test('a verifyCaptcha that throws captcha_failed rejects, stores no submission and records no lead', async () => {
+    const leadsBefore = JSON.stringify(await leadStore.list());
+    const emailsBefore = email.sent.length;
+    const countBefore = await submissionCount();
+    const verifyCaptcha = async () => {
+      throw new ApiError(400, 'captcha_failed', 'Please complete the security check and try again.');
+    };
+    await assert.rejects(
+      submitRun()({ ...ROUTE_CTX, body: { slug: 'contact', values: validValues }, verifyCaptcha }),
+      (err) => err instanceof ApiError && err.code === 'captcha_failed' && err.status === 400,
+    );
+    assert.equal(await submissionCount(), countBefore, 'no submission stored');
+    assert.equal(JSON.stringify(await leadStore.list()), leadsBefore, 'no lead recorded');
+    assert.equal(email.sent.length, emailsBefore, 'no email sent');
+  });
+
+  test('a verifyCaptcha that resolves lets the submission succeed as before, and sees the body with the token', async () => {
+    const countBefore = await submissionCount();
+    const seen = [];
+    const verifyCaptcha = async (body) => { seen.push(body); };
+    const body = { slug: 'contact', values: { ...validValues, email: 'captcha-ok@example.com' }, turnstileToken: 'some-token' };
+    const result = await submitRun()({ ...ROUTE_CTX, body, verifyCaptcha });
+    assert.equal(result.status, 201);
+    assert.equal(result.body.ok, true);
+    assert.equal(result.body.message, 'Thanks, we will reply soon.');
+    assert.equal(await submissionCount(), countBefore + 1, 'the submission is stored');
+    assert.equal(seen.length, 1);
+    assert.equal(seen[0].turnstileToken, 'some-token');
+  });
+
+  test('the honeypot short-circuits before verifyCaptcha is called', async () => {
+    let calls = 0;
+    const verifyCaptcha = async () => { calls += 1; throw new ApiError(400, 'captcha_failed', 'no'); };
+    const result = await submitRun()({ ...ROUTE_CTX, body: { slug: 'contact', values: validValues, hp: 'spam' }, verifyCaptcha });
+    assert.equal(result.status, 201);
+    assert.equal(result.body.ok, true);
+    assert.equal(calls, 0);
+  });
+
+  test('with no verifyCaptcha (CAPTCHA off) the submission succeeds without a token', async () => {
+    const countBefore = await submissionCount();
+    const result = await submitRun()({ ...ROUTE_CTX, body: { slug: 'contact', values: { ...validValues, email: 'off@example.com' } } });
+    assert.equal(result.status, 201);
+    assert.equal(await submissionCount(), countBefore + 1);
   });
 });

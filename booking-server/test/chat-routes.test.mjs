@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from '../src/server.mjs';
 import { parseConfig } from '../src/config.mjs';
+import { ApiError } from '../src/errors.mjs';
 import { createBookingService } from '../src/bookings.mjs';
 import { createFileStore } from '../src/store-file.mjs';
 import { createLeadStore } from '../src/crm/store.mjs';
@@ -238,6 +239,61 @@ describe('public routes', () => {
   test('a non-JSON start body is refused like every other public POST', async () => {
     const res = await fetch(`${base}/api/booking/chat/start`, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: 'x' });
     assert.equal(res.status, 415);
+  });
+});
+
+describe('CAPTCHA on POST /chat/start (route run, stubbed check)', () => {
+  // Looked up inside each test: the feature is only created in before(), after describe bodies run.
+  const startRun = (/** @type {object} */ ctx) => feature.publicRoutes['POST /chat/start'].run(ctx);
+  const captchaFailed = () => new ApiError(400, 'captcha_failed', 'The CAPTCHA check failed. Please try again.');
+
+  test('a failed check rejects the start with captcha_failed and stores nothing', async () => {
+    const beforeList = await (await crm('GET', '/chat/conversations?status=all')).json();
+    const beforeMails = mailer.sent.length;
+    await assert.rejects(
+      startRun({ body: { text: 'captcha should stop this', turnstileToken: 'bad' }, verifyCaptcha: async () => { throw captchaFailed(); } }),
+      (err) => err.status === 400 && err.code === 'captcha_failed',
+    );
+    const afterList = await (await crm('GET', '/chat/conversations?status=all')).json();
+    assert.equal(afterList.conversations.length, beforeList.conversations.length);
+    assert.equal(mailer.sent.length, beforeMails, 'no owner email');
+  });
+
+  test('a passing check gets the whole body, including turnstileToken, and the start succeeds', async () => {
+    let seen = null;
+    const out = await startRun({
+      body: { text: 'with a token', turnstileToken: 'good-token' },
+      verifyCaptcha: async (b) => { seen = b; },
+    });
+    assert.equal(out.status, 201);
+    assert.ok(out.body.id && out.body.token);
+    assert.equal(seen.turnstileToken, 'good-token');
+  });
+
+  test('a honeypot hit is answered without calling the check', async () => {
+    let calls = 0;
+    const out = await startRun({
+      body: { text: 'spam', hp: 'http://spam.example' },
+      verifyCaptcha: async () => { calls += 1; },
+    });
+    assert.equal(out.status, 201);
+    assert.ok(out.body.token);
+    assert.equal(calls, 0);
+  });
+
+  test('invalid input is refused before the check runs (empty text)', async () => {
+    let calls = 0;
+    await assert.rejects(
+      startRun({ body: { text: '' }, verifyCaptcha: async () => { calls += 1; } }),
+      (err) => err.status === 400,
+    );
+    assert.equal(calls, 0);
+  });
+
+  test('with no check in ctx (CAPTCHA off), start works as before', async () => {
+    const out = await startRun({ body: { text: 'no captcha configured' } });
+    assert.equal(out.status, 201);
+    assert.ok(out.body.id && out.body.token);
   });
 });
 

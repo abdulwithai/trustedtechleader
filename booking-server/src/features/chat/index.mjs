@@ -53,13 +53,16 @@ export default async function createFeature({ config, leadStore, email, log, dat
     name: 'chat',
     publicRoutes: {
       // Start: the 'contact' limiter (few new conversations per IP). A honeypot hit is answered but not stored.
+      // The Turnstile check (when the CAPTCHA is on) runs inside core.start, after validation and before any write.
+      // Only start is gated: send, poll and identify need the visitor token that start issues.
       'POST /chat/start': {
         limiter: 'contact',
         body: true,
-        run: async ({ body }) => {
+        run: async ({ body, verifyCaptcha }) => {
           if (isHoneypotHit(body)) return { status: 201, body: fakeStart() };
           const source = body.source && typeof body.source === 'object' && !Array.isArray(body.source) ? body.source : undefined;
-          const out = await core.start({ name: body.name, email: body.email, text: body.text, source });
+          const captcha = verifyCaptcha ? () => verifyCaptcha(body) : undefined;
+          const out = await core.start({ name: body.name, email: body.email, text: body.text, source }, captcha);
           return { status: 201, body: out };
         },
       },

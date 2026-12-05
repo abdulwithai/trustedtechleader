@@ -4,6 +4,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseConfig } from '../src/config.mjs';
+import { ApiError } from '../src/errors.mjs';
 import { createLeadStore } from '../src/crm/store.mjs';
 import { createChatStore } from '../src/features/chat/store.mjs';
 import { createChatCore, IDLE_CLOSE_MS, SENDS_PER_MINUTE, SILENCE_MS } from '../src/features/chat/core.mjs';
@@ -479,6 +480,64 @@ describe('CRM inbox operations', () => {
     const env = await setup();
     try {
       assert.throws(() => env.core.listConversations({ status: 'deleted' }), (err) => err.status === 400);
+    } finally {
+      await env.cleanup();
+    }
+  });
+});
+
+describe('CAPTCHA check on start', () => {
+  test('a failed check rejects the start and writes nothing: no conversation, no lead, no owner email', async () => {
+    const env = await setup({ askEmailAfter: 0 });
+    try {
+      let leadCalls = 0;
+      const recordEvent = env.leadStore.recordEvent;
+      env.leadStore.recordEvent = async (...args) => { leadCalls += 1; return recordEvent(...args); };
+      const failed = new ApiError(400, 'captcha_failed', 'The CAPTCHA check failed. Please try again.');
+      await assert.rejects(
+        env.core.start({ text: 'hello', email: 'cap@example.com', name: 'Cap' }, async () => { throw failed; }),
+        (err) => err === failed && err.status === 400 && err.code === 'captcha_failed',
+      );
+      assert.equal(env.core.listConversations({ status: 'all' }).length, 0, 'no conversation stored');
+      assert.equal(leadCalls, 0, 'no lead recorded');
+      assert.equal(env.mailer.sent.length, 0, 'no owner email sent');
+    } finally {
+      await env.cleanup();
+    }
+  });
+
+  test('a passing check lets the start succeed, and the check runs once', async () => {
+    const env = await setup({ askEmailAfter: 0 });
+    try {
+      let calls = 0;
+      const out = await env.core.start({ text: 'hello there' }, async () => { calls += 1; });
+      assert.equal(calls, 1);
+      assert.ok(out.id && out.token);
+      assert.equal(env.core.listConversations({ status: 'all' }).length, 1);
+      assert.equal(env.mailer.sent.length, 1);
+    } finally {
+      await env.cleanup();
+    }
+  });
+
+  test('invalid input is refused before the check runs (empty text)', async () => {
+    const env = await setup({ askEmailAfter: 0 });
+    try {
+      let calls = 0;
+      await assert.rejects(env.core.start({ text: '   ' }, async () => { calls += 1; }), (err) => err.status === 400);
+      assert.equal(calls, 0, 'check never called for invalid input');
+      assert.equal(env.core.listConversations({ status: 'all' }).length, 0);
+    } finally {
+      await env.cleanup();
+    }
+  });
+
+  test('with no check given (CAPTCHA off), start works as before', async () => {
+    const env = await setup({ askEmailAfter: 0 });
+    try {
+      const out = await env.core.start({ text: 'no captcha here' });
+      assert.ok(out.id && out.token);
+      assert.equal(env.core.listConversations({ status: 'all' }).length, 1);
     } finally {
       await env.cleanup();
     }

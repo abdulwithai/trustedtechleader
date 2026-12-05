@@ -167,14 +167,18 @@ export function createChatCore({ store, leadStore, mailer, config, log, now, max
   return {
     /**
      * Starts a conversation with the first visitor message. Returns the id and token (the only time the token is shown).
+     * When verifyCaptcha is given (the CAPTCHA is on), it runs after validation and before any write: it throws on a
+     * failed check, so nothing is stored, no lead is linked and no owner email is sent.
      * @param {{ name?: unknown, email?: unknown, text: unknown, source?: unknown }} input
+     * @param {(() => Promise<void>) | undefined} [verifyCaptcha] the CAPTCHA check for this request (the route binds the body)
      */
-    async start(input) {
+    async start(input, verifyCaptcha) {
       const t = now();
       const text = cleanText('message', input.text, LIMITS.message);
       const name = cleanText('name', input.name, LIMITS.name, { required: false, multiline: false });
       const email = input.email === undefined || input.email === null || input.email === '' ? '' : cleanEmail(input.email);
       const source = capSource(input.source);
+      if (verifyCaptcha) await verifyCaptcha();
       const token = newToken();
       const id = randomUUID();
 

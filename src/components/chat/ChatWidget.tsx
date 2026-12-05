@@ -5,6 +5,8 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { getAttribution } from '@/lib/attribution';
+import { fetchConfig } from '@/components/booking/api';
+import Turnstile, { type TurnstileHandle } from '@/components/booking/Turnstile';
 import styles from './ChatWidget.module.css';
 
 // Same API base as the other site forms (see components/contact/ContactForm.tsx).
@@ -178,6 +180,14 @@ export default function ChatWidget() {
   const lastIdRef = useRef('');
   const messagesRef = useRef<Msg[]>([]); // mirror of messages, so merges and unread checks see the latest list
   const openRef = useRef(false);
+  // Turnstile: the site key is fetched lazily (first open with no conversation), never on mount. Tokens are single-use.
+  const [conversation, setConversation] = useState(false);
+  const [captchaSiteKey, setCaptchaSiteKey] = useState<string | null>(null);
+  const [configLoaded, setConfigLoaded] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const captchaRef = useRef<TurnstileHandle>(null);
+  const configRequested = useRef(false);
+  const mounted = useRef(false);
   const panelId = useId();
   const inputId = useId();
   const nameId = useId();
@@ -212,6 +222,14 @@ export default function ChatWidget() {
     setUnread(false);
     setAskEmail(false);
     setEmailDone(false);
+    setConversation(false);
+  }, []);
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
   }, []);
 
   // Opening the panel clears the unread dot and marks everything shown as seen.
@@ -220,8 +238,31 @@ export default function ChatWidget() {
     if (open) {
       setUnread(false);
       writeSeen(lastMessageId(messagesRef.current));
+      setConversation(readStored() !== null);
     }
   }, [open]);
+
+  /** Fetches the CAPTCHA site key. One request at a time; a failed fetch clears the guard so the next open or send retries. */
+  const loadCaptchaConfig = useCallback(() => {
+    if (configRequested.current) return;
+    configRequested.current = true;
+    fetchConfig()
+      .then((config) => {
+        if (!mounted.current) return;
+        setCaptchaSiteKey(config.turnstileSiteKey ?? null);
+        setConfigLoaded(true);
+      })
+      .catch(() => {
+        // Not loaded: the next open or send retries. Sends stay blocked until the config is known.
+        configRequested.current = false;
+      });
+  }, []);
+
+  // Lazy CAPTCHA config: only when the panel is open and there is no conversation yet. Never on page load.
+  useEffect(() => {
+    if (!open || conversation || readStored()) return;
+    loadCaptchaConfig();
+  }, [open, conversation, loadCaptchaConfig]);
 
   // Poll for the stored conversation: quickly while the panel is open, slowly while closed (for the unread dot).
   // Backs off after errors; stops on 403/404 (the conversation is gone).
@@ -331,6 +372,18 @@ export default function ChatWidget() {
       setError(`Please keep messages to ${MESSAGE_MAX} characters or fewer.`);
       return;
     }
+    // A new conversation needs the security check first. The draft stays in the composer.
+    if (!readStored()) {
+      if (!configLoaded) {
+        setError('Loading the security check. Please try again in a moment.');
+        loadCaptchaConfig();
+        return;
+      }
+      if (captchaSiteKey && !captchaToken) {
+        setError('Please complete the security check.');
+        return;
+      }
+    }
     setSending(true);
     setError('');
     setDraft('');
@@ -343,8 +396,10 @@ export default function ChatWidget() {
           text,
           hp: honeypot,
           ...(source ? { source } : {}),
+          turnstileToken: captchaToken ?? undefined,
         });
         writeStored({ id: data.id, token: data.token });
+        setConversation(true);
         applyPayload(data);
       } else {
         const data = await call<Payload>('/chat/send', 'POST', { id: stored.id, token: stored.token, text });
@@ -359,6 +414,11 @@ export default function ChatWidget() {
         setError(err instanceof Error ? err.message : NETWORK_MESSAGE);
       }
       setDraft(text);
+      if (!readStored()) {
+        // Tokens are single-use: after a failed start, the next try needs a fresh check.
+        setCaptchaToken(null);
+        captchaRef.current?.reset();
+      }
     } finally {
       setSending(false);
     }
@@ -480,6 +540,15 @@ export default function ChatWidget() {
           {emailDone && <p className={styles.thanks} role="status">Thanks. We have your email and will follow up there too.</p>}
 
           {error && <p className={styles.error} role="alert">{error}</p>}
+
+          {!conversation && captchaSiteKey && (
+            <Turnstile
+              ref={captchaRef}
+              siteKey={captchaSiteKey}
+              onToken={setCaptchaToken}
+              className={styles.captcha}
+            />
+          )}
 
           <form className={styles.composer} onSubmit={onSend}>
             <input
