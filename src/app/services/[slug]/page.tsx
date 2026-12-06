@@ -144,16 +144,18 @@ export default async function ServiceDetailPage({ params }: Props) {
             <p className="svc-hero-link">
               <Link href="/industries/">See industries we work with</Link>
             </p>
-            <p className="svc-hero-tools">
+            <div className="svc-hero-tools">
               <span className="svc-hero-tools__label">Works with</span>
-              {page.tools.map((t) => <span key={t} className="svc-chip">{t}</span>)}
-            </p>
+              <ul className="svc-hero-tools__list">
+                {page.tools.map((t) => <li key={t} className="svc-chip">{t}</li>)}
+              </ul>
+            </div>
           </div>
           <ServiceHeroMedia video={video} image={image} label={page.navLabel} />
         </div>
       </Section>
 
-      <Section tone="tint" aria-labelledby="problem-heading">
+      <Section tone="tint" aria-labelledby="problem-heading deliverables-heading">
         <div className="svc-ba">
           <div className="svc-pain">
             <div className="svc-pain__head">
@@ -265,7 +267,6 @@ export default async function ServiceDetailPage({ params }: Props) {
                 <h3 className="svc-plan-group__h">Or start with a one-off project</h3>
                 <article id={starter.id} className="svc-starter" aria-labelledby={`${starter.id}-heading`}>
                   <div className="svc-starter__intro">
-                    <p className="svc-kicker">One-off project</p>
                     <h4 id={`${starter.id}-heading`} className="svc-starter__name">{starter.name}</h4>
                     <p className="svc-starter__summary">{starter.summary}</p>
                   </div>
