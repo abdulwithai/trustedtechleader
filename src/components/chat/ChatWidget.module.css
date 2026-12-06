@@ -140,6 +140,33 @@
 .msgVisitor .msgText { background: var(--blue); border-color: var(--blue); color: #fff; }
 .msgOwner .msgText { background: #e8efff; border-color: #c9d6fb; }
 
+/* Typing indicator: a bot-style bubble with three dots. Dots stay still when the visitor prefers reduced motion. */
+.typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--ttl-white);
+  border: 1px solid var(--ttl-border);
+}
+.typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ttl-stone-text);
+  animation: chat-typing 1.2s infinite ease-in-out;
+}
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes chat-typing {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing span { animation: none; opacity: 0.6; }
+}
+
 .emailBox {
   margin: 0 14px 10px;
   padding: 12px;
@@ -188,6 +215,14 @@
   background: var(--ttl-white);
 }
 .composer .textarea { flex: 1 1 auto; }
+.disclosure {
+  margin: 0;
+  padding: 0 12px 10px;
+  background: var(--ttl-white);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ttl-stone-text);
+}
 .button {
   flex: 0 0 auto;
   min-height: 44px;

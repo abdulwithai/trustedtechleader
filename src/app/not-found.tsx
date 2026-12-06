@@ -2,6 +2,7 @@ import Link from 'next/link';
 import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
 import Button from '@/components/Button';
+import FormFallback from '@/components/forms/FormFallback';
 import '@/styles/misc.css';
 
 export const metadata = { title: 'Page not found', robots: { index: false, follow: true } };
@@ -14,6 +15,7 @@ const quickLinks = [
 export default function NotFound() {
   return (
     <PageShell>
+      <FormFallback>
       <Section>
         <p className="eyebrow">Error 404</p>
         <h1>This page isn&rsquo;t here.</h1>
@@ -37,6 +39,7 @@ export default function NotFound() {
           <Button href="/">Back to home</Button>
         </div>
       </Section>
+      </FormFallback>
     </PageShell>
   );
 }
