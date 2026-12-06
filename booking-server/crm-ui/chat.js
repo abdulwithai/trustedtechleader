@@ -22,7 +22,7 @@
   var state = {
     container: null,
     body: null,
-    tab: 'inbox', // 'inbox' | 'settings'
+    tab: 'inbox', // 'inbox' | 'settings' | 'ai'
     status: 'open', // open | closed | all
     q: '',
     list: [],
@@ -117,11 +117,13 @@
     clearNode(container);
     var tabs = el('div', { class: 'chat-subtabs', role: 'tablist', 'aria-label': 'Chat sections' },
       subtab('inbox', 'Conversations'),
-      subtab('settings', 'Bot settings'));
+      subtab('settings', 'Bot settings'),
+      subtab('ai', 'AI assistant'));
     state.body = el('div', { class: 'chat-body' });
     container.appendChild(tabs);
     container.appendChild(state.body);
     if (state.tab === 'settings') renderSettings(state.body);
+    else if (state.tab === 'ai') renderAi(state.body);
     else renderInbox(state.body);
     startTimer();
   }
@@ -542,6 +544,165 @@
       status.textContent = '';
       fail(err);
       button.disabled = false;
+    });
+  }
+
+  /* ---------- AI assistant (Gemini key, model, switch) ---------- */
+
+  // Server codes from ai.mjs (AiError) and the settings routes. Provider text is never shown; only these messages.
+  var AI_CODE_TEXT = {
+    ai_timeout: 'Google did not answer in time. Try again.',
+    ai_network: 'The server could not reach Google. Check the server network.',
+    ai_blocked: 'Google blocked the test request.',
+    ai_bad_output: 'Google answered, but not in the expected format. Try another model name.',
+    ai_error: 'The test failed on the server.'
+  };
+
+  function aiCodeText(code) {
+    if (AI_CODE_TEXT[code]) return AI_CODE_TEXT[code];
+    var m = /^ai_http_(\d{3})$/.exec(code || '');
+    if (m) {
+      var st = m[1];
+      if (st === '400' || st === '401' || st === '403') return 'Google rejected the key or the model (HTTP ' + st + '). Check the key and model name.';
+      if (st === '404') return 'Google does not know this model (HTTP 404). Check the model name.';
+      if (st === '429') return 'Google rate limit reached (HTTP 429). Try again later.';
+      return 'Google returned HTTP ' + st + '. Try again later.';
+    }
+    return 'The test failed.';
+  }
+
+  function aiStatusNodes(s) {
+    if (s.needsReentry && !s.active) {
+      return [el('strong', { text: 'Inactive' }), ': the saved key could not be read (the server secret changed). Enter the key again.'];
+    }
+    if (!s.configured) {
+      return [el('strong', { text: 'Inactive' }), ': no Gemini key is set. The automatic rule bot answers visitors.'];
+    }
+    var nodes = [el('strong', { text: s.active ? 'Active' : 'Inactive' })];
+    var source = s.source === 'ui' ? 'saved in the CRM' : 'from the GEMINI_API_KEY server setting';
+    nodes.push(' · key ' + source + ' · key ending ••••' + (s.last4 || ''));
+    if (!s.active) {
+      nodes.push(' · ' + (s.enabled ? 'the server has CHAT_AI_ENABLED set to false.' : 'AI replies are switched off below.'));
+    }
+    return nodes;
+  }
+
+  function renderAi(body) {
+    var panel = el('section', { class: 'panel chat-settings chat-ai', 'aria-label': 'AI assistant' },
+      el('p', { class: 'muted', text: 'Loading AI settings...' }));
+    body.appendChild(panel);
+    api('GET', 'chat/ai-settings').then(function (s) {
+      buildAi(panel, s, null);
+    }).catch(function (err) {
+      clearNode(panel);
+      panel.appendChild(el('p', { class: 'error', role: 'alert', text: failMessage(err) }));
+    });
+  }
+
+  /** @param {{ text: string, isError?: boolean } | null} notice shown in the status region after a rebuild */
+  function buildAi(panel, s, notice) {
+    clearNode(panel);
+    var keyHint = el('span', { class: 'muted chat-hint', id: 'ai-key-hint',
+      text: 'Paste a new key to replace the saved one. Leave empty to keep it. The saved key is never shown again.' });
+    // No value is ever filled in: the saved key is not sent to the browser.
+    var keyInput = el('input', {
+      type: 'password', id: 'ai-key', autocomplete: 'new-password', spellcheck: 'false', maxlength: '200',
+      'aria-describedby': 'ai-key-hint', placeholder: s.configured ? 'Leave empty to keep the saved key' : 'Paste your Gemini API key'
+    });
+    var modelInput = el('input', {
+      type: 'text', id: 'ai-model', autocomplete: 'off', spellcheck: 'false', maxlength: '100',
+      'aria-describedby': 'ai-model-hint', '$value': s.model || ''
+    });
+    var enabled = check('ai-enabled', 'AI replies are on', s.enabled);
+    var status = el('p', { class: 'chat-settings-status', role: 'status' });
+    var testResult = el('p', { class: 'chat-ai-test', role: 'status' });
+
+    var save = el('button', { class: 'btn primary', type: 'button', text: 'Save AI settings',
+      onclick: function () { saveAi(panel, save, status, keyInput, modelInput, enabled.box); } });
+    // Test connection checks the SAVED key only, so it is disabled while a new key is typed in the field.
+    var testHint = el('span', { class: 'muted chat-hint', id: 'ai-test-hint' });
+    var test = el('button', { class: 'btn', type: 'button', text: 'Test connection', disabled: !s.configured,
+      'aria-describedby': 'ai-test-hint',
+      onclick: function () { testAi(test, testResult); } });
+    keyInput.oninput = function () {
+      var typed = keyInput.value.trim() !== '';
+      test.disabled = typed || !s.configured;
+      testHint.textContent = typed ? 'Save first to test the new key.' : '';
+    };
+    var remove = el('button', { class: 'btn small danger', type: 'button', text: 'Remove saved key',
+      disabled: !(s.source === 'ui' || s.needsReentry),
+      onclick: function () { removeAiKey(panel, remove); } });
+
+    panel.appendChild(el('h3', { text: 'AI assistant' }));
+    panel.appendChild(el('p', { class: 'chat-ai-status' }, aiStatusNodes(s)));
+    panel.appendChild(el('p', { class: 'muted', text: 'The AI assistant replies to visitors on the website chat. Get a key at Google AI Studio (aistudio.google.com). The key is stored encrypted on the server and is never sent to visitors’ browsers.' }));
+    panel.appendChild(el('div', { class: 'field chat-field' },
+      el('label', { for: 'ai-key', text: 'Gemini API key' }),
+      keyInput,
+      keyHint));
+    panel.appendChild(el('div', { class: 'field chat-field' },
+      el('label', { for: 'ai-model', text: 'Model' }),
+      modelInput,
+      el('span', { class: 'muted chat-hint', id: 'ai-model-hint',
+        text: 'Leave empty to use the server default (GEMINI_MODEL or the built-in model).' })));
+    panel.appendChild(enabled.node);
+    panel.appendChild(el('div', { class: 'form-actions' }, save, test, remove));
+    panel.appendChild(testHint);
+    panel.appendChild(testResult);
+    panel.appendChild(status);
+    // The live region is in the DOM now, so the change is announced.
+    if (notice) {
+      status.textContent = notice.text;
+      if (notice.isError) status.className = 'chat-settings-status error';
+    }
+  }
+
+  function saveAi(panel, button, status, keyInput, modelInput, enabledBox) {
+    var payload = { model: modelInput.value.trim(), enabled: enabledBox.checked };
+    var key = keyInput.value.trim();
+    if (key) payload.apiKey = key;
+    button.disabled = true;
+    status.textContent = 'Saving...';
+    api('PUT', 'chat/ai-settings', payload).then(function (saved) {
+      // The key input is cleared: the rebuilt form starts empty.
+      buildAi(panel, saved, { text: 'Saved.' });
+      T.toast('AI settings saved.');
+    }).catch(function (err) {
+      button.disabled = false;
+      status.textContent = failMessage(err);
+      status.className = 'chat-settings-status error';
+    });
+  }
+
+  function testAi(button, result) {
+    button.disabled = true;
+    result.className = 'chat-ai-test';
+    result.textContent = 'Testing the connection...';
+    api('POST', 'chat/ai-settings/test').then(function (res) {
+      button.disabled = false;
+      if (res && res.ok) {
+        result.textContent = 'OK: Google accepted the saved key and model.';
+      } else {
+        result.className = 'chat-ai-test error';
+        result.textContent = 'Test failed: ' + aiCodeText(res && res.code) + ' (' + ((res && res.code) || 'unknown') + ')';
+      }
+    }).catch(function (err) {
+      button.disabled = false;
+      result.className = 'chat-ai-test error';
+      result.textContent = failMessage(err);
+    });
+  }
+
+  function removeAiKey(panel, button) {
+    var ok = window.confirm('Remove the saved Gemini key? The assistant then uses GEMINI_API_KEY from the server, if it is set, or stays off.');
+    if (!ok) return;
+    button.disabled = true;
+    api('DELETE', 'chat/ai-settings/key').then(function (s) {
+      buildAi(panel, s, { text: 'Saved key removed.' });
+      T.toast('Saved Gemini key removed.');
+    }).catch(function (err) {
+      button.disabled = false;
+      fail(err);
     });
   }
 

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', siteName: SITE.name, title: `${title} | ${SITE.name}`, description, url: '/privacy', images: [OG_IMAGE] },
 };
 
-const LAST_UPDATED = 'December 2, 2026';
+const LAST_UPDATED = 'December 6, 2026';
 
 type Block = { p: string } | { ul: string[] };
 type LegalBlockGroup = { heading: string; blocks: Block[] };
@@ -47,6 +47,9 @@ const sections: LegalBlockGroup[] = [
       },
       {
         p: `Booking details are stored in our booking system, or in Google Calendar when it is connected. We send a confirmation and, where available, a calendar invite to the email address you give us. Each confirmation includes a private link to reschedule or cancel your call, so please keep that link to yourself. Our booking system also posts a notification about each new booking to our private Slack workspace.`,
+      },
+      {
+        p: 'Website chat. Messages you send through the chat on this site may be processed by Google’s Gemini API, under Google’s Gemini API terms, to generate automatic replies. We keep chat transcripts so we can follow up with you, and we delete them up to 180 days after a conversation is closed. Please do not share payment details, such as card or bank account numbers, in chat.',
       },
     ],
   },
