@@ -897,3 +897,39 @@ describe('isStandaloneYes: a yes word mid-sentence never confirms', () => {
     test(`accepts ${JSON.stringify(t)}`, () => assert.equal(isStandaloneYes(t), true));
   }
 });
+
+describe('the summary waits until the model says it has everything', () => {
+  test('name, email and project known but the model is still gathering: no summary yet, then it appears when the model is ready', async () => {
+    let stage = 'gathering';
+    const ai = fakeAi(() => answer(stage === 'gathering' ? 'And a phone number, if you like?' : 'Great.', DETAILS, stage));
+    const env = await setup({ ai });
+    try {
+      const started = await env.core.start({ text: 'Hi' });
+      const first = started.messages.filter((m) => m.from === 'bot').at(-1).text;
+      assert.equal(first, 'And a phone number, if you like?');
+      assert.ok(!/Here's what I have so far/.test(first));
+      stage = 'confirming';
+      const sent = await env.core.send({ id: started.id, token: started.token, text: 'No phone please' });
+      assert.equal(sent.messages.filter((m) => m.from === 'bot').at(-1).text, EXPECTED_SUMMARY);
+    } finally {
+      await env.cleanup();
+    }
+  });
+
+  test('a model that never says it is ready still gets the summary after the gathering cap', async () => {
+    const ai = fakeAi(() => answer('Anything else?', DETAILS, 'gathering'));
+    const env = await setup({ ai });
+    try {
+      const started = await env.core.start({ text: 'Hi' });
+      let last = started.messages.filter((m) => m.from === 'bot').at(-1).text;
+      for (let i = 0; i < 10 && last !== EXPECTED_SUMMARY; i += 1) {
+        env.advance(60_000);
+        const sent = await env.core.send({ id: started.id, token: started.token, text: `more detail ${i}` });
+        last = sent.messages.filter((m) => m.from === 'bot').at(-1)?.text ?? last;
+      }
+      assert.equal(last, EXPECTED_SUMMARY);
+    } finally {
+      await env.cleanup();
+    }
+  });
+});

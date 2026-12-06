@@ -141,6 +141,8 @@ const sameIdentity = (/** @type {any} */ a, /** @type {any} */ b) =>
 /** The rest of the summary. Drift here does not block a yes. */
 const sameOther = (/** @type {any} */ a, /** @type {any} */ b) =>
   normText(a.company) === normText(b.company) && normText(a.requirements) === normText(b.requirements);
+/** AI replies after which the server shows the summary even if the model has not said it is ready (name, email and project known). */
+const MAX_GATHER_REPLIES = 8;
 const summaryComplete = (/** @type {any} */ s) => Boolean(s && s.name && s.email && s.requirements);
 
 /** Strips control characters and caps length. Used for lead fields the model returned. */
@@ -430,7 +432,10 @@ export function createChatCore({
     let reply = result.reply;
     let posted = false;
     let stage = 'gathering';
-    if (summaryComplete(after)) {
+    // The summary starts only when the model says it has everything (it keeps asking for phone and business name until then),
+    // or after MAX_GATHER_REPLIES so a model that never says so cannot stall a qualified lead. Once past gathering, stay past it.
+    const readyForSummary = result.stage !== 'gathering' || prevStage !== 'gathering' || state.replies >= MAX_GATHER_REPLIES;
+    if (summaryComplete(after) && readyForSummary) {
       const sum = state.summary;
       const yes = looksLikeYes(visitorText);
       // Re-snapshot when the identity changed, or when other details changed on a turn that is not a yes.
