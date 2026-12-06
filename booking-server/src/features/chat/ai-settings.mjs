@@ -20,7 +20,8 @@ export const VERSION = 1;
 export const KEY_MIN = 20;
 export const KEY_MAX = 200;
 export const MODEL_RE = /^[A-Za-z0-9._-]{1,100}$/;
-const KEY_CHARS_RE = /^[A-Za-z0-9_-]+$/;
+/** Visible ASCII only (no spaces or control characters), so the key is safe in an HTTP header. Newer Google keys contain dots. */
+const KEY_CHARS_RE = /^[!-~]+$/;
 const HKDF_SALT = 'ttl-ai-settings';
 /** HKDF info. Changing it makes every stored key unreadable. */
 const CONTEXT = 'ttl-gemini-key';

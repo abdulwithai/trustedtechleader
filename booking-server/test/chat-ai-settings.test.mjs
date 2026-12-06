@@ -173,7 +173,7 @@ test('PUT validation: key shape, model id, types and unknown fields are refused,
   await expectInvalid(put({ apiKey: 'short' }));
   await expectInvalid(put({ apiKey: 'a'.repeat(201) }));
   await expectInvalid(put({ apiKey: 'AIza has spaces in it 12345' }));
-  await expectInvalid(put({ apiKey: 'AIzaFAKE_bad_char_here!!!!' }));
+  await expectInvalid(put({ apiKey: 'AIzaFAKE_bad_char_here_é_12' }));
   await expectInvalid(put({ apiKey: 12345 }));
   await expectInvalid(put({ model: 'bad model!' }));
   await expectInvalid(put({ model: 'm'.repeat(101) }));
@@ -498,4 +498,14 @@ test('getAi returns null partway through a turn: the turn still completes withou
   const out = await core.send({ id: started.id, token: started.token, text: 'Hello again' });
   assert.ok(out.messages.some((m) => m.from === 'visitor' && m.text === 'Hello again'));
   assert.ok(!JSON.stringify(log.lines).includes(KEY_A));
+});
+
+test('validateApiKey accepts newer Google key shapes (dots and other visible characters) and still refuses spaces and control characters', async () => {
+  const { validateApiKey } = await import('../src/features/chat/ai-settings.mjs');
+  for (const key of ['AQ.Ab8RN6ExampleExampleExampleExample_-x', 'AIzaSyExampleExampleExampleExample12345', 'abc.def~ghi+jkl/mno=pqr_stu-vwx']) {
+    assert.equal(validateApiKey(key), key);
+  }
+  for (const bad of ['AIza has spaces in it 12345', 'AQ.Abc\nExampleExampleExample1', 'AQ.Abc\tExampleExampleExample1', 'AQ.Abcé-ExampleExampleExample1']) {
+    assert.throws(() => validateApiKey(bad), /not allowed/);
+  }
 });
