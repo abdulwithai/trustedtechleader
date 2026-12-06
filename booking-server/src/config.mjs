@@ -264,6 +264,13 @@ export function parseConfig(env = {}) {
     throw new ConfigError('CRM_SESSION_SECRET must be at least 32 characters (generate one with: npm run crm:password)');
   }
 
+  // Website chat AI (Gemini). Off without a key. CHAT_AI_ENABLED=false turns it off even with a key.
+  const geminiKey = strVar(env, 'GEMINI_API_KEY');
+  const geminiModel = strVar(env, 'GEMINI_MODEL', 'gemini-3.8-flash');
+  if (!/^[A-Za-z0-9._-]{1,100}$/.test(geminiModel)) throw new ConfigError('GEMINI_MODEL must be a model id such as gemini-3.8-flash');
+  const chatAiSwitch = boolVar(env, 'CHAT_AI_ENABLED', true);
+  const chatAiEnabled = Boolean(geminiKey) && chatAiSwitch;
+
   return {
     port: intVar(env, 'PORT', 9300, { min: 1, max: 65535 }),
     host: strVar(env, 'HOST', '127.0.0.1') || '127.0.0.1',
@@ -348,6 +355,9 @@ export function parseConfig(env = {}) {
       dataDir: resolveDataDir(strVar(env, 'DATA_DIR', DEFAULT_DATA_DIR)),
       meetingLink: parseMeetingLink(strVar(env, 'MEETING_LINK')),
     },
+    // The key stays here only: describeConfig reports chatAi as a boolean and the model name.
+    // envEnabled: CHAT_AI_ENABLED (false turns AI off even with a key). The CRM settings page can override the key, not this switch.
+    chatAi: { enabled: chatAiEnabled, apiKey: geminiKey || null, model: geminiModel, envEnabled: chatAiSwitch },
     envFileLoaded: false,
     /** Non-fatal configuration problems, logged as warnings at startup. */
     warnings,
@@ -408,5 +418,7 @@ export function describeConfig(config) {
     stepMinutes: config.availability.stepMinutes,
     minNoticeHours: config.availability.minNoticeHours,
     maxDaysAhead: config.availability.maxDaysAhead,
+    chatAi: config.chatAi.enabled,
+    chatAiModel: config.chatAi.model,
   };
 }

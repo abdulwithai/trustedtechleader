@@ -140,3 +140,8 @@
 }
 .chat-rule .field { margin-bottom: 0; }
 .chat-rule textarea { min-height: 60px; }
+
+/* AI assistant sub-tab (chat.js renderAi). */
+.chat-ai-status { margin: 0 0 12px; }
+.chat-ai-test { min-height: 1.4em; margin: 8px 0 0; }
+.chat-ai-test.error, .chat-settings-status.error { color: var(--danger, #b00020); }

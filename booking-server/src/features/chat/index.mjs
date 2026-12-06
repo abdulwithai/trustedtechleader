@@ -1,18 +1,23 @@
 import { randomUUID } from 'node:crypto';
-import { ValidationError } from '../../errors.mjs';
+import { ApiError, ValidationError } from '../../errors.mjs';
 import { createChatStore } from './store.mjs';
 import { createChatCore } from './core.mjs';
 import { newToken } from './model.mjs';
+import { AiError, createGeminiClient } from './ai.mjs';
+import { buildSystemPrompt } from './ai-prompt.mjs';
+import { createAiProvider, createAiSettings } from './ai-settings.mjs';
 
 /**
  * Website chat (Zoho SalesIQ-style): a visitor widget on the site, an automatic bot, live replies from the owner
  * in the CRM Inbox, and every chat becomes (or updates) a lead. See docs/chat.md.
  *
  * Public routes (under /api/booking): start, send, poll (GET, token in the X-Chat-Token header), identify.
- * CRM routes (under /crm/api, signed in): conversations list and detail, reply, status, bot settings.
+ * CRM routes (under /crm/api, signed in): conversations list and detail, reply, status, bot settings, AI key settings.
  */
 
 const SIX_HOURS_MS = 6 * 60 * 60_000;
+/** Retries AI lead saves that failed (see core.retryQualifiedLeads). */
+const TEN_MINUTES_MS = 10 * 60_000;
 const ID = '([A-Za-z0-9-]{1,64})';
 const STATUS_FILTER = ['open', 'closed', 'all'];
 
@@ -35,19 +40,46 @@ const isHoneypotHit = (body) => typeof body.hp === 'string' && body.hp.trim() !=
  *   publicSiteUrl: string,
  * }} deps
  */
-export default async function createFeature({ config, leadStore, email, log, dataDir, now }) {
+export default async function createFeature({ config, leadStore, email, log, dataDir, now = Date.now }) {
   // The loader's contract check can call this with no deps. Then there is nothing to open, so the feature only
   // declares its name. The server always passes every dep, and then the data file is opened here (a corrupt file
   // stops startup).
   if (!dataDir || !leadStore) return { name: 'chat' };
   const store = await createChatStore({ dataDir });
-  const core = createChatCore({ store, leadStore, mailer: email, config, log, now });
+  // AI mode needs a key (saved in the CRM, or GEMINI_API_KEY) and AI on. Without them the rule bot runs as before.
+  // The client is looked up on each turn, so a key saved in the CRM takes effect without a restart.
+  const aiSettings = await createAiSettings({
+    dataDir,
+    secret: config?.crm?.sessionSecret ?? null,
+    env: config?.chatAi ?? {},
+    now,
+  });
+  const core = createChatCore({ store, leadStore, mailer: email, config, log, now, getAi: createAiProvider(aiSettings) });
 
   /** @param {URL} url @param {string} key */
   const param = (url, key) => url.searchParams.get(key) ?? '';
   /** The visitor token from X-Chat-Token. A missing or repeated header is an empty token, which is a 403. */
   /** @param {Record<string, unknown>} headers */
   const headerToken = (headers) => (typeof headers['x-chat-token'] === 'string' ? headers['x-chat-token'] : '');
+
+  /**
+   * One tiny real model call with the key in use. It ignores the on/off switch, so the key can be tested before AI is on.
+   * Only the AiError code leaves here, never provider text or the key.
+   */
+  async function testConnection() {
+    const target = aiSettings.testTarget();
+    if (!target) throw new ApiError(409, 'no_key', 'Save a Gemini API key first.');
+    if (!aiSettings.takeTestSlot()) {
+      throw new ApiError(429, 'rate_limited', 'Too many connection tests. Please wait a minute and try again.', { 'retry-after': '60' });
+    }
+    try {
+      const client = createGeminiClient({ apiKey: target.key, model: target.model });
+      await client.reply({ system: buildSystemPrompt({ known: {}, stage: 'gathering' }), history: [{ from: 'visitor', text: 'Hi' }] });
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, code: err instanceof AiError ? err.code : 'ai_error' };
+    }
+  }
 
   return {
     name: 'chat',
@@ -124,8 +156,35 @@ export default async function createFeature({ config, leadStore, email, log, dat
         body: true,
         run: async ({ body }) => ({ body: await core.saveSettings(body) }),
       },
+      // AI key settings. The key is never returned: every answer carries status() only (last 4 characters at most).
+      {
+        method: 'GET',
+        pattern: /^\/chat\/ai-settings$/,
+        run: async () => ({ body: aiSettings.status() }),
+      },
+      {
+        method: 'PUT',
+        pattern: /^\/chat\/ai-settings$/,
+        body: true,
+        run: async ({ body }) => ({ body: await aiSettings.save(body) }),
+      },
+      {
+        method: 'DELETE',
+        pattern: /^\/chat\/ai-settings\/key$/,
+        body: false,
+        run: async () => ({ body: await aiSettings.removeKey() }),
+      },
+      {
+        method: 'POST',
+        pattern: /^\/chat\/ai-settings\/test$/,
+        body: false,
+        run: async () => ({ body: await testConnection() }),
+      },
     ],
-    jobs: [{ name: 'prune', intervalMs: SIX_HOURS_MS, run: () => core.prune() }],
+    jobs: [
+      { name: 'prune', intervalMs: SIX_HOURS_MS, run: () => core.prune() },
+      { name: 'ai-lead-retry', intervalMs: TEN_MINUTES_MS, run: () => core.retryQualifiedLeads() },
+    ],
     uiScript: 'chat.js',
   };
 }

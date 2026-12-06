@@ -18,7 +18,7 @@ const POLL_OPEN_HIDDEN_MS = 20000; // while the panel is open and the tab is hid
 const POLL_CLOSED_MS = 45000; // panel closed, conversation stored: slow watch for replies (unread dot)
 const POLL_CLOSED_HIDDEN_MS = 120000; // panel closed and the tab is hidden
 const POLL_BACKOFF_MAX_MS = 60000; // after errors or rate limits
-const REQUEST_TIMEOUT_MS = 15000;
+const REQUEST_TIMEOUT_MS = 30000; // a send waits for the AI reply, which can take several seconds
 const MESSAGE_MAX = 2000; // mirrors the server limit
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/; // mirrors the server rule
 const NETWORK_MESSAGE = 'We could not reach the chat just now. Please try again in a moment.';
@@ -33,6 +33,7 @@ type Payload = {
   messages?: Msg[];
   emailKnown?: boolean;
   askEmail?: boolean;
+  ai?: boolean;
 };
 
 const FROM_LABEL: Record<From, string> = { visitor: 'You', bot: 'Automatic reply', owner: 'Trusted Tech Leader' };
@@ -164,6 +165,7 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
+  const [aiChat, setAiChat] = useState(false);
   const [error, setError] = useState('');
   const [askEmail, setAskEmail] = useState(false);
   const [emailDone, setEmailDone] = useState(false);
@@ -211,6 +213,7 @@ export default function ChatWidget() {
       }
     }
     if (typeof data.askEmail === 'boolean') setAskEmail(data.askEmail && !data.emailKnown);
+    if (typeof data.ai === 'boolean') setAiChat(data.ai);
   }, []);
 
   /** Forgets the stored conversation (ended, or unknown to the server). */
@@ -221,6 +224,7 @@ export default function ChatWidget() {
     setMessages([]);
     setUnread(false);
     setAskEmail(false);
+    setAiChat(false);
     setEmailDone(false);
     setConversation(false);
   }, []);
@@ -338,7 +342,7 @@ export default function ChatWidget() {
   useEffect(() => {
     const log = logRef.current;
     if (log) log.scrollTop = log.scrollHeight;
-  }, [messages, askEmail]);
+  }, [messages, askEmail, sending]);
 
   // Esc closes; Tab stays inside the panel (focus trap).
   function onPanelKeyDown(event: KeyboardEvent<HTMLElement>) {
@@ -504,6 +508,19 @@ export default function ChatWidget() {
                 <p className={styles.msgText}>{m.text}</p>
               </div>
             ))}
+            {sending && (
+              <div className={`${styles.msg} ${styles.msgBot}`} aria-hidden="true">
+                <span className={styles.typing}>
+                  <span />
+                  <span />
+                  <span />
+                </span>
+              </div>
+            )}
+          </div>
+          {/* Always present so screen readers announce the typing state reliably. */}
+          <div role="status" aria-live="polite" className="visually-hidden">
+            {sending ? 'Assistant is typing…' : ''}
           </div>
 
           {askEmail && !emailDone && (
@@ -577,6 +594,11 @@ export default function ChatWidget() {
               {sending ? 'Sending' : 'Send'}
             </button>
           </form>
+          {aiChat && (
+            <p className={styles.disclosure}>
+              You’re chatting with an AI assistant. Messages are processed by Google Gemini, and we keep your chat so we can follow up.
+            </p>
+          )}
         </section>
       )}
 
