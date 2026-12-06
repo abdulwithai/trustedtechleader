@@ -14,7 +14,9 @@ export default function HostedForm() {
   const [slug, setSlug] = useState<string | null | undefined>(undefined);
 
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get('id')?.trim().toLowerCase() ?? '';
+    // Clean link /f/<slug> (served through the 404 fallback) or the older /f/?id=<slug>.
+    const fromPath = window.location.pathname.match(/^\/f\/([^/]+)\/?$/)?.[1];
+    const id = (fromPath ?? new URLSearchParams(window.location.search).get('id') ?? '').trim().toLowerCase();
     setSlug(SLUG_RE.test(id) ? id : null);
   }, []);
 

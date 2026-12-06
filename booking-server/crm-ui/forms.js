@@ -176,7 +176,7 @@
   }
 
   function hostedUrl(slug) {
-    return state.siteUrl ? state.siteUrl.replace(/\/+$/, '') + '/f/?id=' + encodeURIComponent(slug) : '/f/?id=' + encodeURIComponent(slug);
+    return state.siteUrl ? state.siteUrl.replace(/\/+$/, '') + '/f/' + encodeURIComponent(slug) : '/f/' + encodeURIComponent(slug);
   }
 
   function reactSnippet(slug) {
