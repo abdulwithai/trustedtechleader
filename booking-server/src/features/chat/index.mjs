@@ -64,7 +64,7 @@ export default async function createFeature({ config, leadStore, email, log, dat
 
   /**
    * One tiny real model call with the key in use. It ignores the on/off switch, so the key can be tested before AI is on.
-   * Only the AiError code leaves here, never provider text or the key.
+   * Only the AiError code, and Google's reason token and short detail, leave here. Never the key.
    */
   async function testConnection() {
     const target = aiSettings.testTarget();
@@ -77,7 +77,14 @@ export default async function createFeature({ config, leadStore, email, log, dat
       await client.reply({ system: buildSystemPrompt({ known: {}, stage: 'gathering' }), history: [{ from: 'visitor', text: 'Hi' }] });
       return { ok: true };
     } catch (err) {
-      return { ok: false, code: err instanceof AiError ? err.code : 'ai_error' };
+      if (!(err instanceof AiError)) return { ok: false, code: 'ai_error' };
+      // reason and detail are Google's own short text (detail is never logged). They are added only when present.
+      return {
+        ok: false,
+        code: err.code,
+        ...(err.reason ? { reason: err.reason } : {}),
+        ...(err.detail ? { detail: err.detail } : {}),
+      };
     }
   }
 

@@ -509,3 +509,36 @@ test('validateApiKey accepts newer Google key shapes (dots and other visible cha
     assert.throws(() => validateApiKey(bad), /not allowed/);
   }
 });
+
+test('test route: a Google 400 surfaces reason and detail, and the key is in no answer or log', async () => {
+  const dir = await tempDir();
+  const { feature, log } = await makeFeature(dir);
+  await call(feature, 'PUT', '/chat/ai-settings', { apiKey: KEY_A });
+  // The provider echoes the saved key in its message. The route must strip it.
+  stubFetch(() => new Response(JSON.stringify({
+    error: {
+      code: 400,
+      status: 'INVALID_ARGUMENT',
+      message: `API key not valid. Please pass a valid API key. (${KEY_A})`,
+      details: [{ reason: 'API_KEY_INVALID' }],
+    },
+  }), { status: 400, headers: { 'content-type': 'application/json' } }));
+  const out = await call(feature, 'POST', '/chat/ai-settings/test');
+  assert.deepEqual(out, {
+    ok: false,
+    code: 'ai_http_400',
+    reason: 'API_KEY_INVALID',
+    detail: 'API key not valid. Please pass a valid API key. ()',
+  });
+  assert.ok(!JSON.stringify(out).includes(KEY_A));
+  assert.ok(!JSON.stringify(log.lines).includes(KEY_A));
+  assert.ok(!JSON.stringify(log.lines).includes('valid API key'), 'detail is not logged');
+});
+
+test('test route: a non-JSON 400 gives only the code', async () => {
+  const dir = await tempDir();
+  const { feature } = await makeFeature(dir);
+  await call(feature, 'PUT', '/chat/ai-settings', { apiKey: KEY_A });
+  stubFetch(() => new Response('<html>nope</html>', { status: 400 }));
+  assert.deepEqual(await call(feature, 'POST', '/chat/ai-settings/test'), { ok: false, code: 'ai_http_400' });
+});

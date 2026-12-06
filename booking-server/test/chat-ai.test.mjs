@@ -933,3 +933,134 @@ describe('the summary waits until the model says it has everything', () => {
     }
   });
 });
+
+describe('Gemini client: Google error detail and the thinking config', () => {
+  // Fake key for these tests only. It is echoed back in provider text on purpose, to prove it is removed.
+  const FAKE = 'AIzaFAKE_test_key_CCCC3333';
+  const okBody = () => Response.json({ candidates: [{ content: { parts: [{ text: validJson() }] }, finishReason: 'STOP' }] });
+  const validJson = () => JSON.stringify(answer('Hello there.', {}, 'gathering'));
+  const googleError = (message) => new Response(JSON.stringify({
+    error: {
+      code: 400,
+      status: 'INVALID_ARGUMENT',
+      message,
+      details: [{ '@type': 'type.googleapis.com/google.rpc.ErrorInfo', reason: 'API_KEY_INVALID', domain: 'googleapis.com' }],
+    },
+  }), { status: 400, headers: { 'content-type': 'application/json' } });
+  const turn = { system: 'sys', history: [{ from: 'visitor', text: 'hi' }] };
+
+  test('a Google 400 surfaces reason and a cleaned detail; the key is stripped and the message stays fixed', async () => {
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      fetchImpl: async () => googleError(`API key not valid: ${FAKE}\n\tplease   pass a valid key.`),
+    });
+    await assert.rejects(client.reply(turn), (err) => {
+      assert.ok(err instanceof AiError);
+      assert.equal(err.code, 'ai_http_400');
+      assert.equal(err.message, 'Chat AI returned HTTP 400');
+      assert.equal(err.reason, 'API_KEY_INVALID');
+      assert.equal(err.detail, 'API key not valid: please pass a valid key.');
+      assert.ok(!JSON.stringify({ ...err, message: err.message, stack: err.stack }).includes(FAKE), 'key leaked');
+      return true;
+    });
+  });
+
+  test('a detail longer than 240 characters is cut to 240', async () => {
+    const client = createGeminiClient({ apiKey: FAKE, fetchImpl: async () => googleError('x'.repeat(500)) });
+    await assert.rejects(client.reply(turn), (err) => err.detail.length === 240 && err.reason === 'API_KEY_INVALID');
+  });
+
+  test('a non-JSON 400 body does not crash and adds no reason or detail', async () => {
+    const client = createGeminiClient({ apiKey: FAKE, fetchImpl: async () => new Response('<html>bad gateway</html>', { status: 400 }) });
+    await assert.rejects(client.reply(turn), (err) => {
+      assert.equal(err.code, 'ai_http_400');
+      assert.equal(err.reason, undefined);
+      assert.equal(err.detail, undefined);
+      return true;
+    });
+  });
+
+  test('only the first 4 KB of an error body is read', async () => {
+    let pulled = 0;
+    const chunk = new Uint8Array(1024).fill(0x61);
+    const stream = new ReadableStream({
+      pull(controller) {
+        pulled += 1;
+        if (pulled > 100) controller.close();
+        else controller.enqueue(chunk);
+      },
+    });
+    const client = createGeminiClient({ apiKey: FAKE, fetchImpl: async () => new Response(stream, { status: 500 }) });
+    await assert.rejects(client.reply(turn), (err) => err.code === 'ai_http_500');
+    assert.ok(pulled <= 5, `read ${pulled} chunks`);
+  });
+
+  test('gemini-2.5 first sends thinkingConfig; a 400 retries once without it; later calls omit it', async () => {
+    const bodies = [];
+    const responses = [
+      () => new Response(JSON.stringify({ error: { status: 'INVALID_ARGUMENT', message: 'bad thinking' } }), { status: 400 }),
+      okBody,
+      okBody,
+    ];
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      model: 'gemini-2.5-flash',
+      fetchImpl: async (_url, init) => {
+        bodies.push(JSON.parse(init.body));
+        return responses[bodies.length - 1]();
+      },
+    });
+    const out = await client.reply(turn);
+    assert.equal(out.reply, 'Hello there.');
+    assert.equal(bodies.length, 2);
+    assert.deepEqual(bodies[0].generationConfig.thinkingConfig, { thinkingBudget: 0 });
+    assert.equal(bodies[1].generationConfig.thinkingConfig, undefined);
+    assert.equal(bodies[1].generationConfig.maxOutputTokens, 2048);
+
+    await client.reply(turn);
+    assert.equal(bodies.length, 3);
+    assert.equal(bodies[2].generationConfig.thinkingConfig, undefined, 'the rejection is remembered');
+  });
+
+  test('when the retry without thinkingConfig also fails, its error is thrown and thinking is still tried next time', async () => {
+    const bodies = [];
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      model: 'gemini-2.5-pro',
+      fetchImpl: async (_url, init) => {
+        bodies.push(JSON.parse(init.body));
+        return new Response('{"error":{"status":"INVALID_ARGUMENT"}}', { status: 400 });
+      },
+    });
+    await assert.rejects(client.reply(turn), (err) => err.code === 'ai_http_400');
+    assert.equal(bodies.length, 2);
+    assert.ok(bodies[0].generationConfig.thinkingConfig);
+    assert.equal(bodies[1].generationConfig.thinkingConfig, undefined);
+    await assert.rejects(client.reply(turn), (err) => err.code === 'ai_http_400');
+    assert.ok(bodies[2].generationConfig.thinkingConfig, 'not remembered after a failed retry');
+  });
+
+  test('the default model (gemini-3.8-flash) never sends thinkingConfig', async () => {
+    const bodies = [];
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      fetchImpl: async (_url, init) => {
+        bodies.push(JSON.parse(init.body));
+        return okBody();
+      },
+    });
+    await client.reply(turn);
+    assert.equal(bodies[0].generationConfig.thinkingConfig, undefined);
+    assert.equal(bodies[0].generationConfig.maxOutputTokens, 2048);
+  });
+
+  test('a MAX_TOKENS cut-off is a format problem (ai_bad_output), even when the text is partial', async () => {
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      fetchImpl: async () => Response.json({
+        candidates: [{ content: { parts: [{ text: '{"reply":"Hel' }] }, finishReason: 'MAX_TOKENS' }],
+      }),
+    });
+    await assert.rejects(client.reply(turn), (err) => err.code === 'ai_bad_output');
+  });
+});
