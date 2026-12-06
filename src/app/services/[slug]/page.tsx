@@ -5,13 +5,11 @@ import PageShell from '@/components/PageShell';
 import { Section } from '@/components/Container';
 import Button from '@/components/Button';
 import FaqSplit from '@/components/layout/FaqSplit';
-import SplitLayout from '@/components/layout/SplitLayout';
-import CardGrid from '@/components/layout/CardGrid';
 import CTABand from '@/components/CTABand';
 import TierCard from '@/components/services/TierCard';
 import ServiceHeroMedia from '@/components/service-detail/ServiceHeroMedia';
 import { TIERS, STARTERS } from '@/components/services/data';
-import { SERVICE_PAGES, getServicePage } from '@/lib/service-pages';
+import { SERVICE_PAGES, getServicePage, type ServicePage } from '@/lib/service-pages';
 import { CASE_STUDIES, type CaseStudy } from '@/lib/case-studies';
 import { getImage, getVideo } from '@/lib/media';
 import { OG_IMAGE, SITE } from '@/lib/site';
@@ -22,6 +20,27 @@ import '@/styles/service-detail.css';
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
+
+/* Funnel stages for the "Where this fits" map. Services not listed here fall into the last stage. */
+const FUNNEL_STAGES = [
+  { key: 'found', label: 'Stage 1', title: 'Get found', slugs: ['web-design-and-build', 'seo', 'geo', 'aeo', 'google-business-profile'] },
+  { key: 'attention', label: 'Stage 2', title: 'Win attention', slugs: ['paid-ads', 'social-media-content'] },
+  { key: 'convert', label: 'Stage 3', title: 'Turn leads into customers', slugs: ['ai-systems', 'crm-setup-and-management', 'automation'] },
+] as const;
+
+function buildFunnel(): { key: string; label: string; title: string; pages: ServicePage[] }[] {
+  const listed = new Set<string>(FUNNEL_STAGES.flatMap((st) => st.slugs));
+  const orphans = SERVICE_PAGES.filter((s) => !listed.has(s.slug));
+  return FUNNEL_STAGES.map((st, i, all) => ({
+    key: st.key,
+    label: st.label,
+    title: st.title,
+    pages: [
+      ...SERVICE_PAGES.filter((s) => (st.slugs as readonly string[]).includes(s.slug)),
+      ...(i === all.length - 1 ? orphans : []),
+    ],
+  }));
+}
 
 export function generateStaticParams() {
   return SERVICE_PAGES.map((s) => ({ slug: s.slug }));
@@ -91,6 +110,7 @@ export default async function ServiceDetailPage({ params }: Props) {
   const plans = TIERS.filter((t) => page.planIds.includes(t.id));
   const starter = page.starterId ? STARTERS.find((s) => s.id === page.starterId) : undefined;
   const hasPlans = plans.length > 0 || Boolean(starter);
+  const funnel = buildFunnel();
 
   const relatedBuilds = (page.relatedBuilds ?? [])
     .map((slug) => CASE_STUDIES.find((c) => c.slug === slug))
@@ -124,33 +144,48 @@ export default async function ServiceDetailPage({ params }: Props) {
             <p className="svc-hero-link">
               <Link href="/industries/">See industries we work with</Link>
             </p>
+            <p className="svc-hero-tools">
+              <span className="svc-hero-tools__label">Works with</span>
+              {page.tools.map((t) => <span key={t} className="svc-chip">{t}</span>)}
+            </p>
           </div>
           <ServiceHeroMedia video={video} image={image} label={page.navLabel} />
         </div>
       </Section>
 
-      <Section tone="tint" aria-labelledby="problem-heading" className="svc-problem-section">
-        <SplitLayout head={<h2 id="problem-heading">{page.problem.heading}</h2>}>
-          <ul className="tier__list tier__list--check svc-problem">
-            {page.problem.points.map((p) => <li key={p}>{p}</li>)}
-          </ul>
-        </SplitLayout>
-      </Section>
-
-      <Section aria-labelledby="deliverables-heading">
-        <div className="services-head">
-          <h2 id="deliverables-heading">{page.deliverables.heading}</h2>
+      <Section tone="tint" aria-labelledby="problem-heading">
+        <div className="svc-ba">
+          <div className="svc-pain">
+            <div className="svc-pain__head">
+              <p className="svc-pain__kicker">Before</p>
+              <h2 id="problem-heading">{page.problem.heading}</h2>
+            </div>
+            <ul className="svc-pain__list">
+              {page.problem.points.map((p) => (
+                <li key={p}>
+                  <span className="svc-pain__mark" aria-hidden="true">✕</span>
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <span className="svc-ba__arrow" aria-hidden="true">→</span>
+          <div className="svc-after">
+            <p className="svc-kicker">After</p>
+            <h2 id="deliverables-heading">{page.deliverables.heading}</h2>
+            <ol className="svc-after__list">
+              {page.deliverables.items.map((g, i) => (
+                <li key={g.t} className="svc-after__item">
+                  <span className="svc-after__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <div className="svc-after__body">
+                    <h3>{g.t}</h3>
+                    <p>{g.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
-        <CardGrid cols={4} as="ul" className="svc-deliverables">
-          {page.deliverables.items.map((g) => (
-            <li key={g.t}>
-              <div className="card guarantee">
-                <h3>{g.t}</h3>
-                <p>{g.d}</p>
-              </div>
-            </li>
-          ))}
-        </CardGrid>
         {page.industryNote ? (
           <p className="svc-industry-note">
             <strong>Industry note.</strong> {page.industryNote}
@@ -158,57 +193,40 @@ export default async function ServiceDetailPage({ params }: Props) {
         ) : null}
       </Section>
 
-      <Section tone="tint" id="one-partner" aria-labelledby="partner-heading">
-        <div className="services-head">
-          <h2 id="partner-heading">One partner for the whole funnel</h2>
-          <p className="lead">
-            Your website, search, AI answers, ads, content, CRM, automation and AI systems work best together. Start with the one that
-            hurts most and add the rest as you need them.
-          </p>
-        </div>
-        <nav aria-label="All services">
-          <CardGrid cols={4} as="ul" className="svc-related">
-            {SERVICE_PAGES.map((s) => {
-              const isCurrent = s.slug === page.slug;
-              return (
-                <li key={s.slug}>
-                  <article className={`card svc-related__card${isCurrent ? ' svc-related__card--current' : ''}`}>
-                    <h3 className="svc-related__title">{s.navLabel}</h3>
-                    <p>{s.summary}</p>
-                    {isCurrent ? (
-                      <span className="svc-related__here">You are here</span>
-                    ) : (
-                      <Link className="svc-related__link" href={`/services/${s.slug}/`}>
-                        Learn more<span className="visually-hidden"> about {s.navLabel}</span>
-                      </Link>
-                    )}
-                  </article>
-                </li>
-              );
-            })}
-          </CardGrid>
-        </nav>
-        <p className="svc-compare">
-          <Link href="/services/">Compare all services</Link>
-        </p>
-      </Section>
-
       <Section aria-labelledby="how-heading">
         <div className="services-head">
           <h2 id="how-heading">How it works</h2>
         </div>
-        <ol className="svc-steps" data-reveal-group="">
-          {page.process.map((s) => (
-            <li key={s.t}>
-              <h3>{s.t}</h3>
-              <p>{s.d}</p>
+        <ol className="svc-timeline" data-reveal-group="">
+          {page.process.map((s, i) => (
+            <li key={s.t} className="svc-timeline__step">
+              <span className="svc-timeline__dot" aria-hidden="true">{i + 1}</span>
+              <div className="svc-timeline__body">
+                <h3>{s.t}</h3>
+                <p>{s.d}</p>
+              </div>
             </li>
           ))}
         </ol>
-        <h3 className="svc-tools-heading">Channels and tools we work in</h3>
-        <ul className="svc-tools" data-reveal-group="">
-          {page.tools.map((t) => <li key={t}>{t}</li>)}
-        </ul>
+        {relatedBuilds.length > 0 ? (
+          <div className="svc-proof">
+            <h3 id="builds-heading" className="svc-proof__heading">We have built this before</h3>
+            <ul className="svc-proof__list">
+              {relatedBuilds.map((b) => (
+                <li key={b.slug}>
+                  <Link className="svc-proof__item" href={`/case-studies/${b.slug}/`}>
+                    <strong className="svc-proof__title">{b.title}</strong>
+                    <span className="svc-proof__summary">{b.summary}</span>
+                    <span className="svc-proof__arrow" aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="svc-proof__all">
+              <Link href="/case-studies/">See all past builds</Link>
+            </p>
+          </div>
+        ) : null}
       </Section>
 
       {page.technical ? (
@@ -229,33 +247,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         </Section>
       ) : null}
 
-      {relatedBuilds.length > 0 ? (
-        <Section aria-labelledby="builds-heading" className="svc-builds">
-          <div className="services-head">
-            <h2 id="builds-heading">Related past builds</h2>
-            <p className="svc-builds__intro">
-              Past builds that show this kind of work. Each is described from the code or the public site, with no invented numbers.
-            </p>
-          </div>
-          <CardGrid cols={3} as="ul" className="svc-builds__grid">
-            {relatedBuilds.map((b) => (
-              <li key={b.slug}>
-                <article className="card svc-builds__card">
-                  <h3 className="svc-builds__title">
-                    <Link href={`/case-studies/${b.slug}/`}>{b.title}</Link>
-                  </h3>
-                  <p>{b.summary}</p>
-                </article>
-              </li>
-            ))}
-          </CardGrid>
-          <p className="svc-builds__all">
-            <Link href="/case-studies/">See all past builds</Link>
-          </p>
-        </Section>
-      ) : null}
-
-      <Section tone="tint" id="plans" aria-labelledby="plans-heading" className="services-tiers">
+      <Section tone="tint" id="plans" aria-labelledby="plans-heading" className="services-tiers svc-plans">
         <div className="services-head">
           <h2 id="plans-heading">{hasPlans ? 'Plans that include this' : 'How pricing works'}</h2>
         </div>
@@ -263,7 +255,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           <>
             <div className="svc-plan-group">
               <h3 className="svc-plan-group__h">Monthly plans</h3>
-              <p className="svc-plan-group__p">Month to month. Quoted after a free call. Cancel with 30 days&rsquo; notice.</p>
+              <p className="svc-plan-group__p">Month to month. Cancel with 30 days&rsquo; notice.</p>
               <div className="tiers">
                 {plans.map((t) => <TierCard key={t.id} tier={t} />)}
               </div>
@@ -271,10 +263,22 @@ export default async function ServiceDetailPage({ params }: Props) {
             {starter ? (
               <div className="svc-plan-group svc-plan-group--second">
                 <h3 className="svc-plan-group__h">Or start with a one-off project</h3>
-                <p className="svc-plan-group__p">One-off project, quoted after a free call.</p>
-                <div className="tiers">
-                  <TierCard key={starter.id} tier={starter} />
-                </div>
+                <article id={starter.id} className="svc-starter" aria-labelledby={`${starter.id}-heading`}>
+                  <div className="svc-starter__intro">
+                    <p className="svc-kicker">One-off project</p>
+                    <h4 id={`${starter.id}-heading`} className="svc-starter__name">{starter.name}</h4>
+                    <p className="svc-starter__summary">{starter.summary}</p>
+                  </div>
+                  <div className="svc-starter__includes">
+                    <p className="tier__sub svc-starter__sub">{starter.includesHeading}</p>
+                    <ul className="tier__list tier__list--check svc-starter__list">
+                      {starter.includes.map((x) => <li key={x}>{x}</li>)}
+                    </ul>
+                  </div>
+                  <div className="svc-starter__cta">
+                    <Button href={starter.href} variant="secondary">{starter.cta}</Button>
+                  </div>
+                </article>
               </div>
             ) : null}
           </>
@@ -286,6 +290,45 @@ export default async function ServiceDetailPage({ params }: Props) {
             <Button href={SITE.bookHref}>{SITE.bookLabel}</Button>
           </div>
         )}
+      </Section>
+
+      <Section tone="tint" id="one-partner" aria-labelledby="partner-heading">
+        <div className="services-head">
+          <h2 id="partner-heading">Where this fits</h2>
+          <p className="lead">Most clients start with one service and add the next when it pays off. Here is where this one sits.</p>
+        </div>
+        <nav aria-label="All services">
+          <ol className="svc-funnel">
+            {funnel.map((st) => (
+              <li key={st.key} className={`svc-funnel__stage svc-funnel__stage--${st.key}`}>
+                <p className="svc-funnel__label">{st.label}</p>
+                <h3 className="svc-funnel__title">{st.title}</h3>
+                <ul className="svc-funnel__list">
+                  {st.pages.map((s) => {
+                    const isCurrent = s.slug === page.slug;
+                    return (
+                      <li key={s.slug}>
+                        {isCurrent ? (
+                          <span className="svc-funnel__item svc-funnel__item--current" aria-current="page">
+                            <span className="svc-funnel__name">{s.navLabel}</span>
+                            <span className="svc-funnel__here">You are here</span>
+                          </span>
+                        ) : (
+                          <Link className="svc-funnel__item" href={`/services/${s.slug}/`}>
+                            <span className="svc-funnel__name">{s.navLabel}</span>
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <p className="svc-compare">
+          <Link href="/services/">Compare all services</Link>
+        </p>
       </Section>
 
       <Section aria-labelledby="faq-heading">
