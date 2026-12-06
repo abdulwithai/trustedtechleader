@@ -46,7 +46,7 @@ export function validateApiKey(value) {
 /** @param {unknown} value @returns {string} */
 export function validateModel(value) {
   if (typeof value !== 'string' || !MODEL_RE.test(value)) {
-    throw new ValidationError('The model must be a model id such as gemini-3.8-flash.');
+    throw new ValidationError('The model must be a model id such as gemini-3.5-flash.');
   }
   return value;
 }

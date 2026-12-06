@@ -8,28 +8,39 @@
  */
 
 export const GEMINI_ORIGIN = 'https://generativelanguage.googleapis.com';
-export const DEFAULT_MODEL = 'gemini-3.8-flash';
+export const DEFAULT_MODEL = 'gemini-3.5-flash';
 export const STAGES = Object.freeze(['gathering', 'confirming', 'confirmed']);
 /** Maximum length of each lead field the model returns. Longer values are cut, not rejected. */
 export const LEAD_LIMITS = Object.freeze({ name: 100, email: 254, phone: 50, company: 200, requirements: 2000 });
 export const REPLY_MAX = 1500;
 const MAX_OUTPUT_TOKENS = 2048;
 /**
- * Thinking is turned off only for gemini-2.5 models, the only ones documented to accept thinkingBudget 0.
- * Other models (Gemini 3.x uses thinkingLevel) get no thinkingConfig. maxOutputTokens still caps the answer.
+ * Thinking config by model family. gemini-2.5 takes thinkingBudget 0 (documented). Gemini 3.x takes thinkingLevel
+ * 'minimal', but some 3.x models answer 400 to it, which the reply() retry handles. Any other model id gets none.
+ * @param {string} model
+ * @returns {Record<string, unknown> | null}
  */
-const THINKING_BUDGET = 0;
+export function thinkingConfigFor(model) {
+  if (/^gemini-2\.5/.test(model)) return { thinkingBudget: 0 };
+  if (/^gemini-3/.test(model)) return { thinkingLevel: 'minimal' };
+  return null;
+}
 /**
  * Some model/body combinations answer HTTP 400 to thinkingConfig. On a 400 that carried it, the client retries once
  * without it. If that works, this client stops sending it (see createGeminiClient).
  */
 const RETRY_WITHOUT_THINKING_ON_400 = true;
+/** Transient failures: a short overload (503, 429), a stalled request or a dropped connection. Retried once after OVERLOAD_RETRY_DELAY_MS. */
+const OVERLOAD_STATUSES = Object.freeze(['ai_http_503', 'ai_http_429', 'ai_timeout', 'ai_network']);
+export const OVERLOAD_RETRY_DELAY_MS = 800;
 /** The error body is read up to this many bytes. Only a few short fields are used from it. */
 const ERROR_BODY_MAX_BYTES = 4096;
 const DETAIL_MAX = 240;
 const REASON_RE = /^[A-Z][A-Z0-9_]{2,60}$/;
-/** Per request. The frontend waits up to 30 s, so the model call must end well before that. */
-export const DEFAULT_TIMEOUT_MS = 9000;
+/** Per HTTP attempt. A normal reply takes 1 to 5 s; a stalled request is cut off and retried once. */
+export const DEFAULT_TIMEOUT_MS = 10000;
+/** Across all attempts of one reply(). The website widget waits 30 s per request, so this stays under that. */
+export const DEFAULT_DEADLINE_MS = 25000;
 
 export class AiError extends Error {
   /**
@@ -125,13 +136,23 @@ export function toContents(history) {
  *   model?: string,
  *   fetchImpl?: typeof fetch,
  *   timeoutMs?: number,
+ *   deadlineMs?: number,
+ *   retryDelayMs?: number,
  * }} options
+ *   timeoutMs: per HTTP attempt. deadlineMs: total for one reply(), across its attempts. retryDelayMs: wait before the
+ *   overload retry (tests pass 0).
  */
-export function createGeminiClient({ apiKey, model = DEFAULT_MODEL, fetchImpl = fetch, timeoutMs = DEFAULT_TIMEOUT_MS }) {
+export function createGeminiClient({
+  apiKey,
+  model = DEFAULT_MODEL,
+  fetchImpl = fetch,
+  timeoutMs = DEFAULT_TIMEOUT_MS,
+  deadlineMs = DEFAULT_DEADLINE_MS,
+  retryDelayMs = OVERLOAD_RETRY_DELAY_MS,
+}) {
   if (!apiKey) throw new Error('createGeminiClient needs an API key');
   const url = `${GEMINI_ORIGIN}/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-  /** Only gemini-2.5 models are sent thinkingConfig at all. */
-  const canSendThinking = /^gemini-2\.5/.test(model);
+  const thinkingConfig = thinkingConfigFor(model);
   /** Set once a retry without thinkingConfig has succeeded. From then on this client omits it. */
   let thinkingRejected = false;
 
@@ -139,8 +160,9 @@ export function createGeminiClient({ apiKey, model = DEFAULT_MODEL, fetchImpl = 
    * One HTTP call plus parsing of its answer. Throws AiError.
    * @param {{ system: string, history: { from: string, text: string }[] }} input
    * @param {boolean} withThinking
+   * @param {number} attemptMs time this attempt may take
    */
-  async function send({ system, history }, withThinking) {
+  async function send({ system, history }, withThinking, attemptMs) {
     const body = {
       systemInstruction: { parts: [{ text: system }] },
       contents: toContents(history),
@@ -149,10 +171,10 @@ export function createGeminiClient({ apiKey, model = DEFAULT_MODEL, fetchImpl = 
         responseSchema: RESPONSE_SCHEMA,
         temperature: 0.6,
         maxOutputTokens: MAX_OUTPUT_TOKENS,
-        ...(withThinking ? { thinkingConfig: { thinkingBudget: THINKING_BUDGET } } : {}),
+        ...(withThinking && thinkingConfig ? { thinkingConfig } : {}),
       },
     };
-    const signal = AbortSignal.timeout(timeoutMs);
+    const signal = AbortSignal.timeout(attemptMs);
     let res;
     try {
       res = await fetchImpl(url, {
@@ -193,19 +215,39 @@ export function createGeminiClient({ apiKey, model = DEFAULT_MODEL, fetchImpl = 
   return {
     /**
      * One model turn. Resolves with { reply, lead, stage } or throws AiError.
-     * A 400 on a request that carried thinkingConfig is retried once without it (RETRY_WITHOUT_THINKING_ON_400).
+     * Per call, at most one retry for each reason: a 400 on a request that carried thinkingConfig is retried without it
+     * (RETRY_WITHOUT_THINKING_ON_400), and a 503 or 429 is retried once as the same request after a short wait.
+     * Everything runs under one deadline (deadlineMs). Timeouts and other statuses are not retried.
      * @param {{ system: string, history: { from: string, text: string }[] }} input
      */
     async reply(input) {
-      const withThinking = canSendThinking && !thinkingRejected;
-      if (!withThinking || !RETRY_WITHOUT_THINKING_ON_400) return send(input, withThinking);
-      try {
-        return await send(input, true);
-      } catch (err) {
-        if (!(err instanceof AiError) || err.code !== 'ai_http_400') throw err;
-        const out = await send(input, false);
-        thinkingRejected = true;
-        return out;
+      const deadline = Date.now() + deadlineMs;
+      let withThinking = Boolean(thinkingConfig) && !thinkingRejected;
+      let thinkingRetried = false;
+      let overloadRetried = false;
+      let rejectedNow = false;
+      for (;;) {
+        const remaining = deadline - Date.now();
+        if (remaining <= 0) throw new AiError('ai_timeout', 'Chat AI timed out');
+        try {
+          const out = await send(input, withThinking, Math.min(timeoutMs, remaining));
+          if (rejectedNow) thinkingRejected = true;
+          return out;
+        } catch (err) {
+          if (!(err instanceof AiError)) throw err;
+          if (withThinking && !thinkingRetried && RETRY_WITHOUT_THINKING_ON_400 && err.code === 'ai_http_400') {
+            thinkingRetried = true;
+            rejectedNow = true;
+            withThinking = false;
+            continue;
+          }
+          if (OVERLOAD_STATUSES.includes(err.code) && !overloadRetried) {
+            overloadRetried = true;
+            await sleep(retryDelayMs);
+            continue;
+          }
+          throw err;
+        }
       }
     },
   };
@@ -263,6 +305,9 @@ async function readGoogleError(res, apiKey) {
     return {};
   }
 }
+
+/** @param {number} ms */
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** @param {unknown} err */
 function isTimeout(err) {

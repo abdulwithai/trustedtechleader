@@ -83,7 +83,7 @@ function makeConfig(dataDir, { envKey = null, envEnabled = true } = {}) {
   return {
     ...base,
     crm: { ...base.crm, sessionSecret: SECRET },
-    chatAi: { enabled: Boolean(envKey) && envEnabled, apiKey: envKey, model: 'gemini-3.8-flash', envEnabled },
+    chatAi: { enabled: Boolean(envKey) && envEnabled, apiKey: envKey, model: 'gemini-3.5-flash', envEnabled },
   };
 }
 
@@ -146,7 +146,7 @@ test('GET returns only the last 4 characters, and no route answer contains the k
   const { feature, log } = await makeFeature(dir);
   const outputs = [];
   outputs.push(await call(feature, 'GET', '/chat/ai-settings'));
-  outputs.push(await call(feature, 'PUT', '/chat/ai-settings', { apiKey: KEY_A, model: 'gemini-3.8-flash', enabled: true }));
+  outputs.push(await call(feature, 'PUT', '/chat/ai-settings', { apiKey: KEY_A, model: 'gemini-3.5-flash', enabled: true }));
   outputs.push(await call(feature, 'GET', '/chat/ai-settings'));
   stubFetch(() => geminiStatus(403));
   outputs.push(await call(feature, 'POST', '/chat/ai-settings/test'));
@@ -195,7 +195,7 @@ test('PUT: apiKey omitted or empty keeps the key; model empty resets to the defa
   assert.equal(s.enabled, false);
   s = await call(feature, 'PUT', '/chat/ai-settings', { apiKey: '', model: '' });
   assert.equal(s.last4, KEY_A.slice(-4), 'empty apiKey keeps the key');
-  assert.equal(s.model, 'gemini-3.8-flash', 'empty model falls back to the env model');
+  assert.equal(s.model, 'gemini-3.5-flash', 'empty model falls back to the env model');
 });
 
 test('DELETE removes the saved key and falls back to GEMINI_API_KEY when it is set', async () => {
