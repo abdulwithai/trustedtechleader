@@ -10,6 +10,7 @@ import {
   AI_GATHER_REPLY,
   createChatCore,
   isStandaloneYes,
+  limitReply,
   looksLikeYes,
   MAX_AI_ATTEMPTS,
   MAX_AI_REPLIES,
@@ -94,7 +95,7 @@ describe('Gemini client (ai.mjs)', () => {
     assert.equal(seen[0].init.headers['Content-Type'], 'application/json');
     assert.ok(!seen[0].url.includes(KEY), 'key in URL');
     assert.ok(!String(seen[0].init.body).includes(KEY), 'key in body');
-    assert.match(seen[0].url, /\/v1beta\/models\/gemini-3\.8-flash:generateContent$/);
+    assert.match(seen[0].url, /\/v1beta\/models\/gemini-3.5-flash:generateContent$/);
     const body = JSON.parse(seen[0].init.body);
     assert.equal(body.generationConfig.responseMimeType, 'application/json');
     assert.equal(body.contents[0].role, 'user');
@@ -373,7 +374,7 @@ describe('chat AI in the core', () => {
 describe('AI config', () => {
   test('no key means AI off, the model defaults, and CHAT_AI_ENABLED=false turns it off with a key', () => {
     assert.equal(parseConfig({}).chatAi.enabled, false);
-    assert.equal(parseConfig({}).chatAi.model, 'gemini-3.8-flash');
+    assert.equal(parseConfig({}).chatAi.model, 'gemini-3.5-flash');
     const on = parseConfig({ GEMINI_API_KEY: `  ${KEY}  ` });
     assert.equal(on.chatAi.enabled, true);
     assert.equal(on.chatAi.apiKey, KEY);
@@ -387,7 +388,7 @@ describe('AI config', () => {
     assert.ok(!text.includes(KEY));
     const summary = describeConfig(parseConfig({ GEMINI_API_KEY: KEY }));
     assert.equal(summary.chatAi, true);
-    assert.equal(summary.chatAiModel, 'gemini-3.8-flash');
+    assert.equal(summary.chatAiModel, 'gemini-3.5-flash');
   });
 });
 
@@ -695,15 +696,19 @@ describe('a yes must answer the summary', () => {
     }
   });
 
-  test('a yes after a later bot message that is not the summary does not confirm', async () => {
+  test('a question during confirmation is answered, the summary is shown again, and a later yes confirms', async () => {
     const ai = fakeAi((_i, n) => (n === 1 ? answer('Confirm?', DETAILS, 'confirming') : answer('SEO is part of what we do.', DETAILS, 'confirming')));
     const env = await setup({ ai });
     try {
       const started = await env.core.start({ text: 'Hi' });
-      await env.core.send({ id: started.id, token: started.token, text: 'Tell me about your services' });
+      const mid = await env.core.send({ id: started.id, token: started.token, text: 'Tell me about your services' });
+      const text = mid.messages.map((m) => m.text).join('\n');
+      assert.match(text, /SEO is part of what we do/);
+      assert.match(text, /Is that all correct\?/, 'the summary follows the answer');
+      assert.equal((await env.leadStore.counts()).total, 0, 'nothing saved before the yes');
       await env.core.send({ id: started.id, token: started.token, text: 'Yes' });
-      assert.equal(ai.calls.length, 3, 'the yes went to the model');
-      assert.equal((await env.leadStore.counts()).total, 0);
+      assert.equal(ai.calls.length, 2, 'the yes did not go to the model');
+      assert.equal((await env.leadStore.counts()).total, 1);
     } finally {
       await env.cleanup();
     }
@@ -896,4 +901,370 @@ describe('isStandaloneYes: a yes word mid-sentence never confirms', () => {
   for (const t of ['Yes!', "that's right", 'Sounds good', 'Correct.', '\u{1F44D}', 'yes please']) {
     test(`accepts ${JSON.stringify(t)}`, () => assert.equal(isStandaloneYes(t), true));
   }
+});
+
+describe('the summary waits until the model says it has everything', () => {
+  test('name, email and project known but the model is still gathering: no summary yet, then it appears when the model is ready', async () => {
+    let stage = 'gathering';
+    const ai = fakeAi(() => answer(stage === 'gathering' ? 'And a phone number, if you like?' : 'Great.', DETAILS, stage));
+    const env = await setup({ ai });
+    try {
+      const started = await env.core.start({ text: 'Hi' });
+      const first = started.messages.filter((m) => m.from === 'bot').at(-1).text;
+      assert.equal(first, 'And a phone number, if you like?');
+      assert.ok(!/Here's what I have so far/.test(first));
+      stage = 'confirming';
+      const sent = await env.core.send({ id: started.id, token: started.token, text: 'No phone please' });
+      assert.equal(sent.messages.filter((m) => m.from === 'bot').at(-1).text, EXPECTED_SUMMARY);
+    } finally {
+      await env.cleanup();
+    }
+  });
+
+  test('a model that never says it is ready still gets the summary after the gathering cap', async () => {
+    const ai = fakeAi(() => answer('Anything else?', DETAILS, 'gathering'));
+    const env = await setup({ ai });
+    try {
+      const started = await env.core.start({ text: 'Hi' });
+      let last = started.messages.filter((m) => m.from === 'bot').at(-1).text;
+      for (let i = 0; i < 10 && last !== EXPECTED_SUMMARY; i += 1) {
+        env.advance(60_000);
+        const sent = await env.core.send({ id: started.id, token: started.token, text: `more detail ${i}` });
+        last = sent.messages.filter((m) => m.from === 'bot').at(-1)?.text ?? last;
+      }
+      assert.equal(last, EXPECTED_SUMMARY);
+    } finally {
+      await env.cleanup();
+    }
+  });
+});
+
+describe('Gemini client: Google error detail and the thinking config', () => {
+  // Fake key for these tests only. It is echoed back in provider text on purpose, to prove it is removed.
+  const FAKE = 'AIzaFAKE_test_key_CCCC3333';
+  const okBody = () => Response.json({ candidates: [{ content: { parts: [{ text: validJson() }] }, finishReason: 'STOP' }] });
+  const validJson = () => JSON.stringify(answer('Hello there.', {}, 'gathering'));
+  const googleError = (message) => new Response(JSON.stringify({
+    error: {
+      code: 400,
+      status: 'INVALID_ARGUMENT',
+      message,
+      details: [{ '@type': 'type.googleapis.com/google.rpc.ErrorInfo', reason: 'API_KEY_INVALID', domain: 'googleapis.com' }],
+    },
+  }), { status: 400, headers: { 'content-type': 'application/json' } });
+  const turn = { system: 'sys', history: [{ from: 'visitor', text: 'hi' }] };
+
+  test('a Google 400 surfaces reason and a cleaned detail; the key is stripped and the message stays fixed', async () => {
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      fetchImpl: async () => googleError(`API key not valid: ${FAKE}\n\tplease   pass a valid key.`),
+    });
+    await assert.rejects(client.reply(turn), (err) => {
+      assert.ok(err instanceof AiError);
+      assert.equal(err.code, 'ai_http_400');
+      assert.equal(err.message, 'Chat AI returned HTTP 400');
+      assert.equal(err.reason, 'API_KEY_INVALID');
+      assert.equal(err.detail, 'API key not valid: please pass a valid key.');
+      assert.ok(!JSON.stringify({ ...err, message: err.message, stack: err.stack }).includes(FAKE), 'key leaked');
+      return true;
+    });
+  });
+
+  test('a detail longer than 240 characters is cut to 240', async () => {
+    const client = createGeminiClient({ apiKey: FAKE, fetchImpl: async () => googleError('x'.repeat(500)) });
+    await assert.rejects(client.reply(turn), (err) => err.detail.length === 240 && err.reason === 'API_KEY_INVALID');
+  });
+
+  test('a non-JSON 400 body does not crash and adds no reason or detail', async () => {
+    const client = createGeminiClient({ apiKey: FAKE, fetchImpl: async () => new Response('<html>bad gateway</html>', { status: 400 }) });
+    await assert.rejects(client.reply(turn), (err) => {
+      assert.equal(err.code, 'ai_http_400');
+      assert.equal(err.reason, undefined);
+      assert.equal(err.detail, undefined);
+      return true;
+    });
+  });
+
+  test('only the first 4 KB of an error body is read', async () => {
+    let pulled = 0;
+    const chunk = new Uint8Array(1024).fill(0x61);
+    const stream = new ReadableStream({
+      pull(controller) {
+        pulled += 1;
+        if (pulled > 100) controller.close();
+        else controller.enqueue(chunk);
+      },
+    });
+    const client = createGeminiClient({ apiKey: FAKE, fetchImpl: async () => new Response(stream, { status: 500 }) });
+    await assert.rejects(client.reply(turn), (err) => err.code === 'ai_http_500');
+    assert.ok(pulled <= 5, `read ${pulled} chunks`);
+  });
+
+  test('gemini-2.5 first sends thinkingConfig; a 400 retries once without it; later calls omit it', async () => {
+    const bodies = [];
+    const responses = [
+      () => new Response(JSON.stringify({ error: { status: 'INVALID_ARGUMENT', message: 'bad thinking' } }), { status: 400 }),
+      okBody,
+      okBody,
+    ];
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      model: 'gemini-2.5-flash',
+      fetchImpl: async (_url, init) => {
+        bodies.push(JSON.parse(init.body));
+        return responses[bodies.length - 1]();
+      },
+    });
+    const out = await client.reply(turn);
+    assert.equal(out.reply, 'Hello there.');
+    assert.equal(bodies.length, 2);
+    assert.deepEqual(bodies[0].generationConfig.thinkingConfig, { thinkingBudget: 0 });
+    assert.equal(bodies[1].generationConfig.thinkingConfig, undefined);
+    assert.equal(bodies[1].generationConfig.maxOutputTokens, 2048);
+
+    await client.reply(turn);
+    assert.equal(bodies.length, 3);
+    assert.equal(bodies[2].generationConfig.thinkingConfig, undefined, 'the rejection is remembered');
+  });
+
+  test('when the retry without thinkingConfig also fails, its error is thrown and thinking is still tried next time', async () => {
+    const bodies = [];
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      model: 'gemini-2.5-pro',
+      fetchImpl: async (_url, init) => {
+        bodies.push(JSON.parse(init.body));
+        return new Response('{"error":{"status":"INVALID_ARGUMENT"}}', { status: 400 });
+      },
+    });
+    await assert.rejects(client.reply(turn), (err) => err.code === 'ai_http_400');
+    assert.equal(bodies.length, 2);
+    assert.ok(bodies[0].generationConfig.thinkingConfig);
+    assert.equal(bodies[1].generationConfig.thinkingConfig, undefined);
+    await assert.rejects(client.reply(turn), (err) => err.code === 'ai_http_400');
+    assert.ok(bodies[2].generationConfig.thinkingConfig, 'not remembered after a failed retry');
+  });
+
+  test('the default model (gemini-3.5-flash) sends thinkingLevel minimal, not thinkingBudget', async () => {
+    const bodies = [];
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      fetchImpl: async (_url, init) => {
+        bodies.push(JSON.parse(init.body));
+        return okBody();
+      },
+    });
+    await client.reply(turn);
+    assert.deepEqual(bodies[0].generationConfig.thinkingConfig, { thinkingLevel: 'minimal' });
+    assert.equal(bodies[0].generationConfig.maxOutputTokens, 2048);
+  });
+
+  test('gemini-3.8-flash style 400 on thinkingLevel: retried once without it, and later calls omit it', async () => {
+    const bodies = [];
+    const responses = [
+      () => googleError('Thinking level MINIMAL is not supported for this model'),
+      okBody,
+      okBody,
+    ];
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      model: 'gemini-3.8-flash',
+      fetchImpl: async (_url, init) => {
+        bodies.push(JSON.parse(init.body));
+        return responses[bodies.length - 1]();
+      },
+    });
+    const out = await client.reply(turn);
+    assert.equal(out.reply, 'Hello there.');
+    assert.equal(bodies.length, 2);
+    assert.deepEqual(bodies[0].generationConfig.thinkingConfig, { thinkingLevel: 'minimal' });
+    assert.equal(bodies[1].generationConfig.thinkingConfig, undefined);
+    await client.reply(turn);
+    assert.equal(bodies.length, 3);
+    assert.equal(bodies[2].generationConfig.thinkingConfig, undefined, 'the rejection is remembered');
+  });
+
+  test('a model id outside gemini-2.5 and gemini-3 sends no thinkingConfig', async () => {
+    const bodies = [];
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      model: 'gemini-x-1',
+      fetchImpl: async (_url, init) => {
+        bodies.push(JSON.parse(init.body));
+        return okBody();
+      },
+    });
+    await client.reply(turn);
+    assert.equal(bodies.length, 1);
+    assert.equal(bodies[0].generationConfig.thinkingConfig, undefined);
+  });
+
+  test('a 503 is retried once as the same request and then succeeds', async () => {
+    const bodies = [];
+    const responses = [() => new Response('{}', { status: 503 }), okBody];
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      retryDelayMs: 0,
+      fetchImpl: async (_url, init) => {
+        bodies.push(JSON.parse(init.body));
+        return responses[bodies.length - 1]();
+      },
+    });
+    const out = await client.reply(turn);
+    assert.equal(out.reply, 'Hello there.');
+    assert.equal(bodies.length, 2);
+    assert.deepEqual(bodies[1], bodies[0], 'the retry sends the same body');
+  });
+
+  test('a 503 twice throws ai_http_503 after exactly 2 calls', async () => {
+    let calls = 0;
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      retryDelayMs: 0,
+      fetchImpl: async () => {
+        calls += 1;
+        return new Response('{}', { status: 503 });
+      },
+    });
+    await assert.rejects(client.reply(turn), (err) => err.code === 'ai_http_503');
+    assert.equal(calls, 2);
+  });
+
+  test('a 429 is retried once; a 429 twice throws ai_http_429 after exactly 2 calls', async () => {
+    let calls = 0;
+    const once = createGeminiClient({
+      apiKey: FAKE,
+      retryDelayMs: 0,
+      fetchImpl: async () => {
+        calls += 1;
+        return calls === 1 ? new Response('{}', { status: 429 }) : okBody();
+      },
+    });
+    assert.equal((await once.reply(turn)).reply, 'Hello there.');
+    assert.equal(calls, 2);
+
+    calls = 0;
+    const twice = createGeminiClient({
+      apiKey: FAKE,
+      retryDelayMs: 0,
+      fetchImpl: async () => {
+        calls += 1;
+        return new Response('{}', { status: 429 });
+      },
+    });
+    await assert.rejects(twice.reply(turn), (err) => err.code === 'ai_http_429');
+    assert.equal(calls, 2);
+  });
+
+  test('a stalled request (timeout) is retried once, then fails with ai_timeout after 2 calls', async () => {
+    let calls = 0;
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      retryDelayMs: 0,
+      fetchImpl: async () => {
+        calls += 1;
+        throw new DOMException('timed out', 'TimeoutError');
+      },
+    });
+    await assert.rejects(client.reply(turn), (err) => err.code === 'ai_timeout');
+    assert.equal(calls, 2);
+  });
+
+  test('a stall followed by a good answer succeeds on the retry', async () => {
+    let calls = 0;
+    const good = JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ reply: 'Hello there', lead: { name: '', email: '', phone: '', company: '', requirements: '' }, stage: 'gathering' }) }] }, finishReason: 'STOP' }] });
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      retryDelayMs: 0,
+      fetchImpl: async () => {
+        calls += 1;
+        if (calls === 1) throw new DOMException('timed out', 'TimeoutError');
+        return new Response(good, { status: 200 });
+      },
+    });
+    const out = await client.reply(turn);
+    assert.equal(out.reply, 'Hello there');
+    assert.equal(calls, 2);
+  });
+
+  test('the overall deadline is respected: no overload retry when the wait would pass it', async () => {
+    let calls = 0;
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      deadlineMs: 50,
+      retryDelayMs: 200,
+      fetchImpl: async () => {
+        calls += 1;
+        return new Response('{}', { status: 503 });
+      },
+    });
+    await assert.rejects(client.reply(turn), (err) => err.code === 'ai_timeout');
+    assert.equal(calls, 1);
+  });
+
+  test('one thinking retry and one overload retry can both happen in one reply(), and the rejection is then remembered', async () => {
+    const bodies = [];
+    const responses = [
+      () => googleError('Thinking level MINIMAL is not supported for this model'),
+      () => new Response('{}', { status: 503 }),
+      okBody,
+      okBody,
+    ];
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      model: 'gemini-3.8-flash',
+      retryDelayMs: 0,
+      fetchImpl: async (_url, init) => {
+        bodies.push(JSON.parse(init.body));
+        return responses[bodies.length - 1]();
+      },
+    });
+    await client.reply(turn);
+    assert.equal(bodies.length, 3);
+    assert.ok(bodies[0].generationConfig.thinkingConfig);
+    assert.equal(bodies[1].generationConfig.thinkingConfig, undefined);
+    await client.reply(turn);
+    assert.equal(bodies[3].generationConfig.thinkingConfig, undefined);
+  });
+
+  test('a MAX_TOKENS cut-off is a format problem (ai_bad_output), even when the text is partial', async () => {
+    const client = createGeminiClient({
+      apiKey: FAKE,
+      fetchImpl: async () => Response.json({
+        candidates: [{ content: { parts: [{ text: '{"reply":"Hel' }] }, finishReason: 'MAX_TOKENS' }],
+      }),
+    });
+    await assert.rejects(client.reply(turn), (err) => err.code === 'ai_bad_output');
+  });
+});
+
+describe('reply length', () => {
+  test('limitReply keeps short replies and trims long ones to one chat line', () => {
+    assert.equal(limitReply('Sure. What is your name?'), 'Sure. What is your name?');
+    const long =
+      'We do social content, ads, CRM, web design, SEO and more for small businesses. It all works together end to end. Which of these matters most to you right now? Tell me everything.';
+    const out = limitReply(long);
+    assert.ok(out.length <= 200, out);
+    assert.ok((out.match(/[.!?](\s|$)/g) ?? []).length <= 2, out);
+    assert.ok(!out.includes('\n'));
+    assert.equal(limitReply('Line one.\n\nLine two.\n\nLine three.'), 'Line one. Line two.');
+    const one = limitReply(`${'word '.repeat(80)}end`);
+    assert.ok(one.length <= 201 && one.endsWith('…'), one);
+  });
+
+  test('the prompt sets the hard length limit', () => {
+    assert.match(buildSystemPrompt(), /HARD LIMIT: every reply is ONE short sentence/);
+  });
+
+  test('a long model reply is shortened before the visitor sees it', async () => {
+    const ai = fakeAi(() => answer('We do a lot. '.repeat(30), {}, 'gathering'));
+    const env = await setup({ ai });
+    try {
+      const started = await env.core.start({ text: 'Hi' });
+      const reply = started.messages.filter((m) => m.from === 'bot').pop();
+      assert.ok(reply.text.length <= 200, reply.text);
+    } finally {
+      await env.cleanup();
+    }
+  });
 });

@@ -83,7 +83,7 @@ function makeConfig(dataDir, { envKey = null, envEnabled = true } = {}) {
   return {
     ...base,
     crm: { ...base.crm, sessionSecret: SECRET },
-    chatAi: { enabled: Boolean(envKey) && envEnabled, apiKey: envKey, model: 'gemini-3.8-flash', envEnabled },
+    chatAi: { enabled: Boolean(envKey) && envEnabled, apiKey: envKey, model: 'gemini-3.5-flash', envEnabled },
   };
 }
 
@@ -146,7 +146,7 @@ test('GET returns only the last 4 characters, and no route answer contains the k
   const { feature, log } = await makeFeature(dir);
   const outputs = [];
   outputs.push(await call(feature, 'GET', '/chat/ai-settings'));
-  outputs.push(await call(feature, 'PUT', '/chat/ai-settings', { apiKey: KEY_A, model: 'gemini-3.8-flash', enabled: true }));
+  outputs.push(await call(feature, 'PUT', '/chat/ai-settings', { apiKey: KEY_A, model: 'gemini-3.5-flash', enabled: true }));
   outputs.push(await call(feature, 'GET', '/chat/ai-settings'));
   stubFetch(() => geminiStatus(403));
   outputs.push(await call(feature, 'POST', '/chat/ai-settings/test'));
@@ -173,7 +173,7 @@ test('PUT validation: key shape, model id, types and unknown fields are refused,
   await expectInvalid(put({ apiKey: 'short' }));
   await expectInvalid(put({ apiKey: 'a'.repeat(201) }));
   await expectInvalid(put({ apiKey: 'AIza has spaces in it 12345' }));
-  await expectInvalid(put({ apiKey: 'AIzaFAKE_bad_char_here!!!!' }));
+  await expectInvalid(put({ apiKey: 'AIzaFAKE_bad_char_here_é_12' }));
   await expectInvalid(put({ apiKey: 12345 }));
   await expectInvalid(put({ model: 'bad model!' }));
   await expectInvalid(put({ model: 'm'.repeat(101) }));
@@ -195,7 +195,7 @@ test('PUT: apiKey omitted or empty keeps the key; model empty resets to the defa
   assert.equal(s.enabled, false);
   s = await call(feature, 'PUT', '/chat/ai-settings', { apiKey: '', model: '' });
   assert.equal(s.last4, KEY_A.slice(-4), 'empty apiKey keeps the key');
-  assert.equal(s.model, 'gemini-3.8-flash', 'empty model falls back to the env model');
+  assert.equal(s.model, 'gemini-3.5-flash', 'empty model falls back to the env model');
 });
 
 test('DELETE removes the saved key and falls back to GEMINI_API_KEY when it is set', async () => {
@@ -498,4 +498,47 @@ test('getAi returns null partway through a turn: the turn still completes withou
   const out = await core.send({ id: started.id, token: started.token, text: 'Hello again' });
   assert.ok(out.messages.some((m) => m.from === 'visitor' && m.text === 'Hello again'));
   assert.ok(!JSON.stringify(log.lines).includes(KEY_A));
+});
+
+test('validateApiKey accepts newer Google key shapes (dots and other visible characters) and still refuses spaces and control characters', async () => {
+  const { validateApiKey } = await import('../src/features/chat/ai-settings.mjs');
+  for (const key of ['AQ.Ab8RN6ExampleExampleExampleExample_-x', 'AIzaSyExampleExampleExampleExample12345', 'abc.def~ghi+jkl/mno=pqr_stu-vwx']) {
+    assert.equal(validateApiKey(key), key);
+  }
+  for (const bad of ['AIza has spaces in it 12345', 'AQ.Abc\nExampleExampleExample1', 'AQ.Abc\tExampleExampleExample1', 'AQ.Abcé-ExampleExampleExample1']) {
+    assert.throws(() => validateApiKey(bad), /not allowed/);
+  }
+});
+
+test('test route: a Google 400 surfaces reason and detail, and the key is in no answer or log', async () => {
+  const dir = await tempDir();
+  const { feature, log } = await makeFeature(dir);
+  await call(feature, 'PUT', '/chat/ai-settings', { apiKey: KEY_A });
+  // The provider echoes the saved key in its message. The route must strip it.
+  stubFetch(() => new Response(JSON.stringify({
+    error: {
+      code: 400,
+      status: 'INVALID_ARGUMENT',
+      message: `API key not valid. Please pass a valid API key. (${KEY_A})`,
+      details: [{ reason: 'API_KEY_INVALID' }],
+    },
+  }), { status: 400, headers: { 'content-type': 'application/json' } }));
+  const out = await call(feature, 'POST', '/chat/ai-settings/test');
+  assert.deepEqual(out, {
+    ok: false,
+    code: 'ai_http_400',
+    reason: 'API_KEY_INVALID',
+    detail: 'API key not valid. Please pass a valid API key. ()',
+  });
+  assert.ok(!JSON.stringify(out).includes(KEY_A));
+  assert.ok(!JSON.stringify(log.lines).includes(KEY_A));
+  assert.ok(!JSON.stringify(log.lines).includes('valid API key'), 'detail is not logged');
+});
+
+test('test route: a non-JSON 400 gives only the code', async () => {
+  const dir = await tempDir();
+  const { feature } = await makeFeature(dir);
+  await call(feature, 'PUT', '/chat/ai-settings', { apiKey: KEY_A });
+  stubFetch(() => new Response('<html>nope</html>', { status: 400 }));
+  assert.deepEqual(await call(feature, 'POST', '/chat/ai-settings/test'), { ok: false, code: 'ai_http_400' });
 });

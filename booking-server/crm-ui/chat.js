@@ -558,12 +558,14 @@
     ai_error: 'The test failed on the server.'
   };
 
-  function aiCodeText(code) {
+  function aiCodeText(code, reason) {
     if (AI_CODE_TEXT[code]) return AI_CODE_TEXT[code];
     var m = /^ai_http_(\d{3})$/.exec(code || '');
     if (m) {
       var st = m[1];
-      if (st === '400' || st === '401' || st === '403') return 'Google rejected the key or the model (HTTP ' + st + '). Check the key and model name.';
+      if (st === '400' && reason === 'API_KEY_INVALID') return 'The key is wrong or revoked (HTTP 400). Save a new key.';
+      if (st === '400') return 'Google rejected the request (HTTP 400). See what Google says below.';
+      if (st === '401' || st === '403') return 'Google rejected the key or the model (HTTP ' + st + '). Check the key and model name.';
       if (st === '404') return 'Google does not know this model (HTTP 404). Check the model name.';
       if (st === '429') return 'Google rate limit reached (HTTP 429). Try again later.';
       return 'Google returned HTTP ' + st + '. Try again later.';
@@ -684,7 +686,13 @@
         result.textContent = 'OK: Google accepted the saved key and model.';
       } else {
         result.className = 'chat-ai-test error';
-        result.textContent = 'Test failed: ' + aiCodeText(res && res.code) + ' (' + ((res && res.code) || 'unknown') + ')';
+        result.textContent = 'Test failed: ' + aiCodeText(res && res.code, res && res.reason) + ' (' + ((res && res.code) || 'unknown') + ')';
+        var said = [res && res.reason, res && res.detail].filter(Boolean).join(' - ');
+        if (said) {
+          // Text nodes only (no innerHTML): Google's detail is shown as plain text.
+          result.appendChild(document.createElement('br'));
+          result.appendChild(document.createTextNode('Google says: ' + said));
+        }
       }
     }).catch(function (err) {
       button.disabled = false;
