@@ -266,8 +266,8 @@ export function parseConfig(env = {}) {
 
   // Website chat AI (Gemini). Off without a key. CHAT_AI_ENABLED=false turns it off even with a key.
   const geminiKey = strVar(env, 'GEMINI_API_KEY');
-  const geminiModel = strVar(env, 'GEMINI_MODEL', 'gemini-3.8-flash');
-  if (!/^[A-Za-z0-9._-]{1,100}$/.test(geminiModel)) throw new ConfigError('GEMINI_MODEL must be a model id such as gemini-3.8-flash');
+  const geminiModel = strVar(env, 'GEMINI_MODEL', 'gemini-3.5-flash');
+  if (!/^[A-Za-z0-9._-]{1,100}$/.test(geminiModel)) throw new ConfigError('GEMINI_MODEL must be a model id such as gemini-3.5-flash');
   const chatAiSwitch = boolVar(env, 'CHAT_AI_ENABLED', true);
   const chatAiEnabled = Boolean(geminiKey) && chatAiSwitch;
 

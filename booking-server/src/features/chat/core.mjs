@@ -97,6 +97,30 @@ export function isStandaloneYes(text) {
  * The summary the visitor confirms. The server builds it from the snapshot, so the visitor sees exactly what gets saved.
  * @param {{ name: string, email: string, phone: string, company: string, requirements: string }} s
  */
+const REPLY_MAX_CHARS = 200;
+const REPLY_MAX_SENTENCES = 2;
+
+/**
+ * Backstop for the prompt's length rule: one line of chat, two sentences at most. Whitespace is flattened, whole sentences
+ * are kept while they fit, and a single over-long sentence is cut at a word boundary.
+ * @param {string} text
+ */
+export function limitReply(text) {
+  const flat = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (flat.length <= REPLY_MAX_CHARS && (flat.match(/[.!?](\s|$)/g) ?? []).length <= REPLY_MAX_SENTENCES) return flat;
+  const sentences = flat.split(/(?<=[.!?])\s+/);
+  let out = '';
+  for (const s of sentences.slice(0, REPLY_MAX_SENTENCES)) {
+    const next = out ? `${out} ${s}` : s;
+    if (next.length > REPLY_MAX_CHARS) break;
+    out = next;
+  }
+  if (out) return out;
+  const cut = flat.slice(0, REPLY_MAX_CHARS);
+  const at = cut.lastIndexOf(' ');
+  return `${(at > 60 ? cut.slice(0, at) : cut).replace(/[\s,;:-]+$/, '')}…`;
+}
+
 export function serverSummary(s) {
   const lines = [`Name: ${s.name}`, `Email: ${s.email}`, `Phone: ${s.phone || 'not given'}`];
   if (s.company) lines.push(`Business: ${s.company}`);
@@ -141,6 +165,8 @@ const sameIdentity = (/** @type {any} */ a, /** @type {any} */ b) =>
 /** The rest of the summary. Drift here does not block a yes. */
 const sameOther = (/** @type {any} */ a, /** @type {any} */ b) =>
   normText(a.company) === normText(b.company) && normText(a.requirements) === normText(b.requirements);
+/** AI replies after which the server shows the summary even if the model has not said it is ready (name, email and project known). */
+const MAX_GATHER_REPLIES = 8;
 const summaryComplete = (/** @type {any} */ s) => Boolean(s && s.name && s.email && s.requirements);
 
 /** Strips control characters and caps length. Used for lead fields the model returned. */
@@ -427,10 +453,13 @@ export function createChatCore({
     for (const k of AI_FIELDS) if (incoming[k]) state[k] = incoming[k];
     const after = pickFields(state);
 
-    let reply = result.reply;
+    let reply = limitReply(result.reply);
     let posted = false;
     let stage = 'gathering';
-    if (summaryComplete(after)) {
+    // The summary starts only when the model says it has everything (it keeps asking for phone and business name until then),
+    // or after MAX_GATHER_REPLIES so a model that never says so cannot stall a qualified lead. Once past gathering, stay past it.
+    const readyForSummary = result.stage !== 'gathering' || prevStage !== 'gathering' || state.replies >= MAX_GATHER_REPLIES;
+    if (summaryComplete(after) && readyForSummary) {
       const sum = state.summary;
       const yes = looksLikeYes(visitorText);
       // Re-snapshot when the identity changed, or when other details changed on a turn that is not a yes.
@@ -442,6 +471,11 @@ export function createChatCore({
         if (resnap) state.summary = pickFields(after);
         if (prevStage !== 'confirming' || resnap) {
           reply = serverSummary(state.summary);
+          posted = true;
+        } else if (!yes) {
+          // The visitor asked something while confirming: answer it, then show the summary again so a later "yes" has
+          // a summary to answer. The server text, not the model's claims, is what ends the turn.
+          reply = SAVED_CLAIM_RE.test(reply) ? serverSummary(state.summary) : `${reply}\n\n${serverSummary(state.summary)}`;
           posted = true;
         }
       }
