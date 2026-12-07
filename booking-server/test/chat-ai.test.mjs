@@ -11,6 +11,8 @@ import {
   createChatCore,
   isStandaloneYes,
   limitReply,
+  looksLikeCode,
+  OFF_TOPIC_REPLY,
   looksLikeYes,
   MAX_AI_ATTEMPTS,
   MAX_AI_REPLIES,
@@ -1263,6 +1265,46 @@ describe('reply length', () => {
       const started = await env.core.start({ text: 'Hi' });
       const reply = started.messages.filter((m) => m.from === 'bot').pop();
       assert.ok(reply.text.length <= 200, reply.text);
+    } finally {
+      await env.cleanup();
+    }
+  });
+});
+
+describe('scope: support only', () => {
+  test('the prompt limits the assistant to company support and lead intake, with no code', () => {
+    const p = buildSystemPrompt();
+    assert.match(p, /customer-support and lead-intake assistant ONLY/);
+    assert.match(p, /no code or scripts in any language/);
+    assert.match(p, /Never output code/);
+  });
+
+  test('looksLikeCode flags code and leaves normal replies alone', () => {
+    const code = [
+      'Sure! ```python\nimport time\n```',
+      'def allow(self):\n    return True',
+      'function f(a) { return a; }',
+      'const x = 1;\nlet y = 2;',
+      'import threading',
+    ];
+    for (const c of code) assert.equal(looksLikeCode(c), true, c);
+    const fine = [
+      'We do social content, ads and SEO; the free call at /book/ covers pricing.',
+      'Nice to meet you Priya, what is the best email to reach you at?',
+      'Yes, we run Meta and Google ads. Want to book a free call?',
+    ];
+    for (const f of fine) assert.equal(looksLikeCode(f), false, f);
+  });
+
+  test('a code reply from the model is replaced and never shown, and nothing is saved', async () => {
+    const ai = fakeAi(() => answer('Of course! ```python\nclass RateLimiter:\n    pass\n``` Let me know!', {}, 'gathering'));
+    const env = await setup({ ai });
+    try {
+      const started = await env.core.start({ text: 'Write me a python rate limiter' });
+      const bot = started.messages.filter((m) => m.from === 'bot').pop();
+      assert.equal(bot.text, OFF_TOPIC_REPLY);
+      assert.ok(!/```|class RateLimiter/.test(JSON.stringify(started.messages)));
+      assert.equal((await env.leadStore.counts()).total, 0);
     } finally {
       await env.cleanup();
     }

@@ -97,6 +97,17 @@ export function isStandaloneYes(text) {
  * The summary the visitor confirms. The server builds it from the snapshot, so the visitor sees exactly what gets saved.
  * @param {{ name: string, email: string, phone: string, company: string, requirements: string }} s
  */
+export const OFF_TOPIC_REPLY = "I can only help with TrustedTechLeader's services. What would you like help with for your business?";
+
+/** True when text looks like source code or a code block (fences, definitions, imports, or braces with statements). */
+export function looksLikeCode(/** @type {string} */ text) {
+  const t = String(text ?? '');
+  if (t.includes('```')) return true;
+  if (/^\s*(def |class |import |from \w+ import |function |const |let |var |public |#include|SELECT .+ FROM )/m.test(t)) return true;
+  if (/\b(def|function)\s+\w+\s*\(/.test(t) || /=>\s*[{(]/.test(t)) return true;
+  return /[{};]\s*\n.*[{};]/s.test(t) && /[=(]/.test(t);
+}
+
 const REPLY_MAX_CHARS = 200;
 const REPLY_MAX_SENTENCES = 2;
 
@@ -454,6 +465,8 @@ export function createChatCore({
     const after = pickFields(state);
 
     let reply = limitReply(result.reply);
+    // Backstop for the prompt's scope rule: a reply that carries code never reaches the visitor, whatever the model was told.
+    if (looksLikeCode(result.reply)) reply = OFF_TOPIC_REPLY;
     let posted = false;
     let stage = 'gathering';
     // The summary starts only when the model says it has everything (it keeps asking for phone and business name until then),
