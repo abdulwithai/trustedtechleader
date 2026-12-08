@@ -101,6 +101,7 @@
 - [A Google Business Profile checklist for local service businesses](https://trustedtechleader.com/blog/google-business-profile-checklist/): A practical checklist for keeping your Google Business Profile accurate: name, categories, hours, services, photos, reviews and details that match your website.
 - [What to ask before you hire a marketing partner](https://trustedtechleader.com/blog/questions-before-hiring-a-marketing-partner/): Eight areas to cover before you hire a marketing partner: scope, account ownership, term, costs, reporting, measurement, how you exit and how you communicate.
 - [How a month-to-month marketing plan works](https://trustedtechleader.com/blog/how-a-month-to-month-marketing-plan-works/): A step-by-step look at a month-to-month marketing plan: the free call, kickoff, the monthly cycle, who pays for what, account ownership and how to end it.
+- [GoHighLevel Missed Call Text Back Setup: Step by Step](https://trustedtechleader.com/blog/gohighlevel-missed-call-text-back/): How to set up GoHighLevel missed call text back: the settings path, ring timeout, message, A2P registration, testing and how to limit duplicate texts.
 
 ## Key facts
 
