@@ -50,6 +50,7 @@ readonly RELEASES=/var/www/ttl-releases
 readonly CORE_CURRENT=/var/www/ttl-wp-core/current
 readonly MAINT=/usr/local/sbin/ttl-wp-maint
 readonly BACKUP=/usr/local/sbin/ttl-wp-backup
+readonly ROLLBACK=/usr/local/sbin/ttl-wp-rollback
 
 # Forbidden in the tracked tree. Anchored on purpose: a loose pattern also matched the synthetic test fixtures.
 # Rule A applies everywhere. Rule B (bookings.json / leads.json) is allowed under tests/fixtures/, which holds synthetic
