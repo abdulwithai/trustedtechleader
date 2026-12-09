@@ -1,0 +1,7 @@
+# Deployed to Linux: keep LF for scripts and server configs regardless of the contributor OS.
+*.sh text eol=lf
+*.conf text eol=lf
+*.php text eol=lf
+*.sudoers text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
