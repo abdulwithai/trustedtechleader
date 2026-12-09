@@ -57,13 +57,18 @@ final class TTLB_Mail {
 			$subject = TTLB_Util::clip( trim( (string) preg_replace( '/[\r\n\t]+/', ' ', $subject ) ), 300 );
 
 			$headers = array( 'Content-Type: text/html; charset=UTF-8' );
+			$from    = self::from_address();
+			if ( '' !== $from ) {
+				$headers[] = 'From: ' . self::from_name() . ' <' . $from . '>';
+			}
 			if ( isset( $opts['reply_to'] ) && TTLB_Util::is_valid_email( $opts['reply_to'] ) ) {
 				$headers[] = 'Reply-To: ' . $opts['reply_to'];
 			}
 
 			self::$pending = array(
-				'text' => $text,
-				'ics'  => isset( $opts['ics'] ) && is_array( $opts['ics'] ) ? $opts['ics'] : null,
+				'text'   => $text,
+				'sender' => $from,
+				'ics'    => isset( $opts['ics'] ) && is_array( $opts['ics'] ) ? $opts['ics'] : null,
 			);
 			if ( ! self::$hooked ) {
 				add_action( 'phpmailer_init', array( __CLASS__, 'on_phpmailer_init' ) );
@@ -82,6 +87,29 @@ final class TTLB_Mail {
 			error_log( 'TTLB mail: send failed (' . get_class( $e ) . ').' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 			return false;
 		}
+	}
+
+	/**
+	 * Address mail is sent from, and the envelope sender: booking@<host of public_site_url>, as the Node service did.
+	 * The filter ttlb_mail_from can replace it. An empty or invalid result means WordPress defaults apply.
+	 *
+	 * @return string
+	 */
+	public static function from_address(): string {
+		$host = wp_parse_url( (string) TTLB_Settings::get( 'public_site_url' ), PHP_URL_HOST );
+		$addr = is_string( $host ) && '' !== $host ? 'booking@' . strtolower( $host ) : '';
+		$addr = apply_filters( 'ttlb_mail_from', $addr );
+		return is_string( $addr ) && TTLB_Util::is_valid_email( $addr ) ? $addr : '';
+	}
+
+	/**
+	 * Display name for the From header: the owner name, without characters that would break the header.
+	 *
+	 * @return string
+	 */
+	public static function from_name(): string {
+		$name = trim( (string) preg_replace( '/[\r\n\t<>",]+/', ' ', (string) TTLB_Settings::get( 'owner_name' ) ) );
+		return '' === $name ? 'Trusted Tech Leader' : $name;
 	}
 
 	/**
@@ -140,6 +168,9 @@ final class TTLB_Mail {
 	public static function on_phpmailer_init( $phpmailer ): void {
 		if ( ! is_array( self::$pending ) || ! is_object( $phpmailer ) ) {
 			return;
+		}
+		if ( ! empty( self::$pending['sender'] ) ) {
+			$phpmailer->Sender = (string) self::$pending['sender']; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 		}
 		$phpmailer->Timeout = self::TIMEOUT; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase
 		if ( '' !== self::$pending['text'] ) {
