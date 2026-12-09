@@ -174,6 +174,15 @@ if (( dry )); then
   exit 0
 fi
 
+# Dashboard-install layout: point the shared plugin and theme links at the release we return to (skipped for a release
+# built with the older layout, which has no ttl-plugins folder). rollback.sh runs as root, so it may write the folders.
+shared=/var/www/ttl-wp-shared/$target
+if [[ -d $dest/wp-content/ttl-plugins && -d $shared/plugins && -d $shared/themes ]]; then
+  for name in ttl-core ttl-booking; do
+    ltmp=$(mktemp -u "$shared/plugins/.link.XXXXXX"); ln -s -- "$dest/wp-content/ttl-plugins/$name" "$ltmp"; mv -T -- "$ltmp" "$shared/plugins/$name"
+  done
+  ltmp=$(mktemp -u "$shared/themes/.link.XXXXXX"); ln -s -- "$dest/wp-content/ttl-themes/ttl" "$ltmp"; mv -T -- "$ltmp" "$shared/themes/ttl"
+fi
 tmp=$(mktemp -u "$site/.current.XXXXXX")
 ln -s -- "$dest" "$tmp"
 mv -T -- "$tmp" "$site/current"

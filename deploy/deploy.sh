@@ -260,19 +260,22 @@ fi
 
 build_release() {
   rm -rf -- "$partial"
-  install -d -m 0755 "$partial" "$partial/wp-content" "$partial/wp-content/themes" "$partial/wp-content/plugins"
+  # Dashboard installs: wp-content/plugins and wp-content/themes are symlinks to persistent folders that ttlwp may write
+  # (shared/<target>/plugins and themes). The repo's own theme and plugins live in ttl-themes and ttl-plugins inside the
+  # release, and link_ttl_code (below) points the shared folders at them. A release stays read-only for PHP.
+  install -d -m 0755 "$partial" "$partial/wp-content" "$partial/wp-content/ttl-themes" "$partial/wp-content/ttl-plugins"
 
   rsync -a --exclude 'wp-content/themes/' --exclude 'wp-content/plugins/' --exclude 'wp-content/uploads/' \
     "$CORE_CURRENT/" "$partial/"
 
-  install -d -m 0755 "$partial/wp-content/themes/ttl"
+  install -d -m 0755 "$partial/wp-content/ttl-themes/ttl"
   rsync -a --exclude 'tools/' --exclude 'tests/' --exclude 'node_modules/' --exclude '*.md' \
-    "$WP_REPO/wp-content/themes/ttl/" "$partial/wp-content/themes/ttl/"
+    "$WP_REPO/wp-content/themes/ttl/" "$partial/wp-content/ttl-themes/ttl/"
 
   for plugin in ttl-core ttl-booking; do
-    install -d -m 0755 "$partial/wp-content/plugins/$plugin"
+    install -d -m 0755 "$partial/wp-content/ttl-plugins/$plugin"
     rsync -a --exclude 'tests/' --exclude 'node_modules/' --exclude '*.md' \
-      "$WP_REPO/wp-content/plugins/$plugin/" "$partial/wp-content/plugins/$plugin/"
+      "$WP_REPO/wp-content/plugins/$plugin/" "$partial/wp-content/ttl-plugins/$plugin/"
   done
 
   # Static files that nginx serves from the web root (same URL paths as before). No CNAME, no _headers.
@@ -285,12 +288,17 @@ build_release() {
 
   ln -s -- "$shared/wp-config.php" "$partial/wp-config.php"
   ln -s -- "$shared/uploads" "$partial/wp-content/uploads"
+  ln -s -- "$shared/plugins" "$partial/wp-content/plugins"
+  ln -s -- "$shared/themes" "$partial/wp-content/themes"
 
   find "$partial" -type d -exec chmod 0755 {} +
   find "$partial" -type f -exec chmod 0644 {} +
 
   [[ -f $partial/index.php && -f $partial/wp-includes/version.php ]] || die "incomplete core in $partial"
-  [[ -L $partial/wp-config.php && -L $partial/wp-content/uploads ]] || die "config and uploads must be symlinks"
+  [[ -L $partial/wp-config.php && -L $partial/wp-content/uploads && -L $partial/wp-content/plugins && -L $partial/wp-content/themes ]] \
+    || die "config, uploads, plugins and themes must be symlinks"
+  [[ -f $partial/wp-content/ttl-themes/ttl/style.css && -f $partial/wp-content/ttl-plugins/ttl-core/ttl-core.php \
+     && -f $partial/wp-content/ttl-plugins/ttl-booking/ttl-booking.php ]] || die "the repo theme or plugins are missing from $partial"
   if [[ -n $(find "$partial" -type f \( -name '.env' -o -name '*.sql' -o -name '*.sql.gz' \
               -o -name 'bookings.json' -o -name 'leads.json' -o -name '*.pem' -o -name '*.key' \) -print -quit) ]]; then
     die "a forbidden file ended up in the release"
@@ -323,10 +331,28 @@ if [[ $target == live ]]; then
   sudo -n "$BACKUP" live 9>&-
 fi
 
+# link_ttl_code <release>: point the repo's theme and plugins (in the shared writable folders) at this release.
+# Called before the maintenance steps (they run against the release before it becomes current) and again on rollback.
+# A release built before this layout has no ttl-plugins folder: nothing to link (it has its own real folders).
+link_ttl_code() {
+  local rel=$1 name tmp
+  [[ -d $rel/wp-content/ttl-plugins ]] || return 0
+  [[ -d $shared/plugins && -d $shared/themes ]] || die "$shared/plugins or $shared/themes is missing; re-run server-provision.sh"
+  for name in ttl-core ttl-booking; do
+    tmp=$(mktemp -u "$shared/plugins/.link.XXXXXX")
+    ln -s -- "$rel/wp-content/ttl-plugins/$name" "$tmp"
+    mv -T -- "$tmp" "$shared/plugins/$name"
+  done
+  tmp=$(mktemp -u "$shared/themes/.link.XXXXXX")
+  ln -s -- "$rel/wp-content/ttl-themes/ttl" "$tmp"
+  mv -T -- "$tmp" "$shared/themes/ttl"
+}
+
 maint() {
   log "maint $target $1"
   sudo -n -u ttlwp "$MAINT" "$target" "$1" "$release" 9>&-
 }
+link_ttl_code "$release"
 maint check
 maint activate
 maint update-db
@@ -368,6 +394,7 @@ else
     if [[ -n $previous ]]; then
       log "health check failed; switching $target back to ${previous##*/} (not recorded in history)"
       switch_to "$previous" 0
+      link_ttl_code "$previous"
       sudo -n /usr/bin/systemctl reload php8.3-fpm 9>&-
       die "deploy of $sha failed and was rolled back (DB changes from update-db stay; they must be backward compatible)"
     fi
