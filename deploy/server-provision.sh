@@ -370,6 +370,7 @@ dir 0750 ttlwp www-data /var/www/ttl-wp-shared/staging/uploads
 # Dashboard installs: writable plugin and theme folders (setgid, group = deploy user so deploy.sh and rollback.sh can keep the
 # links to the repo plugins current). Releases link wp-content/plugins and wp-content/themes here.
 for t in live staging; do
+  dir 0750 ttlwp ttlwp /var/www/ttl-wp-shared/$t/upgrade
   dir 2775 ttlwp trustedtechleader /var/www/ttl-wp-shared/$t/plugins
   dir 2775 ttlwp trustedtechleader /var/www/ttl-wp-shared/$t/themes
 done
