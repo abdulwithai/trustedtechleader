@@ -478,6 +478,9 @@ define( 'DISALLOW_FILE_EDIT', true );
 // Plugin and theme installs from the dashboard are allowed (owner decision 2026-12-09): they are written to
 // /var/www/ttl-wp-shared/<target>/plugins and themes. The code editor stays off, and WordPress core stays read-only.
 define( 'DISALLOW_FILE_MODS', false );
+// Write straight to the linked plugin, theme and upgrade folders. Without this WordPress asks for FTP details, because
+// wp-content itself is read-only in a release and WordPress only trusts a directory it can write to.
+define( 'FS_METHOD', 'direct' );
 define( 'FORCE_SSL_ADMIN', $ssl );
 define( 'DISABLE_WP_CRON', true );
 define( 'WP_AUTO_UPDATE_CORE', false );
