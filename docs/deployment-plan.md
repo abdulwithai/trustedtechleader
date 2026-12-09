@@ -935,3 +935,20 @@ All items from sections 1.1 and 11, plus:
 - `/opt/trustedtechleader` is searchable by `ttlwp`, which the cutover-flag check in `ttl-wp-maint` assumes. If it is not,
   the check fails safe (refuses maintenance on live), which must be tested on staging.
 - Whether `mktemp -u` plus `ln -s` plus `mv -T` is atomic on the server's filesystem (it is on a single filesystem, UNVERIFIED).
+
+---
+
+## 19. Dashboard plugin and theme installs (owner decision 2026-12-09)
+
+`DISALLOW_FILE_MODS` is false on live. Releases stay read-only: in each release `wp-content/plugins` and `wp-content/themes`
+are symlinks to `/var/www/ttl-wp-shared/<target>/plugins` and `themes` (owner `ttlwp`, group `trustedtechleader`, mode 2775).
+Plugins and themes installed from the dashboard are written there and survive deploys.
+
+The repo's own plugins (`ttl-core`, `ttl-booking`) and theme (`ttl`) are built into the release as `wp-content/ttl-plugins/`
+and `wp-content/ttl-themes/`. `deploy.sh` (`link_ttl_code`) points links inside the shared folders at the release before the
+maintenance steps run, and again on an automatic rollback. `rollback.sh` does the same as root. A release built with the
+older layout has no `ttl-plugins` folder and is left alone.
+
+Limits: dashboard-installed code is not in git and not in the DB backup (reinstall from the dashboard). Core updates stay
+a deploy matter (the core folder is root-owned). The code editor stays off (`DISALLOW_FILE_EDIT`). A plugin installed from the
+dashboard runs with the same rights as the site, so install only plugins you trust.
