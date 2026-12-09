@@ -290,12 +290,14 @@ build_release() {
   ln -s -- "$shared/uploads" "$partial/wp-content/uploads"
   ln -s -- "$shared/plugins" "$partial/wp-content/plugins"
   ln -s -- "$shared/themes" "$partial/wp-content/themes"
+  ln -s -- "$shared/upgrade" "$partial/wp-content/upgrade"   # WordPress unpacks installs and updates here
 
   find "$partial" -type d -exec chmod 0755 {} +
   find "$partial" -type f -exec chmod 0644 {} +
 
   [[ -f $partial/index.php && -f $partial/wp-includes/version.php ]] || die "incomplete core in $partial"
-  [[ -L $partial/wp-config.php && -L $partial/wp-content/uploads && -L $partial/wp-content/plugins && -L $partial/wp-content/themes ]] \
+  [[ -L $partial/wp-config.php && -L $partial/wp-content/uploads && -L $partial/wp-content/plugins && -L $partial/wp-content/themes \
+     && -L $partial/wp-content/upgrade ]] \
     || die "config, uploads, plugins and themes must be symlinks"
   [[ -f $partial/wp-content/ttl-themes/ttl/style.css && -f $partial/wp-content/ttl-plugins/ttl-core/ttl-core.php \
      && -f $partial/wp-content/ttl-plugins/ttl-booking/ttl-booking.php ]] || die "the repo theme or plugins are missing from $partial"
