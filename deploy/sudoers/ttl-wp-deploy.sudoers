@@ -1,0 +1,37 @@
+# /etc/sudoers.d/ttl-wp-deploy   (owner root, mode 0440)
+# NOT INSTALLED BY THIS REPO. The owner installs it by hand after review:
+#   sudo install -m 0440 -o root -g root wordpress/deploy/sudoers/ttl-wp-deploy.sudoers /etc/sudoers.d/ttl-wp-deploy
+#   sudo visudo -cf /etc/sudoers.d/ttl-wp-deploy      # must print "parsed OK" before anything else
+#
+# Existing rule on the server (keep it, it serves the Node booking service until retirement):
+#   trustedtechleader ALL=(root) NOPASSWD: /usr/bin/systemctl restart ttl-booking
+#
+# Every rule below names exact commands. Wildcards appear in one place only: the maintenance wrapper, which is a
+# root-owned file (the deploy user cannot change it) and validates its own arguments (live|staging, a fixed list of
+# subcommands, a release path under /var/www/ttl-releases/<target>/).
+#
+# READ THIS BEFORE INSTALLING. The deploy user builds the release directories itself (deploy.sh runs as
+# trustedtechleader and writes under /var/www/ttl-releases). The rule above lets that user run any release through
+# ttl-wp-maint as ttlwp. ttlwp can read the live wp-config.php (DB password, salts, TTLB_KEY). So write access to a
+# release directory is, in effect, arbitrary PHP as ttlwp, and so read access to the live database password.
+# This is accepted for now because the deploy user is already the only account with deploy rights. Mitigations that
+# are NOT in place: release trees owned by root and read-only to trustedtechleader (needs a root-side build step);
+# a separate build user. Owner decision D20 in the plan.
+
+# deploy.sh: database dump, uploads and wp-config copy before each live change. Exact arguments only.
+trustedtechleader ALL=(root) NOPASSWD: /usr/local/sbin/ttl-wp-backup live
+trustedtechleader ALL=(root) NOPASSWD: /usr/local/sbin/ttl-wp-backup staging
+
+# deploy.sh: WP-CLI maintenance as the pool user. The wrapper itself is root-owned (0755 root:root).
+trustedtechleader ALL=(ttlwp) NOPASSWD: /usr/local/sbin/ttl-wp-maint *
+
+# deploy.sh and rollback.sh: graceful reload of php-fpm after the release symlink moves (picks up the new pool and ini).
+trustedtechleader ALL=(root) NOPASSWD: /usr/bin/systemctl reload php8.3-fpm
+
+# OPTIONAL, only if a later reviewed change makes the deploy touch nginx. The current design does not need these:
+# the vhost switch is a manual, reviewed step at cutover.
+# trustedtechleader ALL=(root) NOPASSWD: /usr/sbin/nginx -t
+# trustedtechleader ALL=(root) NOPASSWD: /usr/bin/systemctl reload nginx
+
+# NOT granted, on purpose: a shell as root, editing of /usr/local/sbin, rsync or cp as root, reading /etc/ttl-wp,
+# restoring the database (rollback.sh --restore-db is run by the owner as root), and any other systemctl verb.

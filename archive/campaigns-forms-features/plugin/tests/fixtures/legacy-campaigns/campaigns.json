@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "secret": "q/eWJJjcjHDga2RWrU1xn/y1gQyg5gNZ2jgixw6nDBA=",
+  "templates": [
+    {
+      "id": "7b1f2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+      "name": "Welcome",
+      "subject": "Thanks for booking, {{firstName}}",
+      "body": "Hello {{name}} from {{company}}.\n\nHere is what happens next.",
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "8c2a3d4e-5f60-4b7c-9d8e-0f1a2b3c4d5e",
+      "name": "Follow-up",
+      "subject": "Next step, {{firstName}}",
+      "body": "Just checking in.",
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    }
+  ],
+  "broadcasts": [
+    {
+      "id": "aa111111-2222-4333-8444-555555555555",
+      "name": "Draft news",
+      "templateId": "7b1f2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+      "segment": {
+        "statuses": [
+          "new"
+        ],
+        "tags": [
+          "vip"
+        ],
+        "createdAfter": null
+      },
+      "status": "draft",
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z",
+      "stats": {
+        "queued": 0,
+        "sent": 0,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "bb111111-2222-4333-8444-555555555555",
+      "name": "Old send",
+      "templateId": "7b1f2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+      "segment": {
+        "statuses": [],
+        "tags": [],
+        "createdAfter": null
+      },
+      "status": "done",
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z",
+      "stats": {
+        "queued": 1,
+        "sent": 1,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "sequences": [
+    {
+      "id": "9d3b4e5f-6071-4c8d-8e9f-1a2b3c4d5e6f",
+      "name": "Booked nurture",
+      "trigger": "booking",
+      "triggerTag": null,
+      "steps": [
+        {
+          "delayDays": 0,
+          "templateId": "7b1f2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"
+        },
+        {
+          "delayDays": 2,
+          "templateId": "8c2a3d4e-5f60-4b7c-9d8e-0f1a2b3c4d5e"
+        }
+      ],
+      "active": true,
+      "activatedAt": 1796115600000,
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    }
+  ],
+  "enrollments": [
+    {
+      "id": "cc111111-2222-4333-8444-555555555555",
+      "sequenceId": "9d3b4e5f-6071-4c8d-8e9f-1a2b3c4d5e6f",
+      "leadId": "dd111111-2222-4333-8444-555555555555",
+      "email": "lead.one@example.invalid",
+      "step": 1,
+      "nextAt": 1796288400000,
+      "done": false,
+      "doneReason": null,
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    }
+  ],
+  "suppression": [
+    {
+      "email": "blocked.person@example.invalid",
+      "reason": "unsubscribed",
+      "at": "2026-12-01T09:00:00.000Z"
+    }
+  ],
+  "outbox": [
+    {
+      "id": "ee111111-2222-4333-8444-555555555555",
+      "to": "lead.two@example.invalid",
+      "status": "queued",
+      "subject": "x",
+      "html": "x",
+      "text": "x",
+      "attempts": 0,
+      "notBefore": 1796115600000,
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "sentAt": null
+    }
+  ],
+  "reviews": [
+    {
+      "id": "ff111111-2222-4333-8444-555555555555",
+      "bookingId": "legacy-booking-1",
+      "email": "lead.one@example.invalid",
+      "name": "Lead One",
+      "dueAt": 1797760800000,
+      "status": "scheduled",
+      "reason": null,
+      "queuedAt": null,
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    }
+  ],
+  "unsubscribeIds": {
+    "reader.legacy@example.invalid": "BBBBBBBBBBBBBBBB",
+    "blocked.person@example.invalid": "CCCCCCCCCCCCCCCC"
+  },
+  "sendPausedUntil": null
+}

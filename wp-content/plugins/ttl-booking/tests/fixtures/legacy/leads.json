@@ -1,0 +1,60 @@
+{
+  "leads": [
+    {
+      "id": "7d1c2a10-0000-4000-8000-000000000001",
+      "name": "Import One",
+      "email": "import-one@example.invalid",
+      "phone": "+1 555 010 0101",
+      "company": "Example Import Co",
+      "website": "",
+      "status": "contacted",
+      "tags": ["vip", "import"],
+      "value": 250,
+      "nextFollowUp": "2026-12-20",
+      "firstSource": { "landing": "/services/seo/", "utm": { "source": "newsletter" } },
+      "lastSource": null,
+      "createdAt": "2026-11-01T09:00:00.000Z",
+      "updatedAt": "2026-11-02T10:00:00.000Z",
+      "timeline": [
+        { "id": "7d1c2a10-0000-4000-8000-0000000000a1", "at": "2026-11-01T09:00:00.000Z", "type": "created", "text": "Lead created" },
+        { "id": "7d1c2a10-0000-4000-8000-0000000000a2", "at": "2026-11-02T10:00:00.000Z", "type": "note", "text": "Called, interested in a demo", "data": { "source": "import" } }
+      ]
+    },
+    {
+      "id": "7d1c2a10-0000-4000-8000-000000000002",
+      "name": "Duplicate Email",
+      "email": "IMPORT-ONE@example.invalid",
+      "status": "new",
+      "tags": [],
+      "value": null,
+      "nextFollowUp": null,
+      "createdAt": "2026-11-03T09:00:00.000Z",
+      "updatedAt": "2026-11-03T09:00:00.000Z",
+      "timeline": []
+    },
+    {
+      "id": "7d1c2a10-0000-4000-8000-000000000003",
+      "name": "Bad Email",
+      "email": "not-an-email",
+      "status": "new",
+      "tags": [],
+      "value": null,
+      "nextFollowUp": null,
+      "createdAt": "2026-11-03T09:00:00.000Z",
+      "updatedAt": "2026-11-03T09:00:00.000Z",
+      "timeline": []
+    },
+    {
+      "id": "7d1c2a10-0000-4000-8000-000000000004",
+      "name": "Unknown Status",
+      "email": "import-four@example.invalid",
+      "status": "maybe",
+      "tags": [],
+      "value": null,
+      "nextFollowUp": null,
+      "createdAt": "2026-11-04T09:00:00.000Z",
+      "updatedAt": "2026-11-04T09:00:00.000Z",
+      "timeline": []
+    }
+  ]
+}

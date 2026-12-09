@@ -1,0 +1,6 @@
+Email,Full Name,Organisation,Tags,Deal value,Notes
+sample-one@example.invalid,Sample One,Example Co,vip;webinar,1200,"Met at the expo, second meeting"
+sample-two@example.invalid,Sample Two,,newsletter,,
+not-an-email,Sample Three,,,,
+SAMPLE-ONE@example.invalid,Sample One again,,,,
+
