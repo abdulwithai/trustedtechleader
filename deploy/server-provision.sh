@@ -367,6 +367,12 @@ dir 0755 root root /var/www/ttl-wp-shared/live
 dir 0755 root root /var/www/ttl-wp-shared/staging
 dir 0750 ttlwp www-data /var/www/ttl-wp-shared/live/uploads
 dir 0750 ttlwp www-data /var/www/ttl-wp-shared/staging/uploads
+# Dashboard installs: writable plugin and theme folders (setgid, group = deploy user so deploy.sh and rollback.sh can keep the
+# links to the repo plugins current). Releases link wp-content/plugins and wp-content/themes here.
+for t in live staging; do
+  dir 2775 ttlwp trustedtechleader /var/www/ttl-wp-shared/$t/plugins
+  dir 2775 ttlwp trustedtechleader /var/www/ttl-wp-shared/$t/themes
+done
 dir 0755 root root /var/www/ttl-wp
 dir 0755 trustedtechleader trustedtechleader /var/www/ttl-wp/live
 dir 0755 trustedtechleader trustedtechleader /var/www/ttl-wp/staging
@@ -468,7 +474,9 @@ define( 'WP_DEBUG', false );
 define( 'WP_DEBUG_LOG', false );
 define( 'WP_DEBUG_DISPLAY', false );
 define( 'DISALLOW_FILE_EDIT', true );
-define( 'DISALLOW_FILE_MODS', true );
+// Plugin and theme installs from the dashboard are allowed (owner decision 2026-12-09): they are written to
+// /var/www/ttl-wp-shared/<target>/plugins and themes. The code editor stays off, and WordPress core stays read-only.
+define( 'DISALLOW_FILE_MODS', false );
 define( 'FORCE_SSL_ADMIN', $ssl );
 define( 'DISABLE_WP_CRON', true );
 define( 'WP_AUTO_UPDATE_CORE', false );
