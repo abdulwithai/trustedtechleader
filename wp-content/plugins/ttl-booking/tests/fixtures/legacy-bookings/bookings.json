@@ -1,0 +1,56 @@
+{
+  "bookings": [
+    {
+      "id": "7d2c1f00-0000-4000-8000-00000000a001",
+      "tokenHash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "start": "2026-12-21T15:00:00.000Z",
+      "end": "2026-12-21T15:20:00.000Z",
+      "status": "confirmed",
+      "name": "Legacy Visitor One",
+      "email": "legacy-one@example.invalid",
+      "company": "Example Co",
+      "website": "https://example.invalid",
+      "need": "Synthetic record for the import test.",
+      "timezone": "America/New_York",
+      "meetLink": "https://meet.example.invalid/legacy-one",
+      "sequence": 0,
+      "createdAt": "2026-12-01T10:00:00.000Z",
+      "updatedAt": "2026-12-01T10:00:00.000Z",
+      "flags": { "ttlReminder24": "0", "ttlReminder1": "0", "ttlSlack1": "0", "ttlOwnerEmail1": "0", "ttlFail24": "0", "ttlFail1": "0" }
+    },
+    {
+      "id": "7d2c1f00-0000-4000-8000-00000000a002",
+      "tokenHash": "2222222222222222222222222222222222222222222222222222222222222222",
+      "start": "2026-12-22T16:00:00.000Z",
+      "end": "2026-12-22T16:20:00.000Z",
+      "status": "canceled",
+      "name": "Legacy Visitor Two",
+      "email": "legacy-two@example.invalid",
+      "company": "",
+      "website": "",
+      "need": "",
+      "timezone": "Europe/Berlin",
+      "meetLink": null,
+      "sequence": 2,
+      "cancelReason": "Synthetic cancel reason.",
+      "createdAt": "2026-12-02T10:00:00.000Z",
+      "updatedAt": "2026-12-03T10:00:00.000Z",
+      "flags": { "ttlReminder24": "x", "ttlReminder1": "0", "ttlSlack1": "0", "ttlOwnerEmail1": "0", "ttlFail24": "5", "ttlFail1": "0" }
+    },
+    {
+      "id": "7d2c1f00-0000-4000-8000-00000000a003",
+      "tokenHash": "3333333333333333333333333333333333333333333333333333333333333333",
+      "start": "2026-12-23T15:00:00.000Z",
+      "end": "2026-12-23T15:20:00.000Z",
+      "status": "confirmed",
+      "name": "Rejected Record",
+      "email": "not-an-email",
+      "company": "",
+      "website": "",
+      "need": "",
+      "timezone": "America/New_York",
+      "createdAt": "2026-12-04T10:00:00.000Z",
+      "flags": {}
+    }
+  ]
+}

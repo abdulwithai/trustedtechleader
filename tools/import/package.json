@@ -1,0 +1,14 @@
+{
+  "name": "ttl-wp-importer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Extracts the Next.js static export (out/) into WordPress import data and verifies the WordPress rendering.",
+  "scripts": {
+    "extract": "node extract.mjs",
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "parse5": "^7.3.0"
+  }
+}

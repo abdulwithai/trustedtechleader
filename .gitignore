@@ -1,20 +1,32 @@
+# Secrets and local environment (never commit)
+.env
+**/.env
+!.env.example
 node_modules/
-.next/
-out/
-next-env.d.ts
-*.tsbuildinfo
+**/node_modules/
+customer-data/
+SECURITY-AUDIT-*
+*.sql
+*.sql.gz
+wp-config.php
+.htpasswd
+
+# Local tooling
 .DS_Store
 .claude/
-sales-channel-log.md
 AGENTS.md
-social/logs/
+CLAUDE.md
+*.log
 
 # Private / unused, keep out of the public repo and the deployed site
 old/
 public/assets/img/team/
 Trusted Tech Leader — Launch Plan.md
+sales-channel-log.md
 
-# Booking server (local secrets and dependencies)
-booking-server/.env
-booking-server/node_modules/
-booking-server/data/
+# Old Next.js / booking-server artefacts (the old site lives on branch legacy/nextjs-static)
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+booking-server/

@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "settings": {
+    "enabled": true,
+    "greeting": "Hello from the synthetic test fixture. Ask a question here.",
+    "offlineMessage": "Synthetic offline message for the import test.",
+    "askEmailAfter": 3,
+    "rules": [
+      {
+        "id": "rule-pricing",
+        "keywords": ["price", "cost"],
+        "answer": "Synthetic answer about pricing.",
+        "active": true
+      },
+      {
+        "id": "rule-hours",
+        "keywords": ["hours"],
+        "answer": "Synthetic answer about opening hours.",
+        "active": false
+      }
+    ],
+    "businessHours": {
+      "days": [1, 2, 3, 4, 5],
+      "start": "09:00",
+      "end": "17:00"
+    }
+  },
+  "conversations": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "visitorTokenHash": "b22531f36d6b8a6edc4bd973395fdd547447307a1b330c856a80b1fe29a2f513",
+      "name": "Test Visitor One",
+      "email": "visitor.one@example.test",
+      "status": "open",
+      "messages": [
+        { "id": "00000000-0000-4000-8000-0000000000a1", "at": "2026-12-01T10:00:00.000Z", "from": "visitor", "text": "Synthetic question one." },
+        { "id": "00000000-0000-4000-8000-0000000000a2", "at": "2026-12-01T10:00:05.000Z", "from": "bot", "text": "Synthetic automatic reply one." },
+        { "id": "00000000-0000-4000-8000-0000000000a3", "at": "2026-12-01T10:05:00.000Z", "from": "owner", "text": "Synthetic owner reply one." }
+      ],
+      "leadId": "00000000-0000-4000-8000-00000000l001",
+      "source": { "landing": "/synthetic-page/", "medium": "test" },
+      "lastVisitorAt": "2026-12-01T10:00:00.000Z",
+      "lastOwnerReadAt": null,
+      "lastOwnerReplyAt": "2026-12-01T10:05:00.000Z",
+      "lastActivityAt": "2026-12-01T10:05:00.000Z",
+      "lastNotifiedAt": null,
+      "offlineSentAt": null,
+      "emailAskedAt": null,
+      "createdAt": "2026-12-01T09:59:00.000Z",
+      "closedAt": null,
+      "ai": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "visitorTokenHash": "35a2f351aa13ecfd43462bf5052bdb69f1d20688e56427c2bfbec7e890226d1e",
+      "name": "Test Visitor Two",
+      "email": "",
+      "status": "closed",
+      "messages": [
+        { "id": "00000000-0000-4000-8000-0000000000b1", "at": "2026-12-02T12:00:00.000Z", "from": "visitor", "text": "Synthetic question two." },
+        { "id": "00000000-0000-4000-8000-0000000000b2", "at": "2026-12-02T12:00:03.000Z", "from": "bot", "text": "Synthetic automatic reply two." }
+      ],
+      "leadId": null,
+      "source": null,
+      "lastVisitorAt": "2026-12-02T12:00:00.000Z",
+      "lastOwnerReadAt": "2026-12-02T12:30:00.000Z",
+      "lastOwnerReplyAt": null,
+      "lastActivityAt": "2026-12-02T12:30:00.000Z",
+      "lastNotifiedAt": null,
+      "offlineSentAt": null,
+      "emailAskedAt": null,
+      "createdAt": "2026-12-02T11:59:00.000Z",
+      "closedAt": "2026-12-02T12:30:00.000Z",
+      "ai": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "visitorTokenHash": "2fc5a7b9b7a0451bfd602221768f4b31d51f18dd4d8ab23a8ff2d7f544015b47",
+      "name": "Test Visitor Three",
+      "email": "visitor.three@example.test",
+      "status": "open",
+      "messages": [
+        { "id": "00000000-0000-4000-8000-0000000000c1", "at": "2026-12-03T08:00:00.000Z", "from": "visitor", "text": "Synthetic question three." },
+        { "id": "00000000-0000-4000-8000-0000000000c2", "at": "2026-12-03T08:00:04.000Z", "from": "bot", "text": "Synthetic automatic reply three." }
+      ],
+      "leadId": null,
+      "source": null,
+      "lastVisitorAt": "2026-12-03T08:00:00.000Z",
+      "lastOwnerReadAt": null,
+      "lastOwnerReplyAt": null,
+      "lastActivityAt": "2026-12-03T08:00:04.000Z",
+      "lastNotifiedAt": null,
+      "offlineSentAt": null,
+      "emailAskedAt": "2026-12-03T08:00:04.000Z",
+      "createdAt": "2026-12-03T07:59:00.000Z",
+      "closedAt": null,
+      "ai": {
+        "name": "",
+        "email": "",
+        "phone": "",
+        "company": "",
+        "requirements": "",
+        "stage": "gathering",
+        "replies": 1,
+        "aiAttempts": 0,
+        "confirmedAt": null,
+        "summaryMsgId": null,
+        "summary": null
+      }
+    }
+  ]
+}

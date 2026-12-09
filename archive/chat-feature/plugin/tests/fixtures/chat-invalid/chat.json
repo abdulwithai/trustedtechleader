@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "settings": {
+    "enabled": true,
+    "greeting": "Synthetic invalid fixture.",
+    "offlineMessage": "Synthetic offline message.",
+    "askEmailAfter": 3,
+    "rules": [],
+    "businessHours": null
+  },
+  "conversations": [
+    {
+      "id": "00000000-0000-4000-8000-000000000011",
+      "visitorTokenHash": "c6ddd5187aa8294d7e18b84fdb01123a2d776efdaab04c92748d92ccbd4f49cc",
+      "name": "Test Visitor Invalid",
+      "email": "invalid.visitor@example.test",
+      "status": "open",
+      "messages": [
+        { "id": "00000000-0000-4000-8000-0000000000d1", "at": "2026-12-04T10:00:00.000Z", "from": "visitor", "text": "Synthetic question." }
+      ],
+      "leadId": null,
+      "source": null,
+      "lastVisitorAt": null,
+      "lastOwnerReadAt": null,
+      "lastOwnerReplyAt": null,
+      "lastActivityAt": "2026-12-04T10:00:00.000Z",
+      "lastNotifiedAt": null,
+      "offlineSentAt": null,
+      "emailAskedAt": null,
+      "createdAt": "2026-12-04T09:59:00.000Z",
+      "closedAt": null,
+      "ai": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000012",
+      "visitorTokenHash": "not-a-valid-hash",
+      "name": "Test Visitor Robot",
+      "email": "",
+      "status": "open",
+      "messages": [
+        { "id": "00000000-0000-4000-8000-0000000000e1", "at": "2026-12-04T11:00:00.000Z", "from": "visitor", "text": "Synthetic question two." },
+        { "id": "00000000-0000-4000-8000-0000000000e2", "at": "2026-12-04T11:00:02.000Z", "from": "robot", "text": "Synthetic reply with an invalid sender." }
+      ],
+      "leadId": null,
+      "source": null,
+      "lastVisitorAt": null,
+      "lastOwnerReadAt": null,
+      "lastOwnerReplyAt": null,
+      "lastActivityAt": "2026-12-04T11:00:02.000Z",
+      "lastNotifiedAt": null,
+      "offlineSentAt": null,
+      "emailAskedAt": null,
+      "createdAt": "2026-12-04T10:59:00.000Z",
+      "closedAt": null,
+      "ai": null
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+# DRAFT. Not active. To use it, the owner copies it to .github/workflows/ci.yml after review.
+# Runs on pull requests into production and main. Read-only permissions, no secrets.
+#
+# Recommended branch protection (owner setting, see the deployment plan, section 3.4): require this workflow's jobs
+# on the production and main branches, and require one approving review before merge.
+name: ci
+
+on:
+  pull_request:
+    branches: [production, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  php-lint:
+    name: PHP lint (PHP 8.3)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+          tools: none
+      - name: php -l on every PHP file in the repo
+        run: |
+          set -euo pipefail
+          status=0
+          while IFS= read -r -d '' file; do
+            if ! php -l "$file" >/dev/null; then
+              echo "::error file=$file::php -l failed"
+              status=1
+            fi
+          done < <(find . -type f -name '*.php' -not -path './node_modules/*' -not -path './.git/*' -print0)
+          exit "$status"
+
+  bash-syntax:
+    name: bash -n on deploy scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: bash -n
+        run: |
+          set -euo pipefail
+          # On main (legacy Next.js layout) there is no deploy/ folder. Skip quietly, do not fail.
+          shopt -s nullglob
+          scripts=(deploy/*.sh)
+          if [ "${#scripts[@]}" -eq 0 ]; then
+            echo "no deploy/*.sh in this branch; nothing to check"
+            exit 0
+          fi
+          for file in "${scripts[@]}"; do
+            bash -n "$file"
+            echo "ok $file"
+          done
+
+  no-secrets-or-customer-data:
+    name: No env files, customer data or key material in git
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tracked files and content
+        run: |
+          set -euo pipefail
+          # Anchored patterns. Rule A applies everywhere. Rule B (bookings.json, leads.json) is allowed only under
+          # tests/fixtures/, where the data must be synthetic (checked below). Keep this list in step with deploy.sh.
+          rule_a='(^|/)\.env$|^booking-server/data/|^customer-data/|\.sql(\.gz)?$|\.pem$|\.key$|\.p12$|(^|/)id_(rsa|ed25519)[^/]*$|(^|/)\.htpasswd$'
+          rule_b='(^|/)(bookings|leads)\.json$'
+          tracked=$(git ls-files)
+          bad_a=$(printf '%s\n' "$tracked" | grep -E "$rule_a" || true)
+          bad_b=$(printf '%s\n' "$tracked" | grep -E "$rule_b" | grep -vE '(^|/)tests/fixtures/' || true)
+          if [ -n "$bad_a" ] || [ -n "$bad_b" ]; then
+            echo "Forbidden files are tracked:"
+            printf '%s\n' "$bad_a" "$bad_b" | grep . || true
+            exit 1
+          fi
+          # Fixtures must hold synthetic data only: every e-mail address in them must be at example.invalid.
+          fixture_emails=$(git grep -hoE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' -- '**/tests/fixtures/**' || true)
+          not_synthetic=$(printf '%s\n' "$fixture_emails" | grep . | grep -vE '@example\.invalid$' || true)
+          if [ -n "$not_synthetic" ]; then
+            echo "A fixture contains a non-synthetic e-mail address:"
+            echo "$not_synthetic"
+            exit 1
+          fi
+          # Private key blocks anywhere in tracked text files.
+          if git grep -nI -E 'BEGIN (RSA |OPENSSH |EC |DSA )?PRIVATE KEY' -- . ':!*.md' >/dev/null; then
+            echo "A private key block is tracked. Remove it and rotate the key."
+            git grep -nI -E 'BEGIN (RSA |OPENSSH |EC |DSA )?PRIVATE KEY' -- . ':!*.md' || true
+            exit 1
+          fi
+          echo "no forbidden files or key blocks found"

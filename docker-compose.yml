@@ -1,0 +1,124 @@
+# Local WordPress stack for TrustedTechLeader (phase 1).
+# Start with: bash wordpress/bin/up.sh   (needs wordpress/.env, copy from .env.example)
+#
+# Web root: the named volume "wp_root" holds WordPress core and wp-content/uploads.
+# php writes it, nginx and wpcli share it. Bind mounts that live only inside one
+# container (theme, plugin, public files) are repeated for every container that needs them.
+# Static files are read from ./public (the repo-root public folder, copied from the old Next.js site) so URLs stay identical.
+# This file sits at the repo root (layout move done on branch feat/wp-root-layout).
+# Local-only stack, not deployed. UNVERIFIED until it is started after the move.
+
+name: ttl-wp
+
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${WORDPRESS_DB_NAME}
+      MARIADB_USER: ${WORDPRESS_DB_USER}
+      MARIADB_PASSWORD: ${WORDPRESS_DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  php:
+    image: wordpress:php8.3-fpm
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Local stack only. Enables the test-only features (test routes, mail capture) of ttl-booking. Never set on production.
+      WP_ENVIRONMENT_TYPE: local
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${WORDPRESS_DB_NAME}
+      WORDPRESS_DB_USER: ${WORDPRESS_DB_USER}
+      WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD}
+      WORDPRESS_TABLE_PREFIX: ${WORDPRESS_TABLE_PREFIX:-wp_}
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_HOME', '${WP_SITE_URL}' );
+        define( 'WP_SITEURL', '${WP_SITE_URL}' );
+        define( 'DISALLOW_FILE_EDIT', true );
+        define( 'WP_DEBUG', true );
+        define( 'WP_DEBUG_LOG', false );
+        define( 'WP_DEBUG_DISPLAY', false );
+    volumes:
+      - wp_root:/var/www/html
+      - ./wp-content/themes/ttl:/var/www/html/wp-content/themes/ttl
+      - ./wp-content/plugins/ttl-core:/var/www/html/wp-content/plugins/ttl-core
+      - ./wp-content/plugins/ttl-booking:/var/www/html/wp-content/plugins/ttl-booking
+      - ./public/assets:/var/www/html/assets:ro
+      - ./public/case-studies:/var/www/html/case-studies:ro
+      - ./public/media:/var/www/html/media:ro
+      - ./public/video-assets:/var/www/html/video-assets:ro
+      - ./public/notipad:/var/www/html/notipad:ro
+      - ./public/favicon.ico:/var/www/html/favicon.ico:ro
+      - ./public/favicon.svg:/var/www/html/favicon.svg:ro
+      - ./public/apple-touch-icon.png:/var/www/html/apple-touch-icon.png:ro
+      - ./public/robots.txt:/var/www/html/robots.txt:ro
+      - ./public/sitemap.xml:/var/www/html/sitemap.xml:ro
+      - ./public/llms.txt:/var/www/html/llms.txt:ro
+      - ./public/BingSiteAuth.xml:/var/www/html/BingSiteAuth.xml:ro
+      - ./public/a3c0fc53926cfb6e6b324a660dacefaa.txt:/var/www/html/a3c0fc53926cfb6e6b324a660dacefaa.txt:ro
+
+  nginx:
+    image: nginx:stable
+    restart: unless-stopped
+    depends_on:
+      - php
+    ports:
+      - "127.0.0.1:9200:80"
+    volumes:
+      - wp_root:/var/www/html:ro
+      - ./nginx/ttl.conf:/etc/nginx/conf.d/default.conf:ro
+      # nginx serves theme assets (css, js, fonts) directly, so it needs the theme too.
+      - ./wp-content/themes/ttl:/var/www/html/wp-content/themes/ttl:ro
+      - ./public/assets:/var/www/html/assets:ro
+      - ./public/case-studies:/var/www/html/case-studies:ro
+      - ./public/media:/var/www/html/media:ro
+      - ./public/video-assets:/var/www/html/video-assets:ro
+      - ./public/notipad:/var/www/html/notipad:ro
+      - ./public/favicon.ico:/var/www/html/favicon.ico:ro
+      - ./public/favicon.svg:/var/www/html/favicon.svg:ro
+      - ./public/apple-touch-icon.png:/var/www/html/apple-touch-icon.png:ro
+      - ./public/robots.txt:/var/www/html/robots.txt:ro
+      - ./public/sitemap.xml:/var/www/html/sitemap.xml:ro
+      - ./public/llms.txt:/var/www/html/llms.txt:ro
+      - ./public/BingSiteAuth.xml:/var/www/html/BingSiteAuth.xml:ro
+      - ./public/a3c0fc53926cfb6e6b324a660dacefaa.txt:/var/www/html/a3c0fc53926cfb6e6b324a660dacefaa.txt:ro
+
+  wpcli:
+    image: wordpress:cli-php8.3
+    profiles: ["tools"]
+    depends_on:
+      - db
+      - php
+    environment:
+      # Local stack only (see the php service).
+      WP_ENVIRONMENT_TYPE: local
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${WORDPRESS_DB_NAME}
+      WORDPRESS_DB_USER: ${WORDPRESS_DB_USER}
+      WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD}
+      WORDPRESS_TABLE_PREFIX: ${WORDPRESS_TABLE_PREFIX:-wp_}
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_HOME', '${WP_SITE_URL}' );
+        define( 'WP_SITEURL', '${WP_SITE_URL}' );
+        define( 'DISALLOW_FILE_EDIT', true );
+    working_dir: /var/www/html
+    volumes:
+      - wp_root:/var/www/html
+      - ./wp-content/themes/ttl:/var/www/html/wp-content/themes/ttl
+      - ./wp-content/plugins/ttl-core:/var/www/html/wp-content/plugins/ttl-core
+      - ./wp-content/plugins/ttl-booking:/var/www/html/wp-content/plugins/ttl-booking
+      - ./tools/import:/import:ro
+
+volumes:
+  db_data:
+  wp_root:

@@ -1,0 +1,73 @@
+# DRAFT. Not active. Replaces .github/workflows/deploy-production.yml only after the owner has reviewed it and the
+# server-side deploy-stub.sh is installed (the migration in deploy/deploy-stub.sh). Until then the current workflow runs.
+#
+# Same trigger, same concurrency group, same secrets (DEPLOY_SSH_KEY, DEPLOY_HOST, DEPLOY_KNOWN_HOSTS).
+# New: a public health check after the ssh step. The server script is the same entry point, so no server change is needed
+# for this file to work.
+#
+# Host key: until DEPLOY_KNOWN_HOSTS is set, this job trusts the key from ssh-keyscan (trust on first use). That is
+# weaker than pinning. The owner should set the secret from `ssh-keyscan -H <host>` checked out of band.
+# Optional, owner choice (decision D18): restrict the deploy key on the server with a forced command in authorized_keys:
+#   command="bash /opt/trustedtechleader/deploy.sh",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-ed25519 AAAA...<public key>
+# These files do not install that line. The forced command makes the workflow's command irrelevant, which is the point.
+#
+# Environment protection (recommended, owner setting): create the GitHub environment "production" with required reviewers
+# and uncomment `environment: production` below. The environment's secrets then move from repository secrets into the
+# environment, or stay where they are: a job that names an environment can read repository secrets too.
+name: deploy-production
+
+on:
+  push:
+    branches: [production]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # environment: production
+    steps:
+      - name: Run deploy script on server
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -n "$DEPLOY_KNOWN_HOSTS" ]; then
+            printf '%s\n' "$DEPLOY_KNOWN_HOSTS" >> ~/.ssh/known_hosts
+          else
+            # Trust on first use. The key is taken from the network without verification. This stays until the owner
+            # sets DEPLOY_KNOWN_HOSTS (decision D24 in the plan). The warning is shown on every run.
+            echo "::warning::DEPLOY_KNOWN_HOSTS is not set. The server host key is taken with ssh-keyscan (trust on first use, not verified)."
+            ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+          fi
+          # IdentitiesOnly: use only the deploy key, never other agent keys. BatchMode: never prompt (the job has no terminal).
+          ssh -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 \
+            -o UserKnownHostsFile=$HOME/.ssh/known_hosts -i ~/.ssh/deploy_key \
+            "trustedtechleader@$DEPLOY_HOST" 'bash /opt/trustedtechleader/deploy.sh'
+          # A HOLD flag on the server makes deploy.sh exit 75. That shows as a failed run on purpose: nothing was deployed.
+
+      - name: Public health check (site and booking API)
+        # Before the cutover this checks the static site (the legacy deploy keeps it up). After the cutover it checks
+        # WordPress. The same two URLs work for both. Add the /api/booking/health 404 check only after the cutover,
+        # because before it the old Node health route is public and returns 200.
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 5 --retry-delay 5 --retry-all-errors --max-time 20 -o /dev/null \
+            https://trustedtechleader.com/
+          body=$(curl -fsS --retry 5 --retry-delay 5 --retry-all-errors --max-time 20 \
+            https://trustedtechleader.com/api/booking/config)
+          case "$body" in
+            \{*) echo "booking config ok" ;;
+            *) echo "::error::/api/booking/config did not return a JSON object"; exit 1 ;;
+          esac

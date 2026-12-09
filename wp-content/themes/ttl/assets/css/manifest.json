@@ -1,0 +1,796 @@
+{
+  "source": "out (static Next.js build)",
+  "cssMode": "per-chunk",
+  "note": "Theme enqueues pages[<source path>] in order. Concatenation was rejected, see README.md.",
+  "pageCount": 96,
+  "htmlClass": "abTlLq_variable w1i8Da_variable BVULza_variable",
+  "fonts": {
+    "preload": [
+      {
+        "file": "assets/fonts/53897e768d329f66-s.p.3t6q91iet4nsy.woff2",
+        "type": "font/woff2"
+      },
+      {
+        "file": "assets/fonts/660acf689794c992-s.p.2_mbdogr7ni8i.woff2",
+        "type": "font/woff2"
+      },
+      {
+        "file": "assets/fonts/bc8ed407dc77c57a-s.p.1hey5yyym6mz_.woff2",
+        "type": "font/woff2"
+      }
+    ],
+    "files": [
+      "assets/fonts/18cf01bf8eecaa66-s.3go3gb1_xu4rn.woff2",
+      "assets/fonts/258bd0ab5fdd762a-s.2f7nqdagzwx2-.woff2",
+      "assets/fonts/44e0cb21b0d052b7-s.0bp8oijd_gu96.woff2",
+      "assets/fonts/47faf0e9117ce2e3-s.3z_x6eowsw16y.woff2",
+      "assets/fonts/53897e768d329f66-s.p.3t6q91iet4nsy.woff2",
+      "assets/fonts/660acf689794c992-s.p.2_mbdogr7ni8i.woff2",
+      "assets/fonts/954d21e04331b2ae-s.0vfdmo25voy_0.woff2",
+      "assets/fonts/99a2019bdfa8519b-s.176arc174-8zp.woff2",
+      "assets/fonts/bc8ed407dc77c57a-s.p.1hey5yyym6mz_.woff2",
+      "assets/fonts/f9cd5a77d065db98-s.1fby2rem9ngyr.woff2"
+    ]
+  },
+  "chunks": [
+    {
+      "id": "22yu1j0ifor2j",
+      "file": "assets/css/chunk-22yu1j0ifor2j.css",
+      "shared": true,
+      "pages": [
+        "/",
+        "/404/",
+        "/_not-found/",
+        "/about/",
+        "/blog/",
+        "/blog/google-business-profile-checklist/",
+        "/blog/how-a-month-to-month-marketing-plan-works/",
+        "/blog/questions-before-hiring-a-marketing-partner/",
+        "/blog/seo-geo-aeo-small-business/",
+        "/book/",
+        "/book/manage/",
+        "/case-studies/",
+        "/case-studies/aghaz-halal-investing-mobile-app/",
+        "/case-studies/ai-social-carousel-content-pipeline/",
+        "/case-studies/ai-textbook-study-reader/",
+        "/case-studies/ai-video-content-workflow-mcp-server/",
+        "/case-studies/awarded-attorneys-civil-litigation-seo/",
+        "/case-studies/cafe-ordering-loyalty-mobile-app-and-admin/",
+        "/case-studies/california-civil-attorneys-service-page-seo/",
+        "/case-studies/california-probate-attorneys-niche-seo/",
+        "/case-studies/innercise-breathwork-studio-booking-app/",
+        "/case-studies/legal-cali-multi-practice-law-firm-seo/",
+        "/case-studies/local-first-outreach-crm/",
+        "/case-studies/membership-sales-crm-and-billing/",
+        "/case-studies/multi-platform-short-video-publisher/",
+        "/case-studies/multi-tenant-pharmacy-erp-pos/",
+        "/case-studies/phone-parts-nz-woocommerce-store/",
+        "/case-studies/programmatic-seo-page-generation-saas/",
+        "/case-studies/property-direct-mail-and-tax-payment-platform/",
+        "/case-studies/ro-plant-monitoring-system/",
+        "/case-studies/self-hosted-screen-recorder-extension/",
+        "/case-studies/sendit-shipping-comparison-wordpress-seo/",
+        "/case-studies/spa-fleet-rental-wordpress-woocommerce-seo/",
+        "/case-studies/supplier-catalog-sync-platform/",
+        "/case-studies/trading-card-tv-live-auction-marketplace-app/",
+        "/case-studies/travel-membership-crm-tour-manifest-payments/",
+        "/case-studies/wade-litigation-location-pages-seo/",
+        "/case-studies/wellness-training-platform-apps-cms-ai/",
+        "/contact/",
+        "/f/",
+        "/industries/",
+        "/industries/3d-additive-manufacturing/",
+        "/industries/chemical-manufacturing/",
+        "/industries/chiropractic/",
+        "/industries/construction/",
+        "/industries/criminal-defense-law/",
+        "/industries/dental/",
+        "/industries/diesel-oil-gas/",
+        "/industries/distribution/",
+        "/industries/electricians/",
+        "/industries/electronics-manufacturing/",
+        "/industries/energy-renewables/",
+        "/industries/equipment-manufacturing/",
+        "/industries/family-law/",
+        "/industries/financial-services/",
+        "/industries/finishing-plating/",
+        "/industries/foundation-repair/",
+        "/industries/healthcare/",
+        "/industries/hvac/",
+        "/industries/industrial/",
+        "/industries/job-shops/",
+        "/industries/law-firms/",
+        "/industries/logistics/",
+        "/industries/manufacturing/",
+        "/industries/materials-handling/",
+        "/industries/med-spas/",
+        "/industries/medical-practices/",
+        "/industries/oem/",
+        "/industries/orthodontists/",
+        "/industries/packaging/",
+        "/industries/personal-injury-law/",
+        "/industries/plastic-surgery/",
+        "/industries/plumbing/",
+        "/industries/professional-services/",
+        "/industries/remodeling/",
+        "/industries/roofing/",
+        "/industries/software/",
+        "/industries/tube-pipe-fabrication/",
+        "/industries/welding-fabrication/",
+        "/privacy/",
+        "/services/",
+        "/services/aeo/",
+        "/services/ai-systems/",
+        "/services/automation/",
+        "/services/crm-setup-and-management/",
+        "/services/geo/",
+        "/services/google-business-profile/",
+        "/services/paid-ads/",
+        "/services/seo/",
+        "/services/social-media-content/",
+        "/services/web-design-and-build/",
+        "/terms/",
+        "/unsubscribe/"
+      ]
+    },
+    {
+      "id": "3nhbjk8acjx3s",
+      "file": "assets/css/chunk-3nhbjk8acjx3s.css",
+      "shared": false,
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "id": "03uz3501mvwbw",
+      "file": "assets/css/chunk-03uz3501mvwbw.css",
+      "shared": false,
+      "pages": [
+        "/404/",
+        "/_not-found/",
+        "/f/"
+      ]
+    },
+    {
+      "id": "2__d4q8-7slzt",
+      "file": "assets/css/chunk-2__d4q8-7slzt.css",
+      "shared": false,
+      "pages": [
+        "/404/",
+        "/_not-found/",
+        "/privacy/",
+        "/terms/"
+      ]
+    },
+    {
+      "id": "2sbcytnm-k_jx",
+      "file": "assets/css/chunk-2sbcytnm-k_jx.css",
+      "shared": false,
+      "pages": [
+        "/about/"
+      ]
+    },
+    {
+      "id": "1hucl10vgy3qn",
+      "file": "assets/css/chunk-1hucl10vgy3qn.css",
+      "shared": false,
+      "pages": [
+        "/blog/",
+        "/blog/google-business-profile-checklist/",
+        "/blog/how-a-month-to-month-marketing-plan-works/",
+        "/blog/questions-before-hiring-a-marketing-partner/",
+        "/blog/seo-geo-aeo-small-business/"
+      ]
+    },
+    {
+      "id": "10kwhy8kiys91",
+      "file": "assets/css/chunk-10kwhy8kiys91.css",
+      "shared": false,
+      "pages": [
+        "/book/",
+        "/book/manage/"
+      ]
+    },
+    {
+      "id": "3ujy0pf9d88pd",
+      "file": "assets/css/chunk-3ujy0pf9d88pd.css",
+      "shared": false,
+      "pages": [
+        "/case-studies/"
+      ]
+    },
+    {
+      "id": "20r2nj9dljm3c",
+      "file": "assets/css/chunk-20r2nj9dljm3c.css",
+      "shared": false,
+      "pages": [
+        "/case-studies/aghaz-halal-investing-mobile-app/",
+        "/case-studies/ai-social-carousel-content-pipeline/",
+        "/case-studies/ai-textbook-study-reader/",
+        "/case-studies/ai-video-content-workflow-mcp-server/",
+        "/case-studies/awarded-attorneys-civil-litigation-seo/",
+        "/case-studies/cafe-ordering-loyalty-mobile-app-and-admin/",
+        "/case-studies/california-civil-attorneys-service-page-seo/",
+        "/case-studies/california-probate-attorneys-niche-seo/",
+        "/case-studies/innercise-breathwork-studio-booking-app/",
+        "/case-studies/legal-cali-multi-practice-law-firm-seo/",
+        "/case-studies/local-first-outreach-crm/",
+        "/case-studies/membership-sales-crm-and-billing/",
+        "/case-studies/multi-platform-short-video-publisher/",
+        "/case-studies/multi-tenant-pharmacy-erp-pos/",
+        "/case-studies/phone-parts-nz-woocommerce-store/",
+        "/case-studies/programmatic-seo-page-generation-saas/",
+        "/case-studies/property-direct-mail-and-tax-payment-platform/",
+        "/case-studies/ro-plant-monitoring-system/",
+        "/case-studies/self-hosted-screen-recorder-extension/",
+        "/case-studies/sendit-shipping-comparison-wordpress-seo/",
+        "/case-studies/spa-fleet-rental-wordpress-woocommerce-seo/",
+        "/case-studies/supplier-catalog-sync-platform/",
+        "/case-studies/trading-card-tv-live-auction-marketplace-app/",
+        "/case-studies/travel-membership-crm-tour-manifest-payments/",
+        "/case-studies/wade-litigation-location-pages-seo/",
+        "/case-studies/wellness-training-platform-apps-cms-ai/"
+      ]
+    },
+    {
+      "id": "0sw1pu_tqxgp3",
+      "file": "assets/css/chunk-0sw1pu_tqxgp3.css",
+      "shared": false,
+      "pages": [
+        "/contact/"
+      ]
+    },
+    {
+      "id": "3r097t581ev_w",
+      "file": "assets/css/chunk-3r097t581ev_w.css",
+      "shared": false,
+      "pages": [
+        "/industries/",
+        "/industries/3d-additive-manufacturing/",
+        "/industries/chemical-manufacturing/",
+        "/industries/chiropractic/",
+        "/industries/construction/",
+        "/industries/criminal-defense-law/",
+        "/industries/dental/",
+        "/industries/diesel-oil-gas/",
+        "/industries/distribution/",
+        "/industries/electricians/",
+        "/industries/electronics-manufacturing/",
+        "/industries/energy-renewables/",
+        "/industries/equipment-manufacturing/",
+        "/industries/family-law/",
+        "/industries/financial-services/",
+        "/industries/finishing-plating/",
+        "/industries/foundation-repair/",
+        "/industries/healthcare/",
+        "/industries/hvac/",
+        "/industries/industrial/",
+        "/industries/job-shops/",
+        "/industries/law-firms/",
+        "/industries/logistics/",
+        "/industries/manufacturing/",
+        "/industries/materials-handling/",
+        "/industries/med-spas/",
+        "/industries/medical-practices/",
+        "/industries/oem/",
+        "/industries/orthodontists/",
+        "/industries/packaging/",
+        "/industries/personal-injury-law/",
+        "/industries/plastic-surgery/",
+        "/industries/plumbing/",
+        "/industries/professional-services/",
+        "/industries/remodeling/",
+        "/industries/roofing/",
+        "/industries/software/",
+        "/industries/tube-pipe-fabrication/",
+        "/industries/welding-fabrication/"
+      ]
+    },
+    {
+      "id": "0t1oj2dipsv9h",
+      "file": "assets/css/chunk-0t1oj2dipsv9h.css",
+      "shared": false,
+      "pages": [
+        "/industries/3d-additive-manufacturing/",
+        "/industries/chemical-manufacturing/",
+        "/industries/chiropractic/",
+        "/industries/construction/",
+        "/industries/criminal-defense-law/",
+        "/industries/dental/",
+        "/industries/diesel-oil-gas/",
+        "/industries/distribution/",
+        "/industries/electricians/",
+        "/industries/electronics-manufacturing/",
+        "/industries/energy-renewables/",
+        "/industries/equipment-manufacturing/",
+        "/industries/family-law/",
+        "/industries/financial-services/",
+        "/industries/finishing-plating/",
+        "/industries/foundation-repair/",
+        "/industries/healthcare/",
+        "/industries/hvac/",
+        "/industries/industrial/",
+        "/industries/job-shops/",
+        "/industries/law-firms/",
+        "/industries/logistics/",
+        "/industries/manufacturing/",
+        "/industries/materials-handling/",
+        "/industries/med-spas/",
+        "/industries/medical-practices/",
+        "/industries/oem/",
+        "/industries/orthodontists/",
+        "/industries/packaging/",
+        "/industries/personal-injury-law/",
+        "/industries/plastic-surgery/",
+        "/industries/plumbing/",
+        "/industries/professional-services/",
+        "/industries/remodeling/",
+        "/industries/roofing/",
+        "/industries/software/",
+        "/industries/tube-pipe-fabrication/",
+        "/industries/welding-fabrication/"
+      ]
+    },
+    {
+      "id": "2a0901_-cgdqf",
+      "file": "assets/css/chunk-2a0901_-cgdqf.css",
+      "shared": false,
+      "pages": [
+        "/services/",
+        "/services/aeo/",
+        "/services/ai-systems/",
+        "/services/automation/",
+        "/services/crm-setup-and-management/",
+        "/services/geo/",
+        "/services/google-business-profile/",
+        "/services/paid-ads/",
+        "/services/seo/",
+        "/services/social-media-content/",
+        "/services/web-design-and-build/"
+      ]
+    },
+    {
+      "id": "2tbk5x4hb2ntx",
+      "file": "assets/css/chunk-2tbk5x4hb2ntx.css",
+      "shared": false,
+      "pages": [
+        "/services/aeo/",
+        "/services/ai-systems/",
+        "/services/automation/",
+        "/services/crm-setup-and-management/",
+        "/services/geo/",
+        "/services/google-business-profile/",
+        "/services/paid-ads/",
+        "/services/seo/",
+        "/services/social-media-content/",
+        "/services/web-design-and-build/"
+      ]
+    }
+  ],
+  "pages": {
+    "/": [
+      "22yu1j0ifor2j",
+      "3nhbjk8acjx3s"
+    ],
+    "/404/": [
+      "22yu1j0ifor2j",
+      "03uz3501mvwbw",
+      "2__d4q8-7slzt"
+    ],
+    "/_not-found/": [
+      "22yu1j0ifor2j",
+      "03uz3501mvwbw",
+      "2__d4q8-7slzt"
+    ],
+    "/about/": [
+      "22yu1j0ifor2j",
+      "2sbcytnm-k_jx"
+    ],
+    "/blog/": [
+      "22yu1j0ifor2j",
+      "1hucl10vgy3qn"
+    ],
+    "/blog/google-business-profile-checklist/": [
+      "22yu1j0ifor2j",
+      "1hucl10vgy3qn"
+    ],
+    "/blog/how-a-month-to-month-marketing-plan-works/": [
+      "22yu1j0ifor2j",
+      "1hucl10vgy3qn"
+    ],
+    "/blog/questions-before-hiring-a-marketing-partner/": [
+      "22yu1j0ifor2j",
+      "1hucl10vgy3qn"
+    ],
+    "/blog/seo-geo-aeo-small-business/": [
+      "22yu1j0ifor2j",
+      "1hucl10vgy3qn"
+    ],
+    "/book/": [
+      "22yu1j0ifor2j",
+      "10kwhy8kiys91"
+    ],
+    "/book/manage/": [
+      "22yu1j0ifor2j",
+      "10kwhy8kiys91"
+    ],
+    "/case-studies/": [
+      "22yu1j0ifor2j",
+      "3ujy0pf9d88pd"
+    ],
+    "/case-studies/aghaz-halal-investing-mobile-app/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/ai-social-carousel-content-pipeline/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/ai-textbook-study-reader/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/ai-video-content-workflow-mcp-server/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/awarded-attorneys-civil-litigation-seo/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/cafe-ordering-loyalty-mobile-app-and-admin/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/california-civil-attorneys-service-page-seo/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/california-probate-attorneys-niche-seo/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/innercise-breathwork-studio-booking-app/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/legal-cali-multi-practice-law-firm-seo/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/local-first-outreach-crm/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/membership-sales-crm-and-billing/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/multi-platform-short-video-publisher/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/multi-tenant-pharmacy-erp-pos/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/phone-parts-nz-woocommerce-store/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/programmatic-seo-page-generation-saas/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/property-direct-mail-and-tax-payment-platform/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/ro-plant-monitoring-system/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/self-hosted-screen-recorder-extension/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/sendit-shipping-comparison-wordpress-seo/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/spa-fleet-rental-wordpress-woocommerce-seo/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/supplier-catalog-sync-platform/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/trading-card-tv-live-auction-marketplace-app/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/travel-membership-crm-tour-manifest-payments/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/wade-litigation-location-pages-seo/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/case-studies/wellness-training-platform-apps-cms-ai/": [
+      "22yu1j0ifor2j",
+      "20r2nj9dljm3c"
+    ],
+    "/contact/": [
+      "22yu1j0ifor2j",
+      "0sw1pu_tqxgp3"
+    ],
+    "/f/": [
+      "22yu1j0ifor2j",
+      "03uz3501mvwbw"
+    ],
+    "/industries/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w"
+    ],
+    "/industries/3d-additive-manufacturing/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/chemical-manufacturing/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/chiropractic/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/construction/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/criminal-defense-law/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/dental/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/diesel-oil-gas/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/distribution/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/electricians/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/electronics-manufacturing/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/energy-renewables/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/equipment-manufacturing/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/family-law/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/financial-services/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/finishing-plating/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/foundation-repair/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/healthcare/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/hvac/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/industrial/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/job-shops/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/law-firms/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/logistics/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/manufacturing/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/materials-handling/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/med-spas/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/medical-practices/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/oem/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/orthodontists/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/packaging/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/personal-injury-law/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/plastic-surgery/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/plumbing/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/professional-services/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/remodeling/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/roofing/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/software/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/tube-pipe-fabrication/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/industries/welding-fabrication/": [
+      "22yu1j0ifor2j",
+      "3r097t581ev_w",
+      "0t1oj2dipsv9h"
+    ],
+    "/notipad/privacy/": [],
+    "/notipad/support/": [],
+    "/privacy/": [
+      "22yu1j0ifor2j",
+      "2__d4q8-7slzt"
+    ],
+    "/services/": [
+      "22yu1j0ifor2j",
+      "2a0901_-cgdqf"
+    ],
+    "/services/aeo/": [
+      "22yu1j0ifor2j",
+      "2a0901_-cgdqf",
+      "2tbk5x4hb2ntx"
+    ],
+    "/services/ai-systems/": [
+      "22yu1j0ifor2j",
+      "2a0901_-cgdqf",
+      "2tbk5x4hb2ntx"
+    ],
+    "/services/automation/": [
+      "22yu1j0ifor2j",
+      "2a0901_-cgdqf",
+      "2tbk5x4hb2ntx"
+    ],
+    "/services/crm-setup-and-management/": [
+      "22yu1j0ifor2j",
+      "2a0901_-cgdqf",
+      "2tbk5x4hb2ntx"
+    ],
+    "/services/geo/": [
+      "22yu1j0ifor2j",
+      "2a0901_-cgdqf",
+      "2tbk5x4hb2ntx"
+    ],
+    "/services/google-business-profile/": [
+      "22yu1j0ifor2j",
+      "2a0901_-cgdqf",
+      "2tbk5x4hb2ntx"
+    ],
+    "/services/paid-ads/": [
+      "22yu1j0ifor2j",
+      "2a0901_-cgdqf",
+      "2tbk5x4hb2ntx"
+    ],
+    "/services/seo/": [
+      "22yu1j0ifor2j",
+      "2a0901_-cgdqf",
+      "2tbk5x4hb2ntx"
+    ],
+    "/services/social-media-content/": [
+      "22yu1j0ifor2j",
+      "2a0901_-cgdqf",
+      "2tbk5x4hb2ntx"
+    ],
+    "/services/web-design-and-build/": [
+      "22yu1j0ifor2j",
+      "2a0901_-cgdqf",
+      "2tbk5x4hb2ntx"
+    ],
+    "/terms/": [
+      "22yu1j0ifor2j",
+      "2__d4q8-7slzt"
+    ],
+    "/unsubscribe/": [
+      "22yu1j0ifor2j"
+    ],
+    "/video-assets/privacy/": []
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "forms": [
+    {
+      "id": "5c3e8f20-0000-4000-8000-000000000001",
+      "slug": "import-contact",
+      "title": "Import contact",
+      "description": "Synthetic form for the import test.",
+      "submitLabel": "Send",
+      "successMessage": "Thanks, we will reply soon.",
+      "redirectUrl": "/thank-you/",
+      "notifyOwner": true,
+      "autoReply": { "enabled": true, "subject": "Thanks", "body": "We got it." },
+      "active": true,
+      "fields": [
+        { "id": "name", "label": "Name", "type": "text", "required": true, "placeholder": "", "options": [], "maxLength": 200 },
+        { "id": "email", "label": "Email", "type": "email", "required": true, "placeholder": "", "options": [], "maxLength": 254 },
+        { "id": "message", "label": "Message", "type": "textarea", "required": false, "placeholder": "", "options": [], "maxLength": 2000 }
+      ],
+      "createdAt": "2026-11-01T09:00:00.000Z",
+      "updatedAt": "2026-11-01T09:00:00.000Z"
+    },
+    {
+      "id": "5c3e8f20-0000-4000-8000-000000000002",
+      "slug": "Bad Slug!",
+      "title": "Invalid slug",
+      "fields": [{ "id": "email", "label": "Email", "type": "email", "required": true }],
+      "createdAt": "2026-11-01T09:00:00.000Z",
+      "updatedAt": "2026-11-01T09:00:00.000Z"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "9e4b7c30-0000-4000-8000-000000000001",
+      "formId": "5c3e8f20-0000-4000-8000-000000000001",
+      "at": "2026-11-05T12:00:00.000Z",
+      "values": { "name": "Import Submitter", "email": "import-submitter@example.invalid", "message": "Hello" },
+      "leadId": null,
+      "source": { "landing": "/contact/" }
+    },
+    {
+      "id": "9e4b7c30-0000-4000-8000-000000000002",
+      "formId": "5c3e8f20-0000-4000-8000-0000000000ff",
+      "at": "2026-11-05T13:00:00.000Z",
+      "values": { "name": "Orphan" },
+      "leadId": null,
+      "source": null
+    }
+  ]
+}
