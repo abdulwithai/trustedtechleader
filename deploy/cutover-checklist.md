@@ -439,7 +439,7 @@ Content and URLs
 - [ ] V1 All 95 URLs from the content list (`content.json`, pages and posts) return 200 on `https://trustedtechleader.com`. Record the
       number. Compare with the list the runbook used (94 at the time of writing: check which list is right: decision in the plan, section 8).
 - [ ] V2 `verify.mjs https://trustedtechleader.com` passes for every page (record the count).
-- [ ] V3 `sitemap.xml`, `robots.txt`, `llms.txt`, `BingSiteAuth.xml` and the IndexNow key file are byte-identical to the repo
+- [ ] V3 `llms.txt`, `BingSiteAuth.xml` and the IndexNow key file are byte-identical to the repo
       copies (`curl -s URL | sha256sum` against `sha256sum public/<file>`), and return 200.
 - [ ] V4 Redirects: `/About/` returns 301 to `/about/`; any other redirect in the old `_redirects` or `vercel`/Next config is
       listed here and checked (UNVERIFIED: the list is not in the repo; the owner gives it).

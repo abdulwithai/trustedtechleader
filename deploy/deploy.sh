@@ -217,8 +217,6 @@ required=(
   deploy/ttl-wp-maint.sh
   deploy/backup.sh
   deploy/rollback.sh
-  public/robots.txt
-  public/sitemap.xml
   public/llms.txt
   public/favicon.ico
   public/assets
