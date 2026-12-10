@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "AI Agents & Custom Software Development | TrustedTechLeader",
+    "description": "We build AI agents, workflow automation, custom software and mobile apps for US businesses, and you own all of it. Start with a $499, 48-hour Workflow & AI Teardown."
+  },
+  "teardown": {
+    "title": "Workflow & AI Teardown: $499, 48 hours | TrustedTechLeader",
+    "description": "A fixed-price, 48-hour review of one workflow: opportunities ranked by value and risk, a first step, a 90-day roadmap and a fixed quote. Credited in full."
+  },
+  "pricing": {
+    "title": "Pricing | TrustedTechLeader",
+    "description": "One fixed price to start: the $499, 48-hour Workflow & AI Teardown. Every Pilot and Build after it is quoted in writing for your scope."
+  },
+  "about": {
+    "title": "About TrustedTechLeader | AI & Software Engineering Agency",
+    "description": "TrustedTechLeader is an AI and software engineering agency. We build and maintain AI agents, workflow automation, custom software and mobile apps for US businesses."
+  },
+  "singer-law": {
+    "title": "Singer Law LLC intake automation | TrustedTechLeader",
+    "description": "AI-assisted intake for a New Jersey law firm: capture, AI triage and extraction, conflict and rule check, human approval, and CRM and case sync."
+  },
+  "hub": {
+    "title": "Client builds | TrustedTechLeader",
+    "description": "AI, automation, custom software and mobile app builds by TrustedTechLeader. Clients named only with permission; no invented numbers."
+  }
+}

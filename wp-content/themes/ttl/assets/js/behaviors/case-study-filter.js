@@ -45,7 +45,7 @@
         if (!hide) shown++;
       }
       if (count) {
-        count.textContent = 'Showing ' + shown + ' past ' + (shown === 1 ? 'build' : 'builds');
+        count.textContent = 'Showing ' + shown + ' client ' + (shown === 1 ? 'build' : 'builds');
       }
     }
 

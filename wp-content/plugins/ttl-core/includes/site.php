@@ -32,15 +32,16 @@ function ttl_public_url( $path ) {
 }
 
 /**
- * Defaults from SITE and the root layout metadata.
+ * Site-wide defaults. Title and description reflect the AI and software engineering partner redesign (2026-12-10); they
+ * no longer mirror the Next.js source (src/lib/site.ts and src/app/layout.tsx).
  *
  * @return array<string, string>
  */
 function ttl_site_defaults() {
 	return array(
 		'name'        => 'TrustedTechLeader',
-		'title'       => 'Social Content, Ads, CRM & Automation | TrustedTechLeader',
-		'description' => 'Done-for-you marketing for US small businesses: social posts and short videos, Meta and Google ads, CRM setup and automations. Free 20-minute consultation.',
+		'title'       => 'AI Agents & Custom Software Development | TrustedTechLeader',
+		'description' => 'We build AI agents, workflow automation, custom software and mobile apps for US businesses, and you own all of it. Start with a $499, 48-hour Workflow & AI Teardown.',
 		'locale'      => 'en_US',
 		'og_image'    => '/assets/img/og-default.png',
 		'theme_color' => '#F5F3EE',

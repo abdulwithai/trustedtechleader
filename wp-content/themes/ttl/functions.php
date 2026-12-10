@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
 define('TTL_SITE_NAME', 'TrustedTechLeader');
 define('TTL_SITE_URL', 'https://trustedtechleader.com');
 define('TTL_BOOK_HREF', '/book/');
-define('TTL_BOOK_LABEL', 'Book a free 20-min call');
+define('TTL_BOOK_LABEL', 'Book a discovery call');
 define('TTL_CONTACT_EMAIL', 'abdul@trustedtechleader.com');
 
 /* ---------- theme setup ---------- */
@@ -179,6 +179,8 @@ function ttl_enqueue_assets(): void {
 		$rel = "assets/css/chunk-{$id}.css";
 		wp_enqueue_style("ttl-chunk-{$id}", get_theme_file_uri($rel), [], ttl_file_version($rel));
 	}
+	// AI and software engineering partner redesign (2026-12-10): shared ai- component styles, after the chunks.
+	wp_enqueue_style('ttl-ai', get_theme_file_uri('assets/css/ai.css'), [], ttl_file_version('assets/css/ai.css'));
 
 	$files = glob(get_theme_file_path('assets/js/behaviors/*.js')) ?: [];
 	sort($files);
@@ -370,52 +372,33 @@ function ttl_fallback_items(array $defs, int $parent = 0, int &$counter = 0): ar
 	return $items;
 }
 
-/** Used when no menu is assigned to "primary". Same links as SiteHeader.tsx HEADER_NAV. */
+/** Used when no menu is assigned to "primary". AI and software engineering partner redesign (2026-12-10). */
 function ttl_primary_fallback(): array {
 	return [
-		['label' => 'Home', 'href' => '/'],
-		['label' => 'Services', 'href' => '/services/'],
-		['label' => 'Industries', 'href' => '/industries/'],
+		['label' => 'Services', 'href' => '/#services'],
+		['label' => 'Work', 'href' => '/case-studies/'],
+		['label' => 'Pricing', 'href' => '/pricing/'],
 		['label' => 'About', 'href' => '/about/'],
 	];
 }
 
-/** Used when no menu is assigned to "footer". Same links as SiteFooter.tsx (services list, popular industries, company). */
+/**
+ * Used when no menu is assigned to "footer". AI and software engineering partner redesign (2026-12-10):
+ * two columns, Services (home page services section) and Company.
+ */
 function ttl_footer_fallback(): array {
 	$link = static fn(string $label, string $href): array => ['label' => $label, 'href' => $href];
 	return [
 		[
 			'label' => 'Services',
-			'href' => '/services/',
+			'href' => '/#services',
 			'classes' => ['ftr__heading-link', 'ftr__list--services'],
 			'attr' => 'Footer services',
 			'children' => [
-				$link('Website design', '/services/web-design-and-build/'),
-				$link('SEO', '/services/seo/'),
-				$link('GEO', '/services/geo/'),
-				$link('AEO', '/services/aeo/'),
-				$link('Google Business Profile', '/services/google-business-profile/'),
-				$link('Paid ads', '/services/paid-ads/'),
-				$link('Social media content', '/services/social-media-content/'),
-				$link('AI systems', '/services/ai-systems/'),
-				$link('CRM setup and management', '/services/crm-setup-and-management/'),
-				$link('Marketing automation', '/services/automation/'),
-			],
-		],
-		[
-			'label' => 'Industries',
-			'href' => '/industries/',
-			'attr' => 'Footer industries',
-			'children' => [
-				$link('All industries', '/industries/'),
-				$link('Roofing', '/industries/roofing/'),
-				$link('HVAC', '/industries/hvac/'),
-				$link('Plumbing', '/industries/plumbing/'),
-				$link('Dental', '/industries/dental/'),
-				$link('Personal injury law', '/industries/personal-injury-law/'),
-				$link('Law firms', '/industries/law-firms/'),
-				$link('Manufacturing', '/industries/manufacturing/'),
-				$link('Logistics', '/industries/logistics/'),
+				$link('AI & agent development', '/#ai-agents'),
+				$link('Workflow automation', '/#automation'),
+				$link('Custom software', '/#custom-software'),
+				$link('Mobile apps', '/#mobile-apps'),
 			],
 		],
 		[
@@ -424,8 +407,10 @@ function ttl_footer_fallback(): array {
 			'attr' => 'Footer company',
 			'children' => [
 				$link('About', '/about/'),
+				$link('Pricing', '/pricing/'),
+				$link('$499 Teardown', '/teardown/'),
+				$link('Client builds', '/case-studies/'),
 				$link('Blog', '/blog/'),
-				$link('Past builds', '/case-studies/'),
 				$link('Contact', '/contact/'),
 			],
 		],

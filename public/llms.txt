@@ -1,113 +1,34 @@
 # TrustedTechLeader
 
-> TrustedTechLeader (also written Trusted Tech Leader, or TTL) is a done-for-you marketing partner for US small businesses. We make social media posts and short videos for Instagram, Facebook and TikTok, run Meta and Google Search ads, set up and manage CRMs (GoHighLevel or HubSpot), build lead follow-up automations, and also offer websites, SEO, GEO, AEO, Google Business Profile and AI systems. Free 20-minute consultation. Serving clients across the USA.
+> TrustedTechLeader (also written Trusted Tech Leader, or TTL) is an AI and software engineering agency for US businesses. We build and maintain AI agents, workflow automation, custom software and mobile apps, and clients own the code, prompts and accounts. The start is a $499, 48-hour Workflow & AI Teardown, credited in full toward a Pilot or Build.
+
+## Services
+
+- AI & Agent Development: AI features and agents that do real work inside your systems, including MCP servers for AI assistants and AI drafts with a human approval queue.
+- Workflow Automation & Integrations: connect the systems you already use, with intake, triage and routing workflows, payments, accounting, mail and messaging APIs, and CRM sync with retries.
+- Custom Software & Web Apps: internal tools, admin systems, multi-tenant SaaS platforms, and ERP and point-of-sale systems.
+- Mobile App Development: native iOS and Android apps, React Native apps with card payments, and live streaming, booking and marketplace features.
+
+## Start here
+
+- [Workflow & AI Teardown](https://trustedtechleader.com/teardown/): $499, fixed, 48 hours. A map of one workflow, the top 3 opportunities ranked by value and risk, a recommended first step, a 90-day roadmap and a fixed quote. The fee is credited in full toward a Pilot or Build.
+- [Pricing](https://trustedtechleader.com/pricing/): The $499 teardown is the only fixed price. Every Pilot and Build is quoted in writing for its scope.
+- [Book a discovery call](https://trustedtechleader.com/book/): A free 20-minute call to see whether a teardown is worth it.
 
 ## Pages
 
-- [Home](https://trustedtechleader.com/): What we do, why one partner, how it works, and how to book a free consultation.
-- [Services](https://trustedtechleader.com/services/): Lists all ten services, which are in monthly plans and which are quoted per project, how pricing and timelines work, and a short FAQ.
-- [Social media content](https://trustedtechleader.com/services/social-media-content/): Posts, carousels and short videos made, scheduled and posted to Instagram, Facebook and TikTok. Client approves the calendar. Quoted after a free call.
-- [Paid ads (Meta and Google)](https://trustedtechleader.com/services/paid-ads/): Facebook, Instagram and Google Search campaigns set up and tuned monthly, with a plain-English report. Ad spend is paid directly to the platform.
-- [CRM setup and management](https://trustedtechleader.com/services/crm-setup-and-management/): GoHighLevel or HubSpot set up around how the client sells, with pipelines and lead routing kept clean monthly. Accounts stay in the client's name.
-- [Marketing automation](https://trustedtechleader.com/services/automation/): Instant lead replies, email and text follow-up, review requests and reminders, built in n8n, Make or Zapier.
-- [Website design](https://trustedtechleader.com/services/web-design-and-build/): Fast, accessible websites built in Next.js, WordPress or Webflow to turn visitors into calls and bookings. Quoted after a short call.
-- [Local and technical SEO](https://trustedtechleader.com/services/seo/): Technical SEO, service pages and local content so the business shows up in Google for the searches buyers make. Monthly work.
-- [Generative engine optimization (GEO)](https://trustedtechleader.com/services/geo/): Consistent business data, third-party mentions and answer-ready pages so AI assistants can verify and cite the business. Checked monthly.
-- [Answer engine optimization (AEO)](https://trustedtechleader.com/services/aeo/): Question-led pages with direct answers and clean FAQ structure so Google and voice assistants can quote the business.
-- [Google Business Profile](https://trustedtechleader.com/services/google-business-profile/): Set up, verify and keep the Google Business Profile accurate, with categories, photos, posts and review replies.
-- [AI systems](https://trustedtechleader.com/services/ai-systems/): AI chat and voice receptionists, lead qualification and internal AI workflows, built with guardrails, human handoff and logs. Scoped after a short call.
-- [About](https://trustedtechleader.com/about/): Who we are and how we work.
-- [Contact](https://trustedtechleader.com/contact/): Send us a message, or book a free 20-minute call.
-- [Past builds](https://trustedtechleader.com/case-studies/): Earlier software and SEO projects we built for other businesses, shown as examples only, not a current service offering. Written up from the code or the public site.
-- [Blog](https://trustedtechleader.com/blog/): Plain-language notes on SEO, GEO and AEO, Google Business Profile, hiring a marketing partner and how a month-to-month plan works.
-- [Book a call](https://trustedtechleader.com/book/): On-site booking page for a free 20-minute consultation. Pick a time and send a short form.
+- [Home](https://trustedtechleader.com/): AI agents and custom software for US businesses: what we build, how it works, and how to book a discovery call.
+- [About](https://trustedtechleader.com/about/): Who we are, how we work and where we work.
+- [Client builds](https://trustedtechleader.com/case-studies/): AI, automation, custom software and mobile app builds we have built and maintain for clients.
+- [Singer Law LLC: AI-assisted intake](https://trustedtechleader.com/case-studies/singer-law-intake-automation/): A New Jersey law firm intake automation: capture, AI triage and extraction, conflict and rule check, a human approval queue, and CRM and case sync.
+- [Blog](https://trustedtechleader.com/blog/): Plain-language notes on web, search, marketing and automation topics.
+- [Contact](https://trustedtechleader.com/contact/): Send us a message, or book a discovery call.
 - [Privacy policy](https://trustedtechleader.com/privacy/)
 - [Terms of service](https://trustedtechleader.com/terms/)
 
-## Industries
-
-- [Industries](https://trustedtechleader.com/industries/): Industry pages: done-for-you content, ads, CRM, automation and AI search visibility by vertical.
-- [Roofing](https://trustedtechleader.com/industries/roofing/)
-- [HVAC](https://trustedtechleader.com/industries/hvac/)
-- [Plumbing](https://trustedtechleader.com/industries/plumbing/)
-- [Electricians](https://trustedtechleader.com/industries/electricians/)
-- [Foundation repair](https://trustedtechleader.com/industries/foundation-repair/)
-- [Remodeling](https://trustedtechleader.com/industries/remodeling/)
-- [Construction](https://trustedtechleader.com/industries/construction/)
-- [Dental](https://trustedtechleader.com/industries/dental/)
-- [Orthodontists](https://trustedtechleader.com/industries/orthodontists/)
-- [Medical practices](https://trustedtechleader.com/industries/medical-practices/)
-- [Med spas](https://trustedtechleader.com/industries/med-spas/)
-- [Plastic surgery](https://trustedtechleader.com/industries/plastic-surgery/)
-- [Chiropractic](https://trustedtechleader.com/industries/chiropractic/)
-- [Healthcare](https://trustedtechleader.com/industries/healthcare/)
-- [Personal injury law](https://trustedtechleader.com/industries/personal-injury-law/)
-- [Family law](https://trustedtechleader.com/industries/family-law/)
-- [Criminal defense](https://trustedtechleader.com/industries/criminal-defense-law/)
-- [Law firms](https://trustedtechleader.com/industries/law-firms/)
-- [Financial services](https://trustedtechleader.com/industries/financial-services/)
-- [Professional services](https://trustedtechleader.com/industries/professional-services/)
-- [Software & SaaS](https://trustedtechleader.com/industries/software/)
-- [3D & additive manufacturing](https://trustedtechleader.com/industries/3d-additive-manufacturing/)
-- [Chemical manufacturing](https://trustedtechleader.com/industries/chemical-manufacturing/)
-- [Electronics manufacturing](https://trustedtechleader.com/industries/electronics-manufacturing/)
-- [Equipment manufacturing](https://trustedtechleader.com/industries/equipment-manufacturing/)
-- [Finishing & plating](https://trustedtechleader.com/industries/finishing-plating/)
-- [Industrial suppliers](https://trustedtechleader.com/industries/industrial/)
-- [Job shops](https://trustedtechleader.com/industries/job-shops/)
-- [Manufacturing](https://trustedtechleader.com/industries/manufacturing/)
-- [OEMs](https://trustedtechleader.com/industries/oem/)
-- [Tube & pipe fabrication](https://trustedtechleader.com/industries/tube-pipe-fabrication/)
-- [Welding & fabrication](https://trustedtechleader.com/industries/welding-fabrication/)
-- [Diesel, oil & gas](https://trustedtechleader.com/industries/diesel-oil-gas/)
-- [Distribution](https://trustedtechleader.com/industries/distribution/)
-- [Energy & renewables](https://trustedtechleader.com/industries/energy-renewables/)
-- [Logistics](https://trustedtechleader.com/industries/logistics/)
-- [Materials handling](https://trustedtechleader.com/industries/materials-handling/)
-- [Packaging](https://trustedtechleader.com/industries/packaging/)
-
-## Past builds
-
-- [Aghaz: halal investing app](https://trustedtechleader.com/case-studies/aghaz-halal-investing-mobile-app/): A US halal investing app on Google Play: goal-based portfolios, a halal stock screener, a flat fee schedule and a regulated broker behind it.
-- [AI social carousel pipeline](https://trustedtechleader.com/case-studies/ai-social-carousel-content-pipeline/): Turns a short topic into researched copy, branded carousel slides and a PDF, with a review dashboard and weekly planner before publishing.
-- [AI textbook study reader](https://trustedtechleader.com/case-studies/ai-textbook-study-reader/): Turns scanned textbook chapters into a searchable reader with AI answer cards, glossary links, figures, quizzes and flashcards.
-- [MCP server for AI video workflows](https://trustedtechleader.com/case-studies/ai-video-content-workflow-mcp-server/): An MCP server that lets an AI assistant run a multi-channel video pipeline, from research to script, visuals and voiceover.
-- [Awarded Attorneys: legal SEO](https://trustedtechleader.com/case-studies/awarded-attorneys-civil-litigation-seo/): A California civil litigation brand on WordPress and Elementor: what is in place for SEO, plus an audit of the gaps in its public pages.
-- [Cafe ordering and loyalty app](https://trustedtechleader.com/case-studies/cafe-ordering-loyalty-mobile-app-and-admin/): A cafe platform with a mobile app for ordering and rewards, plus an admin dashboard and API, built around a safe card-payment flow.
-- [California Civil Attorneys SEO](https://trustedtechleader.com/case-studies/california-civil-attorneys-service-page-seo/): A civil litigation WordPress site with six service pages, attorney profiles and a large blog: what is in place, and what an audit found.
-- [California Probate Attorneys SEO](https://trustedtechleader.com/case-studies/california-probate-attorneys-niche-seo/): A probate-only California law-firm site on WordPress and Elementor: what is in place for search, and what an October 2026 review found.
-- [Innercise: breathwork studio app](https://trustedtechleader.com/case-studies/innercise-breathwork-studio-booking-app/): A member app for a Danish breathwork and sauna studio: a class schedule, courses, prices and profile, and booking of breathwork and sauna sessions.
-- [Legal Cali: law firm SEO](https://trustedtechleader.com/case-studies/legal-cali-multi-practice-law-firm-seo/): A multi-practice California firm site on WordPress and Elementor: 15 service pages, an AIOSEO baseline, and an audit of what still needs work.
-- [Local-first outreach CRM](https://trustedtechleader.com/case-studies/local-first-outreach-crm/): A single-port outreach CRM on SQLite with a registry-driven REST API, OpenAPI spec and CSV import, designed so an AI assistant can operate it.
-- [Membership sales CRM and billing](https://trustedtechleader.com/case-studies/membership-sales-crm-and-billing/): Laravel platform covering leads, tour scheduling, e-signed contracts, payments, recurring invoicing, commissions, analytics and bulk SMS and email.
-- [Short-video publisher dashboard](https://trustedtechleader.com/case-studies/multi-platform-short-video-publisher/): A local command-line tool and dashboard that publishes one vertical video to four social platforms, retrying only the platforms that failed.
-- [Multi-tenant pharmacy ERP and POS](https://trustedtechleader.com/case-studies/multi-tenant-pharmacy-erp-pos/): A multi-tenant pharmacy ERP with double-entry accounting, batch-level FEFO inventory and an offline-capable retail point of sale.
-- [Phone Parts NZ: WooCommerce store](https://trustedtechleader.com/case-studies/phone-parts-nz-woocommerce-store/): A New Zealand WooCommerce store for phone parts, tools and repairs, with business and wholesale entry points, a part-request form and a repair form.
-- [Programmatic SEO page generator](https://trustedtechleader.com/case-studies/programmatic-seo-page-generation-saas/): A multi-workspace SaaS that turns CSV data and templates into SEO-checked pages and publishes to WordPress, Shopify, WooCommerce and PrestaShop.
-- [Property direct mail platform](https://trustedtechleader.com/case-studies/property-direct-mail-and-tax-payment-platform/): A Laravel platform for land investors: automated direct-mail offer campaigns, property and sales tracking, tax-payment checks and accounting sync.
-- [Water-plant monitoring system](https://trustedtechleader.com/case-studies/ro-plant-monitoring-system/): A web system for daily log sheets at reverse osmosis and sewage plants: operator readings, supervisor dashboards and print-ready monthly sheets.
-- [Open-source screen recorder platform](https://trustedtechleader.com/case-studies/self-hosted-screen-recorder-extension/): A Chrome extension records screen, tab or webcam and uploads to an API that uses storage the owner chooses; a web app handles library and sharing.
-- [Send it: shipping comparison SEO](https://trustedtechleader.com/case-studies/sendit-shipping-comparison-wordpress-seo/): A shipping rate comparison site on WordPress and Elementor: eight service pages, a quote form, a Yoast baseline and an audit of the gaps.
-- [Spa Fleet: WooCommerce and SEO](https://trustedtechleader.com/case-studies/spa-fleet-rental-wordpress-woocommerce-seo/): A mobile sauna rental site on WordPress and WooCommerce: night-based booking packages, delivery pricing, a Yoast baseline and an SEO audit.
-- [Supplier catalog sync platform](https://trustedtechleader.com/case-studies/supplier-catalog-sync-platform/): Connects supplier APIs and feeds to one product and pricing format, with AI-drafted connector specs and field mappings, and CSV export.
-- [Trading Card TV live auction app](https://trustedtechleader.com/case-studies/trading-card-tv-live-auction-marketplace-app/): A live-stream shopping, auction, marketplace and card-for-card trading app for trading-card collectors on iOS and Android.
-- [Travel membership CRM platform](https://trustedtechleader.com/case-studies/travel-membership-crm-tour-manifest-payments/): A Laravel admin system for a travel membership business: household CRM, tour manifest with check-in, payment links, dues reporting and campaigns.
-- [Wade Litigation: location-page SEO](https://trustedtechleader.com/case-studies/wade-litigation-location-pages-seo/): A California litigation firm site built on city pages: 20 city hubs and over 200 city-and-practice pages on WordPress, plus an audit.
-- [Wellness platform with AI coach](https://trustedtechleader.com/case-studies/wellness-training-platform-apps-cms-ai/): A subscription wellness platform with native mobile apps, a NestJS API, an admin CMS, AI voice and text coaching, and workflow automation.
-
-## Blog posts
-
-- [SEO, GEO and AEO: what each one does for a small business](https://trustedtechleader.com/blog/seo-geo-aeo-small-business/): SEO, GEO and AEO explained in plain language: how each one works, where they overlap, and what a small business should fix first.
-- [A Google Business Profile checklist for local service businesses](https://trustedtechleader.com/blog/google-business-profile-checklist/): A practical checklist for keeping your Google Business Profile accurate: name, categories, hours, services, photos, reviews and details that match your website.
-- [What to ask before you hire a marketing partner](https://trustedtechleader.com/blog/questions-before-hiring-a-marketing-partner/): Eight areas to cover before you hire a marketing partner: scope, account ownership, term, costs, reporting, measurement, how you exit and how you communicate.
-- [How a month-to-month marketing plan works](https://trustedtechleader.com/blog/how-a-month-to-month-marketing-plan-works/): A step-by-step look at a month-to-month marketing plan: the free call, kickoff, the monthly cycle, who pays for what, account ownership and how to end it.
-- [GoHighLevel Missed Call Text Back Setup: Step by Step](https://trustedtechleader.com/blog/gohighlevel-missed-call-text-back/): How to set up GoHighLevel missed call text back: the settings path, ring timeout, message, A2P registration, testing and how to limit duplicate texts.
-
 ## Key facts
 
-- Services: website design, SEO, GEO, AEO, Google Business Profile, paid ads (Meta and Google Search), social content, AI systems, CRM setup and management, marketing automation.
-- Pricing: every plan and project is scoped and quoted after a free 20-minute consultation.
-- Videos are edited from short phone clips the client films, or made from stock footage, AI tools, motion graphics and voiceover. No on-location filming or photo shoots.
-- Not included: on-location filming or photo shoots, TikTok ads, PR or influencer campaigns. Custom software is not part of the monthly plans, and past builds are shown as examples only, not a current service.
-- First deliverables within 7 days of kickoff for monthly plans and starter projects. Websites, SEO and AI systems are scoped separately, with their own timelines.
-- Contact: abdul@trustedtechleader.com
+- Services: AI and agent development, workflow automation and integrations, custom software and web apps, and mobile app development, for US businesses.
+- Pricing: the $499, 48-hour Workflow & AI Teardown, credited in full toward a Pilot or Build. Every Pilot and Build is quoted in writing after the teardown. AI model usage, hosting and third-party software are billed to the client directly by each provider.
+- Ownership: code, prompts, configs and accounts are in the client's name from day one.
+- Contact: https://trustedtechleader.com/contact/
