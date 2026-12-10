@@ -61,8 +61,6 @@ services:
       - ./public/favicon.ico:/var/www/html/favicon.ico:ro
       - ./public/favicon.svg:/var/www/html/favicon.svg:ro
       - ./public/apple-touch-icon.png:/var/www/html/apple-touch-icon.png:ro
-      - ./public/robots.txt:/var/www/html/robots.txt:ro
-      - ./public/sitemap.xml:/var/www/html/sitemap.xml:ro
       - ./public/llms.txt:/var/www/html/llms.txt:ro
       - ./public/BingSiteAuth.xml:/var/www/html/BingSiteAuth.xml:ro
       - ./public/a3c0fc53926cfb6e6b324a660dacefaa.txt:/var/www/html/a3c0fc53926cfb6e6b324a660dacefaa.txt:ro
@@ -87,8 +85,6 @@ services:
       - ./public/favicon.ico:/var/www/html/favicon.ico:ro
       - ./public/favicon.svg:/var/www/html/favicon.svg:ro
       - ./public/apple-touch-icon.png:/var/www/html/apple-touch-icon.png:ro
-      - ./public/robots.txt:/var/www/html/robots.txt:ro
-      - ./public/sitemap.xml:/var/www/html/sitemap.xml:ro
       - ./public/llms.txt:/var/www/html/llms.txt:ro
       - ./public/BingSiteAuth.xml:/var/www/html/BingSiteAuth.xml:ro
       - ./public/a3c0fc53926cfb6e6b324a660dacefaa.txt:/var/www/html/a3c0fc53926cfb6e6b324a660dacefaa.txt:ro
