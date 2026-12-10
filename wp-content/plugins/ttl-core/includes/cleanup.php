@@ -32,7 +32,7 @@ remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
 add_filter( 'wp_img_tag_add_auto_sizes', '__return_false' );
 remove_action( 'wp_head', 'wp_print_auto_sizes_contain_css_fix', 1 );
 
-// One sitemap only: public/sitemap.xml is served as a static file.
+// One sitemap only: AIOSEO serves sitemap.xml dynamically, so turn off the core one.
 add_filter( 'wp_sitemaps_enabled', '__return_false' );
 
 // XML-RPC is not used. Pingbacks are off with it.
