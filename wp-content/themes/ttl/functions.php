@@ -12,7 +12,7 @@ define('TTL_SITE_NAME', 'TrustedTechLeader');
 define('TTL_SITE_URL', 'https://trustedtechleader.com');
 define('TTL_BOOK_HREF', '/book/');
 define('TTL_BOOK_LABEL', 'Book a free 20-min call');
-define('TTL_CONTACT_EMAIL', 'abdul@trustedtechleader.com');
+define('TTL_CONTACT_EMAIL', 'hello@trustedtechleader.com');
 
 /* ---------- theme setup ---------- */
 
