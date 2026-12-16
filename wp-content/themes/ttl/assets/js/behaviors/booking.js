@@ -23,7 +23,7 @@
   var SITE = {
     name: 'TrustedTechLeader',
     url: 'https://trustedtechleader.com',
-    email: 'abdul@trustedtechleader.com'
+    email: 'hello@trustedtechleader.com'
   };
   var DAY_MS = 24 * 60 * 60 * 1000;
   var FALLBACK_TIME_ZONE = 'America/New_York';
