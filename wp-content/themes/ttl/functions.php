@@ -35,8 +35,9 @@ remove_action('wp_head', 'feed_links_extra', 3);
 // Core robots output adds max-image-preview to every page, which the source does not have. ttl-core sets robots;
 // the 404 noindex is printed by ttl_head_early().
 remove_action('wp_head', 'wp_robots', 1);
-// The admin bar adds markup and CSS for logged-in editors; the public pages must match the source exactly.
-add_filter('show_admin_bar', '__return_false');
+// The admin bar adds markup and CSS, so visitors never get it (public pages must match the source exactly).
+// Logged-in users who can edit posts get it, so they can jump to the editor from the front end.
+add_filter('show_admin_bar', static fn(): bool => is_user_logged_in() && current_user_can('edit_posts'));
 
 /* ---------- strip WordPress front-end CSS and jQuery ---------- */
 
@@ -440,4 +441,126 @@ function ttl_the_content(): void {
 		the_post();
 		the_content();
 	}
+}
+
+/**
+ * Render template-parts/{dir}/{slug}.php for the current post; fall back to the DB content when no part exists.
+ */
+function ttl_render_part( string $dir ): void {
+	$part = ttl_part_path( $dir, (int) get_queried_object_id() );
+	if ( $part ) {
+		require $part;
+		return;
+	}
+	ttl_the_content();
+}
+
+function ttl_part_path( string $dir, int $post_id ): string {
+	$slug = sanitize_file_name( (string) get_post_field( 'post_name', $post_id ) );
+	$path = get_template_directory() . '/template-parts/' . $dir . '/' . $slug . '.php';
+	return ( '' !== $slug && is_readable( $path ) ) ? $path : '';
+}
+
+/** Theme file (relative to the theme) that renders this post's body, or '' when the body comes from the DB. */
+function ttl_template_file_for_post( int $id ): string {
+	$type = get_post_type( $id );
+	$map  = array( 'service' => 'service', 'industry' => 'industry', 'case_study' => 'case-study' );
+	if ( isset( $map[ $type ] ) && ttl_part_path( $map[ $type ], $id ) ) {
+		return 'template-parts/' . $map[ $type ] . '/' . get_post_field( 'post_name', $id ) . '.php';
+	}
+	if ( 'page' === $type ) {
+		// The front page always renders front-page.php; otherwise the template picked in Page Attributes (_wp_page_template) wins.
+		$chosen = (int) get_option( 'page_on_front' ) === $id ? '' : (string) get_post_meta( $id, '_wp_page_template', true );
+		if ( '' !== $chosen && 'default' !== $chosen && preg_match( '/^[A-Za-z0-9_-]+\.php$/', $chosen ) && is_readable( get_template_directory() . '/' . $chosen ) ) {
+			return $chosen;
+		}
+		$slug = get_post_field( 'post_name', $id );
+		if ( is_readable( get_template_directory() . '/page-' . $slug . '.php' ) ) {
+			return 'page-' . $slug . '.php';
+		}
+		if ( (int) get_option( 'page_on_front' ) === $id && is_readable( get_template_directory() . '/front-page.php' ) ) {
+			return 'front-page.php';
+		}
+		if ( ttl_page_part_path( $id ) ) {
+			return 'template-parts/page/' . basename( ttl_page_part_path( $id ) );
+		}
+	}
+	return '';
+}
+
+/**
+ * Page Attributes > Template: list only the page's own theme template (page-{slug}.php, or front-page.php for the front page)
+ * and the one already chosen. Pages with no own file get no dropdown, so they keep the page.php default.
+ */
+add_filter( 'theme_page_templates', static function ( array $templates, $theme, $post ): array {
+	if ( ! $post instanceof WP_Post || 'page' !== $post->post_type ) {
+		return $templates;
+	}
+	$own    = (int) get_option( 'page_on_front' ) === (int) $post->ID ? 'front-page.php' : 'page-' . $post->post_name . '.php';
+	$chosen = (string) get_post_meta( $post->ID, '_wp_page_template', true );
+	return array_intersect_key( $templates, array_flip( array_filter( array( $own, $chosen ) ) ) );
+}, 10, 3 );
+
+function ttl_template_notice_text( string $file ): string {
+	return 'This page is rendered from the theme file wp-content/themes/ttl/' . $file . '. Edit that file and deploy. The content shown in this editor is the old database copy, not what visitors see. Title and description are still edited in the SEO fields.';
+}
+
+/** Classic editor screens. */
+add_action( 'admin_notices', static function (): void {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || 'post' !== $screen->base || empty( $_GET['post'] ) ) {
+		return;
+	}
+	$file = ttl_template_file_for_post( (int) $_GET['post'] );
+	if ( '' !== $file ) {
+		echo '<div class="notice notice-warning"><p><strong>' . esc_html( ttl_template_notice_text( $file ) ) . '</strong></p></div>';
+	}
+} );
+
+/** Block editor: classic admin notices are not shown there, so raise a non-dismissible editor notice. */
+add_action( 'enqueue_block_editor_assets', static function (): void {
+	$id   = (int) get_the_ID();
+	$file = $id ? ttl_template_file_for_post( $id ) : '';
+	if ( '' === $file ) {
+		return;
+	}
+	wp_register_script( 'ttl-template-notice', '', array( 'wp-data', 'wp-dom-ready' ), '1', true );
+	wp_enqueue_script( 'ttl-template-notice' );
+	wp_add_inline_script(
+		'ttl-template-notice',
+		'wp.domReady(function(){wp.data.dispatch("core/notices").createNotice("warning",' . wp_json_encode( ttl_template_notice_text( $file ) ) . ',{isDismissible:false,id:"ttl-template-notice"});});'
+	);
+} );
+
+/** Template-rendered posts stay on the classic editor (no block editor), whose body box is hidden below. */
+add_filter( 'use_block_editor_for_post', static function ( bool $use, WP_Post $post ): bool {
+	return '' === ttl_template_file_for_post( $post->ID ) ? $use : false;
+}, 10, 2 );
+
+/** Hides the DB body box (#postdivrich) on template-rendered posts; title, slug, SEO fields and the notice stay. */
+add_action( 'admin_head', static function (): void {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || 'post' !== $screen->base || empty( $_GET['post'] ) ) {
+		return;
+	}
+	if ( '' !== ttl_template_file_for_post( (int) $_GET['post'] ) ) {
+		echo '<style>#postdivrich{display:none!important}</style>';
+	}
+} );
+
+/** template-parts/page/ file key for a page: its _ttl_source_path with slashes turned into "--". */
+function ttl_page_part_path( int $post_id ): string {
+	$src = trim( (string) get_post_meta( $post_id, '_ttl_source_path', true ), '/' );
+	$key = preg_replace( '/[^a-z0-9_-]/', '', strtolower( str_replace( '/', '--', $src ) ) );
+	$path = get_template_directory() . '/template-parts/page/' . $key . '.php';
+	return ( '' !== $key && is_readable( $path ) ) ? $path : '';
+}
+
+function ttl_render_page_part(): void {
+	$part = ttl_page_part_path( (int) get_queried_object_id() );
+	if ( $part ) {
+		require $part;
+		return;
+	}
+	ttl_the_content();
 }

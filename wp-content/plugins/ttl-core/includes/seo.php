@@ -216,3 +216,120 @@ function ttl_output_seo_head() {
 }
 
 add_action( 'wp_head', 'ttl_output_seo_head', 1 );
+
+/* ---------- AIOSEO coexistence ----------
+ * AIOSEO (free) stays active for the sitemap, robots.txt and its own schema graph, but ttl-core owns title, description,
+ * canonical and social tags for managed pages (those with _ttl_source_path). Without this, AIOSEO printed a second description
+ * and canonical built from the page body, a broken og:site_name and a different <title>.
+ */
+
+/**
+ * Whether the current request is a managed page whose head ttl-core prints.
+ *
+ * @return bool
+ */
+function ttl_seo_is_managed() {
+	$post_id = ttl_seo_post_id();
+	return $post_id > 0 && '' !== ttl_get_meta_string( $post_id, '_ttl_source_path' );
+}
+
+add_filter(
+	'aioseo_title',
+	static function ( $title ) {
+		return ttl_seo_is_managed() ? ttl_resolved_title() : $title;
+	},
+	20
+);
+
+add_filter(
+	'aioseo_description',
+	static function ( $description ) {
+		return ttl_seo_is_managed() ? '' : $description;
+	},
+	20
+);
+
+add_filter(
+	'aioseo_canonical_url',
+	static function ( $url ) {
+		return ttl_seo_is_managed() ? '' : $url;
+	},
+	20
+);
+
+add_filter(
+	'aioseo_facebook_tags',
+	static function ( $tags ) {
+		return ttl_seo_is_managed() ? array() : $tags;
+	},
+	20
+);
+
+add_filter(
+	'aioseo_twitter_tags',
+	static function ( $tags ) {
+		return ttl_seo_is_managed() ? array() : $tags;
+	},
+	20
+);
+
+// A managed page that stores its own robots value (noindex pages) prints only that one, not AIOSEO's max-image-preview as well.
+add_filter(
+	'aioseo_robots_meta',
+	static function ( $attributes ) {
+		if ( ttl_seo_is_managed() && '' !== ttl_get_meta_string( ttl_seo_post_id(), '_ttl_robots' ) ) {
+			return array();
+		}
+		return $attributes;
+	},
+	20
+);
+
+/* ---------- sitemap exclusions ----------
+ * AIOSEO builds /sitemap.xml from its own exclusion settings. These filters add the pages that must stay out of the
+ * sitemap: noindex pages (the robots meta stored by ttl-core) and the default category, which is not a real archive.
+ */
+
+add_filter(
+	'aioseo_sitemap_exclude_posts',
+	static function ( $ids ) {
+		$noindex = get_posts(
+			array(
+				'post_type'      => 'any',
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+				'meta_query'     => array(
+					array(
+						'key'     => '_ttl_robots',
+						'value'   => 'noindex',
+						'compare' => 'LIKE',
+					),
+				),
+			)
+		);
+		return array_merge( (array) $ids, array_map( 'intval', $noindex ) );
+	},
+	20
+);
+
+// Removes the default category's archive entry only. aioseo_sitemap_exclude_terms would also drop every post in that category.
+add_filter(
+	'aioseo_sitemap_terms',
+	static function ( $entries ) {
+		$default = get_term_link( (int) get_option( 'default_category' ) );
+		if ( is_wp_error( $default ) ) {
+			return $entries;
+		}
+		return array_values(
+			array_filter(
+				(array) $entries,
+				static function ( $entry ) use ( $default ) {
+					return ! isset( $entry['loc'] ) || $entry['loc'] !== $default;
+				}
+			)
+		);
+	},
+	20
+);
