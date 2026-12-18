@@ -1,5 +1,9 @@
 <?php
-/** Content template: header, the imported HTML (the_content only), footer. */
+/**
+ * Template Name: Service page (single-service.php)
+ * Template Post Type: service
+ * Service page. Body lives in template-parts/service/{slug}.php (edit there); falls back to DB content if no part file.
+ */
 get_header();
-ttl_the_content();
+ttl_render_part( 'service' );
 get_footer();

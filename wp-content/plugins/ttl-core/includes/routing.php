@@ -61,7 +61,8 @@ function ttl_send_404() {
  * @return void
  */
 function ttl_block_non_content_requests() {
-	if ( is_admin() ) {
+	// robots.txt and favicon.ico are virtual files WordPress serves at this point. They are not content pages.
+	if ( is_admin() || is_robots() || is_favicon() ) {
 		return;
 	}
 	$blocked = is_author()
@@ -126,3 +127,76 @@ function ttl_ignore_name_query_arg( $do_parse ) {
 }
 
 add_filter( 'do_parse_request', 'ttl_ignore_name_query_arg', 1 );
+
+/* ---------- robots.txt ---------- */
+
+/**
+ * Crawlers named in robots.txt. Each one may crawl the whole site, so search, AI answer and AI training bots are listed
+ * by name and not only covered by the `*` group.
+ *
+ * @return string[]
+ */
+function ttl_robots_named_agents() {
+	return array(
+		'GPTBot',
+		'OAI-SearchBot',
+		'ChatGPT-User',
+		'ClaudeBot',
+		'Claude-SearchBot',
+		'Claude-User',
+		'anthropic-ai',
+		'PerplexityBot',
+		'Perplexity-User',
+		'Google-Extended',
+		'Applebot',
+		'Applebot-Extended',
+		'Bingbot',
+		'Meta-ExternalAgent',
+		'Amazonbot',
+		'DuckAssistBot',
+	);
+}
+
+/**
+ * Serves the public robots.txt. Core's own rules come first (wp-admin is kept out, admin-ajax.php is allowed), then full
+ * access for every crawler, the named crawlers, and the sitemap on the production origin. A site that discourages search
+ * engines (blog_public = 0) keeps core's output unchanged.
+ *
+ * @param string $output Rules WordPress would print.
+ * @param bool   $public Whether the site is public.
+ * @return string
+ */
+function ttl_robots_txt( $output, $public ) {
+	if ( ! $public ) {
+		return $output;
+	}
+
+	// AIOSEO's robots_txt filter (priority 10000) prints Sitemap lines from the WordPress home URL. Those are dropped here,
+	// so the one sitemap line below always uses ttl_site_origin() and no sitemap line is printed twice.
+	$lines = array();
+	foreach ( explode( "\n", $output ) as $line ) {
+		if ( ! preg_match( '/^\s*Sitemap:/i', $line ) ) {
+			$lines[] = rtrim( $line );
+		}
+	}
+
+	// Trailing blanks from core/AIOSEO would end the "*" group before the Allow line below.
+	while ( array() !== $lines && '' === end( $lines ) ) {
+		array_pop( $lines );
+	}
+
+	$lines[] = 'Allow: /';
+	foreach ( ttl_robots_named_agents() as $agent ) {
+		$lines[] = '';
+		$lines[] = 'User-agent: ' . $agent;
+		$lines[] = 'Allow: /';
+	}
+
+	$lines[] = '';
+	$lines[] = 'Sitemap: ' . ttl_site_origin() . '/sitemap.xml';
+
+	return rtrim( implode( "\n", $lines ) ) . "\n";
+}
+
+// Priority 10001 runs after AIOSEO's robots_txt filter (priority 10000).
+add_filter( 'robots_txt', 'ttl_robots_txt', 10001, 2 );
