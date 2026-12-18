@@ -289,13 +289,17 @@ build_release() {
   ln -s -- "$shared/plugins" "$partial/wp-content/plugins"
   ln -s -- "$shared/themes" "$partial/wp-content/themes"
   ln -s -- "$shared/upgrade" "$partial/wp-content/upgrade"   # WordPress unpacks installs and updates here
+  # WordPress copies the old plugin or theme here before an update, so it can roll back. wp-content in a release is not
+  # writable by PHP, so without this link every dashboard update fails with fs_temp_backup_mkdir.
+  ln -s -- "$shared/upgrade-temp-backup" "$partial/wp-content/upgrade-temp-backup"
+  [[ -d $shared/upgrade-temp-backup ]] || echo "WARNING: $shared/upgrade-temp-backup is missing; dashboard plugin updates will fail until it is created (see server-provision.sh)" >&2
 
   find "$partial" -type d -exec chmod 0755 {} +
   find "$partial" -type f -exec chmod 0644 {} +
 
   [[ -f $partial/index.php && -f $partial/wp-includes/version.php ]] || die "incomplete core in $partial"
   [[ -L $partial/wp-config.php && -L $partial/wp-content/uploads && -L $partial/wp-content/plugins && -L $partial/wp-content/themes \
-     && -L $partial/wp-content/upgrade ]] \
+     && -L $partial/wp-content/upgrade && -L $partial/wp-content/upgrade-temp-backup ]] \
     || die "config, uploads, plugins and themes must be symlinks"
   [[ -f $partial/wp-content/ttl-themes/ttl/style.css && -f $partial/wp-content/ttl-plugins/ttl-core/ttl-core.php \
      && -f $partial/wp-content/ttl-plugins/ttl-booking/ttl-booking.php ]] || die "the repo theme or plugins are missing from $partial"
