@@ -1,0 +1,37 @@
+<!--
+url: /demo/
+title: Try an AI Agent: Paste an Order Email | TrustedTechLeader
+description: Paste an order email and watch the agent read it, check stock and prices, and ask you about anything unclear. Free to try, and nothing is sent or saved.
+type: page
+css: demo
+script: demo
+-->
+<section class="hero inner"><div class="wrap"><p class="crumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/services/ai-agents/">AI agents</a><span aria-hidden="true">/</span><span aria-current="page">Try one</span></p>
+<div class="d-top"><h1>Give this agent an order</h1><p class="lead">You run the desk at Harbor Supply, a made-up company. Send in a messy order email and see what the agent does, and what it won’t do without you.</p></div>
+<div class="d-app" id="demo">
+<div class="d-in"><h2>1. The email</h2>
+<div class="d-pick" data-samples hidden><button type="button" data-sample="0" aria-pressed="true">A tidy one</button><button type="button" data-sample="1" aria-pressed="false">A messy one</button><button type="button" data-sample="2" aria-pressed="false">Not an order</button></div>
+<label for="d-text" class="sm">Change the words, or write your own</label>
+<textarea id="d-text" rows="11" maxlength="2000">Hi there,
+
+Could we get 10 cases of large nitrile gloves, 4 rolls of packing tape and 2 safety signs?
+
+We need it by Friday.
+
+Thanks,
+Sam, Oak Street Cafe</textarea>
+<button type="button" class="btn btn-p" data-run hidden>Read this order</button>
+<p class="xs">Please don’t paste real customer details. When the AI is on, Google’s Gemini reads the text for us. We don’t save it.</p>
+<noscript><p>The demo needs JavaScript.</p></noscript></div>
+<div class="d-out"><h2 tabindex="-1" data-title>2. What the agent found</h2>
+<p class="d-wait" data-wait>Nothing yet. Press “Read this order”.</p>
+<div data-result hidden><p class="d-how sm" data-how></p><p class="d-who" data-who></p><ul class="d-lines" data-lines></ul><p class="d-sum" data-sum></p>
+<button type="button" class="btn btn-p" data-approve>Approve and write the reply</button><p class="sm" data-left role="status"></p>
+<div data-reply hidden><h2>3. The reply, ready to send</h2><textarea rows="12" data-mail aria-label="The reply"></textarea><p class="xs">This is a demo, so nothing gets sent. In a real one, it would go out from your own mailbox after you press send.</p></div></div></div>
+</div></div></section>
+
+<section class="sec"><div class="wrap"><div class="x-57"><h2>What it could look up</h2><div><p class="d-note">The agent isn’t allowed to guess a price. It can only use this list, which is made up for the demo. Yours would come from your own system.</p><table class="x-tb"><thead><tr><th scope="col">Product</th><th scope="col">Price</th><th scope="col">In stock</th></tr></thead><tbody data-catalog><tr><td colspan="3">The list appears when JavaScript is on.</td></tr></tbody></table></div></div></div></section>
+
+<section class="sec"><div class="wrap"><div class="d-real"><h2>What’s different in a real one</h2><dl><div><dt>The email</dt><dd>It arrives by itself. Nobody pastes anything.</dd></div><div><dt>The price list</dt><dd>Your own, live, with each customer’s agreed prices.</dd></div><div><dt>The approval</dt><dd>It goes to a named person on your team, who can change any line.</dd></div><div><dt>After the yes</dt><dd>The order is typed into your system and the reply goes out.</dd></div></dl></div></div></section>
+
+<section id="book" class="sec last"><div class="wrap"><div class="bk"><div><h2>What would you hand it?</h2><p class="lead" style="margin-top:20px">Bring three real examples of your own to the call, good and bad. We’ll tell you which ones an agent could handle.</p></div><!-- form: Example: about 30 orders a day arrive by email --></div></div></section>

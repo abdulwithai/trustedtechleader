@@ -1,0 +1,1085 @@
+{
+  "categories": [
+    {
+      "id": "business-systems",
+      "label": "Business systems"
+    },
+    {
+      "id": "ai-automation",
+      "label": "AI & automation"
+    },
+    {
+      "id": "saas-platforms",
+      "label": "SaaS platforms"
+    },
+    {
+      "id": "mobile-apps",
+      "label": "Mobile apps"
+    },
+    {
+      "id": "dev-content-tools",
+      "label": "Developer & content tools"
+    },
+    {
+      "id": "law-firms",
+      "label": "Law firms"
+    },
+    {
+      "id": "wordpress-sites",
+      "label": "WordPress sites"
+    }
+  ],
+  "industries": [
+    {
+      "id": "health",
+      "label": "Health and wellness"
+    },
+    {
+      "id": "retail",
+      "label": "Retail and food"
+    },
+    {
+      "id": "operations",
+      "label": "Plants and suppliers"
+    },
+    {
+      "id": "property",
+      "label": "Property and finance"
+    },
+    {
+      "id": "travel",
+      "label": "Travel, rentals and shipping"
+    },
+    {
+      "id": "media",
+      "label": "Marketing, media and sales"
+    },
+    {
+      "id": "education",
+      "label": "Education"
+    },
+    {
+      "id": "legal",
+      "label": "Law firms"
+    }
+  ],
+  "items": [
+    {
+      "slug": "multi-tenant-pharmacy-erp-pos",
+      "title": "Multi-tenant pharmacy ERP and POS",
+      "category": "business-systems",
+      "categoryLabel": "Business systems",
+      "sector": "Pharmacy retail and distribution",
+      "summary": "A till, a stockroom and a set of accounts that share one record, so a sale at the counter is in the books the moment it’s made.",
+      "tech": [
+        "Next.js",
+        "FastAPI",
+        "PostgreSQL",
+        "Celery"
+      ],
+      "maturity": "Phased MVP; POS and aging reports",
+      "industry": "health",
+      "headline": "A pharmacy till that keeps selling when the internet drops",
+      "facts": [
+        [
+          "8",
+          "staff roles, each with its own access"
+        ],
+        [
+          "Soonest expiry",
+          "leaves the shelf first"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/multi-tenant-pharmacy-erp-pos/card.webp",
+          "w": 880,
+          "h": 550,
+          "alt": "A till screen with product buttons, a sale in progress and a running total."
+        }
+      ],
+      "plain": "Stock, sales and accounts in one system for pharmacies. If the connection goes, the till saves each sale and sends it later.",
+      "apart": "Medicine that expires first is sold first, and the books have to balance before an entry is accepted."
+    },
+    {
+      "slug": "ro-plant-monitoring-system",
+      "title": "Water-plant monitoring and reporting system",
+      "category": "business-systems",
+      "categoryLabel": "Business systems",
+      "sector": "Water treatment and facilities operations",
+      "summary": "Operators type in the day’s meter readings. The sums, the monthly sheet and the list of who hasn’t reported are done for them.",
+      "tech": [
+        "PHP",
+        "JavaScript",
+        "Tailwind CSS",
+        "SheetJS"
+      ],
+      "maturity": "Working system; screens from the live app",
+      "industry": "operations",
+      "headline": "Water-plant log sheets that fill themselves in",
+      "facts": [
+        [
+          "Daily",
+          "readings become the monthly sheet"
+        ],
+        [
+          "Same day",
+          "supervisors see a bad pressure reading"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/ro-plant-monitoring-system/card.webp",
+          "w": 880,
+          "h": 550,
+          "alt": "Admin overview dashboard showing site, operator, submitted and pending counts and a table of each plant's status for the day. Names are anonymized."
+        }
+      ],
+      "plain": "Operators enter the day’s readings. The system builds the monthly log sheet and shows supervisors which plants have reported.",
+      "apart": "The paper log sheet everyone knows, made from daily entries. Readings outside the limits are flagged to supervisors only."
+    },
+    {
+      "slug": "property-direct-mail-and-tax-payment-platform",
+      "title": "Property direct mail and tax payment platform",
+      "category": "business-systems",
+      "categoryLabel": "Business systems",
+      "sector": "Real estate investing",
+      "summary": "A land investor’s whole process, from the first offer letter to the tax check, in one system their team can share.",
+      "tech": [
+        "Laravel",
+        "Alpine.js",
+        "MySQL",
+        "Stripe"
+      ],
+      "maturity": "Established app migrating from legacy code",
+      "industry": "property",
+      "headline": "Offer letters, closings and tax checks in one place",
+      "facts": [
+        [
+          "Paced",
+          "letters go out within account limits"
+        ],
+        [
+          "Test mode",
+          "before any live mail or check"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/property-direct-mail-and-tax-payment-platform/card.webp",
+          "w": 880,
+          "h": 725,
+          "alt": "Example screen with made-up data: screens showing a mailing queue of offer letters, and a tax payments list with an issued check."
+        }
+      ],
+      "drawn": true,
+      "plain": "Land investors send offer letters, track each property and issue tax checks from one system instead of several.",
+      "apart": "Letters go out at a pace you set, and a test mode lets staff practice before a real check is printed."
+    },
+    {
+      "slug": "membership-sales-crm-and-billing",
+      "title": "Membership sales CRM, contracts and billing platform",
+      "category": "business-systems",
+      "categoryLabel": "Business systems",
+      "sector": "Travel membership sales",
+      "summary": "One record follows a household from the first form to the signed contract, the monthly bill and the salesperson’s commission.",
+      "tech": [
+        "Laravel",
+        "Vue 3",
+        "MySQL",
+        "Stripe"
+      ],
+      "maturity": "Substantial app; limited automated tests",
+      "industry": "travel",
+      "headline": "From first lead to signed contract to commission",
+      "facts": [
+        [
+          "One record",
+          "from prospect to payment"
+        ],
+        [
+          "Automatic",
+          "invoices, reminders and commissions"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/membership-sales-crm-and-billing/card.webp",
+          "w": 880,
+          "h": 564,
+          "alt": "Example screen with made-up data: membership CRM screen showing a booked tour, a signed contract, invoices and a commission under review"
+        }
+      ],
+      "drawn": true,
+      "plain": "One system follows a membership sale all the way: the tour, the signed contract, the payments and the commission.",
+      "apart": "The contract drives everything after it: the bills, the reminders and the commission."
+    },
+    {
+      "slug": "travel-membership-crm-tour-manifest-payments",
+      "title": "Travel membership CRM, tour manifest and payments platform",
+      "category": "business-systems",
+      "categoryLabel": "Business systems",
+      "sector": "Travel membership sales",
+      "summary": "The day’s tours, the payments and the membership dues, on screens the whole office works from.",
+      "tech": [
+        "Laravel",
+        "Vue 3",
+        "Stripe",
+        "Dialpad"
+      ],
+      "maturity": "Working system; screens from the live admin account",
+      "industry": "travel",
+      "headline": "Every tour, payment and check-in in one system",
+      "facts": [
+        [
+          "One list",
+          "for payment status and resends"
+        ],
+        [
+          "Every day",
+          "sales, tours and cancellations in view"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/travel-membership-crm-tour-manifest-payments/card.webp",
+          "w": 880,
+          "h": 550,
+          "alt": "Daily performance dashboard showing today's sales, tours and net sales, week-to-date and Zoom figures, cancellations and an incoming-call widget. Names are anonymized."
+        }
+      ],
+      "plain": "The office sees who is on each tour, who has paid and whose dues are late, without asking around.",
+      "apart": "It’s built around the household, not the sale, so tours, payments and dues all sit on one page."
+    },
+    {
+      "slug": "cafe-ordering-loyalty-mobile-app-and-admin",
+      "title": "Cafe ordering and loyalty platform with mobile app and admin",
+      "category": "business-systems",
+      "categoryLabel": "Business systems",
+      "sector": "Cafe and food service",
+      "summary": "A phone app for customers and a screen for staff, with the cafe’s own server deciding every price in between.",
+      "tech": [
+        "React Native",
+        "Express",
+        "MongoDB",
+        "Stripe"
+      ],
+      "maturity": "Code-complete; live payments await keys; known gaps listed",
+      "industry": "retail",
+      "headline": "A cafe’s own app to order, pay and earn stars",
+      "facts": [
+        [
+          "One order",
+          "per card payment, even if the app closes"
+        ],
+        [
+          "One dashboard",
+          "for orders, offers and refunds"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/cafe-ordering-loyalty-mobile-app-and-admin/card.webp",
+          "w": 880,
+          "h": 696,
+          "alt": "Example screen with made-up data: cafe ordering screens showing a customer cart with a reward and a staff order board"
+        }
+      ],
+      "drawn": true,
+      "plain": "Customers order and pay ahead on their phone and collect stars. Staff work from one clear list of orders.",
+      "apart": "The cafe’s own system sets the price, not the phone. One card payment in the app can only ever make one order."
+    },
+    {
+      "slug": "wellness-training-platform-apps-cms-ai",
+      "title": "Wellness training platform: apps, CMS and AI coach",
+      "category": "ai-automation",
+      "categoryLabel": "AI & automation",
+      "sector": "Health & wellness subscriptions",
+      "summary": "Phone apps, a website, a content office and an AI coach, all running from one set of accounts.",
+      "tech": [
+        "NestJS",
+        "Next.js",
+        "Anthropic",
+        "Stripe"
+      ],
+      "maturity": "Production-style platform; web app partly incomplete",
+      "industry": "health",
+      "headline": "Apps, checkout and an AI coach on one platform",
+      "facts": [
+        [
+          "Chat and voice",
+          "coaching, with limits on use"
+        ],
+        [
+          "Human approval",
+          "for AI-drafted content"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/wellness-training-platform-apps-cms-ai/card.webp",
+          "w": 880,
+          "h": 528,
+          "alt": "Example screen with made-up data: Illustration of the admin review queue listing AI-proposed changes with statuses, and a pending lesson with approve and reject buttons."
+        }
+      ],
+      "drawn": true,
+      "plain": "Members get programs, events and an AI coach on their phone. The team runs the content from one admin area.",
+      "apart": "AI can draft new content for members, but a person approves it first."
+    },
+    {
+      "slug": "supplier-catalog-sync-platform",
+      "title": "AI-assisted supplier catalog sync platform",
+      "category": "ai-automation",
+      "categoryLabel": "AI & automation",
+      "sector": "Promotional products & apparel supply",
+      "summary": "Give it a supplier’s manual. AI writes the first draft of the connection, and a person tests it with real products before it counts.",
+      "tech": [
+        "Node.js",
+        "TypeScript",
+        "BullMQ",
+        "PostgreSQL"
+      ],
+      "maturity": "In active development; deployable, with an automated test suite",
+      "industry": "operations",
+      "headline": "Messy supplier catalogs, turned into one clean format",
+      "facts": [
+        [
+          "AI drafts",
+          "the connector and the field mapping"
+        ],
+        [
+          "One format",
+          "for products and pricing"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/supplier-catalog-sync-platform/card.webp",
+          "w": 880,
+          "h": 550,
+          "alt": "Vendor list showing six sample suppliers with their region, priority, update status and last sync date."
+        }
+      ],
+      "plain": "Every supplier sends product data its own way. This turns it all into one format, with AI writing the first draft of each connection.",
+      "apart": "AI reads the supplier’s manual so a developer doesn’t start from nothing. A person still tests the result."
+    },
+    {
+      "slug": "ai-textbook-study-reader",
+      "title": "AI textbook ingestion and study reader",
+      "category": "ai-automation",
+      "categoryLabel": "AI & automation",
+      "sector": "Education technology",
+      "summary": "A pipeline that takes scanned pages apart, and a reader that puts them back together with questions, a glossary and search.",
+      "tech": [
+        "Next.js",
+        "PostgreSQL",
+        "Gemini",
+        "Zod"
+      ],
+      "maturity": "In active development; tested ingestion pipeline",
+      "industry": "education",
+      "headline": "A scanned textbook that became a study app",
+      "facts": [
+        [
+          "Reviewable",
+          "AI answer cards"
+        ],
+        [
+          "Quizzes",
+          "flashcards and a linked glossary"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/ai-textbook-study-reader/card.webp",
+          "w": 880,
+          "h": 550,
+          "alt": "A study card (\"Define biodiversity\") in Learn mode, with a tapped key word opening a panel showing its pronunciation, a plain meaning and a translation marked as a draft."
+        }
+      ],
+      "plain": "Scanned chapters become pages a student can search, with answer cards, quizzes and a glossary that links itself.",
+      "apart": "AI answers are marked with where they came from and whether a person has reviewed them."
+    },
+    {
+      "slug": "ai-social-carousel-content-pipeline",
+      "title": "AI social carousel pipeline with approval dashboard",
+      "category": "ai-automation",
+      "categoryLabel": "AI & automation",
+      "sector": "Marketing and content creation",
+      "summary": "Give it a topic. It does the research, the writing and the slides, then stops and waits for a person.",
+      "tech": [
+        "Node.js",
+        "Playwright",
+        "PostgreSQL",
+        "Anthropic"
+      ],
+      "maturity": "Working prototype; one real publish path",
+      "industry": "media",
+      "headline": "One topic in, a branded carousel out",
+      "facts": [
+        [
+          "Human review",
+          "before anything is published"
+        ],
+        [
+          "A week",
+          "of posts planned in one go"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/ai-social-carousel-content-pipeline/card.webp",
+          "w": 880,
+          "h": 550,
+          "alt": "A post review screen showing a carousel post slide by slide with an approve button, and a status on each post in the list."
+        }
+      ],
+      "plain": "Type a topic. It researches, writes and designs the slides, then waits for someone to approve them.",
+      "apart": "It stops for a person before anything is posted, and it keeps every earlier version."
+    },
+    {
+      "slug": "ai-video-content-workflow-mcp-server",
+      "title": "MCP server for AI-assisted video content workflow",
+      "category": "ai-automation",
+      "categoryLabel": "AI & automation",
+      "sector": "Video content production",
+      "summary": "We gave the AI assistant tools that work on the team’s own Google Sheet, Docs and Drive, so its work lands where people already look.",
+      "tech": [
+        "Python",
+        "Model Context Protocol",
+        "Google Sheets API",
+        "Google Docs API"
+      ],
+      "maturity": "Working local system",
+      "industry": "media",
+      "headline": "One assistant, from video idea to voiceover",
+      "facts": [
+        [
+          "Many channels",
+          "run from one setup"
+        ],
+        [
+          "One sheet",
+          "tracks where every video stands"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/ai-video-content-workflow-mcp-server/card.webp",
+          "w": 880,
+          "h": 487,
+          "alt": "Example screen with made-up data: Illustration of a chat where a creator asks the assistant to research a topic, write a script and make narration, next to the updated pipeline sheet and the saved script."
+        }
+      ],
+      "drawn": true,
+      "plain": "The assistant takes a video idea through research, script, visuals and voiceover, and keeps the team’s sheet up to date.",
+      "apart": "The assistant does the thinking and works from the team’s own sheet and documents, so nobody loses track."
+    },
+    {
+      "slug": "programmatic-seo-page-generation-saas",
+      "title": "Programmatic SEO page generation SaaS",
+      "category": "saas-platforms",
+      "categoryLabel": "SaaS platforms",
+      "sector": "Marketing agencies and SEO",
+      "summary": "Upload the rows, choose a template, check the pages and publish them to the client’s site. Undo it if it was a mistake.",
+      "tech": [
+        "React",
+        "Supabase",
+        "Stripe",
+        "WordPress"
+      ],
+      "maturity": "Active development, CI regression tested",
+      "industry": "media",
+      "headline": "A spreadsheet in, checked web pages out",
+      "facts": [
+        [
+          "4",
+          "website platforms it publishes to"
+        ],
+        [
+          "Reversible",
+          "scheduled publishing"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/programmatic-seo-page-generation-saas/card.webp",
+          "w": 880,
+          "h": 621,
+          "alt": "A screen showing where each gap in the page layout gets its value, such as a keyword group for the course and a locations list for the city, though values can also come from a spreadsheet, above a live preview of the finished page."
+        }
+      ],
+      "plain": "Agencies upload a spreadsheet and a template. The pages are checked, then published to the client’s own website.",
+      "apart": "Publishing can be undone. If a batch of pages is wrong, take it back."
+    },
+    {
+      "slug": "self-hosted-screen-recorder-extension",
+      "title": "Open-source screen recorder and async video platform with bring-your-own storage",
+      "category": "saas-platforms",
+      "categoryLabel": "SaaS platforms",
+      "sector": "Productivity and video communication",
+      "summary": "A Chrome extension, a library and an editor, with one difference: you say where the files are kept.",
+      "tech": [
+        "Chrome Extension MV3",
+        "Next.js",
+        "FastAPI",
+        "PostgreSQL"
+      ],
+      "maturity": "MIT-licensed open-core repository; tiered plans defined in code",
+      "industry": "media",
+      "headline": "Screen recordings, kept in your own storage",
+      "facts": [
+        [
+          "Your storage",
+          "in the region you choose"
+        ],
+        [
+          "MIT license",
+          "on the open-core code"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/self-hosted-screen-recorder-extension/card.webp",
+          "w": 880,
+          "h": 515,
+          "alt": "Example screen with made-up data: recorder panel and video library: choose what to record, get a link when it ends, and browse saved recordings"
+        }
+      ],
+      "drawn": true,
+      "plain": "Record your screen, edit the clip and share a link. The files sit in storage you choose.",
+      "apart": "You decide where recordings are kept and who can watch them."
+    },
+    {
+      "slug": "trading-card-tv-live-auction-marketplace-app",
+      "title": "Trading Card TV: live-stream auctions, marketplace and card trading app",
+      "category": "mobile-apps",
+      "categoryLabel": "Mobile apps",
+      "sector": "Collectibles: live-stream commerce for trading cards",
+      "summary": "A host opens packs on camera while people bid, chat and buy. The same app has a marketplace and a way to swap cards.",
+      "tech": [
+        "iOS",
+        "Android",
+        "Live video",
+        "In-app purchases"
+      ],
+      "maturity": "Live app",
+      "industry": "retail",
+      "headline": "Live auctions and card trading in one app",
+      "facts": [
+        [
+          "iOS and Android",
+          "live in both app stores"
+        ],
+        [
+          "Camera scan",
+          "fills in the listing"
+        ]
+      ],
+      "phones": [
+        "live-breaks",
+        "marketplace",
+        "trade"
+      ],
+      "art": [
+        {
+          "src": "/case-studies/trading-card-tv-live-auction-marketplace-app/card-live-breaks.webp",
+          "w": 360,
+          "h": 782,
+          "alt": "Trading Card TV App Store screenshot headed Real Time Breaks: a phone showing a live stream with a host, chat messages, a Sports Card Break at spot 4 of 31 and a Bid button."
+        },
+        {
+          "src": "/case-studies/trading-card-tv-live-auction-marketplace-app/card-marketplace.webp",
+          "w": 360,
+          "h": 782,
+          "alt": "Trading Card TV App Store screenshot headed Shop Marketplace: a phone showing a grid of Pokemon cards with a filter button and a bottom bar with Home, Messages, Sell, Market and Profile."
+        },
+        {
+          "src": "/case-studies/trading-card-tv-live-auction-marketplace-app/card-trade.webp",
+          "w": 360,
+          "h": 782,
+          "alt": "Trading Card TV App Store screenshot headed Trade With Members, marked Premium Membership Only: a Create Trade screen with cards to offer, a username search and a Send Trade Request button."
+        }
+      ],
+      "plain": "Collectors watch live shows, bid, buy, sell and swap cards without leaving the app.",
+      "apart": "One app brings together live shows, auctions, a marketplace and card-for-card trades between members."
+    },
+    {
+      "slug": "innercise-breathwork-studio-booking-app",
+      "title": "Innercise: iOS and Android member app for a Danish breathwork and sauna studio",
+      "category": "mobile-apps",
+      "categoryLabel": "Mobile apps",
+      "sector": "Health & wellness: breathwork and sauna studio",
+      "summary": "The studio’s timetable, bookings and memberships, on the phone its members already carry.",
+      "tech": [
+        "iOS",
+        "Android",
+        "Class booking",
+        "Member profile"
+      ],
+      "maturity": "Live app",
+      "industry": "health",
+      "headline": "A breathwork studio in every member’s pocket",
+      "facts": [
+        [
+          "iOS and Android",
+          "live in both app stores"
+        ],
+        [
+          "One schedule",
+          "for all the studio’s addresses"
+        ]
+      ],
+      "phones": [
+        "schedule",
+        "session-detail",
+        "profile"
+      ],
+      "art": [
+        {
+          "src": "/case-studies/innercise-breathwork-studio-booking-app/card-schedule.webp",
+          "w": 360,
+          "h": 779,
+          "alt": "Innercise iPhone app Schedule tab in Danish: a list of upcoming classes grouped by day, each card showing a title, a room and address, a time range and a colored bar, with a Fully booked label on one class and a 6 places free label on another, and a bottom tab bar."
+        },
+        {
+          "src": "/case-studies/innercise-breathwork-studio-booking-app/card-session-detail.webp",
+          "w": 360,
+          "h": 779,
+          "alt": "Innercise iPhone app session detail screen in Danish: a date and time in the header, a price, a class title, an instructor line, a room and address, a photo banner and a large Log in button."
+        },
+        {
+          "src": "/case-studies/innercise-breathwork-studio-booking-app/card-profile.webp",
+          "w": 360,
+          "h": 779,
+          "alt": "Innercise iPhone app Profile tab in Danish: an empty My activity chart with months from September to August, a My classes card saying no enrolled classes and a My agreements card with a Create agreement button."
+        }
+      ],
+      "plain": "Members of a Danish studio see the class schedule, book a session and check their membership on their phone.",
+      "apart": "It’s the studio’s own app, not a general fitness app. One schedule covers its different addresses."
+    },
+    {
+      "slug": "aghaz-halal-investing-mobile-app",
+      "title": "Aghaz: halal goal-based investing mobile app for US investors",
+      "category": "mobile-apps",
+      "categoryLabel": "Mobile apps",
+      "sector": "Fintech: halal (Sharia-compliant) investing",
+      "summary": "Customers choose what they’re saving for. The app builds a halal portfolio for each goal and tells them whether it’s on track.",
+      "tech": [
+        "Android",
+        "Goal tracking",
+        "Halal stock screener",
+        "Account linking"
+      ],
+      "maturity": "Live app",
+      "industry": "property",
+      "headline": "Halal investing, built around life goals",
+      "facts": [
+        [
+          "Up to 10",
+          "goals for each customer"
+        ],
+        [
+          "Android",
+          "live on Google Play"
+        ]
+      ],
+      "phones": [
+        "goals",
+        "portfolio",
+        "launch"
+      ],
+      "art": [
+        {
+          "src": "/case-studies/aghaz-halal-investing-mobile-app/card-goals.webp",
+          "w": 360,
+          "h": 780,
+          "alt": "Aghaz Google Play screenshot captured in October 2026: a tilted phone showing a Create Goals list with Hajj, Vacation, New Car, Business, Renovation, Donation, Marriage and Custom Goal, under the heading Start saving for your dream with goal based investing."
+        },
+        {
+          "src": "/case-studies/aghaz-halal-investing-mobile-app/card-portfolio.webp",
+          "w": 360,
+          "h": 780,
+          "alt": "Aghaz Google Play screenshot captured in October 2026: a hand holding a phone that shows a Your Investment Portfolio screen listing asset groups, under the heading Fully managed portfolios powered by AI."
+        },
+        {
+          "src": "/case-studies/aghaz-halal-investing-mobile-app/card-launch.webp",
+          "w": 360,
+          "h": 780,
+          "alt": "Aghaz Google Play screenshot captured in October 2026: a phone showing a dark blue launch screen with a geometric pattern and the Aghaz Investments logo, under the heading Invest without compromise."
+        }
+      ],
+      "plain": "People in the US save toward a home, a car or Hajj, in portfolios built to follow Islamic principles.",
+      "apart": "Investing starts from the customer’s goals, and the fees are on the store page for anyone to read."
+    },
+    {
+      "slug": "multi-platform-short-video-publisher",
+      "title": "Multi-platform short-video publisher with dashboard",
+      "category": "dev-content-tools",
+      "categoryLabel": "Developer & content tools",
+      "sector": "Creator tooling and social media",
+      "summary": "Put a video and its caption in a folder. The tool sends it to four networks and remembers which ones worked.",
+      "tech": [
+        "Python",
+        "PostgreSQL",
+        "OAuth 2.0 PKCE",
+        "pytest"
+      ],
+      "maturity": "Working local tool; unit-tested adapters",
+      "industry": "media",
+      "headline": "One video, posted to four networks",
+      "facts": [
+        [
+          "4",
+          "networks from one dashboard"
+        ],
+        [
+          "Retry",
+          "only the posts that failed"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/multi-platform-short-video-publisher/card.webp",
+          "w": 880,
+          "h": 483,
+          "alt": "List of queued and scheduled sample video posts, each shown per network with its status."
+        }
+      ],
+      "plain": "Drop a video in a folder. It goes to four networks, and if one fails, only that one is tried again.",
+      "apart": "It remembers what worked. Run it again and it only sends what failed."
+    },
+    {
+      "slug": "local-first-outreach-crm",
+      "title": "Local-first outreach CRM with self-describing API",
+      "category": "dev-content-tools",
+      "categoryLabel": "Developer & content tools",
+      "sector": "Sales prospecting & freelance outreach",
+      "summary": "A small CRM that lives in one file on your computer, with a door an AI assistant can use.",
+      "tech": [
+        "React",
+        "Fastify",
+        "SQLite",
+        "Drizzle ORM"
+      ],
+      "maturity": "Working single-user tool; no automated tests",
+      "industry": "media",
+      "headline": "A private CRM your AI assistant can use",
+      "facts": [
+        [
+          "No subscription",
+          "it runs on your own computer"
+        ],
+        [
+          "Due today",
+          "across every channel"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/local-first-outreach-crm/card.webp",
+          "w": 880,
+          "h": 505,
+          "alt": "A dashboard with lead counts and a list of people to follow up with today."
+        }
+      ],
+      "plain": "Leads, proposals and follow-ups in one place on your own computer, with a list of what’s due today.",
+      "apart": "People and AI assistants can work from the same pipeline, because the system explains itself to both."
+    },
+    {
+      "slug": "legal-cali-multi-practice-law-firm-seo",
+      "title": "Legal Cali: WordPress and technical SEO for a multi-practice California law firm",
+      "category": "law-firms",
+      "categoryLabel": "Law firms",
+      "sector": "Legal services, California",
+      "summary": "A site for a firm that does many kinds of work, arranged so each visitor only has to read about their own.",
+      "tech": [
+        "WordPress",
+        "Elementor",
+        "All in One SEO",
+        "Gravity Forms"
+      ],
+      "maturity": "Live site",
+      "industry": "legal",
+      "headline": "One law firm, a page for every practice area",
+      "facts": [
+        [
+          "15",
+          "service pages"
+        ],
+        [
+          "3 ways",
+          "to get in touch from any page"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/legal-cali-multi-practice-law-firm-seo/card.webp",
+          "w": 880,
+          "h": 550,
+          "alt": "Homepage of Legal Cali as captured in October 2026: the homepage hero, with a free case evaluation call to action."
+        }
+      ],
+      "plain": "A California firm handles family, probate and civil matters. Each one has a page of its own, and so do its lawyers.",
+      "apart": "Fifteen kinds of case under one name, and a polite page for the cases the firm can’t take."
+    },
+    {
+      "slug": "awarded-attorneys-civil-litigation-seo",
+      "title": "Awarded Attorneys: WordPress and technical SEO for a civil litigation brand",
+      "category": "law-firms",
+      "categoryLabel": "Law firms",
+      "sector": "Legal services, California",
+      "summary": "One page for each kind of case, one for each attorney, and the same clear next step on all of them.",
+      "tech": [
+        "WordPress",
+        "Elementor",
+        "All in One SEO",
+        "JSON-LD"
+      ],
+      "maturity": "Live site",
+      "industry": "legal",
+      "headline": "A page for each case type and each attorney",
+      "facts": [
+        [
+          "15",
+          "service pages"
+        ],
+        [
+          "18",
+          "attorney profiles"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/awarded-attorneys-civil-litigation-seo/card.webp",
+          "w": 880,
+          "h": 550,
+          "alt": "Homepage of Awarded Attorneys as captured in October 2026, showing a Local Attorneys hero, a red Free Consultation button and a Free Case Evaluation link in the navigation."
+        }
+      ],
+      "plain": "Someone looking for help with a civil dispute can land on the right case type, or on the right lawyer.",
+      "apart": "Visitors can start from their problem or from the person who’d handle it."
+    },
+    {
+      "slug": "wade-litigation-location-pages-seo",
+      "title": "Wade Litigation: location-page SEO and intake for a California litigation firm",
+      "category": "law-firms",
+      "categoryLabel": "Law firms",
+      "sector": "Legal services, California",
+      "summary": "A large firm’s website organized the way people look for a lawyer: by city first, then by problem.",
+      "tech": [
+        "WordPress",
+        "Elementor",
+        "Location pages",
+        "Gravity Forms"
+      ],
+      "maturity": "Live site",
+      "industry": "legal",
+      "headline": "A law firm site, built city by city",
+      "facts": [
+        [
+          "20",
+          "city hub pages"
+        ],
+        [
+          "229",
+          "location pages in all"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/wade-litigation-location-pages-seo/card.webp",
+          "w": 880,
+          "h": 550,
+          "alt": "Homepage of Wade Litigation as captured in October 2026: a team photo behind the heading Top Litigation Firm in California, a Get a Free Evaluation button, a 150+ 5 star reviews badge and the phone number in the header."
+        }
+      ],
+      "plain": "People look for a lawyer in their own city. This site gives each city its own page, and each kind of case there too.",
+      "apart": "It’s arranged by city first, because that’s how people look for a lawyer."
+    },
+    {
+      "slug": "california-probate-attorneys-niche-seo",
+      "title": "California Probate Attorneys: niche WordPress SEO for a probate-only site",
+      "category": "law-firms",
+      "categoryLabel": "Law firms",
+      "sector": "Legal services, California",
+      "summary": "A site about one subject, for people in the middle of a family dispute over a will, a trust or an estate.",
+      "tech": [
+        "WordPress",
+        "Elementor",
+        "All in One SEO",
+        "Gravity Forms"
+      ],
+      "maturity": "Live site",
+      "industry": "legal",
+      "headline": "One law site for one thing: probate disputes",
+      "facts": [
+        [
+          "3",
+          "practice pages"
+        ],
+        [
+          "2 steps",
+          "to ask for a case evaluation"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/california-probate-attorneys-niche-seo/card.webp",
+          "w": 880,
+          "h": 550,
+          "alt": "Homepage of California Probate Attorneys as captured in October 2026, with call and book-online buttons near the top"
+        }
+      ],
+      "plain": "A small, focused site for people fighting over a will, a trust or an estate, with a short form to ask for help.",
+      "apart": "It does one thing. There’s no page here about anything except probate disputes."
+    },
+    {
+      "slug": "california-civil-attorneys-service-page-seo",
+      "title": "California Civil Attorneys: service-page SEO for a civil litigation site",
+      "category": "law-firms",
+      "categoryLabel": "Law firms",
+      "sector": "Legal services, California",
+      "summary": "Six pages for six legal problems, all laid out the same way, so a worried reader always knows where to look.",
+      "tech": [
+        "WordPress",
+        "Elementor",
+        "All in One SEO",
+        "Gravity Forms"
+      ],
+      "maturity": "Live site",
+      "industry": "legal",
+      "headline": "Six kinds of legal dispute, six clear pages",
+      "facts": [
+        [
+          "6",
+          "service pages"
+        ],
+        [
+          "One layout",
+          "so every page reads the same way"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/california-civil-attorneys-service-page-seo/card.webp",
+          "w": 880,
+          "h": 550,
+          "alt": "Homepage of California Civil Attorneys as captured in October 2026, with a Local Civil Attorneys hero, a red Free Consultation button and a Free Case Evaluation link in the navigation."
+        }
+      ],
+      "plain": "Contract trouble, a property dispute, a lawsuit: each has a page that explains it and says what happens next.",
+      "apart": "Six problems, one layout: what it is, what happens next, who can help."
+    },
+    {
+      "slug": "spa-fleet-rental-wordpress-woocommerce-seo",
+      "title": "Spa Fleet: WordPress, WooCommerce and technical SEO for a mobile sauna rental business",
+      "category": "wordpress-sites",
+      "categoryLabel": "WordPress sites",
+      "sector": "Rentals and bookings",
+      "summary": "Choose your nights, enter your address, see the full price with delivery and pay. The sauna is delivered to you.",
+      "tech": [
+        "WordPress",
+        "WooCommerce"
+      ],
+      "maturity": "Live site",
+      "industry": "travel",
+      "headline": "Rent a mobile sauna by the night, online",
+      "facts": [
+        [
+          "By address",
+          "delivery priced in the cart"
+        ],
+        [
+          "By the night",
+          "with a calendar of open dates"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/spa-fleet-rental-wordpress-woocommerce-seo/card.webp",
+          "w": 880,
+          "h": 550,
+          "alt": "Spa Fleet homepage as captured in October 2026: a large hero photo with a logo on each side of the header."
+        }
+      ],
+      "plain": "Customers pick their nights, enter an address and see the delivery fee before they pay.",
+      "apart": "It books like a hotel: choose the nights, check the calendar, and the cart works out delivery from the address."
+    },
+    {
+      "slug": "sendit-shipping-comparison-wordpress-seo",
+      "title": "Send it: WordPress, Elementor and technical SEO for a global shipping comparison site",
+      "category": "wordpress-sites",
+      "categoryLabel": "WordPress sites",
+      "sector": "Logistics and shipping",
+      "summary": "Tell it what you’re sending and where. It hands you to an app that shows what each courier would charge.",
+      "tech": [
+        "WordPress",
+        "Elementor Pro",
+        "Custom plugin"
+      ],
+      "maturity": "Live site",
+      "industry": "travel",
+      "headline": "Compare shipping prices from one quote form",
+      "facts": [
+        [
+          "8",
+          "service pages"
+        ],
+        [
+          "One form",
+          "for domestic and international"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/sendit-shipping-comparison-wordpress-seo/card.webp",
+          "w": 880,
+          "h": 550,
+          "alt": "Send it homepage as captured in October 2026: a header with Register and Login buttons, the heading Send it - The Global Shipping Comparison Site and a row of item icons from Document to Bike."
+        }
+      ],
+      "plain": "Someone sending a suitcase, a bike or a box fills in one form, then sees rates in the app.",
+      "apart": "One quote form, repeated on a page for each kind of item, so people can start from whatever they’re sending."
+    },
+    {
+      "slug": "phone-parts-nz-woocommerce-store",
+      "title": "Phone Parts NZ: WooCommerce store for phone parts, accessories and repairs",
+      "category": "wordpress-sites",
+      "categoryLabel": "WordPress sites",
+      "sector": "Retail: phone parts, accessories and repairs",
+      "summary": "Thousands of parts, sorted by the phone they fit, with separate ways in for shoppers, repair shops and wholesale buyers.",
+      "tech": [
+        "WordPress",
+        "WooCommerce",
+        "NitroPack",
+        "iOS and Android apps"
+      ],
+      "maturity": "Live site",
+      "industry": "retail",
+      "headline": "Find the right phone part by brand and model",
+      "facts": [
+        [
+          "4",
+          "kinds of customer, one store"
+        ],
+        [
+          "Request a Part",
+          "for anything not listed"
+        ]
+      ],
+      "art": [
+        {
+          "src": "/case-studies/phone-parts-nz-woocommerce-store/card.webp",
+          "w": 880,
+          "h": 532,
+          "alt": "Phone Parts NZ wholesale page as archived on 5 December 2025: a main menu, a Wholesale Accounts heading, a list of account benefits and the account criteria."
+        }
+      ],
+      "plain": "A New Zealand store where shoppers, repair shops and wholesale buyers each have their own way in.",
+      "apart": "One store serves shoppers, businesses, wholesale buyers and repair customers. If a part isn’t listed, they can ask for it.",
+      "first": "inner"
+    }
+  ]
+}

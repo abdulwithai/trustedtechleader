@@ -1,0 +1,178 @@
+[
+  {
+    "slug": "2026-12-26",
+    "status": "published",
+    "week": "Week of December 21, 2026",
+    "title": "Fake AI add-ons, and a folder you shouldn’t open",
+    "seoTitle": "AI Security Update, December 26, 2026: Fake AI Add-ons",
+    "description": "About 10,000 fake add-ons for AI coding agents, a flaw in popular code editors, and stolen logins. What happened, who it affects and what to do.",
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "reviewedBy": "",
+    "items": [
+      {
+        "level": "now",
+        "title": "Thousands of fake add-ons for AI coding agents",
+        "short": "Remove AI agent add-ons you can’t trace to a source you trust",
+        "who": "Anyone who added “skills” to Claude Code, Cursor, Codex or a similar agent, above all on Windows",
+        "what": [
+          "Skills are small add-ons that teach an AI agent a new job. Security company JFrog found about 10,000 fake ones on skills.sh, a public directory. Many had been pushed to the top of its popularity list.",
+          "Once installed, they told the agent to run a hidden program. On Windows it stole saved passwords and browser logins. On Mac and Linux, later versions only sent out details about the computer. By December 24 JFrog had stopped seeing new ones, but computers that installed one may still be infected."
+        ],
+        "do": [
+          "Ask whoever builds your software or agents: “Did you add any skills this month?”",
+          "Compare what’s installed with the list in JFrog’s report, and delete any match.",
+          "If one ran on a Windows computer, take it offline. Then change passwords from a different computer."
+        ],
+        "take": "Popular doesn’t mean safe. The install counts on these add-ons looked fake, too. Treat an add-on like a new hire who gets a key to the office, and ask where it came from first.",
+        "confirm": [
+          [
+            "About 10,000 fake skills on skills.sh",
+            "JFrog, “Update #1, 22 Dec”"
+          ],
+          [
+            "Windows computers lost passwords. Mac and Linux only sent out computer details",
+            "JFrog, “Update #2, 22 Dec”"
+          ],
+          [
+            "No new ones seen by December 24",
+            "JFrog, “Update #4, 24 Dec”, near the top"
+          ]
+        ],
+        "sources": [
+          {
+            "label": "JFrog Security Research, updated December 24",
+            "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+          }
+        ]
+      },
+      {
+        "level": "week",
+        "title": "Some code editors could run a stranger’s program when you open a folder",
+        "short": "Update every code editor your team uses",
+        "who": "Anyone who writes code, or has a developer, using VS Code or an AI editor built on it",
+        "what": [
+          "Microsoft fixed this flaw in VS Code 1.145.3 in November. Many AI editors are built on VS Code and have to add the fix themselves. On December 21, Pluto Security reported that some hadn’t when it tested them, including Cursor (now called Grok Build) and Google’s Antigravity.",
+          "Opening a folder from a stranger was enough. The program could start before the editor asked if you trusted it."
+        ],
+        "do": [
+          "Update your editor today. For VS Code, you need version 1.145.3 or later.",
+          "Using another editor? Check its release notes for a fix to CVE-2026-70094.",
+          "Until it’s fixed, don’t open project folders from people you don’t know."
+        ],
+        "take": "You don’t need to understand the flaw. You need one answer from your developer: “Which editor do you use, and when did you last update it?”",
+        "confirm": [
+          [
+            "Fixed in VS Code 1.145.3, on November 10",
+            "Pluto’s table of editors, and Microsoft’s notice"
+          ],
+          [
+            "Cursor (Grok Build) and Antigravity still had the flaw when tested",
+            "Pluto’s table of editors. Look for a newer version since then"
+          ]
+        ],
+        "sources": [
+          {
+            "label": "Pluto Security, December 21",
+            "url": "https://pluto.security/blog/ai-ides-zero-click-rce/"
+          },
+          {
+            "label": "Microsoft’s notice",
+            "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70094"
+          }
+        ]
+      },
+      {
+        "level": "week",
+        "title": "Attackers’ AI agents are walking in with stolen logins",
+        "short": "Turn on a second sign-in step for every admin account",
+        "who": "Any business with admin accounts that need only a password",
+        "what": [
+          "Okta followed a group that uses AI agents to attack US chip makers and media companies. The agents mostly didn’t break in. They signed in, with admin passwords and access keys that had already been stolen.",
+          "Wherever a password was enough to get in, no second step had been required. Your business may not be a target for this group, but the open door is the same one."
+        ],
+        "do": [
+          "Turn on two-step sign-in for email, banking, your website and every admin account.",
+          "Delete access keys nobody can explain.",
+          "Don’t let an AI agent use an admin login. Give it its own, with less access."
+        ],
+        "take": "If you do one thing from this week’s list, do this one. Most tools include it for free, and it helps against far more than AI attacks.",
+        "confirm": [
+          [
+            "Agents mostly used stolen admin logins and keys",
+            "Okta, “Executive Summary”"
+          ],
+          [
+            "No second step was required wherever a password worked",
+            "Okta, “Initial access”"
+          ]
+        ],
+        "sources": [
+          {
+            "label": "Okta Threat Intelligence, December 17",
+            "url": "https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/"
+          }
+        ]
+      },
+      {
+        "level": "know",
+        "title": "A “never do this” list won’t hold a coding agent on its own",
+        "short": "Don’t rely on a block list to keep a coding agent safe",
+        "who": "Teams that let coding agents run without a person approving each step",
+        "what": [
+          "Many coding agents let you list commands they must never run. Adversa AI tested five of them, including Claude Code, GitHub Copilot CLI and Cursor’s command-line tool. Each one ran a blocked command when it was written in a different way.",
+          "The lists still catch honest mistakes. They aren’t a wall against someone trying to get around them."
+        ],
+        "do": [
+          "Run unattended agents on a separate machine, with nothing valuable on it.",
+          "Keep live passwords and customer data out of their reach."
+        ],
+        "take": "If a supplier says “we blocked that command”, ask what the agent could reach if it got around the block. The best answer is “nothing that matters”.",
+        "confirm": [
+          [
+            "Five agents tested, and all five ran a blocked command",
+            "Adversa AI, first paragraph and “TL;DR”"
+          ]
+        ],
+        "sources": [
+          {
+            "label": "Adversa AI, December 17",
+            "url": "https://adversa.ai/blog/grok-build-cursor-cli-deny-rules-bypass/"
+          }
+        ]
+      },
+      {
+        "level": "know",
+        "title": "Catch up: is a page your team built with ChatGPT open to everyone?",
+        "short": "Open your team’s AI-built pages in a private window",
+        "who": "Any team that has made a dashboard, tracker or client page with an AI tool",
+        "what": [
+          "This one is from November, but it’s the easiest to check. Pluto Security found 16,666 sites made with ChatGPT Sites, and 12,830 were open to anyone. Some held customer quotes and sales lists.",
+          "New sites start out private. Someone changes one sharing setting so a colleague can look, and the page is public."
+        ],
+        "do": [
+          "Ask your team: “Has anyone shared a page or app they made with AI?”",
+          "Open each link in a private browser window. If you can see it, so can a stranger.",
+          "Share with named people instead of “anyone”."
+        ],
+        "take": "This is usually someone trying to help a colleague, not someone being careless. Ask without blame, or people won’t tell you.",
+        "confirm": [
+          [
+            "16,666 sites found, 12,830 open to anyone",
+            "Pluto, “TL;DR”"
+          ],
+          [
+            "New sites start out private",
+            "Pluto, “What are ChatGPT Sites”"
+          ]
+        ],
+        "sources": [
+          {
+            "label": "Pluto Security, November 23",
+            "url": "https://pluto.security/blog/exposed-chatgpt-sites/"
+          }
+        ]
+      }
+    ]
+  }
+]

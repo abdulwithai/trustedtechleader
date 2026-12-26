@@ -1,0 +1,948 @@
+{
+ "/about/": {
+  "title": "About Our US Marketing Partner | TrustedTechLeader",
+  "description": "TrustedTechLeader is a marketing partner for US small businesses. We create social posts and videos, run Meta and Google ads, and set up CRM and automations.",
+  "h1": [
+   "About TrustedTechLeader."
+  ],
+  "robots": "max-image-preview:large",
+  "words": 657
+ },
+ "/blog/": {
+  "title": "Marketing Blog for Small Businesses | TrustedTechLeader",
+  "description": "Plain-language marketing notes for US small businesses: SEO, GEO and AEO, Google Business Profile, hiring a marketing partner and how a monthly plan works.",
+  "h1": [
+   "Marketing notes for small businesses"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 297
+ },
+ "/blog/gohighlevel-missed-call-text-back/": {
+  "title": "GoHighLevel Missed Call Text Back Setup: Step by Step | TrustedTechLeader",
+  "description": "How to set up GoHighLevel missed call text back: the settings path, ring timeout, message, A2P registration, testing and how to limit duplicate texts.",
+  "h1": [
+   "GoHighLevel Missed Call Text Back Setup: Step by Step"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-12-08",
+  "modified": "2026-12-08",
+  "image": "https://trustedtechleader.com/assets/img/og-default.png",
+  "words": 960
+ },
+ "/blog/google-business-profile-checklist/": {
+  "title": "Google Business Profile checklist | TrustedTechLeader",
+  "description": "A practical checklist for keeping your Google Business Profile accurate: name, categories, hours, services, photos, reviews and details that match your website.",
+  "h1": [
+   "A Google Business Profile checklist for local service businesses"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-12-02",
+  "modified": "2026-12-02",
+  "image": "https://trustedtechleader.com/assets/img/og-default.png",
+  "words": 1156
+ },
+ "/blog/how-a-month-to-month-marketing-plan-works/": {
+  "title": "How month-to-month marketing plans work | TrustedTechLeader",
+  "description": "A step-by-step look at a month-to-month marketing plan: the free call, kickoff, the monthly cycle, who pays for what, account ownership and how to end it.",
+  "h1": [
+   "How a month-to-month marketing plan works"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-12-02",
+  "modified": "2026-12-02",
+  "image": "https://trustedtechleader.com/assets/img/og-default.png",
+  "words": 1075
+ },
+ "/blog/questions-before-hiring-a-marketing-partner/": {
+  "title": "Questions to ask a marketing partner | TrustedTechLeader",
+  "description": "Eight areas to cover before you hire a marketing partner: scope, account ownership, term, costs, reporting, measurement, how you exit and how you communicate.",
+  "h1": [
+   "What to ask before you hire a marketing partner"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-12-02",
+  "modified": "2026-12-02",
+  "image": "https://trustedtechleader.com/assets/img/og-default.png",
+  "words": 1157
+ },
+ "/blog/seo-geo-aeo-small-business/": {
+  "title": "SEO, GEO and AEO for small businesses | TrustedTechLeader",
+  "description": "SEO, GEO and AEO explained in plain language: how each one works, where they overlap, and what a small business should fix first.",
+  "h1": [
+   "SEO, GEO and AEO: what each one does for a small business"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-12-02",
+  "modified": "2026-12-02",
+  "image": "https://trustedtechleader.com/assets/img/og-default.png",
+  "words": 1239
+ },
+ "/book/": {
+  "title": "Book a call | TrustedTechLeader",
+  "description": "Book a free 20-minute call to look at your current marketing and what to fix first. Pick a time that suits you. No pitch deck.",
+  "h1": [
+   "Book a free 20-minute call"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 70
+ },
+ "/book/manage/": {
+  "title": "Manage your call | TrustedTechLeader",
+  "description": "Reschedule or cancel your booked call.",
+  "h1": [
+   "Manage your call"
+  ],
+  "robots": "noindex, follow",
+  "words": 12
+ },
+ "/case-studies/": {
+  "title": "Past builds | TrustedTechLeader",
+  "description": "Real builds by TrustedTechLeader in CRM, automation, data and web, described from the code or live site. No marketing claims or invented numbers.",
+  "h1": [
+   "Things we have built"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1579
+ },
+ "/case-studies/aghaz-halal-investing-mobile-app/": {
+  "title": "Aghaz: halal investing app | TrustedTechLeader",
+  "description": "A US halal investing app on Google Play: goal-based portfolios, a halal stock screener, a flat fee schedule and a regulated broker behind it.",
+  "h1": [
+   "Aghaz: halal goal-based investing mobile app for US investors"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/aghaz-halal-investing-mobile-app/goals.jpg",
+  "words": 1021
+ },
+ "/case-studies/ai-social-carousel-content-pipeline/": {
+  "title": "AI social carousel pipeline | TrustedTechLeader",
+  "description": "Turns a short topic into researched copy, branded carousel slides and a PDF, with a review dashboard and weekly planner before publishing.",
+  "h1": [
+   "AI social carousel pipeline with approval dashboard"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/ai-social-carousel-content-pipeline/screen-1-review.jpg",
+  "words": 1243
+ },
+ "/case-studies/ai-textbook-study-reader/": {
+  "title": "AI textbook study reader | TrustedTechLeader",
+  "description": "Turns scanned textbook chapters into a searchable reader with AI answer cards, glossary links, figures, quizzes and flashcards.",
+  "h1": [
+   "AI textbook ingestion and study reader"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/ai-textbook-study-reader/screen-1-glossary.jpg",
+  "words": 1160
+ },
+ "/case-studies/ai-video-content-workflow-mcp-server/": {
+  "title": "MCP server for AI video workflows | TrustedTechLeader",
+  "description": "An MCP server that lets an AI assistant run a multi-channel video pipeline, from research to script, visuals and voiceover.",
+  "h1": [
+   "MCP server for AI-assisted video content workflow"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/assets/img/og-default.png",
+  "words": 1139
+ },
+ "/case-studies/awarded-attorneys-civil-litigation-seo/": {
+  "title": "Awarded Attorneys: legal SEO | TrustedTechLeader",
+  "description": "A California civil litigation brand on WordPress and Elementor: what is in place for SEO, plus an audit of the gaps in its public pages.",
+  "h1": [
+   "Awarded Attorneys: WordPress and technical SEO for a civil litigation brand"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/awarded-attorneys-civil-litigation-seo/home.jpg",
+  "words": 1652
+ },
+ "/case-studies/cafe-ordering-loyalty-mobile-app-and-admin/": {
+  "title": "Cafe ordering and loyalty app | TrustedTechLeader",
+  "description": "A cafe platform with a mobile app for ordering and rewards, plus an admin dashboard and API, built around a safe card-payment flow.",
+  "h1": [
+   "Cafe ordering and loyalty platform with mobile app and admin"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/assets/img/og-default.png",
+  "words": 1873
+ },
+ "/case-studies/california-civil-attorneys-service-page-seo/": {
+  "title": "California Civil Attorneys SEO | TrustedTechLeader",
+  "description": "A civil litigation WordPress site with six service pages, attorney profiles and a large blog: what is in place, and what an audit found.",
+  "h1": [
+   "California Civil Attorneys: service-page SEO for a civil litigation site"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/california-civil-attorneys-service-page-seo/home.jpg",
+  "words": 2009
+ },
+ "/case-studies/california-probate-attorneys-niche-seo/": {
+  "title": "California Probate Attorneys SEO | TrustedTechLeader",
+  "description": "A probate-only California law-firm site on WordPress and Elementor: what is in place for search, and what an October 2026 review found.",
+  "h1": [
+   "California Probate Attorneys: niche WordPress SEO for a probate-only site"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/california-probate-attorneys-niche-seo/home.jpg",
+  "words": 1663
+ },
+ "/case-studies/innercise-breathwork-studio-booking-app/": {
+  "title": "Innercise: breathwork studio app | TrustedTechLeader",
+  "description": "A member app for a Danish breathwork and sauna studio: a class schedule, courses, prices and profile, and booking of breathwork and sauna sessions.",
+  "h1": [
+   "Innercise: iOS and Android member app for a Danish breathwork and sauna studio"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/innercise-breathwork-studio-booking-app/login.jpg",
+  "words": 1108
+ },
+ "/case-studies/legal-cali-multi-practice-law-firm-seo/": {
+  "title": "Legal Cali: law firm SEO | TrustedTechLeader",
+  "description": "A multi-practice California firm site on WordPress and Elementor: 15 service pages, an AIOSEO baseline, and an audit of what still needs work.",
+  "h1": [
+   "Legal Cali: WordPress and technical SEO for a multi-practice California law firm"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/legal-cali-multi-practice-law-firm-seo/home.jpg",
+  "words": 1560
+ },
+ "/case-studies/local-first-outreach-crm/": {
+  "title": "Local-first outreach CRM | TrustedTechLeader",
+  "description": "A single-port outreach CRM on SQLite with a registry-driven REST API, OpenAPI spec and CSV import, designed so an AI assistant can operate it.",
+  "h1": [
+   "Local-first outreach CRM with self-describing API"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/local-first-outreach-crm/screen-1-dashboard.jpg",
+  "words": 1100
+ },
+ "/case-studies/membership-sales-crm-and-billing/": {
+  "title": "Membership sales CRM and billing | TrustedTechLeader",
+  "description": "Laravel platform covering leads, tour scheduling, e-signed contracts, payments, recurring invoicing, commissions, analytics and bulk SMS and email.",
+  "h1": [
+   "Membership sales CRM, contracts and billing platform"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/assets/img/og-default.png",
+  "words": 1135
+ },
+ "/case-studies/multi-platform-short-video-publisher/": {
+  "title": "Short-video publisher dashboard | TrustedTechLeader",
+  "description": "A local command-line tool and dashboard that publishes one vertical video to four social platforms, retrying only the platforms that failed.",
+  "h1": [
+   "Multi-platform short-video publisher with dashboard"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/multi-platform-short-video-publisher/screen-1-queue.jpg",
+  "words": 1142
+ },
+ "/case-studies/multi-tenant-pharmacy-erp-pos/": {
+  "title": "Multi-tenant pharmacy ERP and POS | TrustedTechLeader",
+  "description": "A multi-tenant pharmacy ERP with double-entry accounting, batch-level FEFO inventory and an offline-capable retail point of sale.",
+  "h1": [
+   "Multi-tenant pharmacy ERP and POS"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/multi-tenant-pharmacy-erp-pos/screen-1-till.jpg",
+  "words": 1431
+ },
+ "/case-studies/phone-parts-nz-woocommerce-store/": {
+  "title": "Phone Parts NZ: WooCommerce store | TrustedTechLeader",
+  "description": "A New Zealand WooCommerce store for phone parts, tools and repairs, with business and wholesale entry points, a part-request form and a repair form.",
+  "h1": [
+   "Phone Parts NZ: WooCommerce store for phone parts, accessories and repairs"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/phone-parts-nz-woocommerce-store/home.jpg",
+  "words": 1461
+ },
+ "/case-studies/programmatic-seo-page-generation-saas/": {
+  "title": "Programmatic SEO page generator | TrustedTechLeader",
+  "description": "A multi-workspace SaaS that turns CSV data and templates into SEO-checked pages and publishes to WordPress, Shopify, WooCommerce and PrestaShop.",
+  "h1": [
+   "Programmatic SEO page generation SaaS"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/programmatic-seo-page-generation-saas/screen-1-mapping.jpg",
+  "words": 1380
+ },
+ "/case-studies/property-direct-mail-and-tax-payment-platform/": {
+  "title": "Property direct mail platform | TrustedTechLeader",
+  "description": "A Laravel platform for land investors: automated direct-mail offer campaigns, property and sales tracking, tax-payment checks and accounting sync.",
+  "h1": [
+   "Property direct mail and tax payment platform"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/assets/img/og-default.png",
+  "words": 1221
+ },
+ "/case-studies/ro-plant-monitoring-system/": {
+  "title": "Water-plant monitoring system | TrustedTechLeader",
+  "description": "A web system for daily log sheets at reverse osmosis and sewage plants: operator readings, supervisor dashboards and print-ready monthly sheets.",
+  "h1": [
+   "Water-plant monitoring and reporting system"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/ro-plant-monitoring-system/expenses.jpg",
+  "words": 922
+ },
+ "/case-studies/self-hosted-screen-recorder-extension/": {
+  "title": "Open-source screen recorder platform | TrustedTechLeader",
+  "description": "A Chrome extension records screen, tab or webcam and uploads to an API that uses storage the owner chooses; a web app handles library and sharing.",
+  "h1": [
+   "Open-source screen recorder and async video platform with bring-your-own storage"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/assets/img/og-default.png",
+  "words": 1479
+ },
+ "/case-studies/sendit-shipping-comparison-wordpress-seo/": {
+  "title": "Send it: shipping comparison SEO | TrustedTechLeader",
+  "description": "A shipping rate comparison site on WordPress and Elementor: eight service pages, a quote form, a Yoast baseline and an audit of the gaps.",
+  "h1": [
+   "Send it: WordPress, Elementor and technical SEO for a global shipping comparison site"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/sendit-shipping-comparison-wordpress-seo/flow-1-get-a-quote.jpg",
+  "words": 2267
+ },
+ "/case-studies/spa-fleet-rental-wordpress-woocommerce-seo/": {
+  "title": "Spa Fleet: WooCommerce and SEO | TrustedTechLeader",
+  "description": "A mobile sauna rental site on WordPress and WooCommerce: night-based booking packages, delivery pricing, a Yoast baseline and an SEO audit.",
+  "h1": [
+   "Spa Fleet: WordPress, WooCommerce and technical SEO for a mobile sauna rental business"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/spa-fleet-rental-wordpress-woocommerce-seo/home.jpg",
+  "words": 1755
+ },
+ "/case-studies/supplier-catalog-sync-platform/": {
+  "title": "Supplier catalog sync platform | TrustedTechLeader",
+  "description": "Connects supplier APIs and feeds to one product and pricing format, with AI-drafted connector specs and field mappings, and CSV export.",
+  "h1": [
+   "AI-assisted supplier catalog sync platform"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/supplier-catalog-sync-platform/screen-1-vendors.jpg",
+  "words": 1514
+ },
+ "/case-studies/trading-card-tv-live-auction-marketplace-app/": {
+  "title": "Trading Card TV live auction app | TrustedTechLeader",
+  "description": "A live-stream shopping, auction, marketplace and card-for-card trading app for trading-card collectors on iOS and Android.",
+  "h1": [
+   "Trading Card TV: live-stream auctions, marketplace and card trading app"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/trading-card-tv-live-auction-marketplace-app/fees-payout.jpg",
+  "words": 1198
+ },
+ "/case-studies/travel-membership-crm-tour-manifest-payments/": {
+  "title": "Travel membership CRM platform | TrustedTechLeader",
+  "description": "A Laravel admin system for a travel membership business: household CRM, tour manifest with check-in, payment links, dues reporting and campaigns.",
+  "h1": [
+   "Travel membership CRM, tour manifest and payments platform"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/travel-membership-crm-tour-manifest-payments/dashboard.jpg",
+  "words": 842
+ },
+ "/case-studies/wade-litigation-location-pages-seo/": {
+  "title": "Wade Litigation: location-page SEO | TrustedTechLeader",
+  "description": "A California litigation firm site built on city pages: 20 city hubs and over 200 city-and-practice pages on WordPress, plus an audit.",
+  "h1": [
+   "Wade Litigation: location-page SEO and intake for a California litigation firm"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/case-studies/wade-litigation-location-pages-seo/home.jpg",
+  "words": 1642
+ },
+ "/case-studies/wellness-training-platform-apps-cms-ai/": {
+  "title": "Wellness platform with AI coach | TrustedTechLeader",
+  "description": "A subscription wellness platform with native mobile apps, a NestJS API, an admin CMS, AI voice and text coaching, and workflow automation.",
+  "h1": [
+   "Wellness training platform: apps, CMS and AI coach"
+  ],
+  "robots": "max-image-preview:large",
+  "published": "2026-10-25",
+  "modified": "2026-11-29",
+  "image": "https://trustedtechleader.com/assets/img/og-default.png",
+  "words": 1282
+ },
+ "/contact/": {
+  "title": "Contact Us About Your Marketing | TrustedTechLeader",
+  "description": "Tell us about your business and where your marketing feels stuck. Content, ads, CRM and automation for US small businesses. We reply by email.",
+  "h1": [
+   "Contact us"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 123
+ },
+ "/f/": {
+  "title": "Form | TrustedTechLeader",
+  "description": "Done-for-you marketing for US small businesses: social posts and short videos, Meta and Google ads, CRM setup and automations. Free 20-minute consultation.",
+  "h1": [],
+  "robots": "noindex, nofollow",
+  "words": 7
+ },
+ "/": {
+  "title": "Social Content, Ads, CRM & Automation | TrustedTechLeader",
+  "description": "Done-for-you marketing for US small businesses: social posts and short videos, Meta and Google ads, CRM setup and automations. Free 20-minute consultation.",
+  "h1": [
+   "Marketing for your small business,      done for you."
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1341
+ },
+ "/industries/": {
+  "title": "Marketing by industry | TrustedTechLeader",
+  "description": "Done-for-you marketing for US roofers, dentists, law firms and manufacturers: content, ads on what performs, CRM, automation and accurate AI assistant answers.",
+  "h1": [
+   "Marketing for the industry you run"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 410
+ },
+ "/industries/3d-additive-manufacturing/": {
+  "title": "Additive Manufacturing Marketing | TrustedTechLeader",
+  "description": "We build material pages, put ads behind ones drawing RFQs, and automate CRM follow-up. Facts stay consistent so AI assistants can describe you accurately.",
+  "h1": [
+   "Spec   pages,   RFQ   ads   and   follow-up   for   engineers   who   check   first"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1414
+ },
+ "/industries/chemical-manufacturing/": {
+  "title": "Chemical Marketing | TrustedTechLeader",
+  "description": "We build grade pages, put ads behind grades drawing samples, and automate CRM follow-up. Accurate facts help ChatGPT and Claude describe you when asked.",
+  "h1": [
+   "Grade   pages   and   sample   follow-up   for   buyers   who   ask   for   the   SDS   first"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1315
+ },
+ "/industries/chiropractic/": {
+  "title": "Chiropractic Marketing | TrustedTechLeader",
+  "description": "We build condition pages without cure claims, run local ads behind them and track bookings in a CRM, so AI assistants can describe what your clinic offers.",
+  "h1": [
+   "Condition   pages   and   local   ads   for   patients   planning   a   first   visit"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1480
+ },
+ "/industries/construction/": {
+  "title": "Construction Marketing | TrustedTechLeader",
+  "description": "We build project pages and prequalification files, run LinkedIn ads and track a CRM pipeline per bid, so AI assistants can describe your firm accurately.",
+  "h1": [
+   "LinkedIn   ads   and   project   pages   for   developers   who   shortlist   GCs"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1519
+ },
+ "/industries/criminal-defense-law/": {
+  "title": "Criminal Defense Marketing | TrustedTechLeader",
+  "description": "We build offense pages, put ads behind pages drawing consultations, and add missed-call replies to your CRM. AI tools can describe your practice accurately.",
+  "h1": [
+   "Criminal   defense   marketing   for   the   arrest   call   that   cannot   wait"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1543
+ },
+ "/industries/dental/": {
+  "title": "Dental Marketing | TrustedTechLeader",
+  "description": "We build treatment pages, run ads behind pages already getting calls and track inquiries in a CRM, so AI assistants can describe your practice accurately.",
+  "h1": [
+   "Be   the   dentist   patients   book   first:   treatment   pages,   ads   and   a   CRM"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1459
+ },
+ "/industries/diesel-oil-gas/": {
+  "title": "Fuel and Oilfield Marketing | TrustedTechLeader",
+  "description": "We build town pages, put ads behind pages already bringing calls, and track calls and quotes in your CRM. AI tools can describe your yard hours accurately.",
+  "h1": [
+   "Emergency   service   pages   and   call   ads   for   fleets   that   need   a   fast   call"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1630
+ },
+ "/industries/distribution/": {
+  "title": "Distributor Marketing | TrustedTechLeader",
+  "description": "We build category pages, put ads behind pages drawing quote requests, and track each request in your CRM. AI assistants can describe your catalog accurately.",
+  "h1": [
+   "Category   pages   and   quote   carts   for   buyers   who   search   by   part   number"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1470
+ },
+ "/industries/electricians/": {
+  "title": "Electrician Marketing | TrustedTechLeader",
+  "description": "We build panel upgrade and EV charger pages, run ads behind them and track quotes in a CRM, so AI assistants can describe your licensed work accurately.",
+  "h1": [
+   "Project   pages   and   quote   follow-up   for   homeowners   asking   about   permits"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1529
+ },
+ "/industries/electronics-manufacturing/": {
+  "title": "Electronics Manufacturing Marketing | TrustedTechLeader",
+  "description": "We build IPC capability pages, put ads behind processes drawing RFQs, and automate CRM follow-up. Gemini and ChatGPT can get accurate material when buyers ask.",
+  "h1": [
+   "Electronics   marketing   for   the   engineer   who   checks   IPC   class   first"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1388
+ },
+ "/industries/energy-renewables/": {
+  "title": "Solar and Battery Installer Marketing | TrustedTechLeader",
+  "description": "We build city pages for solar and battery installers, put ads behind pages drawing quotes and track contracts in a CRM, so AI tools can describe your installs.",
+  "h1": [
+   "Installer   marketing   for   the   buyer   who   compares   proposals   for   weeks"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1334
+ },
+ "/industries/equipment-manufacturing/": {
+  "title": "Equipment Marketing | TrustedTechLeader",
+  "description": "We build model pages, put ads behind models drawing quotes, and automate CRM follow-up. Specs stay accurate so AI assistants can describe each model.",
+  "h1": [
+   "Be   the   machine   maker   with   model   pages   engineers   can   check"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1323
+ },
+ "/industries/family-law/": {
+  "title": "Family Law Marketing | TrustedTechLeader",
+  "description": "We write county pages, put ads behind pages drawing calls, and track each inquiry in your CRM. Facts stay accurate so Claude and Gemini can describe the firm.",
+  "h1": [
+   "Matter   pages   and   discreet   intake   for   divorce   and   custody   searchers"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1431
+ },
+ "/industries/financial-services/": {
+  "title": "Financial Services Marketing | TrustedTechLeader",
+  "description": "We build service pages, run ads behind pages drawing requests, and add CRM follow-up inside your compliance review. AI assistants can describe your services.",
+  "h1": [
+   "Review-ready   content   and   follow-up   for   prospects   who   compare   advisors"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1429
+ },
+ "/industries/finishing-plating/": {
+  "title": "Finishing Marketing | TrustedTechLeader",
+  "description": "We build process pages, put ads behind processes drawing RFQs, and automate CRM reminders, so AI assistants can describe your shop when buyers ask.",
+  "h1": [
+   "Process   pages   matched   to   the   callout   for   buyers   who   check   first"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1384
+ },
+ "/industries/foundation-repair/": {
+  "title": "Foundation Repair Marketing | TrustedTechLeader",
+  "description": "We build symptom pages, run ads behind pages drawing inspections and track estimates in a CRM, so AI assistants can describe your methods accurately.",
+  "h1": [
+   "Symptom   pages   and   inspection   follow-up   for   worried   homeowners"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1561
+ },
+ "/industries/healthcare/": {
+  "title": "Healthcare Marketing | TrustedTechLeader",
+  "description": "We build location pages, run ads checked against compliance review and track referrals in one CRM, so AI assistants can describe each location accurately.",
+  "h1": [
+   "Location   pages   and   checked   ads   for   groups   that   run   many   offices"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1529
+ },
+ "/industries/hvac/": {
+  "title": "HVAC Marketing | TrustedTechLeader",
+  "description": "We build repair and install pages, run seasonal ads behind them and track memberships in a CRM, so AI assistants can describe your company accurately.",
+  "h1": [
+   "HVAC   marketing   for   the   no-cooling   call   on   a   hot   afternoon"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1630
+ },
+ "/industries/industrial/": {
+  "title": "Industrial Supplier Marketing | TrustedTechLeader",
+  "description": "We build catalog pages, sync listings, put ads behind pages drawing RFQs and automate CRM follow-up, so AI assistants can describe your capabilities.",
+  "h1": [
+   "Industrial   marketing   for   buyers   who   check   tolerance   before   a   drawing"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1276
+ },
+ "/industries/job-shops/": {
+  "title": "CNC Job Shop Marketing | TrustedTechLeader",
+  "description": "We build process pages, put ads behind pages drawing quotes, and automate CRM follow-up. Facts stay consistent so ChatGPT and Claude can describe the shop.",
+  "h1": [
+   "Quote   ads   and   process   pages   for   buyers   who   send   a   print   first"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1554
+ },
+ "/industries/law-firms/": {
+  "title": "Law Firm Marketing | TrustedTechLeader",
+  "description": "We build practice hubs and attorney pages, put ads behind pages drawing matters, and route intake into your CRM. AI tools can describe each attorney accurately.",
+  "h1": [
+   "Practice   pages   and   tracked   intake   for   clients   who   search   by   problem"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1636
+ },
+ "/industries/logistics/": {
+  "title": "Logistics Marketing | TrustedTechLeader",
+  "description": "We build lane pages, put ads behind pages drawing quotes, and split shipper and carrier leads in your CRM. AI tools can describe your lanes accurately.",
+  "h1": [
+   "Be   the   broker   shippers   call   first:   lane   pages,   ads   and   CRM   follow-up"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1334
+ },
+ "/industries/manufacturing/": {
+  "title": "Manufacturing Marketing | TrustedTechLeader",
+  "description": "We build plant pages, put ads behind pages engineers already read, and automate CRM follow-up. Gemini, Claude and ChatGPT can describe you accurately.",
+  "h1": [
+   "Standards   pages   and   RFQ   follow-up   for   engineers   who   research   for   weeks"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1379
+ },
+ "/industries/materials-handling/": {
+  "title": "Forklift and Racking Dealer Marketing | TrustedTechLeader",
+  "description": "We build rental and parts pages for dealers, put ads behind pages drawing quote requests, and add CRM pipelines. AI tools can describe your rentals accurately.",
+  "h1": [
+   "Rental   and   parts   pages,   ads   and   CRM   follow-up   for   warehouse   buyers"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1304
+ },
+ "/industries/med-spas/": {
+  "title": "Med Spa Marketing | TrustedTechLeader",
+  "description": "We build treatment pages that explain each visit, run ads behind them and track consults in a CRM, so AI assistants can describe your clinic accurately.",
+  "h1": [
+   "Consult   follow-up   for   clients   who   ask   who   performs   each   treatment"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1529
+ },
+ "/industries/medical-practices/": {
+  "title": "Medical Practice Marketing | TrustedTechLeader",
+  "description": "We add named reviewers to condition pages, run ads that stick to facts and track inquiries in a CRM, so AI assistants can describe the practice correctly.",
+  "h1": [
+   "Reviewed   condition   pages   and   ads   for   patients   who   search   by   symptom"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1382
+ },
+ "/industries/oem/": {
+  "title": "OEM Marketing | TrustedTechLeader",
+  "description": "We build model and parts pages, put ads behind pages bringing visits and route leads by territory in your CRM, so ChatGPT and Gemini can describe your dealers.",
+  "h1": [
+   "Model   and   parts   pages   for   owners   and   dealers   who   search   by   number"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1474
+ },
+ "/industries/orthodontists/": {
+  "title": "Orthodontist Marketing | TrustedTechLeader",
+  "description": "We build braces and aligner pages, run ads behind consult pages drawing requests and track them in a CRM, so AI assistants can describe your office accurately.",
+  "h1": [
+   "Consult   pages   and   follow-up   for   parents   who   compare   costs   first"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1414
+ },
+ "/industries/packaging/": {
+  "title": "Packaging Marketing | TrustedTechLeader",
+  "description": "We build spec pages for makers, put ads behind pages drawing samples, and track samples to quotes in your CRM. AI tools can describe your specs accurately.",
+  "h1": [
+   "Spec   pages   and   sample   follow-up   for   buyers   who   check   board   grade"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1496
+ },
+ "/industries/personal-injury-law/": {
+  "title": "Personal Injury Marketing | TrustedTechLeader",
+  "description": "We write case pages, put ads behind pages already drawing calls, and add missed-call text-back. AI assistants can describe your firm accurately when people ask.",
+  "h1": [
+   "Be   the   injury   firm   that   answers   first:   case   pages,   ads   and   intake"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1560
+ },
+ "/industries/plastic-surgery/": {
+  "title": "Plastic Surgery Marketing | TrustedTechLeader",
+  "description": "We build procedure pages with recovery detail, put ads behind them and track consults in a CRM, so AI assistants can describe your surgeons correctly.",
+  "h1": [
+   "Plastic   surgery   marketing   for   patients   who   compare   surgeons   first"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1423
+ },
+ "/industries/plumbing/": {
+  "title": "Plumbing Marketing | TrustedTechLeader",
+  "description": "We build drain and water heater pages, run ads behind pages producing calls and track calls in a CRM, so AI assistants can describe your company correctly.",
+  "h1": [
+   "Be   the   plumber   who   answers   tonight:   job   pages,   urgent   ads   and   intake"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1448
+ },
+ "/industries/professional-services/": {
+  "title": "Professional Services Marketing | TrustedTechLeader",
+  "description": "We build expertise pages and case studies, put ads behind pages drawing inquiries, and add CRM referral nurture. AI tools can describe your firm accurately.",
+  "h1": [
+   "Be   the   name   partners   refer:   expertise   pages   and   referral   follow-up"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1447
+ },
+ "/industries/remodeling/": {
+  "title": "Remodeling Marketing | TrustedTechLeader",
+  "description": "We build kitchen, bath and addition pages, run ads behind pages drawing consults and track leads in a CRM, so AI assistants can describe your work accurately.",
+  "h1": [
+   "Remodeling   marketing   for   buyers   who   research   for   months"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1362
+ },
+ "/industries/roofing/": {
+  "title": "Roofing Marketing | TrustedTechLeader",
+  "description": "We build leak and replacement pages, run call-tracked ads behind them and track each job in a CRM, so AI assistants can describe your crew when homeowners ask.",
+  "h1": [
+   "Be   the   roofer   who   answers   first:   content,   ads   and   a   CRM"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1675
+ },
+ "/industries/software/": {
+  "title": "B2B Software Marketing | TrustedTechLeader",
+  "description": "We build integration pages, put ads behind the ones driving trials, and send trial events to your CRM. AI tools can describe your product accurately.",
+  "h1": [
+   "SaaS   marketing   for   the   buyer   who   compares   for   weeks   before   a   trial"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1687
+ },
+ "/industries/tube-pipe-fabrication/": {
+  "title": "Tube and Pipe Marketing | TrustedTechLeader",
+  "description": "We build bend data and process pages, put ads behind pages drawing RFQs, and automate CRM follow-up. AI assistants can describe the shop when buyers ask.",
+  "h1": [
+   "Bend-data   pages   and   spool   RFQ   follow-up   for   piping   engineers"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1431
+ },
+ "/industries/welding-fabrication/": {
+  "title": "Welding Marketing | TrustedTechLeader",
+  "description": "We build code pages, put ads behind work drawing RFQs, and automate CRM follow-up. Facts stay consistent so ChatGPT and Gemini can describe the shop.",
+  "h1": [
+   "Welding   marketing   for   buyers   who   check   codes   before   they   call"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1473
+ },
+ "/notipad/privacy/": {
+  "title": "NotiPad Privacy Policy",
+  "description": "NotiPad privacy policy: what NotiPad stores, where it is kept, what leaves your device, and how to delete your data.",
+  "h1": [
+   "NotiPad Privacy Policy"
+  ],
+  "robots": "index,follow",
+  "words": 1257
+ },
+ "/notipad/support/": {
+  "title": "NotiPad Support",
+  "description": "NotiPad support: getting started, locked notes, Google Drive sync, where your data is stored, and privacy.",
+  "h1": [
+   "NotiPad Support"
+  ],
+  "robots": "index,follow",
+  "words": 157
+ },
+ "/privacy/": {
+  "title": "Privacy Policy | TrustedTechLeader",
+  "description": "How we collect, use and share information from site visitors, people who email us or use our contact form, anyone who books a call, and your cookie choices.",
+  "h1": [
+   "Privacy Policy"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1840
+ },
+ "/services/": {
+  "title": "Marketing Services for Small Business | TrustedTechLeader",
+  "description": "Websites, search, ads, content, CRM, automation and AI systems for US small businesses. Monthly plans or quoted projects after a free 20-minute call.",
+  "h1": [
+   "Websites, search, ads, content, CRM and AI. One partner."
+  ],
+  "robots": "max-image-preview:large",
+  "words": 518
+ },
+ "/services/aeo/": {
+  "title": "AEO: Snippet-Ready Answers for Google | TrustedTechLeader",
+  "description": "Write answer-first pages for the questions people type into Google, with FAQ structure aimed at featured snippets, People Also Ask and voice answers.",
+  "h1": [
+   "Lead every question-led page with the answer."
+  ],
+  "robots": "max-image-preview:large",
+  "words": 843
+ },
+ "/services/ai-systems/": {
+  "title": "AI Chat, Voice Receptionists and Workflows for Business",
+  "description": "AI chat and voice receptionists, lead qualification and internal AI workflows, built with guardrails, human handoff and logs. Scoped after a short call.",
+  "h1": [
+   "AI that answers, qualifies and follows up, with a person in the loop."
+  ],
+  "robots": "max-image-preview:large",
+  "words": 830
+ },
+ "/services/automation/": {
+  "title": "Marketing Automation and Lead Follow-Up for Small Businesses",
+  "description": "Instant lead replies, email and text follow-up, review requests and reminders, built in n8n, Make or Zapier. Quoted after a free call, for US small businesses.",
+  "h1": [
+   "Follow-ups that happen on time, every time."
+  ],
+  "robots": "max-image-preview:large",
+  "words": 780
+ },
+ "/services/crm-setup-and-management/": {
+  "title": "CRM Setup and Management for Small Businesses",
+  "description": "GoHighLevel or HubSpot set up around how you sell: pipelines, lead sources and routing, kept clean every month. Accounts stay in your name, so you keep control.",
+  "h1": [
+   "Every lead in one place, and nobody falls through the cracks."
+  ],
+  "robots": "max-image-preview:large",
+  "words": 834
+ },
+ "/services/geo/": {
+  "title": "GEO: Accurate Facts in AI Assistants | TrustedTechLeader",
+  "description": "Help ChatGPT, Claude, Gemini and Perplexity describe your business accurately, with consistent facts, schema and third-party mentions. Checked monthly.",
+  "h1": [
+   "Make AI assistants describe your business accurately."
+  ],
+  "robots": "max-image-preview:large",
+  "words": 893
+ },
+ "/services/google-business-profile/": {
+  "title": "Google Business Profile Setup and Management",
+  "description": "Set up, verify and keep your Google Business Profile accurate, with categories, photos, posts and review replies that help you show up on Google Maps.",
+  "h1": [
+   "Be easy to find and easy to trust on Google Maps."
+  ],
+  "robots": "max-image-preview:large",
+  "words": 785
+ },
+ "/services/paid-ads/": {
+  "title": "Meta and Google Ads Management for Small Businesses",
+  "description": "Facebook, Instagram and Google Search ad campaigns set up and tuned every month, with a plain-English report. You pay ad spend directly. Clear management.",
+  "h1": [
+   "Meta and Google ads, run by someone who reports in plain English."
+  ],
+  "robots": "max-image-preview:large",
+  "words": 750
+ },
+ "/services/seo/": {
+  "title": "SEO for Small Businesses: Technical and Content Work",
+  "description": "Technical SEO, service pages and local content so your business shows up in Google for the searches buyers make. Monthly work, quoted after a short call.",
+  "h1": [
+   "Show up in Google for the searches your buyers actually make."
+  ],
+  "robots": "max-image-preview:large",
+  "words": 841
+ },
+ "/services/social-media-content/": {
+  "title": "Social Media Content Management for Small Businesses",
+  "description": "Posts, carousels and short videos made, scheduled and posted to Instagram, Facebook and TikTok. You approve each month. Quoted after a free call for US firms.",
+  "h1": [
+   "Social content that shows up every week, without you doing it."
+  ],
+  "robots": "max-image-preview:large",
+  "words": 891
+ },
+ "/services/web-design-and-build/": {
+  "title": "Website Design for Small Businesses | TrustedTechLeader",
+  "description": "Fast, accessible websites built in Next.js, WordPress or Webflow to turn visitors into calls and bookings. Quoted after a short call. US small businesses.",
+  "h1": [
+   "A website that loads fast and makes it easy to call you."
+  ],
+  "robots": "max-image-preview:large",
+  "words": 926
+ },
+ "/terms/": {
+  "title": "Terms of Service | TrustedTechLeader",
+  "description": "Terms for our marketing and business-systems services and this website: scope, fees, cancellation, your responsibilities, account ownership and liability.",
+  "h1": [
+   "Terms of Service"
+  ],
+  "robots": "max-image-preview:large",
+  "words": 1425
+ },
+ "/unsubscribe/": {
+  "title": "Unsubscribe | TrustedTechLeader",
+  "description": "Stop receiving campaign emails from TrustedTechLeader.",
+  "h1": [
+   "Unsubscribe"
+  ],
+  "robots": "noindex, nofollow",
+  "words": 4
+ },
+ "/video-assets/privacy/": {
+  "title": "Video Asset Search Privacy Policy",
+  "description": "Privacy policy for Video Asset Search: what data we access from Pinterest, how we use it, how long we keep it, and how to delete it.",
+  "h1": [
+   "Video Asset Search Privacy Policy"
+  ],
+  "robots": "index,follow",
+  "words": 953
+ }
+}
