@@ -324,7 +324,10 @@ test('timeout then late definite failure: the late failure frees the booking, on
   const mapping = await readMappingWhen(dataDir, 1);
   assert.equal(creates(calendar).length, 2, 'the late failure was retried once, as a normal create');
   assert.equal(Object.keys(mapping).length, 1, 'exactly one event recorded');
-  assert.ok(log.lines.some((l) => l.level === 'info' && /created the event without a meeting on retry/.test(l.msg)));
+  // The file is visible a moment before the save has finished, and the log line comes after that.
+  const logged = () => log.lines.some((l) => l.level === 'info' && /created the event without a meeting on retry/.test(l.msg));
+  for (let i = 0; i < 100 && !logged(); i++) await new Promise((r) => setTimeout(r, 20));
+  assert.ok(logged());
 });
 
 test('reschedule keeps the same meeting: update with zmeeting, stored link unchanged; cancel deletes the event', async () => {
