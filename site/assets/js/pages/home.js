@@ -50,3 +50,47 @@ ui.page(class extends ui.Page {
     };
   }
 });
+
+// The logo slider. It loops slowly, can be swiped, and stops on hover, focus or the pause button.
+// Without scripts, or when the visitor asks for less motion, it stays a plain row you can scroll.
+(() => {
+  const view = document.querySelector('[data-logos]'), btn = document.querySelector('[data-logos-btn]');
+  if (!view || !btn || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const set = view.firstElementChild, SPEED = 36;
+  for (let i = 0; i < 3; i++) {
+    const copy = set.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; });
+    copy.querySelectorAll('img').forEach((img) => { img.alt = ''; });
+    view.append(copy);
+  }
+  view.classList.add('run');
+  btn.hidden = false;
+  let off = false, hover = false, seen = false, rest = 0, last = 0, x = 0, frame = 0;
+  const step = (now) => {
+    const dt = Math.min(now - last, 50);
+    last = now;
+    if (!hover && now > rest && !view.contains(document.activeElement)) {
+      // Pick up from wherever a swipe or the keyboard left the row.
+      if (Math.abs(view.scrollLeft - x) > 2) x = view.scrollLeft;
+      x = (x + SPEED * dt / 1000) % set.offsetWidth;
+      view.scrollLeft = x;
+    }
+    frame = requestAnimationFrame(step);
+  };
+  const sync = () => {
+    cancelAnimationFrame(frame);
+    if (seen && !off) { last = performance.now(); frame = requestAnimationFrame(step); }
+  };
+  const hold = () => { rest = performance.now() + 2500; };
+  view.addEventListener('pointerenter', (e) => { hover = e.pointerType === 'mouse'; });
+  view.addEventListener('pointerleave', () => { hover = false; });
+  for (const type of ['touchstart', 'touchmove', 'touchend', 'wheel']) view.addEventListener(type, hold, { passive: true });
+  btn.addEventListener('click', () => {
+    off = !off;
+    btn.classList.toggle('off', off);
+    btn.setAttribute('aria-label', off ? 'Play the logos' : 'Pause the logos');
+    sync();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(view);
+})();
