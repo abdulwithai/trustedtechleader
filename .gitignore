@@ -1,15 +1,23 @@
-# Secrets and local environment (never commit)
+# Secrets and personal data (never commit)
 .env
 **/.env
 !.env.example
-node_modules/
-**/node_modules/
 customer-data/
 SECURITY-AUDIT-*
 *.sql
 *.sql.gz
-wp-config.php
+!deploy/wp-export/export.sql
+rows.jsonl
+bookings.json
+leads.json
 .htpasswd
+wp-config.php
+
+# Built or installed, not written by hand
+node_modules/
+dist/
+dist-preview/
+booking-server/data/
 
 # Local tooling
 .DS_Store
@@ -24,9 +32,5 @@ public/assets/img/team/
 Trusted Tech Leader — Launch Plan.md
 sales-channel-log.md
 
-# Old Next.js / booking-server artefacts (the old site lives on branch legacy/nextjs-static)
-.next/
-out/
-next-env.d.ts
-*.tsbuildinfo
-booking-server/
+# Written by site/review.mjs
+content-review.md

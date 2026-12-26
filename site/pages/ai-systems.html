@@ -1,0 +1,107 @@
+<!--
+url: /services/ai-systems/
+type: service
+service: AI chat and voice assistants
+script: ai-systems
+-->
+<section class="hero inner"><div class="wrap"><p class="crumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/services/">Services</a><span aria-hidden="true">/</span><span aria-current="page">Chat and voice assistants</span></p>
+<div class="ih"><div class="ih-t"><h1><span>Someone always</span><span>picks up.</span></h1>
+<p class="lead">They answer everyday questions, book visits and know when to fetch a person. The caller is told it’s an assistant, right at the start.</p>
+<p class="tag">For phone, chat and text</p>
+<div class="cta"><a class="btn btn-p" href="#book">Book a call<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="lnk" href="#calls">Listen in on four calls<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+<div class="phbox" style="min-height:640px"><img class="ph" src="@img/voice" alt="A service rep with a headset talking to a customer" style="object-position:52% 25%"><div class="slip"><div class="slip-h"><i class="dot"></i>Call for you<span class="ex">Example</span></div>
+<div class="slip-b"><span><b>Ms. Alvarez, about a double charge</b>She’s been told you have the details. Both charges are on your screen.</span><div class="chips"><span class="chip">Pick up</span></div></div></div></div></div></div></section>
+
+<section class="sec" id="calls"><div class="wrap"><div class="hdg rv"><h2>Pick a caller</h2>
+<p class="lead">Two it handles alone. Two it hands to a person.</p></div>
+<div class="x-box rv"><div class="x-desk"><div class="x-q"><button type="button" class="on" aria-pressed="true" data-bind-class="{call0.cls}" data-bind-aria-pressed="{call0.on}" data-click="call0.pick"><i class="dot ok"></i><b>Move a visit</b><span>Phone, 7:40 PM</span></button><button type="button" aria-pressed="false" data-bind-class="{call1.cls}" data-bind-aria-pressed="{call1.on}" data-click="call1.pick"><i class="dot"></i><b>Where’s my order?</b><span>Chat, 12:15 PM</span></button><button type="button" aria-pressed="false" data-bind-class="{call2.cls}" data-bind-aria-pressed="{call2.on}" data-click="call2.pick"><i class="dot"></i><b>Angry about a bill</b><span>Phone, 9:05 AM</span></button><button type="button" aria-pressed="false" data-bind-class="{call3.cls}" data-bind-aria-pressed="{call3.on}" data-click="call3.pick"><i class="dot"></i><b>Something it doesn’t know</b><span>Text, Sunday</span></button></div>
+<div aria-live="polite"><div data-show="call0.on" class="x-75" style="gap:0;align-items:stretch"><div class="x-talk"><p class="c">Hi, can I move my Thursday visit?</p>
+<p class="r">This is the office assistant. I see you Thursday at 2. Friday at 10 or 3 is open.</p>
+<p class="c">Friday at 10.</p>
+<p class="r">Done. You’ll get a text with the details.</p></div>
+<div class="x-side"><p style="font-weight:500;margin-bottom:14px">Behind the scenes</p>
+<ul class="x-li"><li><i class="dot ok"></i><span>Found the booking</span></li>
+<li><i class="dot ok"></i><span>Checked Friday’s calendar</span></li>
+<li><i class="dot ok"></i><span>Moved it and sent a text</span></li></ul>
+<p style="border-top:1px solid var(--line);padding-top:18px;margin-top:6px"><span class="x-k">How it ended</span><br>Nobody had to do anything</p></div></div>
+<div data-show="call1.on" hidden class="x-75" style="gap:0;align-items:stretch"><div class="x-talk"><p class="c">Where is order 5521?</p>
+<p class="r">It left our warehouse this morning. The carrier expects to deliver tomorrow by 5 PM.</p>
+<p class="c">Can I still change the address?</p>
+<p class="r">Not from here, but a person might. I’ll pass it on now.</p></div>
+<div class="x-side"><p style="font-weight:500;margin-bottom:14px">Behind the scenes</p>
+<ul class="x-li"><li><i class="dot ok"></i><span>Matched the order</span></li>
+<li><i class="dot ok"></i><span>Read the carrier update</span></li>
+<li><i class="dot"></i><span>Sent the address change to dispatch</span></li></ul>
+<p style="border-top:1px solid var(--line);padding-top:18px;margin-top:6px"><span class="x-k">How it ended</span><br>Dispatch decides</p></div></div>
+<div data-show="call2.on" hidden class="x-75" style="gap:0;align-items:stretch"><div class="x-talk"><p class="c">I was charged twice. I want this fixed today.</p>
+<p class="r">I’m sorry. I can see two charges from the 3rd. I’m connecting you to a person now, with the details.</p>
+<p class="r">If the line drops, they’ll call this number back.</p></div>
+<div class="x-side"><p style="font-weight:500;margin-bottom:14px">Behind the scenes</p>
+<ul class="x-li"><li><i class="dot ok"></i><span>Found both charges</span></li>
+<li><i class="dot ok"></i><span>Wrote a summary</span></li>
+<li><i class="dot"></i><span>Put the call through to billing</span></li></ul>
+<p style="border-top:1px solid var(--line);padding-top:18px;margin-top:6px"><span class="x-k">How it ended</span><br>Billing makes it right</p></div></div>
+<div data-show="call3.on" hidden class="x-75" style="gap:0;align-items:stretch"><div class="x-talk"><p class="c">Do you service heat pumps from the 90s?</p>
+<p class="r">I don’t know, and I don’t want to guess. A technician can text you back Monday morning. Is that OK?</p>
+<p class="c">Sure</p></div>
+<div class="x-side"><p style="font-weight:500;margin-bottom:14px">Behind the scenes</p>
+<ul class="x-li"><li><i class="dot back"></i><span>No answer in the approved facts</span></li>
+<li><i class="dot"></i><span>Added to Monday’s callback list</span></li></ul>
+<p style="border-top:1px solid var(--line);padding-top:18px;margin-top:6px"><span class="x-k">How it ended</span><br>A technician answers, and adds the fact</p></div></div></div></div></div>
+<p class="xs x-note">Example conversations, not real customers.</p></div></section>
+
+<section class="sec"><div class="wrap"><div class="x-57 x-mid"><div class="x-tx"><h2 class="rv">Your phone is off for <ui-t data-text="shutT">123</ui-t> hours a week</h2>
+<p class="lead">There are 168 hours in a week. Slide to match when someone at your business can answer.</p>
+<div class="x-rg"><label for="r-open">Hours open per day</label><output for="r-open"><ui-t data-text="openT">9 hours</ui-t></output><input id="r-open" type="range" min="4" max="16" step="1" value="9" data-bind-value="{open}" data-input="openSet"></div>
+<div class="x-rg"><label for="r-days">Days open per week</label><output for="r-days"><ui-t data-text="daysT">5</ui-t></output><input id="r-days" type="range" min="1" max="7" step="1" value="5" data-bind-value="{days}" data-input="daysSet"></div></div>
+<div class="x-box rv x-p"><div class="x-wk" role="img" aria-label="A week of 168 hours. Your team answers for 45." data-bind-aria-label="{wkL}"><div><span>Mon</span><span class="cells"><i data-bind-class="{week.0.h.0.c}"></i><i data-bind-class="{week.0.h.1.c}"></i><i data-bind-class="{week.0.h.2.c}"></i><i data-bind-class="{week.0.h.3.c}"></i><i data-bind-class="{week.0.h.4.c}"></i><i data-bind-class="{week.0.h.5.c}"></i><i data-bind-class="{week.0.h.6.c}"></i><i data-bind-class="{week.0.h.7.c}"></i><i class="op" data-bind-class="{week.0.h.8.c}"></i><i class="op" data-bind-class="{week.0.h.9.c}"></i><i class="op" data-bind-class="{week.0.h.10.c}"></i><i class="op" data-bind-class="{week.0.h.11.c}"></i><i class="op" data-bind-class="{week.0.h.12.c}"></i><i class="op" data-bind-class="{week.0.h.13.c}"></i><i class="op" data-bind-class="{week.0.h.14.c}"></i><i class="op" data-bind-class="{week.0.h.15.c}"></i><i class="op" data-bind-class="{week.0.h.16.c}"></i><i data-bind-class="{week.0.h.17.c}"></i><i data-bind-class="{week.0.h.18.c}"></i><i data-bind-class="{week.0.h.19.c}"></i><i data-bind-class="{week.0.h.20.c}"></i><i data-bind-class="{week.0.h.21.c}"></i><i data-bind-class="{week.0.h.22.c}"></i><i data-bind-class="{week.0.h.23.c}"></i></span></div>
+<div><span>Tue</span><span class="cells"><i data-bind-class="{week.1.h.0.c}"></i><i data-bind-class="{week.1.h.1.c}"></i><i data-bind-class="{week.1.h.2.c}"></i><i data-bind-class="{week.1.h.3.c}"></i><i data-bind-class="{week.1.h.4.c}"></i><i data-bind-class="{week.1.h.5.c}"></i><i data-bind-class="{week.1.h.6.c}"></i><i data-bind-class="{week.1.h.7.c}"></i><i class="op" data-bind-class="{week.1.h.8.c}"></i><i class="op" data-bind-class="{week.1.h.9.c}"></i><i class="op" data-bind-class="{week.1.h.10.c}"></i><i class="op" data-bind-class="{week.1.h.11.c}"></i><i class="op" data-bind-class="{week.1.h.12.c}"></i><i class="op" data-bind-class="{week.1.h.13.c}"></i><i class="op" data-bind-class="{week.1.h.14.c}"></i><i class="op" data-bind-class="{week.1.h.15.c}"></i><i class="op" data-bind-class="{week.1.h.16.c}"></i><i data-bind-class="{week.1.h.17.c}"></i><i data-bind-class="{week.1.h.18.c}"></i><i data-bind-class="{week.1.h.19.c}"></i><i data-bind-class="{week.1.h.20.c}"></i><i data-bind-class="{week.1.h.21.c}"></i><i data-bind-class="{week.1.h.22.c}"></i><i data-bind-class="{week.1.h.23.c}"></i></span></div>
+<div><span>Wed</span><span class="cells"><i data-bind-class="{week.2.h.0.c}"></i><i data-bind-class="{week.2.h.1.c}"></i><i data-bind-class="{week.2.h.2.c}"></i><i data-bind-class="{week.2.h.3.c}"></i><i data-bind-class="{week.2.h.4.c}"></i><i data-bind-class="{week.2.h.5.c}"></i><i data-bind-class="{week.2.h.6.c}"></i><i data-bind-class="{week.2.h.7.c}"></i><i class="op" data-bind-class="{week.2.h.8.c}"></i><i class="op" data-bind-class="{week.2.h.9.c}"></i><i class="op" data-bind-class="{week.2.h.10.c}"></i><i class="op" data-bind-class="{week.2.h.11.c}"></i><i class="op" data-bind-class="{week.2.h.12.c}"></i><i class="op" data-bind-class="{week.2.h.13.c}"></i><i class="op" data-bind-class="{week.2.h.14.c}"></i><i class="op" data-bind-class="{week.2.h.15.c}"></i><i class="op" data-bind-class="{week.2.h.16.c}"></i><i data-bind-class="{week.2.h.17.c}"></i><i data-bind-class="{week.2.h.18.c}"></i><i data-bind-class="{week.2.h.19.c}"></i><i data-bind-class="{week.2.h.20.c}"></i><i data-bind-class="{week.2.h.21.c}"></i><i data-bind-class="{week.2.h.22.c}"></i><i data-bind-class="{week.2.h.23.c}"></i></span></div>
+<div><span>Thu</span><span class="cells"><i data-bind-class="{week.3.h.0.c}"></i><i data-bind-class="{week.3.h.1.c}"></i><i data-bind-class="{week.3.h.2.c}"></i><i data-bind-class="{week.3.h.3.c}"></i><i data-bind-class="{week.3.h.4.c}"></i><i data-bind-class="{week.3.h.5.c}"></i><i data-bind-class="{week.3.h.6.c}"></i><i data-bind-class="{week.3.h.7.c}"></i><i class="op" data-bind-class="{week.3.h.8.c}"></i><i class="op" data-bind-class="{week.3.h.9.c}"></i><i class="op" data-bind-class="{week.3.h.10.c}"></i><i class="op" data-bind-class="{week.3.h.11.c}"></i><i class="op" data-bind-class="{week.3.h.12.c}"></i><i class="op" data-bind-class="{week.3.h.13.c}"></i><i class="op" data-bind-class="{week.3.h.14.c}"></i><i class="op" data-bind-class="{week.3.h.15.c}"></i><i class="op" data-bind-class="{week.3.h.16.c}"></i><i data-bind-class="{week.3.h.17.c}"></i><i data-bind-class="{week.3.h.18.c}"></i><i data-bind-class="{week.3.h.19.c}"></i><i data-bind-class="{week.3.h.20.c}"></i><i data-bind-class="{week.3.h.21.c}"></i><i data-bind-class="{week.3.h.22.c}"></i><i data-bind-class="{week.3.h.23.c}"></i></span></div>
+<div><span>Fri</span><span class="cells"><i data-bind-class="{week.4.h.0.c}"></i><i data-bind-class="{week.4.h.1.c}"></i><i data-bind-class="{week.4.h.2.c}"></i><i data-bind-class="{week.4.h.3.c}"></i><i data-bind-class="{week.4.h.4.c}"></i><i data-bind-class="{week.4.h.5.c}"></i><i data-bind-class="{week.4.h.6.c}"></i><i data-bind-class="{week.4.h.7.c}"></i><i class="op" data-bind-class="{week.4.h.8.c}"></i><i class="op" data-bind-class="{week.4.h.9.c}"></i><i class="op" data-bind-class="{week.4.h.10.c}"></i><i class="op" data-bind-class="{week.4.h.11.c}"></i><i class="op" data-bind-class="{week.4.h.12.c}"></i><i class="op" data-bind-class="{week.4.h.13.c}"></i><i class="op" data-bind-class="{week.4.h.14.c}"></i><i class="op" data-bind-class="{week.4.h.15.c}"></i><i class="op" data-bind-class="{week.4.h.16.c}"></i><i data-bind-class="{week.4.h.17.c}"></i><i data-bind-class="{week.4.h.18.c}"></i><i data-bind-class="{week.4.h.19.c}"></i><i data-bind-class="{week.4.h.20.c}"></i><i data-bind-class="{week.4.h.21.c}"></i><i data-bind-class="{week.4.h.22.c}"></i><i data-bind-class="{week.4.h.23.c}"></i></span></div>
+<div><span>Sat</span><span class="cells"><i data-bind-class="{week.5.h.0.c}"></i><i data-bind-class="{week.5.h.1.c}"></i><i data-bind-class="{week.5.h.2.c}"></i><i data-bind-class="{week.5.h.3.c}"></i><i data-bind-class="{week.5.h.4.c}"></i><i data-bind-class="{week.5.h.5.c}"></i><i data-bind-class="{week.5.h.6.c}"></i><i data-bind-class="{week.5.h.7.c}"></i><i data-bind-class="{week.5.h.8.c}"></i><i data-bind-class="{week.5.h.9.c}"></i><i data-bind-class="{week.5.h.10.c}"></i><i data-bind-class="{week.5.h.11.c}"></i><i data-bind-class="{week.5.h.12.c}"></i><i data-bind-class="{week.5.h.13.c}"></i><i data-bind-class="{week.5.h.14.c}"></i><i data-bind-class="{week.5.h.15.c}"></i><i data-bind-class="{week.5.h.16.c}"></i><i data-bind-class="{week.5.h.17.c}"></i><i data-bind-class="{week.5.h.18.c}"></i><i data-bind-class="{week.5.h.19.c}"></i><i data-bind-class="{week.5.h.20.c}"></i><i data-bind-class="{week.5.h.21.c}"></i><i data-bind-class="{week.5.h.22.c}"></i><i data-bind-class="{week.5.h.23.c}"></i></span></div>
+<div><span>Sun</span><span class="cells"><i data-bind-class="{week.6.h.0.c}"></i><i data-bind-class="{week.6.h.1.c}"></i><i data-bind-class="{week.6.h.2.c}"></i><i data-bind-class="{week.6.h.3.c}"></i><i data-bind-class="{week.6.h.4.c}"></i><i data-bind-class="{week.6.h.5.c}"></i><i data-bind-class="{week.6.h.6.c}"></i><i data-bind-class="{week.6.h.7.c}"></i><i data-bind-class="{week.6.h.8.c}"></i><i data-bind-class="{week.6.h.9.c}"></i><i data-bind-class="{week.6.h.10.c}"></i><i data-bind-class="{week.6.h.11.c}"></i><i data-bind-class="{week.6.h.12.c}"></i><i data-bind-class="{week.6.h.13.c}"></i><i data-bind-class="{week.6.h.14.c}"></i><i data-bind-class="{week.6.h.15.c}"></i><i data-bind-class="{week.6.h.16.c}"></i><i data-bind-class="{week.6.h.17.c}"></i><i data-bind-class="{week.6.h.18.c}"></i><i data-bind-class="{week.6.h.19.c}"></i><i data-bind-class="{week.6.h.20.c}"></i><i data-bind-class="{week.6.h.21.c}"></i><i data-bind-class="{week.6.h.22.c}"></i><i data-bind-class="{week.6.h.23.c}"></i></span></div></div>
+<div class="x-hrs"><span>Midnight</span><span>Noon</span><span>Midnight</span></div>
+<div class="x-keys x-note"><span><i style="background:#DADDE6"></i>Your team answers: <ui-t data-text="openT2">45</ui-t> hours</span><span><i style="background:var(--blue)"></i>The assistant covers: <ui-t data-text="shutT">123</ui-t> hours</span></div></div></div></div></section><!-- include: proof/08-ai-systems.html --><section class="sec"><div class="wrap"><div class="hdg rv"><h2>What it says, does and hands over</h2>
+<p class="lead">You fill in these three lists before it takes a single call.</p></div>
+<div class="x-3 rv"><div class="x-mc" style="padding:28px"><h3>It answers</h3>
+<ul class="x-li"><li><span>Hours, prices, parking</span></li>
+<li><span>What to bring</span></li>
+<li><span>Order status</span></li></ul>
+<p class="sm" style="margin-top:auto">Only from facts you’ve approved.</p></div>
+<div class="x-mc" style="padding:28px"><h3>It does</h3>
+<ul class="x-li"><li><span>Books and moves visits</span></li>
+<li><span>Takes a message</span></li>
+<li><span>Texts a link or address</span></li></ul>
+<p class="sm" style="margin-top:auto">Only inside the limits you set.</p></div>
+<div class="x-mc" style="padding:28px"><h3>It hands over</h3>
+<ul class="x-li"><li><span>Complaints</span></li>
+<li><span>Anything medical or legal</span></li>
+<li><span>Anyone who asks for a person</span></li></ul>
+<p class="sm" style="margin-top:auto">With a summary, so nobody repeats themselves.</p></div></div></div></section>
+
+<section class="sec"><div class="wrap"><div class="x-band dark rv"><div class="x-57"><div class="x-tx"><h2>Before it goes live, your team tries to break it</h2>
+<p class="lead">We hand your staff a list of awkward calls and let them loose.</p></div>
+<ul class="x-li"><li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Mumble and change your mind twice</span><span style="color:#C1C6D6">It checks back</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Ask for a discount</span><span style="color:#C1C6D6">It doesn’t invent one</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Say you’re the owner’s cousin</span><span style="color:#C1C6D6">It asks for proof</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Ask if it’s human</span><span style="color:#C1C6D6">It says no</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Say “person” at any point</span><span style="color:#C1C6D6">It fetches one</span></li></ul></div></div></div></section>
+
+<section class="sec" id="kinds"><div class="wrap"><div class="x-57 t-list"><h2 class="t-h">Chat, voice or call automation?</h2><div><ul class="t-rows"><li><h3>A chat assistant</h3><p class="sm">Answers typed questions on your website or by text. Good when people ask the same things out of hours.</p></li><li><h3>A voice agent</h3><p class="sm">Picks up the phone and talks. It says it’s an assistant, books or answers, and passes the hard calls to a person.</p></li><li><h3>Call automation</h3><p class="sm">No talking at all. A missed call gets a text, a reminder goes out, a voicemail reaches the right person. It’s the simplest of the three, and often enough. <a href="/blog/gohighlevel-missed-call-text-back/">Set up a missed call text yourself</a>.</p></li></ul></div></div></div></section>
+
+<section class="sec"><div class="wrap"><div class="fq"><h2 class="rv">Questions about assistants</h2>
+<ol class="xa-l rv"><li class="on" data-bind-class="{q0.cls}"><h3><button type="button" class="qb" aria-expanded="true" data-bind-aria-expanded="{q0.on}" data-click="q0.pick"><span>Does it replace our front desk?</span><i class="pm"></i></button></h3>
+<div class="ap"><div><p class="qa">It takes the repeat questions, so your front desk has time for the person standing in front of them.</p></div></div></li>
+<li data-bind-class="{q1.cls}"><h3><button type="button" class="qb" aria-expanded="false" data-bind-aria-expanded="{q1.on}" data-click="q1.pick"><span>Are calls recorded?</span><i class="pm"></i></button></h3>
+<div class="ap"><div><p class="qa">We don’t record calls people make to us. For your own assistant, recording the audio is your choice. Some phone tools can only write a transcript when recording is on, so we tell you exactly what each one keeps before you pick it. The rules differ by state, so check with your lawyer before you turn recording on.</p></div></div></li>
+<li data-bind-class="{q2.cls}"><h3><button type="button" class="qb" aria-expanded="false" data-bind-aria-expanded="{q2.on}" data-click="q2.pick"><span>What does it cost?</span><i class="pm"></i></button></h3>
+<div class="ap"><div><p class="qa">It depends on the job, so we don’t print a price we’d have to change. The first call is free. After it you get a fixed price in writing, for one agreed job.</p></div></div></li></ol></div></div></section>
+
+<!-- block: ai-controls -->
+
+<section id="book" class="sec last"><div class="wrap"><div class="bk"><div><h2>What do people call you about?</h2>
+<p class="lead" style="margin-top:20px">Tell us the question you’re most tired of answering.</p>
+<ul class="exp"><li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>You talk to the founder, not a sales team.</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>We look at how the job is done today.</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>You leave knowing if AI is a good fit, and what we’d try first.</span></li></ul></div><!-- form: Example: people calling to move their appointment --></div></div></section>

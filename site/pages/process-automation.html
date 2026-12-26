@@ -1,0 +1,95 @@
+<!--
+url: /services/process-automation/
+title: Business Process Automation With AI | TrustedTechLeader
+description: Orders, invoices and paperwork that wait in someone’s inbox can move on their own. We connect the steps and stop only where a person should decide.
+type: service
+service: Business process automation
+script: process-automation
+-->
+<section class="hero inner"><div class="wrap"><p class="crumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/services/">Services</a><span aria-hidden="true">/</span><span aria-current="page">Process automation</span></p>
+<div class="hero-h"><div class="hero-l"><h1><span>Your order isn’t slow.</span><span>It’s waiting.</span></h1>
+</div>
+<div class="hero-t"><p class="lead">Most of the time between an order and its invoice, nobody is working on it. It’s sitting in someone’s inbox. We connect the steps and take out the waiting.</p>
+<div class="cta"><a class="btn btn-p" href="#book">Book a call<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="lnk" href="#wait">Work out your wait<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+<div class="x-box x-lift"><div class="x-h">One order, from email to invoice<span>Example</span></div>
+<div class="x-p" style="display:flex;flex-direction:column;gap:24px"><div class="x-bar" role="group" aria-label="Compare timelines"><button type="button" class="on" aria-pressed="true" data-bind-class="{tl0.cls}" data-bind-aria-pressed="{tl0.on}" data-click="tl0.pick">Today</button><button type="button" aria-pressed="false" data-bind-class="{tl1.cls}" data-bind-aria-pressed="{tl1.on}" data-click="tl1.pick">Connected</button></div>
+<div aria-live="polite"><div data-show="tl0.on" class="x-tl" role="img" aria-label="A few short bursts of work with long waits between them"><i class="wk" style="flex-grow:12"></i><i style="flex-grow:180"></i><i class="wk" style="flex-grow:20"></i><i style="flex-grow:240"></i><i class="pp" style="flex-grow:4"></i><i style="flex-grow:420"></i><i class="wk" style="flex-grow:10"></i><i style="flex-grow:150"></i><i class="pp" style="flex-grow:30"></i><i style="flex-grow:120"></i><i class="wk" style="flex-grow:12"></i></div>
+<p data-show="tl0.on" style="font-weight:500;font-size:22px;margin-top:20px">About 20 hours. Less than 2 of them are work.</p>
+<div data-show="tl1.on" hidden class="x-tl" role="img" aria-label="Mostly work, little waiting"><i class="wk" style="flex-grow:3"></i><i style="flex-grow:4"></i><i class="wk" style="flex-grow:3"></i><i style="flex-grow:40"></i><i class="pp" style="flex-grow:4"></i><i style="flex-grow:4"></i><i class="wk" style="flex-grow:3"></i><i style="flex-grow:4"></i><i class="pp" style="flex-grow:30"></i><i style="flex-grow:4"></i><i class="wk" style="flex-grow:3"></i></div>
+<p data-show="tl1.on" hidden style="font-weight:500;font-size:22px;margin-top:20px">The two human checks stay. The queues between them shrink.</p></div>
+<div class="x-keys"><span><i style="background:var(--blue)"></i>Routine work</span><span><i style="background:var(--note)"></i>A person decides or checks</span><span><i style="background:repeating-linear-gradient(135deg,#D3D6DF 0 4px,#EFF0F3 4px 8px)"></i>Waiting</span></div></div></div></div></section>
+
+<section class="sec" id="wait"><div class="wrap"><div class="x-band dark rv"><div class="x-2"><div class="x-tx"><h2>How long does your work wait?</h2>
+<p class="lead">Think of one job that passes between people. Use your own numbers.</p>
+<div class="x-rg"><label for="r-ho">Times it changes hands</label><output for="r-ho"><ui-t data-text="hoT">6</ui-t></output><input id="r-ho" type="range" min="1" max="12" step="1" value="6" data-bind-value="{ho}" data-input="hoSet"></div>
+<div class="x-rg"><label for="r-wa">Hours it waits each time</label><output for="r-wa"><ui-t data-text="waT">5</ui-t></output><input id="r-wa" type="range" min="1" max="24" step="1" value="5" data-bind-value="{wa}" data-input="waSet"></div>
+<div class="x-rg"><label for="r-mi">Minutes of actual work</label><output for="r-mi"><ui-t data-text="miT">60</ui-t></output><input id="r-mi" type="range" min="10" max="240" step="10" value="60" data-bind-value="{mi}" data-input="miSet"></div></div>
+<div aria-live="polite" style="display:flex;flex-direction:column;gap:20px;justify-content:center;height:100%"><p class="x-k">One job spends</p>
+<p class="x-n" style="font-size:clamp(56px,7cqi,104px)"><ui-t data-text="wT">30</ui-t> hours</p>
+<p style="font-size:22px;line-height:1.4">waiting. That’s <ui-t data-text="dT">3.8 working days</ui-t> of 8 hours, for <ui-t data-text="mT">1 hour</ui-t> of work.</p>
+<div class="x-tl" style="height:28px"><i class="wk" style="flex-grow:60" data-bind-style="flex-grow:{mi}"></i><i style="flex-grow:1800" data-bind-style="flex-grow:{wm}"></i></div>
+<p class="xs">Hand-offs × hours waited. It uses only the numbers you enter.</p></div></div></div></div></section>
+
+<section class="sec"><div class="wrap"><div class="hdg rv"><h2>Who does what, step by step</h2>
+<p class="lead">Yellow steps wait for a person on purpose.</p></div>
+<div class="x-box rv"><div class="x-lane"><div class="l">Customer</div>
+<div><span class="s g">Sends an order</span></div>
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+<div class="l">AI</div>
+<div></div>
+<div><span class="s">Reads and enters it</span></div>
+<div></div>
+<div><span class="s">Books the job</span></div>
+<div></div>
+<div><span class="s">Sends the invoice</span></div>
+<div class="l">Your people</div>
+<div></div>
+<div></div>
+<div><span class="s y">Approve the discount</span></div>
+<div></div>
+<div><span class="s y">Check it went out</span></div>
+<div></div>
+<div class="l">Your systems</div>
+<div></div>
+<div><span class="s g">Order saved</span></div>
+<div></div>
+<div><span class="s g">Warehouse told</span></div>
+<div></div>
+<div><span class="s g">Books updated</span></div></div></div>
+<p class="xs x-note">An example, not client data.</p></div></section>
+
+<section class="sec"><div class="wrap"><div class="x-57"><div class="x-tx"><h2 class="rv">Every “it depends” becomes a rule</h2>
+<p class="lead">The exceptions live in people’s heads. We write them down in plain words, and you can change them later.</p>
+<div class="x-pic rv" style="height:300px;width:100%"><img class="ph" src="@img/automation" alt="Two people packing orders and filling in shipping paperwork" style="object-position:80% 25%"></div></div>
+<div style="display:flex;flex-direction:column;gap:12px"><div class="x-rule rv"><span>If</span><b>a discount is over 10%</b><span>then</span><b>ask Maria first</b></div>
+<div class="x-rule rv"><span>If</span><b>an item is out of stock</b><span>then</span><b>offer the closest match, and hold the order</b></div>
+<div class="x-rule rv"><span>If</span><b>the customer is new</b><span>then</span><b>collect a tax form before the first invoice</b></div>
+<div class="x-rule rv"><span>If</span><b>nobody approves in 4 hours</b><span>then</span><b>remind them, then ask their backup</b></div>
+<p class="xs x-note">Example rules</p></div></div></div></section>
+
+<section class="sec"><div class="wrap"><div class="hdg rv"><h2>It joins what you already have</h2>
+<p class="lead">We check each connection before you commit to anything.</p></div><table class="x-tb rv"><thead><tr><th scope="col">Where work lives now</th><th scope="col">What it gives us</th><th scope="col">What we send back</th></tr></thead><tbody><tr><th scope="row">Email</th><td data-l="What it gives us"><span>Orders, questions, attachments</span></td><td data-l="What we send back"><span>Drafts and confirmations</span></td></tr>
+<tr><th scope="row">Spreadsheets</th><td data-l="What it gives us"><span>Prices, lists, trackers</span></td><td data-l="What we send back"><span>Updated rows, no retyping</span></td></tr>
+<tr><th scope="row">Accounting</th><td data-l="What it gives us"><span>Customers, invoices, balances</span></td><td data-l="What we send back"><span>Draft invoices for approval</span></td></tr>
+<tr><th scope="row">Warehouse or job system</th><td data-l="What it gives us"><span>Stock, schedule, status</span></td><td data-l="What we send back"><span>New orders and changes</span></td></tr>
+<tr><th scope="row">Shared folders</th><td data-l="What it gives us"><span>Contracts, forms, delivery notes</span></td><td data-l="What we send back"><span>Filed copies with sensible names</span></td></tr></tbody></table></div></section><!-- include: proof/10-process-automation.html --><section class="sec"><div class="wrap"><div class="fq"><h2 class="rv">Questions about automation</h2>
+<ol class="xa-l rv"><li class="on" data-bind-class="{q0.cls}"><h3><button type="button" class="qb" aria-expanded="true" data-bind-aria-expanded="{q0.on}" data-click="q0.pick"><span>Is this the same as an AI agent?</span><i class="pm"></i></button></h3>
+<div class="ap"><div><p class="qa">An agent does one job. Process automation connects several jobs, and may use more than one agent.</p></div></div></li>
+<li data-bind-class="{q1.cls}"><h3><button type="button" class="qb" aria-expanded="false" data-bind-aria-expanded="{q1.on}" data-click="q1.pick"><span>Do we switch everything over at once?</span><i class="pm"></i></button></h3>
+<div class="ap"><div><p class="qa">No. We connect two or three steps, run them beside the old way, and extend once that holds.</p></div></div></li>
+<li data-bind-class="{q2.cls}"><h3><button type="button" class="qb" aria-expanded="false" data-bind-aria-expanded="{q2.on}" data-click="q2.pick"><span>What happens to the people doing this now?</span><i class="pm"></i></button></h3>
+<div class="ap"><div><p class="qa">That’s your decision. We design it so your people keep the approvals and the exceptions.</p></div></div></li>
+<li data-bind-class="{q3.cls}"><h3><button type="button" class="qb" aria-expanded="false" data-bind-aria-expanded="{q3.on}" data-click="q3.pick"><span>What does it cost?</span><i class="pm"></i></button></h3>
+<div class="ap"><div><p class="qa">It depends on the job, so we don’t print a price we’d have to change. The first call is free. After it you get a fixed price in writing, for one agreed job.</p></div></div></li></ol></div></div></section>
+
+<section class="sec"><div class="wrap"><a class="x-next" href="/demo/"><b>See it done: give our demo agent an order email</b><svg class="ic arw" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
+
+<section id="book" class="sec last"><div class="wrap"><div class="bk"><div><h2>Walk us through one order</h2>
+<p class="lead" style="margin-top:20px">Pick a job that takes days and should take hours.</p>
+<ul class="exp"><li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>You talk to the founder, not a sales team.</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>We look at how the job is done today.</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>You leave knowing if AI is a good fit, and what we’d try first.</span></li></ul></div><!-- form: Example: orders waiting for someone to approve a discount --></div></div></section>

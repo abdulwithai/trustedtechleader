@@ -1,0 +1,131 @@
+<nav class="container cs-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>
+<li><a href="/case-studies/">Case studies</a></li>
+<li><span aria-current="page">Innercise: iOS and Android member app for a Danish breathwork and sauna studio</span></li>
+</ol>
+</nav><section class="container cs-hero" aria-labelledby="cs-title"><p class="eyebrow cs-cat" data-category="mobile-apps">Case study · Mobile apps</p>
+<h1 id="cs-title" class="h1-md">Innercise: iOS and Android member app for a Danish breathwork and sauna studio</h1>
+<p class="lead">The studio’s timetable, bookings and memberships, on the phone its members already carry.</p>
+<dl class="cs-meta"><div><dt>Sector</dt><dd>Health &amp; wellness: breathwork and sauna studio</dd></div>
+<div><dt>Category</dt><dd>Mobile apps</dd></div>
+<div><dt>Scope</dt><dd>Live on the App Store and Google Play, in Danish.</dd></div>
+</dl>
+</section>
+<section class="container cs-glance" aria-labelledby="glance-title"><h2 id="glance-title" class="cs-glance__title">At a glance</h2>
+<dl class="grid grid-hairline"><div class="cell"><dt>Who it&#x27;s for</dt><dd>Members and customers of Innercise, a breathwork and sauna studio in Denmark.</dd></div>
+<div class="cell"><dt>Platforms</dt><dd>iPhone and iPod touch (iOS 13.0 or later, 40.4 MB) and Android. The listings show the seller as YOGO.DK ApS of Copenhagen, which also publishes apps for other studios.</dd></div>
+<div class="cell cs-glance__uvp"><dt>What sets it apart</dt><dd>It is the studio&#x27;s own member app, not a general fitness app. One screen shows the class schedule, with sessions at the studio&#x27;s different addresses, and the same app handles courses, price lists, a member profile and booking.</dd></div>
+<div class="cell"><dt>On this page</dt><dd><ul class="cs-toc"><li><a href="#challenge">Challenge</a></li>
+<li><a href="#solution">What the app does</a></li>
+<li><a href="#features">Key features</a></li>
+<li><a href="#architecture">How the app is laid out</a></li>
+<li><a href="#stack">Platforms and listing details</a></li>
+<li><a href="#value">Business value</a></li>
+</ul>
+</dd></div>
+</dl>
+</section>
+<section class="container cs-showcase" aria-labelledby="show-title"><div class="cs-showcase__head"><h2 id="show-title">The live app</h2>
+<p>Four iPhone screens from the App Store. The app is in Danish.</p>
+</div>
+<div class="cs-shots cs-shots--inner"><figure class="cs-shot"><a class="cs-shot__link" href="https://apps.apple.com/dk/app/innercise/id6463287972" rel="noopener" target="_blank"><div class="cs-screen__bar"><i></i><i></i><i></i><span>App Store listing: Innercise</span></div>
+<img src="/case-studies/innercise-breathwork-studio-booking-app/schedule.jpg" width="600" height="1299" loading="lazy" alt="Innercise iPhone app Schedule tab in Danish: a list of upcoming classes grouped by day, each card showing a title, a room and address, a time range and a colored bar, with a Fully booked label on one class and a 6 places free label on another, and a bottom tab bar."/></a><figcaption><b><a href="https://apps.apple.com/dk/app/innercise/id6463287972" rel="noopener" target="_blank">Schedule tab</a></b> Classes by day, with the room, address, time and price. Full classes are marked.</figcaption></figure>
+<figure class="cs-shot"><a class="cs-shot__link" href="https://apps.apple.com/dk/app/innercise/id6463287972" rel="noopener" target="_blank"><div class="cs-screen__bar"><i></i><i></i><i></i><span>App Store listing: Innercise</span></div>
+<img src="/case-studies/innercise-breathwork-studio-booking-app/session-detail.jpg" width="600" height="1299" loading="lazy" alt="Innercise iPhone app session detail screen in Danish: a date and time in the header, a price, a class title, an instructor line, a room and address, a photo banner and a large Log in button."/></a><figcaption><b><a href="https://apps.apple.com/dk/app/innercise/id6463287972" rel="noopener" target="_blank">Session detail</a></b> One class: when, where, who’s teaching and what it costs.</figcaption></figure>
+<figure class="cs-shot"><a class="cs-shot__link" href="https://apps.apple.com/dk/app/innercise/id6463287972" rel="noopener" target="_blank"><div class="cs-screen__bar"><i></i><i></i><i></i><span>App Store listing: Innercise</span></div>
+<img src="/case-studies/innercise-breathwork-studio-booking-app/login.jpg" width="600" height="1299" loading="lazy" alt="Innercise iPhone app Log in screen in Danish: the studio logo above e-mail and password fields, a Log in button and links to create a profile or reset the password."/></a><figcaption><b><a href="https://apps.apple.com/dk/app/innercise/id6463287972" rel="noopener" target="_blank">Log in</a></b> Sign in, create a profile or reset a password.</figcaption></figure>
+<figure class="cs-shot"><a class="cs-shot__link" href="https://apps.apple.com/dk/app/innercise/id6463287972" rel="noopener" target="_blank"><div class="cs-screen__bar"><i></i><i></i><i></i><span>App Store listing: Innercise</span></div>
+<img src="/case-studies/innercise-breathwork-studio-booking-app/profile.jpg" width="600" height="1299" loading="lazy" alt="Innercise iPhone app Profile tab in Danish: an empty My activity chart with months from September to August, a My classes card saying no enrolled classes and a My agreements card with a Create agreement button."/></a><figcaption><b><a href="https://apps.apple.com/dk/app/innercise/id6463287972" rel="noopener" target="_blank">Profile</a></b> A new member’s profile, before their first class.</figcaption></figure>
+</div>
+</section>
+<section class="section cs-section" aria-label="Challenge and solution"><div class="container"><div class="grid grid-split cs-row" id="challenge"><div class="cs-sec-head"><span class="cs-index" aria-hidden="true">01</span><h2>The problem</h2>
+</div>
+<div class="cs-prose"><p>Innercise is a Danish studio for breathwork and sauna sessions. Its classes, longer courses and memberships run at several addresses around Copenhagen.</p><p>Before a member books, they want to know three things: when it is, where it is and whether there’s room. A timetable on a website can tell them. On a phone, signed in, it takes a few seconds. (The studio isn’t connected with NeuroGym’s app of the same name.)</p></div>
+</div>
+<div class="grid grid-split cs-row" id="solution"><div class="cs-sec-head"><span class="cs-index" aria-hidden="true">02</span><h2>What we built</h2>
+</div>
+<div class="cs-prose"><p>The first screen gathers a member’s courses, memberships and next sessions. A calendar shows what’s coming, and booking and renewal are both reached from there or from the profile.</p><p>The studio teaches breathwork and runs sauna and ice-bath sessions, along with longer courses such as a four-week introduction. The app is published by YOGO.DK ApS, a Copenhagen booking-platform company.</p></div>
+</div>
+</div>
+</section>
+<section class="cs-section" id="features" aria-labelledby="features-title"><div class="container"><div class="cs-features-head"><div class="cs-sec-head"><span class="cs-index" aria-hidden="true">03</span><h2 id="features-title">What it does</h2>
+</div>
+</div>
+<ul class="grid grid-hairline cs-features"><li class="cell cs-feature"><span class="cs-feature__n">01</span><h3>The timetable</h3>
+<p>Classes by day, with the teacher, room, address and price. Full classes say so.</p>
+</li>
+<li class="cell cs-feature"><span class="cs-feature__n">02</span><h3>Booking</h3>
+<p>Members book breathwork and guided sauna sessions, or join a course that runs for several weeks.</p>
+</li>
+<li class="cell cs-feature"><span class="cs-feature__n">03</span><h3>Memberships</h3>
+<p>See what you have and renew it from your profile.</p>
+</li>
+<li class="cell cs-feature"><span class="cs-feature__n">04</span><h3>Your month</h3>
+<p>A chart of how often you went, and a list of what’s next.</p>
+</li>
+<li class="cell cs-feature"><span class="cs-feature__n">05</span><h3>Look before you join</h3>
+<p>Visitors can open the timetable and a class page before they sign up.</p>
+</li>
+</ul>
+</div>
+</section>
+<section class="band-dark cs-arch-band" id="architecture" aria-labelledby="arch-title"><div class="container"><div class="cs-arch-head"><div class="cs-sec-head"><span class="cs-index" aria-hidden="true">04</span><h2 id="arch-title">How the app is laid out</h2>
+</div>
+<p>Five tabs, and none of them more than one tap away.</p>
+</div>
+<figure class="cs-arch"><div class="cs-arch__scroll"><ol class="cs-flow" aria-label="5 tabs: Schedule, Courses, Prices, Profile, More"><li class="cs-node"><span class="cs-node__n" aria-hidden="true"></span><span class="cs-node__label">Schedule</span><span class="cs-node__sub">Skema: classes by day</span></li>
+<li class="cs-node"><span class="cs-node__n" aria-hidden="true"></span><span class="cs-node__label">Courses</span><span class="cs-node__sub">Kurser</span></li>
+<li class="cs-node"><span class="cs-node__n" aria-hidden="true"></span><span class="cs-node__label">Prices</span><span class="cs-node__sub">Priser</span></li>
+<li class="cs-node cs-node--accent"><span class="cs-node__n" aria-hidden="true"></span><span class="cs-node__label">Profile</span><span class="cs-node__sub">Profil: sign-in, activity, classes</span></li>
+<li class="cs-node"><span class="cs-node__n" aria-hidden="true"></span><span class="cs-node__label">More</span><span class="cs-node__sub">Mere</span></li>
+</ol>
+</div>
+<figcaption>Five tabs: Schedule, Courses, Prices, Profile and More.</figcaption><ul class="cs-flow-notes" aria-label="Notes on the layout"><li>A visitor can open the timetable and any class page without an account. The booking button becomes a log-in button until they sign in.</li>
+<li>Data is encrypted on its way to the server, and the Google Play page lists none shared with third parties.</li>
+</ul>
+</figure>
+</div>
+</section>
+<section class="cs-section" id="stack" aria-labelledby="stack-title"><div class="container grid grid-split"><div class="cs-sec-head"><span class="cs-index" aria-hidden="true">05</span><h2 id="stack-title">What it’s built with</h2>
+<p class="body-sm">As shown on the store pages, October 2026.</p>
+</div>
+<dl class="cs-stack"><div><dt>Platforms</dt><dd><ul class="cs-chips"><li class="chip">iPhone and iPod touch</li>
+<li class="chip">iOS 13.0 or later</li>
+<li class="chip">Android (Google Play)</li>
+</ul>
+</dd></div>
+<div><dt>App Store listing</dt><dd><ul class="cs-chips"><li class="chip">Health &amp; Fitness</li>
+<li class="chip">Free</li>
+<li class="chip">40.4 MB</li>
+<li class="chip">Age rating 4+</li>
+<li class="chip">Version 3.33.0</li>
+</ul>
+</dd></div>
+<div><dt>Google Play listing</dt><dd><ul class="cs-chips"><li class="chip">Health &amp; Fitness</li>
+<li class="chip">500+ downloads</li>
+<li class="chip">Rated for 3+</li>
+</ul>
+</dd></div>
+<div><dt>Product notes</dt><dd><ul class="cs-chips"><li class="chip">Danish interface</li>
+<li class="chip">15 App Store versions, 2.11.3 (Aug 2023) to 3.33.0 (Aug 2026)</li>
+</ul>
+</dd></div>
+<div><dt>Publisher</dt><dd><ul class="cs-chips"><li class="chip">YOGO.DK ApS, Copenhagen</li>
+<li class="chip">Studio site: innercise.dk</li>
+</ul>
+</dd></div>
+</dl>
+</div>
+</section>
+<section class="section-sand cs-value-sec" id="value" aria-labelledby="value-title"><div class="container grid grid-split"><div class="cs-sec-head"><span class="cs-index" aria-hidden="true">06</span><h2 id="value-title">Business value</h2>
+<p class="body-sm">What this kind of app enables for a studio.</p>
+</div>
+<ul class="cs-value"><li>Members can see at once whether a class has space.</li>
+<li>Each class shows its address, which matters when a studio has several.</li>
+<li>Renewals and sign-ups don’t need a call to the front desk.</li>
+</ul>
+</div>
+</section>
+<nav class="container cs-pager" aria-labelledby="pager-title"><div class="cs-pager__head"><h2 id="pager-title">More case studies</h2>
+<a href="/case-studies/">All case studies</a></div>
+<div class="cs-pager__grid"><a class="cs-pager__link" rel="prev" href="/case-studies/trading-card-tv-live-auction-marketplace-app/"><span class="cs-pager__dir">← Previous</span><span class="cs-pager__title">Trading Card TV: live-stream auctions, marketplace and card trading app</span></a><a class="cs-pager__link cs-pager__link--next" rel="next" href="/case-studies/aghaz-halal-investing-mobile-app/"><span class="cs-pager__dir">Next →</span><span class="cs-pager__title">Aghaz: halal goal-based investing mobile app for US investors</span></a></div>
+</nav>

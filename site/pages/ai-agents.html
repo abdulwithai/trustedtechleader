@@ -1,0 +1,111 @@
+<!--
+url: /services/ai-agents/
+title: AI Agents for Small Business, With Your Approval | TrustedTechLeader
+description: AI agents that take a routine job from start to finish, such as orders, invoices or replies, then stop and ask a person on your team to approve it.
+type: service
+service: AI agent development
+script: ai-agents
+-->
+<section class="hero inner"><div class="wrap"><p class="crumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/services/">Services</a><span aria-hidden="true">/</span><span aria-current="page">AI agents</span></p>
+<div class="hero-h"><div class="hero-l"><h1><span>The job gets done.</span><span>You just say yes.</span></h1>
+<p class="tag">AI agents for the work that repeats</p></div>
+<div class="hero-t"><p class="lead">An agent does the reading, checking and typing. Then it puts one question on your desk. Try it below.</p>
+<div class="cta"><a class="btn btn-p" href="#book">Book a call<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="lnk" href="/demo/">Try one with your own words<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+<div class="x-box x-lift" id="desk"><div class="x-h"><i class="dot ok"></i><span aria-live="polite">Your approval desk: <ui-t data-text="left">4 waiting for you</ui-t></span><span>Example</span></div>
+<div class="x-desk"><div class="x-q"><button type="button" class="on" aria-pressed="true" data-bind-class="{desk0.cls}" data-bind-aria-pressed="{desk0.on}" data-click="desk0.pick"><i class="dot" data-bind-class="dot {d0dot}"></i><b>Supplier invoice</b><span>Harbor Supply, $1,284</span></button><button type="button" aria-pressed="false" data-bind-class="{desk1.cls}" data-bind-aria-pressed="{desk1.on}" data-click="desk1.pick"><i class="dot" data-bind-class="dot {d1dot}"></i><b>New order</b><span>Cole &amp; Sons, 3 lines</span></button><button type="button" aria-pressed="false" data-bind-class="{desk2.cls}" data-bind-aria-pressed="{desk2.on}" data-click="desk2.pick"><i class="dot" data-bind-class="dot {d2dot}"></i><b>Quote gone quiet</b><span>Marsh Dental, sent 9 days ago</span></button><button type="button" aria-pressed="false" data-bind-class="{desk3.cls}" data-bind-aria-pressed="{desk3.on}" data-click="desk3.pick"><i class="dot" data-bind-class="dot {d3dot}"></i><b>New customer</b><span>Bright Path Tutoring</span></button></div>
+<div><div data-show="desk0.on" class="x-d"><div class="x-paper"><p class="x-k" style="margin-bottom:8px">What it found</p><dl><div><dt>Invoice total</dt><dd>$1,284</dd></div>
+<div><dt>Order total</dt><dd>$1,244</dd></div>
+<div><dt>Delivery note</dt><dd>24 of 24 boxes</dd></div>
+<div class="fl"><dt>Price difference</dt><dd>$40 over</dd></div></dl></div>
+<div style="display:flex;flex-direction:column;gap:22px"><ul class="x-li"><li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Read the invoice</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Matched it to the order</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Checked the delivery note</span></li></ul>
+<h3 data-show="d0w">Pay it, or ask the supplier about the $40?</h3>
+<div data-show="d0w" class="x-act"><button type="button" class="btn btn-p btn-s" data-click="d0y">Approve payment</button><button type="button" class="btn btn-o btn-s" data-click="d0y">Ask the supplier</button></div>
+<h3 data-show="d0x" hidden><span class="x-tag"><i class="dot ok"></i>Done</span></h3>
+<p data-show="d0x" hidden class="sm">Your call is recorded. The agent finishes the rest and files the paperwork.</p><button data-show="d0x" hidden type="button" class="btn btn-o btn-s" style="align-self:flex-start" data-click="d0n">Undo</button></div></div>
+<div data-show="desk1.on" hidden class="x-d"><div class="x-paper"><p class="x-k" style="margin-bottom:8px">What it found</p><dl><div><dt>Line 1</dt><dd>40 filters</dd></div>
+<div><dt>Line 2</dt><dd>12 valves</dd></div>
+<div><dt>Line 3</dt><dd>6 gaskets</dd></div>
+<div class="fl"><dt>In stock</dt><dd>Only 4 gaskets</dd></div></dl></div>
+<div style="display:flex;flex-direction:column;gap:22px"><ul class="x-li"><li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Read the email</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Matched the item numbers</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Checked stock</span></li></ul>
+<h3 data-show="d1w">Ship 4 gaskets now, or hold the order for all 6?</h3>
+<div data-show="d1w" class="x-act"><button type="button" class="btn btn-p btn-s" data-click="d1y">Ship 4 now</button><button type="button" class="btn btn-o btn-s" data-click="d1y">Hold for 6</button></div>
+<h3 data-show="d1x" hidden><span class="x-tag"><i class="dot ok"></i>Done</span></h3>
+<p data-show="d1x" hidden class="sm">Your call is recorded. The agent finishes the rest and files the paperwork.</p><button data-show="d1x" hidden type="button" class="btn btn-o btn-s" style="align-self:flex-start" data-click="d1n">Undo</button></div></div>
+<div data-show="desk2.on" hidden class="x-d"><div class="x-paper"><p class="x-k" style="margin-bottom:8px">What it found</p><dl><div><dt>Quote</dt><dd>#1182</dd></div>
+<div><dt>Value</dt><dd>$6,300</dd></div>
+<div><dt>Last contact</dt><dd>9 days ago</dd></div>
+<div class="fl"><dt>Draft</dt><dd>“Still planning for March?”</dd></div></dl></div>
+<div style="display:flex;flex-direction:column;gap:22px"><ul class="x-li"><li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Noticed the silence</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Read the last call note</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Drafted a short follow-up</span></li></ul>
+<h3 data-show="d2w">Send this follow-up from your address?</h3>
+<div data-show="d2w" class="x-act"><button type="button" class="btn btn-p btn-s" data-click="d2y">Send it</button><button type="button" class="btn btn-o btn-s" data-click="d2y">Edit first</button></div>
+<h3 data-show="d2x" hidden><span class="x-tag"><i class="dot ok"></i>Done</span></h3>
+<p data-show="d2x" hidden class="sm">Your call is recorded. The agent finishes the rest and files the paperwork.</p><button data-show="d2x" hidden type="button" class="btn btn-o btn-s" style="align-self:flex-start" data-click="d2n">Undo</button></div></div>
+<div data-show="desk3.on" hidden class="x-d"><div class="x-paper"><p class="x-k" style="margin-bottom:8px">What it found</p><dl><div><dt>Tax form</dt><dd>Received</dd></div>
+<div><dt>Billing contact</dt><dd>Received</dd></div>
+<div><dt>Payment terms</dt><dd>30 days asked</dd></div>
+<div class="fl"><dt>Your standard</dt><dd>15 days</dd></div></dl></div>
+<div style="display:flex;flex-direction:column;gap:22px"><ul class="x-li"><li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Collected the forms</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Set up the account</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Wrote the welcome email</span></li></ul>
+<h3 data-show="d3w">They asked for 30 days instead of 15. OK?</h3>
+<div data-show="d3w" class="x-act"><button type="button" class="btn btn-p btn-s" data-click="d3y">Allow 30 days</button><button type="button" class="btn btn-o btn-s" data-click="d3y">Keep 15 days</button></div>
+<h3 data-show="d3x" hidden><span class="x-tag"><i class="dot ok"></i>Done</span></h3>
+<p data-show="d3x" hidden class="sm">Your call is recorded. The agent finishes the rest and files the paperwork.</p><button data-show="d3x" hidden type="button" class="btn btn-o btn-s" style="align-self:flex-start" data-click="d3n">Undo</button></div></div></div></div></div>
+<p class="xs x-note">Example jobs. Names and amounts are made up.</p></div></section>
+
+<section class="sec"><div class="wrap"><div class="x-band dark rv"><div class="x-2" style="margin-bottom:48px"><h2>You decide how far it goes</h2>
+<p class="lead">Start with drafts. Give it more room only when it has earned it, one job at a time.</p></div>
+<div class="x-dial" role="group" aria-label="How much the agent may do"><button type="button" class="on" aria-pressed="true" data-bind-class="{rope0.cls}" data-bind-aria-pressed="{rope0.on}" data-click="rope0.pick"><b>Drafts only</b>Your team does the final step</button><button type="button" aria-pressed="false" data-bind-class="{rope1.cls}" data-bind-aria-pressed="{rope1.on}" data-click="rope1.pick"><b>Asks first</b>One click from you, then it acts</button><button type="button" aria-pressed="false" data-bind-class="{rope2.cls}" data-bind-aria-pressed="{rope2.on}" data-click="rope2.pick"><b>Acts within limits</b>Small things alone, big things with you</button></div>
+<div aria-live="polite"><ul data-show="rope0.on" class="x-out"><li><b>Reads the supplier’s email</b><span class="x-tag"><i class="dot ok"></i>Does it</span></li>
+<li><b>Matches it to the order</b><span class="x-tag"><i class="dot ok"></i>Does it</span></li>
+<li><b>Answers a supplier’s question</b><span class="x-tag"><i class="dot"></i>Drafts it</span></li>
+<li><b>Pays the invoice</b><span class="x-tag"><i class="dot"></i>Prepares it</span></li></ul>
+<ul data-show="rope1.on" hidden class="x-out"><li><b>Reads the supplier’s email</b><span class="x-tag"><i class="dot ok"></i>Does it</span></li>
+<li><b>Matches it to the order</b><span class="x-tag"><i class="dot ok"></i>Does it</span></li>
+<li><b>Answers a supplier’s question</b><span class="x-tag"><i class="dot"></i>Asks you</span></li>
+<li><b>Pays the invoice</b><span class="x-tag"><i class="dot"></i>Asks you</span></li></ul>
+<ul data-show="rope2.on" hidden class="x-out"><li><b>Reads the supplier’s email</b><span class="x-tag"><i class="dot ok"></i>Does it</span></li>
+<li><b>Matches it to the order</b><span class="x-tag"><i class="dot ok"></i>Does it</span></li>
+<li><b>Answers a supplier’s question</b><span class="x-tag"><i class="dot ok"></i>Does it, and tells you</span></li>
+<li><b>Pays the invoice</b><span class="x-tag"><i class="dot"></i>Asks you, always</span></li></ul></div>
+<p class="xs x-note">Example limits. You set your own.</p></div></div></section>
+
+<section class="sec" id="compare"><div class="wrap"><div class="hdg rv"><h2>Chat tool, ready-made agent or your own?</h2>
+<p class="lead">Sometimes the cheaper one is enough. Here’s how to tell.</p></div><table class="x-tb rv"><thead><tr><th scope="col"></th><th scope="col">A chat tool, like ChatGPT</th><th scope="col">A ready-made agent</th><th scope="col" class="hl">An agent built for you</th></tr></thead><tbody><tr><th scope="row">Who starts the work?</th><td data-l="A chat tool, like ChatGPT"><span>You do, every time</span></td><td data-l="A ready-made agent"><span>It does, for common jobs</span></td><td data-l="An agent built for you" class="hl"><span>It does, for your job</span></td></tr>
+<tr><th scope="row">Where does it work?</th><td data-l="A chat tool, like ChatGPT"><span>In its own window</span></td><td data-l="A ready-made agent"><span>In the apps it supports</span></td><td data-l="An agent built for you" class="hl"><span>In the systems you already use</span></td></tr>
+<tr><th scope="row">Whose rules?</th><td data-l="A chat tool, like ChatGPT"><span>Whatever you type that day</span></td><td data-l="A ready-made agent"><span>The vendor’s settings</span></td><td data-l="An agent built for you" class="hl"><span>Yours, written down and tested</span></td></tr>
+<tr><th scope="row">When your process changes</th><td data-l="A chat tool, like ChatGPT"><span>You retype the instructions</span></td><td data-l="A ready-made agent"><span>You wait for the vendor, or work around it</span></td><td data-l="An agent built for you" class="hl"><span>We change the rule with you</span></td></tr>
+<tr><th scope="row">Pick this when</th><td data-l="A chat tool, like ChatGPT"><span>The job is different every time</span></td><td data-l="A ready-made agent"><span>Your job is the same as everyone’s</span></td><td data-l="An agent built for you" class="hl"><span>Your job has its own steps and exceptions</span></td></tr></tbody></table></div></section><!-- include: proof/05-ai-agents.html --><section class="sec"><div class="wrap"><div class="x-57 x-mid"><div class="x-pic rv" style="height:640px"><img class="ph" src="@img/agents" alt="A manager on the phone at his desk with a laptop open" style="object-position:50% 30%"></div>
+<div class="x-tx" style="padding:0 0 0 clamp(0px,4cqi,56px)"><h2 class="rv">It starts with a job description</h2>
+<p class="lead">You’d write one for a new hire. We write one for the agent, and you sign it.</p>
+<div class="x-sheet rv" style="width:100%"><h3 style="margin-bottom:16px">Invoice checker</h3>
+<div class="x-row"><span>Reports to</span><span>Dana, Accounts</span></div>
+<div class="x-row"><span>Can see</span><span>Supplier inbox, orders, delivery notes</span></div>
+<div class="x-row"><span>Can do</span><span>Match, flag, draft a reply</span></div>
+<div class="x-row"><span>Must ask before</span><span>Any payment</span></div>
+<div class="x-row"><span>Never</span><span>Changes a supplier’s bank details</span></div>
+<p class="xs x-note">Example</p></div></div></div></div></section>
+
+<section class="sec"><div class="wrap"><div class="fq"><h2 class="rv">Before you let one in</h2>
+<ol class="xa-l rv"><li class="on" data-bind-class="{q0.cls}"><h3><button type="button" class="qb" aria-expanded="true" data-bind-aria-expanded="{q0.on}" data-click="q0.pick"><span>What if it gets something wrong?</span><i class="pm"></i></button></h3>
+<div class="ap"><div><p class="qa">It shows what it read and what it matched, so your person can check quickly. Nothing it has to ask about goes out without a yes.</p></div></div></li>
+<li data-bind-class="{q1.cls}"><h3><button type="button" class="qb" aria-expanded="false" data-bind-aria-expanded="{q1.on}" data-click="q1.pick"><span>Can we see what it did last month?</span><i class="pm"></i></button></h3>
+<div class="ap"><div><p class="qa">Yes. We set up a record of each job, what the agent did and who approved it.</p></div></div></li>
+<li data-bind-class="{q2.cls}"><h3><button type="button" class="qb" aria-expanded="false" data-bind-aria-expanded="{q2.on}" data-click="q2.pick"><span>Can we switch it off?</span><i class="pm"></i></button></h3>
+<div class="ap"><div><p class="qa">Yes, at any time. It’s yours to change, pause or stop.</p></div></div></li>
+<li data-bind-class="{q3.cls}"><h3><button type="button" class="qb" aria-expanded="false" data-bind-aria-expanded="{q3.on}" data-click="q3.pick"><span>What does it cost?</span><i class="pm"></i></button></h3>
+<div class="ap"><div><p class="qa">It depends on the job, so we don’t print a price we’d have to change. The first call is free. After it you get a fixed price in writing, for one agreed job.</p></div></div></li></ol></div></div></section>
+
+<section class="sec"><div class="wrap"><a class="x-next" href="/services/first-ai-project/"><b>Not sure which job to start with? See how a first project works</b><svg class="ic arw" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
+
+<section id="book" class="sec last"><div class="wrap"><div class="bk"><div><h2>Write its job description with us</h2>
+<p class="lead" style="margin-top:20px">Tell us the job. We’ll sketch what the agent may do, and what stays with you.</p>
+<ul class="exp"><li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>You talk to the founder, not a sales team.</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>We look at how the job is done today.</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>You leave knowing if AI is a good fit, and what we’d try first.</span></li></ul></div><!-- form: Example: checking supplier invoices against orders --></div></div></section>
