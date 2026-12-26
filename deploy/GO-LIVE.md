@@ -1,6 +1,6 @@
 # Switching the live site from WordPress to this one
 
-Nothing here has been run on the server yet. Do it at a quiet hour and allow about an hour.
+Done on December 26, 2026. Backups are in `/root/before-static`. Kept for the way back and as a record.
 WordPress stays installed until the last step, so you can go back at any point.
 
 **Do not merge into `production` before step 1.** GitHub would start the WordPress deploy script on code that has no WordPress.
@@ -36,6 +36,7 @@ WordPress kept its settings in its own dashboard, so look at both sides.
 - Open `/etc/ttl-booking/booking.env`. Compare time zone, working hours, meeting length, minimum notice, meeting link,
   email and Slack with **WordPress > Booking settings**. Copy over anything you changed since December 9.
 - Set `OWNER_EMAIL=hello@trustedtechleader.com`. Bookings, reminders and contact messages go to this address. Add more people in `NOTIFY_EMAILS`.
+- Mail to `hello@` must leave the server: `/etc/postfix/transport` sends it to Zoho. Without that line it stays in a mailbox on the server.
 - The demo at `/demo/` uses the website chat's Gemini key. Without one it runs on fixed rules.
 - Audits take 60 minutes. Set `AUDIT_MINUTES` only if you want another length.
 - `DATA_DIR` must be `/var/lib/ttl-booking`, and `PUBLIC_SITE_URL` must be `https://trustedtechleader.com`.

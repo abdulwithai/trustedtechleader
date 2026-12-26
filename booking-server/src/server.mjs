@@ -44,7 +44,7 @@ const TOKEN_HEADER = 'x-booking-token';
 const TURNSTILE_TOKEN_MAX = 2048;
 const CAPTCHA_FAILED_MESSAGE = 'Please complete the security check and try again.';
 const CAPTCHA_UNAVAILABLE_MESSAGE =
-  'The security check is temporarily unavailable. Please try again in a few minutes or email abdul@trustedtechleader.com.';
+  'The security check is temporarily unavailable. Please try again in a few minutes or email hello@trustedtechleader.com.';
 
 /**
  * Fixed-window rate limiter keyed by string (IP).
@@ -310,7 +310,7 @@ export function createHandler({ config, service, log, now = () => Date.now(), go
           throw new ApiError(
             429,
             'booking_capacity',
-            'We are receiving a lot of bookings right now. Please try again later or email abdul@trustedtechleader.com.',
+            'We are receiving a lot of bookings right now. Please try again later or email hello@trustedtechleader.com.',
             { 'retry-after': String(reservation.retryAfterSeconds) },
           );
         }
