@@ -219,7 +219,8 @@ a:hover>.arw,button:hover>.arw,.card:hover .arw,.mi:hover .arw,.mp:hover .arw{tr
 .ttl .ft .logo{color:#FFFFFF;font-size:19px;margin-bottom:20px}
 .ttl .ft .btn{display:inline-flex;color:#FFFFFF}
 .ft .hh{font-weight:500;font-size:15px;margin-bottom:10px;min-height:48px;display:flex;align-items:center}
-.ft .btm{border-top:1px solid rgba(255,255,255,.14);padding-top:26px;padding-bottom:32px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:#A9AFC0;font-size:14px}
+.ft .btm{border-top:1px solid rgba(255,255,255,.14);padding-top:20px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;line-height:1.5;color:#A9AFC0;font-size:14px}
+.ft-at{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}.ttl .ft .btm a{font-size:inherit}
 .slip-in>div{animation:slipin .7s var(--ease)}
 @keyframes slipin{from{transform:translateY(10px)}to{transform:none}}
 .ttl .acc{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:64px;background:none;border:0;border-bottom:1px solid var(--line);padding:0;font:500 22px/1.2 'DM Sans',Arial,sans-serif;letter-spacing:-.024em;color:var(--ink);text-decoration:none;cursor:pointer;text-align:left}

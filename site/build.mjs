@@ -96,7 +96,7 @@ function publicise(html, url) {
 const pages = [];
 const header = read('partials/header.html');
 const footer = read('partials/footer.html')
-  .replace('<!-- phone -->', cfg.phone ? ` &nbsp; <a href="tel:${cfg.phone.replace(/[^+\d]/g, '')}">${esc(cfg.phone)}</a>` : '').replace('<!-- city -->', cfg.city ? `<br>${esc(cfg.city)}` : '');
+  .replace('<!-- phone -->', cfg.phone ? `<a href="tel:${cfg.phone.replace(/[^+\d]/g, '')}">${esc(cfg.phone)}</a>` : '').replace('<!-- city -->', cfg.city ? `<span>${esc(cfg.city)}</span>` : '');
 if (!cfg.city) todos.push({ url: 'every page', label: 'Address: add it to site/site.config.json (or leave it out)' });
 if (!cfg.founder.name) todos.push({ url: 'every page', label: 'Founder name: add it to site/site.config.json, so search engines know who runs the business' });
 
