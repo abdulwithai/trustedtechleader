@@ -1,0 +1,148 @@
+<!--
+url: /
+title: AI Automation for US Small Businesses | TrustedTechLeader
+description: We build AI agents, chat and voice assistants and process automation for US businesses. Your people approve the work before it counts. Free 20-minute call.
+type: home
+script: home
+-->
+<section class="hero h-hero"><div class="wrap">
+<div class="hero-h"><div class="hero-l"><h1><span>Still doing it by hand?</span><span>Your rivals aren’t.</span></h1>
+<p class="tag">Hand off the busywork. Keep the final say.</p></div>
+<div class="hero-t"><p class="lead">We build AI that reads the paperwork, drafts the replies and updates your systems. Your people approve it before it counts.</p>
+<div class="cta"><a class="btn btn-p" href="#book">Book a call<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="lnk" href="#cost">See what waiting costs<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+<div class="h-desk"><div class="h-pick"><h2>What would you hand off first?</h2>
+<ul><li><button type="button" class="on" aria-pressed="true" data-bind-class="{job0.cls}" data-bind-aria-pressed="{job0.on}" data-click="job0.pick">Retyping orders<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+<li><button type="button" aria-pressed="false" data-bind-class="{job1.cls}" data-bind-aria-pressed="{job1.on}" data-click="job1.pick">Chasing invoices<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+<li><button type="button" aria-pressed="false" data-bind-class="{job2.cls}" data-bind-aria-pressed="{job2.on}" data-click="job2.pick">Writing quotes<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+<li><button type="button" aria-pressed="false" data-bind-class="{job3.cls}" data-bind-aria-pressed="{job3.on}" data-click="job3.pick">Answering calls<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+<li><button type="button" aria-pressed="false" data-bind-class="{job4.cls}" data-bind-aria-pressed="{job4.on}" data-click="job4.pick">Sorting the inbox<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li></ul>
+<p class="sm">Pick one. See what the AI does, and what it leaves to you.</p></div>
+<div class="vidbox"><video src="@img/video" poster="@img/hero" aria-label="A shop worker takes a call while writing an order and sorting parcels" style="width:100%;height:100%;object-fit:cover;object-position:50% 34%;display:block" data-video></video>
+<button type="button" class="vbtn" aria-label="Pause video" data-click="playTap" data-bind-aria-label="{playLabel}"><svg data-show="playing" class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><svg data-show="paused" hidden class="ic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+<div class="slip slip-in" aria-live="polite">
+<div data-show="waiting"><div class="slip-h"><i class="dot"></i><ui-t data-text="jt.h">Order by email, 6:42 AM</ui-t><span class="ex">Example</span></div>
+<div class="slip-b"><ul class="h-did j0" data-bind-class="h-did {jt.j}"><li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span><ui-t data-text="jt.a">Read the email and the PDF</ui-t></span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span><ui-t data-text="jt.b">Matched 12 items to your stock list</ui-t></span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span><ui-t data-text="jt.c">Filled in the order</ui-t></span></li></ul>
+<div class="h-ask"><b><ui-t data-text="jt.ask">One item is low. Ship the other 11 today?</ui-t></b></div>
+<div class="chips"><button type="button" class="chip" data-click="approve">Approve</button><button type="button" class="chip g" data-click="back">Send back</button></div></div></div>
+<div data-show="approved" hidden><div class="slip-h"><i class="dot ok"></i>Approved by you<span class="ex">Example</span></div>
+<div class="slip-b"><span><b><ui-t data-text="jt.ok">Order entered</ui-t></b><ui-t data-text="jt.okd">11 items ship today and one follows. Nobody retyped a thing.</ui-t></span><div class="chips"><a class="lnk" href="#book" data-click="talk">Talk to us about this job<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+<div data-show="sentBack" hidden><div class="slip-h"><i class="dot back"></i>Sent back<span class="ex">Example</span></div>
+<div class="slip-b"><span><b>Nothing went out</b>It waits for your edit. You stay in charge.</span><div class="chips"><button type="button" class="chip g" data-click="reset">Try again</button></div></div></div>
+</div></div></div>
+<div class="h-num"><div><b>58%</b><p>of US small businesses say they use generative AI. In 2024 it was 40%.<span class="xs">U.S. Chamber of Commerce, Empowering Small Business report</span></p></div>
+<div><b>45%</b><p>of US consumers have asked AI for a local business. In 2025 it was 6%.<span class="xs">BrightLocal, Local Consumer Review Survey 2026</span></p></div></div>
+<div class="logos"><p class="sm">Sites and apps our team has built</p>
+<a class="lg" href="/case-studies/sendit-shipping-comparison-wordpress-seo/"><img src="@img/logo-sendit" alt="Send it"></a>
+<a class="lg" href="/case-studies/spa-fleet-rental-wordpress-woocommerce-seo/"><img src="@img/logo-spa" alt="Spa Fleet"></a>
+<a class="lg" href="/case-studies/legal-cali-multi-practice-law-firm-seo/"><img src="@img/logo-legalcali" alt="Legal Cali"></a>
+<a class="lg" href="/case-studies/aghaz-halal-investing-mobile-app/"><img src="@img/logo-aghaz" alt="Aghaz"></a>
+<a class="lg" href="/case-studies/awarded-attorneys-civil-litigation-seo/"><img src="@img/logo-awarded" alt="Awarded Attorneys"></a></div></div></section>
+
+<section id="services" class="sec"><div class="wrap"><div class="hdg rv" id="solutions"><h2>Which one sounds like you?</h2>
+<p class="lead">Start with the problem. We’ll show you what fixes it.</p></div>
+<ul class="h-sit"><li class="on" data-bind-class="{sit0.cls}"><h3><button type="button" aria-expanded="true" data-bind-aria-expanded="{sit0.on}" data-click="sit0.pick">“We type the same things all day.”<i class="pm"></i></button></h3>
+<div class="h-pane"><div class="in"><div class="pic"><img class="ph" src="@img/agents" alt="A manager on the phone at his desk with a laptop open" style="object-position:50% 30%"></div>
+<div class="bd"><b>AI agents</b><p class="sm">They read the request, check your systems and prepare the result. Then they ask for your OK.</p><a class="lnk" href="/services/ai-agents/">See AI agents<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></li>
+<li data-bind-class="{sit1.cls}"><h3><button type="button" aria-expanded="false" data-bind-aria-expanded="{sit1.on}" data-click="sit1.pick">“Calls go unanswered when we’re busy.”<i class="pm"></i></button></h3>
+<div class="h-pane"><div class="in"><div class="pic"><img class="ph" src="@img/voice" alt="A service rep with a headset talking to a customer" style="object-position:52% 25%"></div>
+<div class="bd"><b>Chat and voice assistants</b><p class="sm">They answer common questions, book appointments and pass the tricky ones to a person.</p><a class="lnk" href="/services/ai-systems/">See chat and voice assistants<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></li>
+<li data-bind-class="{sit2.cls}"><h3><button type="button" aria-expanded="false" data-bind-aria-expanded="{sit2.on}" data-click="sit2.pick">“Orders get stuck between people.”<i class="pm"></i></button></h3>
+<div class="h-pane"><div class="in"><div class="pic"><img class="ph" src="@img/automation" alt="Two people packing orders and filling in shipping paperwork" style="object-position:92% 20%"></div>
+<div class="bd"><b>Process automation</b><p class="sm">We connect the steps, from the order coming in to the invoice going out. It stops only where a person should decide.</p><a class="lnk" href="/services/process-automation/">See process automation<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></li>
+<li data-bind-class="{sit3.cls}"><h3><button type="button" aria-expanded="false" data-bind-aria-expanded="{sit3.on}" data-click="sit3.pick">“Our software is old, and we’re afraid to touch it.”<i class="pm"></i></button></h3>
+<div class="h-pane"><div class="in"><div class="pic"><img class="ph" src="@img/modern" alt="A stockroom clerk working at an older desktop computer" style="object-position:30% 35%"></div>
+<div class="bd"><b>System modernization</b><p class="sm">We replace it piece by piece and move your data over, while the business keeps running.</p><a class="lnk" href="/services/system-modernization/">See system modernization<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></li>
+<li data-bind-class="{sit4.cls}"><h3><button type="button" aria-expanded="false" data-bind-aria-expanded="{sit4.on}" data-click="sit4.pick">“Our tech team is out of time.”<i class="pm"></i></button></h3>
+<div class="h-pane"><div class="in"><div class="pic"><img class="ph" src="@img/engineers" alt="Two software engineers working side by side at a laptop" style="object-position:60% 30%"></div>
+<div class="bd"><b>AI engineers</b><p class="sm">We add engineers who build AI features inside the tools and code you already have.</p><a class="lnk" href="/services/ai-engineers/">See AI engineers<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></li>
+<li data-bind-class="{sit5.cls}"><h3><button type="button" aria-expanded="false" data-bind-aria-expanded="{sit5.on}" data-click="sit5.pick">“ChatGPT names our rivals, not us.”<i class="pm"></i></button></h3>
+<div class="h-pane"><div class="in"><div class="pic"><img class="ph" src="@img/found" alt="A shopper smiling at her phone on a city street" style="object-position:58% 30%"></div>
+<div class="bd"><b>Get Found</b><p class="sm">We help ChatGPT, Gemini, Perplexity and Google AI understand your business well enough to name it.</p><a class="lnk" href="/services/get-found/">See Get Found<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></li>
+<li data-bind-class="{sit6.cls}"><h3><button type="button" aria-expanded="false" data-bind-aria-expanded="{sit6.on}" data-click="sit6.pick">“We don’t know where to start.”<i class="pm"></i></button></h3>
+<div class="h-pane"><div class="in"><div class="pic"><img class="ph" src="@img/first" alt="A small business owner leaning on a packing box and smiling" style="object-position:55% 30%"></div>
+<div class="bd"><b>Your first AI project</b><p class="sm">Pick one job. We build it, test it beside your team and show you what changed.</p><a class="lnk" href="/services/first-ai-project/">See your first AI project<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></li></ul></div></section>
+
+<section id="day" class="h-band h-day"><div class="wrap"><div class="hdg rv"><h2>Same quote. Eight hours apart.</h2>
+<p class="lead">Two businesses get the same request at 7&nbsp;AM. Only one has handed off the busywork.</p></div>
+<div class="h-lanes"><div class="h-lane a"><i></i><span><b>Handed off</b>Quote sent 8:30 AM</span></div>
+<div class="h-lane b"><i></i><em>Still by hand</em><span>Quote sent 4:30 PM</span></div>
+<div class="h-now" style="left:60%" data-bind-style="left:{dayX}"></div></div>
+<div class="h-ticks" role="group" aria-label="Pick a time of day"><button type="button" style="left:0%" aria-pressed="false" data-bind-class="{day0.cls}" data-bind-aria-pressed="{day0.on}" data-click="day0.pick">7:00 AM</button><button type="button" style="left:15%" aria-pressed="false" data-bind-class="{day1.cls}" data-bind-aria-pressed="{day1.on}" data-click="day1.pick">8:30 AM</button><button type="button" style="left:30%" aria-pressed="false" data-bind-class="{day2.cls}" data-bind-aria-pressed="{day2.on}" data-click="day2.pick">10 AM</button><button type="button" style="left:60%" class="on" aria-pressed="true" data-bind-class="{day3.cls}" data-bind-aria-pressed="{day3.on}" data-click="day3.pick">1:00 PM</button><button type="button" style="left:95%" aria-pressed="false" data-bind-class="{day4.cls}" data-bind-aria-pressed="{day4.on}" data-click="day4.pick">4:30 PM</button></div>
+<div class="h-then" aria-live="polite"><div><p class="sm"><ui-t data-text="dt.name">The phone</ui-t>, handed off</p><b><ui-t data-text="dt.g2">Visit booked</ui-t></b><p class="sm"><ui-t data-text="dt.auto">The assistant answers and books the visit.</ui-t></p></div>
+<div><p class="sm"><ui-t data-text="dt.name">The phone</ui-t>, still by hand</p><b><ui-t data-text="dt.g1">Voicemail</ui-t></b><p class="sm"><ui-t data-text="dt.hand">The customer calls at lunch. Nobody picks up.</ui-t></p></div></div>
+<p class="xs" style="margin-top:32px">An example day, not a client story. In both businesses, a person decides what goes out.</p></div></section>
+
+<section id="cost" class="sec"><div class="wrap"><div class="cost dark rv"><div class="cost-in"><h2>What is waiting costing you?</h2>
+<p class="lead">Put in your own numbers. This is time you already pay for.</p>
+<div class="rng"><label for="r-ppl">People doing repeat work</label><output for="r-ppl"><ui-t data-text="pplT">4</ui-t></output><input id="r-ppl" type="range" min="1" max="25" step="1" value="4" data-bind-value="{ppl}" data-input="pplSet"></div>
+<div class="rng"><label for="r-hrs">Hours each, per week</label><output for="r-hrs"><ui-t data-text="hrsT">6</ui-t></output><input id="r-hrs" type="range" min="1" max="20" step="1" value="6" data-bind-value="{hrs}" data-input="hrsSet"></div>
+<div class="rng"><label for="r-pay">Average pay per hour</label><output for="r-pay"><ui-t data-text="payT">$28</ui-t></output><input id="r-pay" type="range" min="15" max="90" step="1" value="28" data-bind-value="{pay}" data-input="paySet"></div></div>
+<div class="cost-out" aria-live="polite"><p class="sm">Every year, on work that repeats</p>
+<p class="big"><ui-t data-text="costYear">$33,600</ui-t></p>
+<p class="big2"><ui-t data-text="hoursYear">1,200</ui-t> hours</p>
+<div class="tri"><p><b><ui-t data-text="costMonth">$2,800</ui-t></b><span>each month you wait</span></p>
+<p><b><ui-t data-text="weeksYear">30</ui-t></b><span>full work weeks a year</span></p></div>
+<a class="btn btn-p" href="#book">Book a call<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="xs">Simple math: people × hours × pay × 50 weeks. AI won’t take all of it. On the call, we’ll tell you how much it could.</p></div></div></div></section>
+
+
+<section id="industries" class="sec"><div class="wrap"><div class="hdg rv"><h2>We start with how your industry works</h2>
+<p class="lead">The paperwork looks alike. Who has to sign off doesn’t.</p></div>
+<div class="h-ind"><a href="/industries/healthcare/"><img class="ph" src="@img/healthcare" alt="A patient checking in at a clinic front desk" style="object-position:70% 50%"><span class="nm" aria-hidden="true">Healthcare</span><span class="bd"><b>Healthcare</b><span>Intake forms, reminders and front desk calls.</span><span>Your clinicians make every care decision.</span><em>See the jobs<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span></a><a href="/industries/insurance/"><img class="ph" src="@img/insurance" alt="An insurance agent with a headset reading a form at a desk" style="object-position:50% 40%"><span class="nm" aria-hidden="true">Insurance</span><span class="bd"><b>Insurance</b><span>Quotes, renewals and certificates.</span><span>Your licensed staff give the advice.</span><em>See the jobs<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span></a><a href="/industries/logistics/"><img class="ph" src="@img/logistics" alt="A warehouse worker checking stock on a tablet" style="object-position:70% 40%"><span class="nm" aria-hidden="true">Logistics and supply chain</span><span class="bd"><b>Logistics and supply chain</b><span>Orders, bookings and “where is it?” calls.</span><span>Your dispatcher approves every change.</span><em>See the jobs<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span></a><a href="/industries/professional-services/"><img class="ph" src="@img/professional" alt="Colleagues reviewing documents around a table" style="object-position:40% 50%"><span class="nm" aria-hidden="true">Professional services</span><span class="bd"><b>Professional services</b><span>Client intake, documents and follow-ups.</span><span>Your professionals sign off on the work.</span><em>See the jobs<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span></a><a href="/industries/financial-services/"><img class="ph" src="@img/finance" alt="A bookkeeper working through a stack of statements" style="object-position:40% 50%"><span class="nm" aria-hidden="true">Finance</span><span class="bd"><b>Finance</b><span>Statements, invoices and month-end.</span><span>Nothing gets paid until a person says yes.</span><em>See the jobs<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span></a><a href="/industries/manufacturing/"><img class="ph" src="@img/manufacturing" alt="Three plant workers in hard hats looking at a tablet" style="object-position:50% 50%"><span class="nm" aria-hidden="true">Manufacturing</span><span class="bd"><b>Manufacturing</b><span>Quotes, purchase orders and job paperwork.</span><span>Your team checks the specs and the price.</span><em>See the jobs<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span></a><a href="/industries/real-estate/"><img class="ph" src="@img/realestate" alt="An agent opening the front door to a buyer" style="object-position:70% 50%"><span class="nm" aria-hidden="true">Real estate</span><span class="bd"><b>Real estate</b><span>Inquiries, showings and listing details.</span><span>Your agent reads every listing first.</span><em>See the jobs<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span></a></div></div></section>
+
+<section id="founder" class="sec"><div class="wrap"><div class="h-way"><div class="l"><h2>From first call to finished job</h2>
+<p class="lead">One job at a time, with your team involved at every step.</p><a class="btn btn-p" href="#book">Book a call<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<div class="h-who" data-todo><div class="slot pslot" data-todo data-picture-slot style="width:100%;aspect-ratio:5/6">Photo F1: founder portrait</div>
+<div><blockquote>“Tell me about the job your team dreads. If AI shouldn’t do it, I’ll say so.”</blockquote><p class="sm">Abdul Rahman<br>Founder, Trusted Tech Leader</p></div></div></div>
+<ol class="h-steps"><li><span class="n">1</span><div><h3>Talk</h3>
+<p class="sm">You describe the work that eats your team’s week. We ask how it’s done today.</p></div></li>
+<li><span class="n">2</span><div><h3>Choose one job</h3>
+<p class="sm">We agree on the job, the price and how we’ll both know it worked.</p></div></li>
+<li><span class="n">3</span><div><h3>Build beside your team</h3>
+<p class="sm">The AI’s drafts run next to the real work until your team trusts them.</p></div></li>
+<li><span class="n">4</span><div><h3>Switch it on</h3>
+<p class="sm">Your person takes over the approvals. You can change it, pause it or turn it off.</p></div></li></ol></div></div></section>
+
+<section id="get-found" class="h-band h-found"><div class="wrap g"><div class="gf-v"><div class="pic"><img class="ph" src="@img/shop" alt="A shop owner in an apron talking with a customer across the counter" style="object-position:82% 30%"></div>
+<div class="ans" aria-live="polite"><div class="seg" role="group" aria-label="Compare answers"><button type="button" aria-pressed="true" data-bind-aria-pressed="{gNow}" data-click="gNowTap">Today</button><button type="button" aria-pressed="false" data-bind-aria-pressed="{gGoal}" data-click="gGoalTap">The goal</button></div><span class="q">Who’s a good custom framer near downtown Raleigh?</span>
+<span data-show="gNow" class="a">Two shops come up often: <b>Competitor A</b> for quick turnaround, and <b>Competitor B</b> for walk-ins.</span><span data-show="gGoal" hidden class="a">A few local shops stand out. <mark>Your business</mark> is known for quick turnaround and takes walk-ins on weekdays.</span>
+<span data-show="gNow" class="st"><i class="dot back"></i>You weren’t mentioned<span>Example</span></span><span data-show="gGoal" hidden class="st"><i class="dot ok"></i>You’re in the answer<span>Example</span></span></div></div>
+<div class="t"><h2>AI is already recommending someone. Is it you?</h2>
+<p class="lead">People used to scroll through links. Now they ask a question and get a few names. If yours isn’t one of them, you never hear about the job.</p>
+<ul><li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>We ask the AI tools what your buyers ask, and show you who they name.</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>We fix what they read: your site, listings, reviews and business facts.</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>Then we check again, and show you the before and after.</span></li></ul><a class="btn btn-o" href="/services/get-found/">See how Get Found works<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="xs">No one can guarantee what an AI tool will say.</p></div></div></section>
+
+<!-- block: past-builds -->
+
+<section data-todo id="proof" class="sec"><div class="wrap"><div class="hdg rv"><h2>Don’t take our word for it</h2>
+<p class="lead">[Held for real clients, in their own words]</p></div>
+<div class="three"><div class="pf rv"><p class="k">Proof 2: video</p>
+<div><h3>[Client video]</h3>
+<p class="sm">A real client on camera: the job they handed off and what their week looks like now.</p></div></div>
+<div class="pf rv"><p class="k">Proof 3: result</p>
+<div><h3>[Client result]</h3>
+<p class="sm">One job, before and after, in the client’s own numbers and with their permission.</p></div></div>
+<div class="pf rv"><p class="k">Proof 4: review</p>
+<div><h3>[Client review]</h3>
+<p class="sm">A short quote with full name, role, company and a link to the source.</p></div></div></div></div></section>
+
+
+<section id="safe" class="h-band h-safe dark"><div class="wrap"><div class="g"><h2>Already using AI? See what it can reach.</h2>
+<div class="t"><p class="lead">Connect the things you use. Then see what one trick email could do with them.</p>
+<div class="cta"><a class="btn" href="/services/ai-security/#book">Get a free security audit<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="lnk" href="/security-updates/">Latest security update<svg class="ic arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+<div class="r-map"><div class="r-g"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="on" d="M50 50C42 50 42 16.67 34 16.67" data-bind-class="{r0.cls}"/><path d="M50 50C42 50 42 50 34 50" data-bind-class="{r1.cls}"/><path d="M50 50C42 50 42 83.33 34 83.33" data-bind-class="{r2.cls}"/><path class="on" d="M50 50C58 50 58 16.67 66 16.67" data-bind-class="{r3.cls}"/><path d="M50 50C58 50 58 50 66 50" data-bind-class="{r4.cls}"/><path d="M50 50C58 50 58 83.33 66 83.33" data-bind-class="{r5.cls}"/></svg><div class="r-c"><button type="button" role="switch" class="r-n on" aria-checked="true" data-bind-class="r-n {r0.cls}" data-bind-aria-checked="{r0.on}" data-click="r0.tap"><b>Your email</b><i></i><span><ui-t data-text="r0.t">Sends mail in your name</ui-t></span></button><button type="button" role="switch" class="r-n" aria-checked="false" data-bind-class="r-n {r1.cls}" data-bind-aria-checked="{r1.on}" data-click="r1.tap"><b>Payments</b><i></i><span><ui-t data-text="r1.t">Not connected</ui-t></span></button><button type="button" role="switch" class="r-n" aria-checked="false" data-bind-class="r-n {r2.cls}" data-bind-aria-checked="{r2.on}" data-click="r2.tap"><b>Your website</b><i></i><span><ui-t data-text="r2.t">Not connected</ui-t></span></button></div>
+<div class="r-m"><svg class="ic" aria-hidden="true" width="32" height="32" viewBox="0 0 24 24"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M6 5h12l2 8v6H4v-6z"/><path d="M9 9.500l2 2 4-4"/></svg><b>Your AI agent</b></div>
+<div class="r-c"><button type="button" role="switch" class="r-n on" aria-checked="true" data-bind-class="r-n {r3.cls}" data-bind-aria-checked="{r3.on}" data-click="r3.tap"><b>Customer list</b><i></i><span><ui-t data-text="r3.t">Copies names and phone numbers</ui-t></span></button><button type="button" role="switch" class="r-n" aria-checked="false" data-bind-class="r-n {r4.cls}" data-bind-aria-checked="{r4.on}" data-click="r4.tap"><b>Shared files</b><i></i><span><ui-t data-text="r4.t">Not connected</ui-t></span></button><button type="button" role="switch" class="r-n" aria-checked="false" data-bind-class="r-n {r5.cls}" data-bind-aria-checked="{r5.on}" data-click="r5.tap"><b>Calendar</b><i></i><span><ui-t data-text="r5.t">Not connected</ui-t></span></button></div></div>
+<div class="r-b"><p aria-live="polite"><ui-t data-text="rcH">One trick email could reach 2 of 6 things.</ui-t></p><button type="button" role="switch" class="r-ap" aria-checked="false" data-bind-aria-checked="{apOn}" data-click="apTap"><b>Make it ask a person first</b><i></i></button></div></div>
+<p class="xs">A made-up example. Asking a person lowers the risk. It doesn’t make an agent impossible to fool.</p></div></section>
+
+<!-- block: home-questions -->
+
+<section id="book" class="sec last"><div class="wrap"><div class="bk"><div><h2>Be the one they have to catch up with</h2>
+<p class="lead" style="margin-top:20px">Start with one job. Tell us which one, and we’ll come to the call with ideas.</p>
+<ul class="exp"><li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>You talk to the founder, not a sales team.</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>We look at how the job is done today.</span></li>
+<li><svg class="ic" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg><span>You leave knowing if AI is a good fit, and what we’d try first.</span></li></ul></div>
+<!-- form: Example: retyping orders from email into our system --></div></div></section>

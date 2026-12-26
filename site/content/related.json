@@ -1,0 +1,273 @@
+{
+ "services": {
+  "ai-agents": [
+   "Where this shows up",
+   [
+    "case:supplier-catalog-sync-platform",
+    "case:ai-social-carousel-content-pipeline",
+    "trade:insurance",
+    "trade:logistics",
+    "service:ai-security"
+   ]
+  ],
+  "first-ai-project": [
+   "Before you pick a job",
+   [
+    "post:questions-before-hiring-a-marketing-partner",
+    "case:ro-plant-monitoring-system",
+    "trade:professional-services",
+    "trade:construction"
+   ]
+  ],
+  "ai-engineers": [
+   "What our team has built",
+   [
+    "case:wellness-training-platform-apps-cms-ai",
+    "case:ai-textbook-study-reader",
+    "case:ai-video-content-workflow-mcp-server",
+    "trade:software"
+   ]
+  ],
+  "ai-systems": [
+   "Where missed calls hurt",
+   [
+    "post:gohighlevel-missed-call-text-back",
+    "trade:plumbing",
+    "trade:dental",
+    "trade:med-spas"
+   ]
+  ],
+  "process-automation": [
+   "Paperwork we’ve worked on",
+   [
+    "case:ro-plant-monitoring-system",
+    "case:property-direct-mail-and-tax-payment-platform",
+    "trade:distribution",
+    "trade:3d-additive-manufacturing"
+   ]
+  ],
+  "system-modernization": [
+   "Systems we’ve built",
+   [
+    "case:multi-tenant-pharmacy-erp-pos",
+    "case:travel-membership-crm-tour-manifest-payments",
+    "trade:manufacturing",
+    "trade:packaging"
+   ]
+  ],
+  "ai-security": [
+   "If you hold other people’s records",
+   [
+    "updates",
+    "trade:healthcare",
+    "trade:law-firms",
+    "trade:financial-services"
+   ]
+  ],
+  "get-found": [
+   "Things you can check yourself",
+   [
+    "post:seo-geo-aeo-small-business",
+    "post:google-business-profile-checklist",
+    "trade:family-law",
+    "trade:chiropractic"
+   ]
+  ],
+  "crm-setup-and-management": [
+   "Before you choose a CRM",
+   [
+    "post:gohighlevel-missed-call-text-back",
+    "post:how-a-month-to-month-marketing-plan-works",
+    "trade:real-estate",
+    "trade:remodeling"
+   ]
+  ],
+  "automation": [
+   "Start with the follow-up",
+   [
+    "post:gohighlevel-missed-call-text-back",
+    "post:how-a-month-to-month-marketing-plan-works",
+    "trade:energy-renewables",
+    "trade:diesel-oil-gas"
+   ]
+  ]
+ },
+ "cases": {
+  "multi-tenant-pharmacy-erp-pos": [
+   "service:system-modernization",
+   "trade:healthcare"
+  ],
+  "ro-plant-monitoring-system": [
+   "service:process-automation",
+   "trade:industrial"
+  ],
+  "property-direct-mail-and-tax-payment-platform": [
+   "service:process-automation",
+   "trade:real-estate"
+  ],
+  "membership-sales-crm-and-billing": [
+   "service:crm-setup-and-management",
+   "service:system-modernization"
+  ],
+  "travel-membership-crm-tour-manifest-payments": [
+   "service:crm-setup-and-management",
+   "service:system-modernization"
+  ],
+  "cafe-ordering-loyalty-mobile-app-and-admin": [
+   "service:ai-engineers",
+   "service:system-modernization"
+  ],
+  "wellness-training-platform-apps-cms-ai": [
+   "service:ai-engineers",
+   "service:ai-systems"
+  ],
+  "supplier-catalog-sync-platform": [
+   "service:process-automation",
+   "trade:distribution"
+  ],
+  "ai-textbook-study-reader": [
+   "service:ai-engineers",
+   "service:first-ai-project"
+  ],
+  "ai-social-carousel-content-pipeline": [
+   "service:ai-agents",
+   "service:first-ai-project"
+  ],
+  "ai-video-content-workflow-mcp-server": [
+   "service:ai-agents",
+   "service:ai-engineers"
+  ],
+  "programmatic-seo-page-generation-saas": [
+   "service:ai-engineers",
+   "post:seo-geo-aeo-small-business"
+  ],
+  "self-hosted-screen-recorder-extension": [
+   "service:ai-engineers",
+   "trade:software"
+  ],
+  "trading-card-tv-live-auction-marketplace-app": [
+   "service:ai-engineers",
+   "trade:software"
+  ],
+  "innercise-breathwork-studio-booking-app": [
+   "service:ai-engineers",
+   "service:ai-systems"
+  ],
+  "aghaz-halal-investing-mobile-app": [
+   "service:ai-engineers",
+   "trade:financial-services"
+  ],
+  "multi-platform-short-video-publisher": [
+   "service:process-automation",
+   "service:ai-engineers"
+  ],
+  "local-first-outreach-crm": [
+   "service:crm-setup-and-management",
+   "service:automation"
+  ],
+  "legal-cali-multi-practice-law-firm-seo": [
+   "trade:law-firms",
+   "service:get-found"
+  ],
+  "awarded-attorneys-civil-litigation-seo": [
+   "trade:law-firms",
+   "service:get-found"
+  ],
+  "wade-litigation-location-pages-seo": [
+   "trade:family-law",
+   "service:get-found"
+  ],
+  "california-probate-attorneys-niche-seo": [
+   "trade:law-firms",
+   "service:get-found"
+  ],
+  "california-civil-attorneys-service-page-seo": [
+   "trade:law-firms",
+   "service:get-found"
+  ],
+  "spa-fleet-rental-wordpress-woocommerce-seo": [
+   "service:ai-systems",
+   "service:automation"
+  ],
+  "sendit-shipping-comparison-wordpress-seo": [
+   "trade:logistics",
+   "service:process-automation"
+  ],
+  "phone-parts-nz-woocommerce-store": [
+   "trade:distribution",
+   "service:process-automation"
+  ]
+ },
+ "trades": {
+  "roofing": [
+   "post:gohighlevel-missed-call-text-back"
+  ],
+  "hvac": [
+   "post:gohighlevel-missed-call-text-back"
+  ],
+  "plumbing": [
+   "post:gohighlevel-missed-call-text-back"
+  ],
+  "electricians": [
+   "post:gohighlevel-missed-call-text-back"
+  ],
+  "foundation-repair": [
+   "post:gohighlevel-missed-call-text-back"
+  ],
+  "remodeling": [
+   "post:google-business-profile-checklist"
+  ],
+  "dental": [
+   "post:google-business-profile-checklist"
+  ],
+  "chiropractic": [
+   "post:google-business-profile-checklist"
+  ],
+  "orthodontists": [
+   "post:google-business-profile-checklist"
+  ],
+  "med-spas": [
+   "post:google-business-profile-checklist"
+  ],
+  "healthcare": [
+   "case:multi-tenant-pharmacy-erp-pos",
+   "service:ai-security"
+  ],
+  "law-firms": [
+   "case:legal-cali-multi-practice-law-firm-seo",
+   "service:ai-security"
+  ],
+  "family-law": [
+   "case:wade-litigation-location-pages-seo"
+  ],
+  "real-estate": [
+   "case:property-direct-mail-and-tax-payment-platform"
+  ],
+  "financial-services": [
+   "case:aghaz-halal-investing-mobile-app",
+   "service:ai-security"
+  ],
+  "software": [
+   "case:self-hosted-screen-recorder-extension",
+   "service:ai-security"
+  ],
+  "logistics": [
+   "case:sendit-shipping-comparison-wordpress-seo"
+  ],
+  "distribution": [
+   "case:supplier-catalog-sync-platform"
+  ],
+  "industrial": [
+   "case:supplier-catalog-sync-platform"
+  ],
+  "professional-services": [
+   "case:membership-sales-crm-and-billing"
+  ],
+  "medical-practices": [
+   "service:ai-security"
+  ],
+  "insurance": [
+   "service:ai-security"
+  ]
+ }
+}
