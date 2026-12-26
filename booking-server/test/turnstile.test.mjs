@@ -272,7 +272,7 @@ test('enabled: an unavailable check is 503 captcha_unavailable with the email fa
     assert.equal(body.error, 'captcha_unavailable');
     assert.equal(
       body.message,
-      'The security check is temporarily unavailable. Please try again in a few minutes or email abdul@trustedtechleader.com.',
+      'The security check is temporarily unavailable. Please try again in a few minutes or email hello@trustedtechleader.com.',
     );
   } finally {
     await srv.close();
