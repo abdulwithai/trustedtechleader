@@ -7,6 +7,7 @@
     "case:ai-social-carousel-content-pipeline",
     "trade:insurance",
     "trade:logistics",
+    "trade:manufacturing",
     "service:ai-security"
    ]
   ],
@@ -42,6 +43,7 @@
    [
     "case:ro-plant-monitoring-system",
     "case:property-direct-mail-and-tax-payment-platform",
+    "trade:manufacturing",
     "trade:distribution",
     "trade:3d-additive-manufacturing"
    ]
