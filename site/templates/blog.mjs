@@ -59,7 +59,7 @@ export function blogHub({ posts, updates }) {
 
 export function post(p, { cfg, posts }) {
   const { html, toc } = markdown(p.md);
-  const by = cfg.founder.name ? `By ${esc(cfg.founder.name)}, founder` : `By the team at ${cfg.legalName}`;
+  const by = cfg.founder.name ? `By ${esc(cfg.founder.name)}, founder` : `By the team at ${cfg.name}`;
   const upd = p.dateModified > p.datePublished ? `Updated <time datetime="${p.dateModified}">${longDate(p.dateModified)}</time>` : `<time datetime="${p.datePublished}">${longDate(p.datePublished)}</time>`;
   const others = newest(posts).filter((x) => x.slug !== p.slug), more = [...others.filter((x) => x.category === p.category), ...others.filter((x) => x.category !== p.category)].slice(0, 2);
   return [

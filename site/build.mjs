@@ -140,7 +140,7 @@ function page(p) {
 <meta property="og:description" content="${esc(p.description)}">
 <meta property="og:url" content="${p.canonical}">
 <meta property="og:image" content="${share}">
-<meta property="og:image:alt" content="${esc(p.imageAlt ?? 'Trusted Tech Leader: hand off the busywork, keep the final say')}">
+<meta property="og:image:alt" content="${esc(p.imageAlt ?? 'TrustedTechLeader: hand off the busywork, keep the final say')}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(p.title)}">
 <meta name="twitter:description" content="${esc(p.description)}">
@@ -230,7 +230,7 @@ page({ url: '/privacy-choices/', type: 'legal', title: 'Your Privacy Choices | T
 page({ url: '/book/', title: 'Book a Free 20-Minute Call | TrustedTechLeader', description: 'Pick a time for a free 20-minute call. Tell us the job that eats your team’s week, and leave with a clear first step. No pitch deck.', type: 'book', body: bookPage(cfg), css: ['booking'], js: ['api', 'booking'], modified: cfg.updated });
 page({ url: '/book/security-audit/', title: 'Book a Free AI Security Audit | TrustedTechLeader', description: 'Pick a time for a free 60-minute AI security audit. You share your screen, we go through your AI tools with you, and you get a written list of what to fix first.', type: 'book', body: bookPage(cfg, 'audit'), css: ['booking'], js: ['api', 'booking'], modified: cfg.updated });
 page({ url: '/book/manage/', type: 'utility', robots: 'noindex, follow', body: managePage(cfg), css: ['booking'], js: ['api', 'booking', 'manage'] });
-page({ url: '/unsubscribe/', title: 'Unsubscribe | TrustedTechLeader', description: 'Stop emails from Trusted Tech Leader.', type: 'utility', robots: 'noindex, nofollow', body: hub.unsubscribe(cfg) });
+page({ url: '/unsubscribe/', title: 'Unsubscribe | TrustedTechLeader', description: 'Stop emails from TrustedTechLeader.', type: 'utility', robots: 'noindex, nofollow', body: hub.unsubscribe(cfg) });
 page({ url: '/404.html', title: 'Page not found | TrustedTechLeader', description: 'This page isn’t here. Find our services, industries or book a call.', type: 'utility', robots: 'noindex, follow', body: hub.notFound() });
 
 /* ---------- sitemap, robots, feed, llms.txt ---------- */
@@ -247,7 +247,7 @@ const ups = newest(data.updates).filter((u) => u.status === 'published');
 if (ups.length) w('security-updates/feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>AI security updates from TrustedTechLeader</title>\n<link>${cfg.url}/security-updates/</link>\n<description>What went wrong with AI tools and what a small business should do.</description>\n<language>en-US</language>\n<lastBuildDate>${rfc(ups.map((u) => u.dateModified).sort().at(-1))}</lastBuildDate>\n<atom:link href="${cfg.url}/security-updates/feed.xml" rel="self" type="application/rss+xml"/>\n${ups.map((u) => `<item><title>${esc(u.title)}</title><link>${cfg.url}${urlOf(u)}</link><guid isPermaLink="true">${cfg.url}${urlOf(u)}</guid><pubDate>${rfc(u.datePublished)}</pubDate><description>${esc(u.description)}</description></item>`).join('\n')}\n</channel>\n</rss>\n`);
 const short = (p) => p.title.replace(/ \| TrustedTechLeader$/, '');
 const list = (t, f) => !listed.some(f) ? '' : `## ${t}\n\n${listed.filter(f).map((p) => `- [${short(p)}](${p.canonical}): ${p.description}`).join('\n')}\n`;
-w('llms.txt', `# Trusted Tech Leader
+w('llms.txt', `# TrustedTechLeader
 
 > ${cfg.description}
 

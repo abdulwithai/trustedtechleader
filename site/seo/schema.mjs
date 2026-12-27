@@ -7,7 +7,7 @@ export function graph(p, { cfg, posts, cases }) {
   const U = cfg.url, org = { '@id': U + '/#organization' }, site = { '@id': U + '/#website' }, self = p.canonical;
   const list = [
     {
-      '@type': 'Organization', ...org, name: cfg.legalName, alternateName: [cfg.name, 'TTL'], url: U + '/', description: cfg.description, email: cfg.email,
+      '@type': 'Organization', ...org, name: cfg.name, alternateName: [cfg.legalName, 'TTL'], url: U + '/', description: cfg.description, email: cfg.email,
       ...(cfg.address && { address: { '@type': 'PostalAddress', ...cfg.address } }),
       ...(cfg.phone && { telephone: cfg.phone }),
       ...(cfg.founder.name && { founder: { '@type': 'Person', name: cfg.founder.name, ...(cfg.founder.linkedin && { sameAs: cfg.founder.linkedin }) } }),
@@ -16,7 +16,7 @@ export function graph(p, { cfg, posts, cases }) {
       contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: cfg.email, url: U + '/contact/', areaServed: 'US', availableLanguage: 'en' },
       knowsAbout: ['AI agents', 'AI chat and voice assistants', 'Business process automation', 'Legacy system modernization', 'Answer engine optimization', 'CRM setup', 'Marketing automation'],
     },
-    { '@type': 'WebSite', ...site, url: U + '/', name: cfg.legalName, alternateName: cfg.name, inLanguage: 'en-US', publisher: org },
+    { '@type': 'WebSite', ...site, url: U + '/', name: cfg.name, alternateName: cfg.legalName, inLanguage: 'en-US', publisher: org },
   ];
   if (p.type === 'utility') return { '@context': 'https://schema.org', '@graph': list };
 
