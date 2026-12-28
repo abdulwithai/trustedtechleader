@@ -12,11 +12,12 @@ You need Node 22 or newer. The site itself installs nothing.
 | `site/content/blog.json`, `site/content/blog/` | The blog: facts about each article, and the articles |
 | `site/content/privacy.html`, `terms.html` | The legal wording. The "In short" notes are in `site/templates/legal.mjs`: change both together |
 | `site/templates/`, `site/partials/` | Page layouts, header, footer, proof sections |
+| `site/build/` | The parts of the build: pictures, placeholders, page shell, feeds |
 | `site/seo/` | The code search engines and AI assistants read, and the record of the old site's addresses |
 | `site/assets/` | Styles, scripts, fonts, pictures |
 | `public/` | Files copied to the site as they are |
 | `booking-server/` | The small service behind the booking calendar |
-| `deploy/` | Server setup, and `GO-LIVE.md` for the switch from WordPress |
+| `deploy/` | The deploy script and nginx files for the server. See `deploy/README.md` |
 | `dist/` | The finished site. Made by the build, so never edit it |
 
 ## Everyday commands
@@ -113,6 +114,6 @@ They share one front page, `/blog/`. The security updates are a series inside it
 
 Every pull request runs the build, all checks and the booking tests on GitHub (`.github/workflows/check.yml`).
 Merging into `production` runs `deploy/deploy.sh` on the server. If the build or a check fails, the live site stays as it is.
-**The first time, follow `deploy/GO-LIVE.md` before you merge.**
+How deploys work, and the server notes, are in `deploy/README.md`.
 
 The old WordPress and Next.js versions are in the git history (`299d7ac` and the branch `legacy/nextjs-static`).

@@ -10,7 +10,7 @@ import { createDemo } from './demo.mjs';
 
 /**
  * Website chat (Zoho SalesIQ-style): a visitor widget on the site, an automatic bot, live replies from the owner
- * in the CRM Inbox, and every chat becomes (or updates) a lead. See docs/chat.md.
+ * in the CRM Inbox, and every chat becomes (or updates) a lead.
  *
  * Public routes (under /api/booking): start, send, poll (GET, token in the X-Chat-Token header), identify.
  * CRM routes (under /crm/api, signed in): conversations list and detail, reply, status, bot settings, AI key settings.
