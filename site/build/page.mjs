@@ -5,6 +5,7 @@ import { blocks } from '../templates/blocks.mjs';
 import { form } from '../templates/parts.mjs';
 import { withoutUpdates } from '../templates/updates.mjs';
 import { renderDocument } from './document.mjs';
+import { textsFor } from '../texts.mjs';
 
 /**
  * Returns page(p). p is a page declaration: url, title, description, body (with <!-- block -->, <!-- form -->
@@ -23,6 +24,7 @@ export function createPageWriter({ cfg, data, live, ctx, read, out, preview: PRE
   return function page(p) {
     const old = live[p.url];
     p.title ??= old?.title; p.description ??= old?.description;
+    Object.assign(p, textsFor(p.url, 'title', 'description'));  // site/content/page-texts.json
     if (!p.title || !p.description) throw new Error('Title or description missing: ' + p.url);
     p.robots ??= 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     p.canonical = cfg.url + p.url;
