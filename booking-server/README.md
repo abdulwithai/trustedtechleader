@@ -30,6 +30,11 @@ Both modes have the same reminder job, the same HTTP API, and the same email and
 | `src/notify-email.mjs`, `src/notify-slack.mjs`, `src/templates.mjs` | Notifications. All user input is escaped |
 | `src/google.mjs`, `src/calendars.mjs`, `src/auth-monitor.mjs` | Google client, calendar id resolution, token health check (Google mode only) |
 | `src/config.mjs`, `src/validate.mjs` | Env parsing and request validation |
+| `src/crm/` | CRM login (scrypt passwords, session tokens, login throttle), CRM request handler and lead store |
+| `src/features/` | CRM add-ons: forms, website chat and campaigns, each in its own folder. Loaded only when the CRM is on |
+| `src/zoho-auth.mjs` | Zoho access tokens, made from the refresh token |
+| `src/zoho-calendar.mjs`, `src/zoho-calendar-sync.mjs` | Zoho Calendar API client, and the sync that writes each booking to the owner's calendar |
+| `src/turnstile.mjs` | Cloudflare Turnstile check for booking, contact and form submissions (only when both keys are set) |
 | `scripts/google-auth.mjs` | One-time helper that prints a Google refresh token (Google mode only) |
 | `test/` | `node:test` suite. No network access |
 | `.env.example` | All variables with comments |
@@ -40,7 +45,7 @@ Both modes have the same reminder job, the same HTTP API, and the same email and
 cd booking-server
 npm install
 npm start            # listens on 127.0.0.1:9300, bookings go to ./data/bookings.json
-npm test             # 143 tests, no network
+npm test             # no network
 ```
 
 Check it:
@@ -204,7 +209,7 @@ Open the printed URL, sign in with the owner account, and approve. Paste the pri
 
 ### Campaigns (optional, CRM feature)
 
-Set in `.env` (all optional; defaults in `docs/campaigns.md`):
+Set in `.env` (all optional; defaults in `src/features/campaigns/settings.mjs`):
 
 - `CAMPAIGN_MAX_PER_HOUR`: emails sent per rolling hour, 1 to 300 (default 30).
 - `CAMPAIGN_SENDER_ADDRESS_LINE`: postal address in every email footer (CAN-SPAM). Empty means campaign and review emails are held, not sent.
@@ -253,7 +258,7 @@ On startup, and every 6 hours, the service refreshes the Google token. On failur
 
 ## Production
 
-The service runs under systemd and listens only on `127.0.0.1:9300`. The reverse proxy forwards `/api/booking/*` to it, so the static site and the API share one origin (the CSP in `public/_headers` requires this).
+The service runs under systemd and listens only on `127.0.0.1:9300`. The reverse proxy forwards `/api/booking/*` to it, so the static site and the API share one origin (the CSP in `deploy/nginx/ttl-headers.conf` requires this).
 
 Create the service user, the data directory and the code location:
 
@@ -274,7 +279,7 @@ Wants=network-online.target
 
 [Service]
 User=trustedtechleader
-WorkingDirectory=/opt/trustedtechleader/repo/booking-server
+WorkingDirectory=/opt/trustedtechleader/site-repo/booking-server
 EnvironmentFile=/etc/ttl-booking/booking.env
 # Use the output of `which node`; Node 22 or newer is required.
 ExecStart=/usr/bin/node src/server.mjs
@@ -319,7 +324,7 @@ The service trusts `X-Forwarded-For` only when the connection comes from loopbac
 
 ### Deploying (production)
 
-Merging to the `production` branch runs `.github/workflows/deploy-production.yml`. It SSHes into the VPS and runs `/opt/trustedtechleader/deploy.sh`, which pulls `origin/production` into `/opt/trustedtechleader/repo`, builds the site into `/var/www/trustedtechleader.com`, runs `npm ci --omit=dev` in `booking-server`, runs `sudo systemctl restart ttl-booking`, and checks `127.0.0.1:9300/api/booking/health`.
+Merging to the `production` branch runs `.github/workflows/deploy-production.yml`. It SSHes into the VPS and runs `/opt/trustedtechleader/deploy.sh`, which pulls `origin/production` into `/opt/trustedtechleader/site-repo`, builds the site into `/var/www/trustedtechleader.com`, runs `npm ci --omit=dev` in `booking-server`, runs `sudo systemctl restart ttl-booking`, and checks `127.0.0.1:9300/api/booking/health`.
 
 The CRM is the same Node process, served at `crm.trustedtechleader.com` through an nginx proxy to `127.0.0.1:9300/crm/`. One merge deploys both.
 
@@ -352,8 +357,8 @@ What it does:
 
 The CRM features are plug-ins in `src/features/`. They load only when the CRM is on, and they share the lead store.
 
-- **Forms** ([docs/forms.md](docs/forms.md)): build forms in the CRM and embed them with `CrmForm`, or use the hosted page `/f/<slug>` on the site. Each submission becomes a lead. Public submissions use the `forms` limiter.
-- **Website chat** ([docs/chat.md](docs/chat.md)): a chat widget on the site, with an automatic bot and live replies in the CRM Inbox. Each visitor email becomes a lead. The widget sends its poll token in the `X-Chat-Token` header.
+- **Forms** (`src/features/forms/`): build forms in the CRM. The static site has no page that shows them yet: `/f/` addresses forward to `/contact/`, and the `CrmForm` code the CRM offers was for the old Next.js site. Each submission becomes a lead. Public submissions use the `forms` limiter.
+- **Website chat** (`src/features/chat/`): the service behind a chat widget (the static site does not show the widget now), with an automatic bot and live replies in the CRM Inbox. Each visitor email becomes a lead. The widget sends its poll token in the `X-Chat-Token` header.
   - **AI mode** (optional, `GEMINI_API_KEY` in `.env`): a Gemini assistant replaces the keyword rules and the email prompt. It collects name, email, phone, business and requirements, asks the visitor to confirm a summary, and then records one lead (`qualifiedBy: ai`). Visitor messages are sent to Google Gemini. `CHAT_AI_ENABLED=false` turns it off.
   - **AI settings page** (Chat > AI assistant in the CRM, owner only): add, replace or remove the Gemini API key, set the model, switch AI replies on or off, and run **Test connection**. The test makes one small real Gemini call with the key in use and shows OK or the error code (for example `ai_http_403`). It is limited to 5 runs per minute. Changes apply to the next visitor message, with no restart.
   - **Key precedence**: a key saved in the CRM overrides `GEMINI_API_KEY`, which is the fallback when no key is saved. `CHAT_AI_ENABLED=false` turns AI off either way. The settings page shows Active or Inactive.
@@ -361,7 +366,7 @@ The CRM features are plug-ins in `src/features/`. They load only when the CRM is
   - **Lead writes wait for confirmation**: while the AI runs, no lead is created or updated for the conversation, even when the visitor gave an email. The server shows the visitor a summary of the details, and a yes to it confirms without a model call. The lead is created once, from that summary. Until then the Inbox shows the conversation only.
   - **Takeover**: the first owner reply in the Inbox stops the AI for that conversation, and lead writes return to the normal behaviour (the lead is linked from the email then).
   - **Fallback**: if Gemini times out or errors, the rule bot answers as before (the log shows only the error code). After 40 AI replies in one conversation, the rule bot takes over.
-- **Campaigns** ([docs/campaigns.md](docs/campaigns.md)): email broadcasts, drip sequences and review requests. Every email has an unsubscribe link (the site's `/unsubscribe/` page) and the postal address (`CAMPAIGN_SENDER_ADDRESS_LINE`).
+- **Campaigns** (`src/features/campaigns/`): email broadcasts, drip sequences and review requests. Every email has an unsubscribe link (the site's `/unsubscribe/` page) and the postal address (`CAMPAIGN_SENDER_ADDRESS_LINE`).
 - **Meeting links**: booked and rescheduled timeline entries get a `Meeting:` line with the booking's https meeting link (Google Meet, Zoho Meeting or `MEETING_LINK`). See `ZOHO_MEETING_LINKS` above.
 
 Setup:

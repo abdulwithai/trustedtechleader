@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the static site and publishes it. GitHub runs it on every push to `production`.
-# Install as /opt/trustedtechleader/deploy.sh (see deploy/GO-LIVE.md). It runs as the user trustedtechleader.
+# Install as /opt/trustedtechleader/deploy.sh (see deploy/README.md). It runs as the user trustedtechleader.
 #   deploy.sh             build, check, publish, restart booking
 #   deploy.sh --rollback  put the previous version of the site back
 set -euo pipefail

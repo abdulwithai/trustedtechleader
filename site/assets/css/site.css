@@ -754,6 +754,7 @@ a:hover>.arw,button:hover>.arw,.card:hover .arw,.mi:hover .arw,.mp:hover .arw{tr
 .x-75:has(>.s-nums:only-child){grid-template-columns:minmax(0,1fr)}@media(min-width:761px){.s-nums:only-child{display:grid;grid-template-columns:1fr 1fr;gap:48px}.s-nums:only-child .s-num+.s-num{border-top:0}}
 /* Homepage */
 .h-hero.hero{padding-top:72px}.h-hero .hero-h{margin-bottom:52px;grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+.h-hero .cta .btn{min-height:64px;padding:0 36px;font-size:19px}
 .h-desk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);background:#FFFFFF;border-radius:10px;overflow:hidden}
 .h-pick{padding:32px 28px 28px;display:flex;flex-direction:column}
 .ttl .h-pick h2{font-size:26px;line-height:1.25;letter-spacing:-.018em;margin-bottom:20px}
