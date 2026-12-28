@@ -22,13 +22,20 @@ const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.dirname(H
 const PREVIEW = process.argv.includes('--preview');
 const OUT = path.join(ROOT, PREVIEW ? 'dist-preview' : 'dist');
 const read = (f) => fs.readFileSync(path.join(HERE, f), 'utf8').replace(/\r\n/g, '\n');
+// A file name taken from page or content text must stay inside its folder (no "../", no absolute paths).
+const under = (dir, f) => {
+  const p = path.resolve(dir, f), r = path.relative(dir, p);
+  if (!r || r === '..' || r.startsWith('..' + path.sep) || path.isAbsolute(r)) throw new Error(`Path outside ${path.relative(ROOT, dir)}/: ${f}`);
+  return p;
+};
+const readIn = (dir, f) => fs.readFileSync(under(path.join(HERE, dir), f), 'utf8').replace(/\r\n/g, '\n');
 const json = (f) => JSON.parse(read(f));
 const cfg = json('site.config.json');
 const live = json('seo/live-2026-12.json');
 const images = json('content/images.json');
 const data = {
   cfg, images, media: json('content/media.json'), industries: json('content/industries.json'), groups: json('content/industry-groups.json'),
-  services: Object.fromEntries(json('content/services.json').map((s) => [s.slug, s])), plans: json('content/plans.json'), posts: json('content/blog.json').map((p) => ({ ...p, md: read(`content/blog/${p.slug}.md`) })), updates: json('content/security-updates.json').filter((u) => PREVIEW || isLive(u)), cases: json('content/case-studies.json'), related: json('content/related.json'),
+  services: Object.fromEntries(json('content/services.json').map((s) => [s.slug, s])), plans: json('content/plans.json'), posts: json('content/blog.json').map((p) => ({ ...p, md: readIn('content/blog', `${p.slug}.md`) })), updates: json('content/security-updates.json').filter((u) => PREVIEW || isLive(u)), cases: json('content/case-studies.json'), related: json('content/related.json'),
   serviceNames: Object.fromEntries(hub.AI.concat([['/services/ai-security/', 'AI security']]).map(([u, navLabel]) => [u.split('/')[2], { navLabel }])),
 };
 // The assistants page has a new name in the menus. Its address and search title stay the same.
@@ -101,7 +108,7 @@ if (!cfg.city) todos.push({ url: 'every page', label: 'Address: add it to site/s
 if (!cfg.founder.name) todos.push({ url: 'every page', label: 'Founder name: add it to site/site.config.json, so search engines know who runs the business' });
 
 function expand(html) {
-  const include = (h) => h.replace(/<!-- include: ([\w./-]+) -->/g, (m, f) => '\n' + read('partials/' + f));
+  const include = (h) => h.replace(/<!-- include: ([\w./-]+) -->/g, (m, f) => '\n' + readIn('partials', f));
   return include(include(html)
     .replace(/<!-- block: ([\w-]+) ?([\w-]*) -->/g, (m, n, a) => { if (!blocks[n]) throw new Error('Unknown block ' + n); return blocks[n]({ ...data, byslug, imageOf }, a); }))
     .replace(/<!-- form: (.*?) -->/g, (m, p) => form(...p.split(' | ')));
@@ -218,7 +225,7 @@ for (const p of data.posts) page({ url: `/blog/${p.slug}/`, type: 'post', title:
 
 for (const c of data.cases.items) {
   const url = `/case-studies/${c.slug}/`, old = live[url];
-  const body = casePage(c, read(`content/case-studies/${c.slug}.html`).replace(/href="https:\/\/trustedtechleader\.com\//g, 'href="/'), ctx);
+  const body = casePage(c, readIn('content/case-studies', `${c.slug}.html`).replace(/href="https:\/\/trustedtechleader\.com\//g, 'href="/'), ctx);
   page({ url, type: 'case', description: c.summary, body, css: ['case-study', 'work'], mainClass: 'cs-page', image: old.image?.includes('og-default') ? undefined : old.image?.replace(cfg.url, ''), imageAlt: c.title, article: { headline: c.title, section: c.categoryLabel, published: old.published, modified: cfg.updated }, modified: cfg.updated });
 }
 for (const [k, h] of [['privacy', 'Privacy Policy'], ['terms', 'Terms of Service']]) {
