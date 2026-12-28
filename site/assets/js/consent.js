@@ -99,8 +99,19 @@
     return !appearsEurope();
   }
 
+  // Our own testing: open any page with ?notrack=1 once and this browser is not counted (?notrack=0 counts it again).
+  function ownBrowser() {
+    try {
+      var m = /[?&]notrack=([01])/.exec(location.search);
+      if (m) localStorage.setItem('ttl_notrack', m[1]);
+      return localStorage.getItem('ttl_notrack') === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
   function loadGtm() {
-    if (gtmLoaded) return;
+    if (gtmLoaded || ownBrowser()) return;
     // Only the live site is measured, not test copies.
     if (!/(^|\.)trustedtechleader\.com$/.test(location.hostname)) return;
     gtmLoaded = true;
