@@ -28,7 +28,7 @@ const doors = `<div class="h-hall">${DOORS.map(([h, w, s, y]) => `<div class="${
 
 export default {
   dental: {
-    face: 'sans', who: 'For dental offices', h1: 'Fill tomorrow’s empty chair tonight.', lead: 'We set up AI that refills cancellations, brings patients back for cleanings and answers the phone. Your team looks after the people in the chair.',
+    face: 'sans', who: 'For dental offices', eyebrow: 'AI Dental Receptionist & Answering', metaTitle: 'AI Receptionist for Dental Practices | TrustedTechLeader', h1: 'Fill tomorrow’s empty chair tonight.', lead: 'Our AI receptionist for dental practices answers calls, takes patient intake and texts your waitlist to refill cancellations. Your team cares for patients.',
     colors: { ink: '#0F3338', ink2: '#48656A', ground: '#F0F8F7', panel: '#DCEDEB', acc: '#086661', accH: '#054F4B', accS: '#CFEBE7', deep: '#0F3338', pop: '#8DE3D6', r: '20px' },
     hero: { mode: 'split', tone: 'tint', art: arch() },
     jobs: { look: 'tint', h: 'What we’d take from the front desk', list: [['cal', 'Last-minute gaps', 'Texts the waitlist until the chair is full.', 'process'], ['bell', 'Overdue cleanings', 'Reaches patients who slipped past six months.', 'follow'], ['shield', 'Insurance checks', 'Collects plan details before the visit.', 'agents'], ['phone', 'Calls at lunch', 'Answers, books and takes messages.', 'voice']] },

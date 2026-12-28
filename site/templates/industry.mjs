@@ -57,7 +57,7 @@ const TITLE = {
 const LOOKS = ['split', 'pill', 'bar', 'reply'];
 const get = (slug) => { if (!PAGES[slug]) throw new Error('No industry page for ' + slug); return { ...PAGES[slug], ...textsFor(`/industries/${slug}/`, 'eyebrow', 'h1', 'lead') }; };
 /** What search engines read: the service in words, and a description of what the page now offers. */
-export const industryInfo = (slug) => { const p = get(slug); return { title: TITLE[slug] && `AI Automation for ${TITLE[slug]} | TrustedTechLeader`, service: 'AI automation ' + p.who.replace(/^F/, 'f'), description: p.lead }; };
+export const industryInfo = (slug) => { const p = get(slug); return { title: p.metaTitle ?? (TITLE[slug] && `AI Automation for ${TITLE[slug]} | TrustedTechLeader`), service: 'AI automation ' + p.who.replace(/^F/, 'f'), description: p.lead }; };
 
 export function industryPage(slug, d0) {
   const { byslug, media, images } = d0;
