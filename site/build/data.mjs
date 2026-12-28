@@ -4,9 +4,14 @@ import path from 'node:path';
 import * as hub from '../templates/hubs.mjs';
 import { isLive } from '../templates/updates.mjs';
 
-/** Reads a file under dir, with Windows line endings turned into \n. */
-export function readSource(dir, f) {
-  return fs.readFileSync(path.join(dir, f), 'utf8').replace(/\r\n/g, '\n');
+/**
+ * Reads a file under dir, with Windows line endings turned into \n. A file name taken from page or content text
+ * is given with its folder, and must stay inside it (no "../", no absolute paths).
+ */
+export function readSource(dir, f, folder = '') {
+  const base = path.resolve(dir, folder), file = path.resolve(base, f), inside = path.relative(base, file);
+  if (!inside || inside === '..' || inside.startsWith('..' + path.sep) || path.isAbsolute(inside)) throw new Error(`Path outside ${folder || 'site'}/: ${f}`);
+  return fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 }
 
 /** Returns { data, live }. In preview, security updates that are not live yet are kept. */
@@ -17,7 +22,7 @@ export function loadData(read, preview) {
   const images = json('content/images.json');
   const data = {
     cfg, images, media: json('content/media.json'), industries: json('content/industries.json'), groups: json('content/industry-groups.json'),
-    services: Object.fromEntries(json('content/services.json').map((s) => [s.slug, s])), plans: json('content/plans.json'), posts: json('content/blog.json').map((p) => ({ ...p, md: read(`content/blog/${p.slug}.md`) })), updates: json('content/security-updates.json').filter((u) => preview || isLive(u)), cases: json('content/case-studies.json'), related: json('content/related.json'),
+    services: Object.fromEntries(json('content/services.json').map((s) => [s.slug, s])), plans: json('content/plans.json'), posts: json('content/blog.json').map((p) => ({ ...p, md: read(`${p.slug}.md`, 'content/blog') })), updates: json('content/security-updates.json').filter((u) => preview || isLive(u)), cases: json('content/case-studies.json'), related: json('content/related.json'),
     serviceNames: Object.fromEntries(hub.AI.concat([['/services/ai-security/', 'AI security']]).map(([u, navLabel]) => [u.split('/')[2], { navLabel }])),
   };
   // The assistants page has a new name in the menus. Its address and search title stay the same.

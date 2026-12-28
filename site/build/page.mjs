@@ -14,7 +14,7 @@ import { textsFor } from '../texts.mjs';
  * ctx is { ...data, byslug }. pages collects every page written, in order.
  */
 export function createPageWriter({ cfg, data, live, ctx, read, out, preview: PREVIEW, publicise, pictures, v, header, footer, pages }) {
-  const include = (h) => h.replace(/<!-- include: ([\w./-]+) -->/g, (m, f) => '\n' + read('partials/' + f));
+  const include = (h) => h.replace(/<!-- include: ([\w./-]+) -->/g, (m, f) => '\n' + read(f, 'partials'));
   function expand(html) {
     return include(include(html)
       .replace(/<!-- block: ([\w-]+) ?([\w-]*) -->/g, (m, n, a) => { if (!blocks[n]) throw new Error('Unknown block ' + n); return blocks[n](ctx, a); }))

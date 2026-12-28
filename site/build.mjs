@@ -26,7 +26,7 @@ import { writeSitemap, writeRobots, writeBlogFeed, writeSecurityFeed, writeLlms,
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.dirname(HERE);
 const PREVIEW = process.argv.includes('--preview');
 const OUT = path.join(ROOT, PREVIEW ? 'dist-preview' : 'dist');
-const read = (f) => readSource(HERE, f);
+const read = (f, folder) => readSource(HERE, f, folder);
 const { data, live } = loadData(read, PREVIEW);
 const { cfg, images } = data;
 const byslug = Object.fromEntries(data.industries.map((x) => [x.slug, x]));
@@ -144,7 +144,7 @@ for (const p of data.posts) {
 
 for (const c of data.cases.items) {
   const url = `/case-studies/${c.slug}/`, old = live[url];
-  const body = casePage(c, read(`content/case-studies/${c.slug}.html`).replace(/href="https:\/\/trustedtechleader\.com\//g, 'href="/'), ctx);
+  const body = casePage(c, read(`${c.slug}.html`, 'content/case-studies').replace(/href="https:\/\/trustedtechleader\.com\//g, 'href="/'), ctx);
   page({
     url, type: 'case', description: c.summary, body, css: ['case-study', 'work'], mainClass: 'cs-page',
     image: old.image?.includes('og-default') ? undefined : old.image?.replace(cfg.url, ''), imageAlt: c.title,
