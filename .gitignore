@@ -6,7 +6,6 @@ customer-data/
 SECURITY-AUDIT-*
 *.sql
 *.sql.gz
-!deploy/wp-export/export.sql
 rows.jsonl
 bookings.json
 leads.json

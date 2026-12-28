@@ -7,7 +7,7 @@ import { createCampaignStore } from './store.mjs';
 /**
  * Campaigns feature: email broadcasts to lead segments, drip sequences, and review requests after calls.
  * Sends go through the shared email sender, at most CAMPAIGN_MAX_PER_HOUR per rolling hour, and every email
- * carries an unsubscribe link and the postal address. See docs/campaigns.md.
+ * carries an unsubscribe link and the postal address.
  *
  * Loaded with deps from server.mjs. With no leadStore or dataDir it registers only its name (for example in tests
  * that call loadFeatures({})).
