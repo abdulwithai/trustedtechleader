@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow Automation &amp; Integrations | TrustedTechLeader</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f5f3ee}
+a{color:#2f4bff}a:hover{color:#2439e0}
+summary::-webkit-details-marker{display:none}
+
+/* Balanced grids: explicit columns per width tier so rows never end with a lone card (balance_grids.py). */
+.bal{grid-template-columns:repeat(var(--c-xs,1),minmax(0,1fr))}
+@media (min-width:640px){.bal{grid-template-columns:repeat(var(--c-s,1),minmax(0,1fr))}.bal.span-s>:last-child{grid-column:1/-1}}
+@media (min-width:900px){.bal{grid-template-columns:repeat(var(--c-m,1),minmax(0,1fr))}.bal.span-s>:last-child{grid-column:auto}.bal.span-m>:last-child{grid-column:1/-1}}
+@media (min-width:1200px){.bal{grid-template-columns:repeat(var(--c-l,1),minmax(0,1fr))}.bal.span-s>:last-child,.bal.span-m>:last-child{grid-column:auto}.bal.span-l>:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div style="font-family:'DM Sans',system-ui,sans-serif;color:#0e1530;background:#f5f3ee;font-size:18px;line-height:1.55">
+
+<!-- 0. Announcement bar and header -->
+<div style="background:#0e1530;color:#aeb6d3;font-size:14px;text-align:center;padding:10px 20px;line-height:1.4">Workflow &amp; AI Teardown: a fixed-price first step. <a href="index.html#teardown" style="color:#9fb0ff">See how it works.</a></div>
+<header style="background:#f5f3ee;border-bottom:1px solid #d6d3cb">
+ <div style="max-width:1200px;margin:0 auto;padding:12px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px">
+  <a href="index.html" style="font-family:Sora,sans-serif;font-weight:700;font-size:20px;color:#0e1530;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">TrustedTech<span style="color:#2f4bff">Leader</span></a>
+  <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px 24px;flex:1">
+   <a href="services.html" style="color:#0e1530;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Services</a>
+   <a href="#" style="color:#0e1530;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Industries</a>
+   <a href="#" style="color:#0e1530;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Work</a>
+   <a href="#" style="color:#0e1530;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Pricing</a>
+   <a href="#" style="color:#0e1530;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">About</a>
+  </nav>
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
+   <a href="index.html#teardown" style="color:#2f4bff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">See the teardown</a>
+   <a href="#" style="background:#2f4bff;color:#ffffff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Book a discovery call</a>
+  </div>
+ </div>
+</header>
+
+<main>
+
+<section style="padding:clamp(56px,7vw,96px) clamp(20px,4vw,32px)">
+<div style="max-width:1200px;margin:0 auto">
+<nav aria-label="Breadcrumb" style="font-size:14px;color:#4d5680;margin-bottom:28px">
+<a href="services.html">Services</a> / <span>Workflow Automation &amp; Integrations</span>
+</nav>
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:7 1 420px;min-width:0">
+<h1 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(36px,5vw,56px);line-height:1.05;margin:0 0 24px">Workflow automation that connects your tools, with a record of each run.</h1>
+<p style="font-size:18px;line-height:1.55;color:#4d5680;margin:0 0 32px;max-width:640px">We connect your CRM, case, payments, mail and accounting tools. Failed steps retry on their own. Any write to a record of record waits for the approval you choose. You own the code and the accounts.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px">
+<a href="#" style="background:#2f4bff;color:#ffffff;border-radius:999px;padding:14px 26px;font-weight:500;text-decoration:none">Book a discovery call</a>
+<a href="index.html#teardown" style="border:2px solid #2f4bff;color:#2f4bff;border-radius:999px;padding:12px 24px;font-weight:500;text-decoration:none;background:transparent">See the $499 teardown</a>
+</div>
+<ul style="list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px;font-size:14px">
+<li style="background:#ffffff;border:1px solid #d6d3cb;border-radius:999px;padding:6px 14px">CRM, case, payments, mail and accounting APIs</li>
+<li style="background:#ffffff;border:1px solid #d6d3cb;border-radius:999px;padding:6px 14px">Retries per step</li>
+<li style="background:#ffffff;border:1px solid #d6d3cb;border-radius:999px;padding:6px 14px">n8n and custom pipelines</li>
+</ul>
+</div>
+<figure style="flex:5 1 320px;margin:0;min-width:0">
+<svg viewBox="0 0 480 360" role="img" aria-label="Illustration: a connector map linking CRM, case system, payments, mail and accounting" style="width:100%;height:auto;display:block">
+<rect x="0" y="0" width="480" height="360" rx="12" fill="#ffffff" stroke="#d6d3cb"/>
+<path d="M240 180 L95 54 M240 180 L385 54 M240 180 L95 180 M240 180 L385 180 M240 180 L240 314" stroke="#0e1530" stroke-width="2" fill="none"/>
+<rect x="180" y="150" width="120" height="60" rx="12" fill="#f5f3ee" stroke="#0e1530" stroke-width="2"/>
+<text x="240" y="186" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" font-weight="700" fill="#0e1530">Flow</text>
+<rect x="20" y="30" width="150" height="48" rx="12" fill="#ffffff" stroke="#0e1530" stroke-width="2"/>
+<text x="95" y="59" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" fill="#0e1530">CRM</text>
+<rect x="310" y="30" width="150" height="48" rx="12" fill="#ffffff" stroke="#0e1530" stroke-width="2"/>
+<text x="385" y="59" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" fill="#0e1530">Case system</text>
+<rect x="20" y="156" width="150" height="48" rx="12" fill="#ffffff" stroke="#0e1530" stroke-width="2"/>
+<text x="95" y="185" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" fill="#0e1530">Payments</text>
+<rect x="310" y="156" width="150" height="48" rx="12" fill="#ffffff" stroke="#0e1530" stroke-width="2"/>
+<text x="385" y="185" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" fill="#0e1530">Mail</text>
+<rect x="165" y="290" width="150" height="48" rx="12" fill="#ffffff" stroke="#0e1530" stroke-width="2"/>
+<text x="240" y="319" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" fill="#0e1530">Accounting</text>
+</svg>
+<figcaption style="font-size:13px;color:#4d5680;margin-top:8px">Illustration</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section style="padding:clamp(56px,7vw,96px) clamp(20px,4vw,32px);background:#ffffff">
+<div style="max-width:1200px;margin:0 auto">
+<h2 style="font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(28px,3.5vw,40px);line-height:1.1;margin:0 0 40px">What we build for workflow and integration work.</h2>
+<div class="bal" style="--c-s:2;--c-m:2;--c-l:4;display:grid;gap:24px">
+<div style="background:#f5f3ee;border-radius:12px;padding:28px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H6a3 3 0 0 0 0 6h3M15 7h3a3 3 0 0 1 0 6h-3M8 10h8"/></svg>
+<h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;margin:16px 0 8px">Connections to your business APIs</h3>
+<p style="margin:0;color:#4d5680;font-size:16px">CRM, case, payments, mail, accounting and messaging APIs.</p>
+</div>
+<div style="background:#f5f3ee;border-radius:12px;padding:28px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
+<h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;margin:16px 0 8px">Retries per step</h3>
+<p style="margin:0;color:#4d5680;font-size:16px">A failed step retries on its own; the rest of the flow does not run twice.</p>
+</div>
+<div style="background:#f5f3ee;border-radius:12px;padding:28px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h12M12 6l4 6-4 6M20 6v12"/></svg>
+<h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;margin:16px 0 8px">Sync from intake to case or CRM record</h3>
+<p style="margin:0;color:#4d5680;font-size:16px">Records move to your case or CRM system after the approval you set.</p>
+</div>
+<div style="background:#f5f3ee;border-radius:12px;padding:28px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>
+<h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;margin:16px 0 8px">Scheduled jobs and alerts</h3>
+<p style="margin:0;color:#4d5680;font-size:16px">Scheduled tasks, with alerts to Slack when a check fails.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding:clamp(56px,7vw,96px) clamp(20px,4vw,32px)">
+<div style="max-width:1200px;margin:0 auto">
+<h2 style="font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(28px,3.5vw,40px);line-height:1.1;margin:0 0 16px">Records move between systems in steps. One step waits for a person.</h2>
+<p style="margin:0 0 40px;color:#4d5680;max-width:760px">The flow below shows the pattern. Each run is logged, and a person approves the step that writes to the system of record.</p>
+<figure style="margin:0 0 24px">
+<div class="bal span-s span-m" style="--c-s:2;--c-m:2;--c-l:5;display:grid;gap:16px;align-items:stretch">
+<div style="background:#ffffff;border:2px solid #2f4bff;border-radius:12px;padding:18px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#2f4bff">Agent</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#0e1530;margin-top:10px">1</div>
+<p style="margin:4px 0 0;font-size:16px"><strong style="font-weight:700">Capture:</strong> inquiries arrive from your channels.</p>
+</div>
+<div style="background:#ffffff;border:2px solid #2f4bff;border-radius:12px;padding:18px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#2f4bff">Agent</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#0e1530;margin-top:10px">2</div>
+<p style="margin:4px 0 0;font-size:16px"><strong style="font-weight:700">AI triage and extraction:</strong> the request is read and its fields are pulled out.</p>
+</div>
+<div style="background:#ffffff;border:2px solid #2f4bff;border-radius:12px;padding:18px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#2f4bff">Agent</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#0e1530;margin-top:10px">3</div>
+<p style="margin:4px 0 0;font-size:16px"><strong style="font-weight:700">Conflict and rule check:</strong> the request is checked against your rules.</p>
+</div>
+<div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#8a3410;margin-bottom:8px">Person</div>
+<div style="background:#ff7a59;border:2px solid #0e1530;border-radius:12px;padding:18px;height:calc(100% - 28px)">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0e1530" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M18 12v3.5M15 12v2.5"/></svg>
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#0e1530;margin-top:10px">4</div>
+<p style="margin:4px 0 0;font-size:16px;color:#0e1530"><strong style="font-weight:700">Human approval:</strong> a person approves before anything is written.</p>
+</div>
+</div>
+<div style="background:#ffffff;border:1px solid #0e1530;border-radius:12px;padding:18px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4d5680">System</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#0e1530;margin-top:10px">5</div>
+<p style="margin:4px 0 0;font-size:16px"><strong style="font-weight:700">CRM / case sync:</strong> the approved record is written to your system.</p>
+</div>
+</div>
+<figcaption style="font-size:13px;color:#4d5680;margin-top:10px">Illustration</figcaption>
+</figure>
+<ol style="margin:0;padding-left:22px;color:#4d5680;font-size:16px">
+<li>Capture: inquiries arrive from your channels. (Agent)</li>
+<li>AI triage and extraction: the request is read and its fields are pulled out. (Agent)</li>
+<li>Conflict and rule check: the request is checked against your rules. (Agent)</li>
+<li>Human approval: a person approves before anything is written. (Person)</li>
+<li>CRM / case sync: the approved record is written to your system. (System)</li>
+</ol>
+</div>
+</section>
+
+<section style="padding:clamp(56px,7vw,96px) clamp(20px,4vw,32px);background:#ffffff">
+<div style="max-width:1200px;margin:0 auto">
+<h2 style="font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(28px,3.5vw,40px);line-height:1.1;margin:0 0 40px">Integrations we have built and maintain.</h2>
+<div class="bal span-s span-m" style="--c-s:2;--c-m:2;--c-l:3;display:grid;gap:24px">
+<div style="border:1px solid #d6d3cb;border-radius:12px;padding:28px">
+<div style="background:#f5f3ee;border-radius:8px;padding:12px;margin-bottom:18px">
+<svg viewBox="0 0 240 110" role="img" aria-label="Illustration, not the client's screen" style="width:100%;height:auto;display:block">
+<rect x="6" y="6" width="228" height="98" rx="8" fill="#ffffff" stroke="#d6d3cb"/>
+<rect x="20" y="24" width="90" height="24" rx="6" fill="#ffffff" stroke="#0e1530" stroke-width="2"/>
+<rect x="130" y="24" width="90" height="24" rx="6" fill="#ffffff" stroke="#0e1530" stroke-width="2"/>
+<path d="M110 36 H130" stroke="#0e1530" stroke-width="2"/>
+<rect x="20" y="66" width="200" height="24" rx="6" fill="#ff7a59" stroke="#0e1530" stroke-width="2"/>
+<text x="120" y="83" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#0e1530">Approved</text>
+</svg>
+</div>
+<div style="font-size:13px;color:#4d5680;margin:-6px 0 14px">Illustration, not the client's screen</div>
+<h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;margin:0 0 8px">Singer Law LLC: intake automation</h3>
+<p style="margin:0 0 16px;color:#4d5680;font-size:16px">Inquiries reach the case system only after a person approves them.</p>
+<a href="index.html#how" style="font-size:16px;display:inline-flex;min-height:44px;align-items:center">Read the case</a>
+</div>
+<div style="border:1px solid #d6d3cb;border-radius:12px;padding:28px">
+<div style="background:#f5f3ee;border-radius:8px;padding:12px;margin-bottom:18px">
+<svg viewBox="0 0 240 110" role="img" aria-label="Sample data: campaign schedule" style="width:100%;height:auto;display:block">
+<rect x="6" y="6" width="228" height="98" rx="8" fill="#ffffff" stroke="#d6d3cb"/>
+<rect x="20" y="22" width="60" height="14" rx="3" fill="#2f4bff"/>
+<rect x="20" y="44" width="110" height="14" rx="3" fill="#2f4bff"/>
+<rect x="20" y="66" width="80" height="14" rx="3" fill="#2f4bff"/>
+<rect x="20" y="88" width="140" height="10" rx="3" fill="#d6d3cb"/>
+<rect x="150" y="22" width="70" height="14" rx="3" fill="#d6d3cb"/>
+<rect x="150" y="44" width="70" height="14" rx="3" fill="#d6d3cb"/>
+</svg>
+</div>
+<div style="font-size:13px;color:#4d5680;margin:-6px 0 14px">Sample data</div>
+<h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;margin:0 0 8px">Property direct-mail and tax-payment platform</h3>
+<p style="margin:0;color:#4d5680;font-size:16px">Mail campaigns run on a paced schedule within quotas, with billing and accounting sync.</p>
+</div>
+<div style="border:1px solid #d6d3cb;border-radius:12px;padding:28px">
+<div style="background:#f5f3ee;border-radius:8px;padding:12px;margin-bottom:18px">
+<svg viewBox="0 0 240 110" role="img" aria-label="Sample data: publish status" style="width:100%;height:auto;display:block">
+<rect x="6" y="6" width="228" height="98" rx="8" fill="#ffffff" stroke="#d6d3cb"/>
+<circle cx="24" cy="26" r="5" fill="#2f4bff"/><rect x="38" y="22" width="120" height="8" rx="3" fill="#d6d3cb"/><rect x="170" y="22" width="44" height="8" rx="3" fill="#2f4bff"/>
+<circle cx="24" cy="50" r="5" fill="#2f4bff"/><rect x="38" y="46" width="120" height="8" rx="3" fill="#d6d3cb"/><rect x="170" y="46" width="44" height="8" rx="3" fill="#2f4bff"/>
+<circle cx="24" cy="74" r="5" fill="#0e1530"/><rect x="38" y="70" width="120" height="8" rx="3" fill="#d6d3cb"/><rect x="170" y="70" width="44" height="8" rx="3" fill="#0e1530"/>
+</svg>
+</div>
+<div style="font-size:13px;color:#4d5680;margin:-6px 0 14px">Sample data</div>
+<h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;margin:0 0 8px">Multi-platform short-video publisher</h3>
+<p style="margin:0;color:#4d5680;font-size:16px">One video goes to four platforms; a failed platform retries without re-posting to the others.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding:clamp(56px,7vw,96px) clamp(20px,4vw,32px)">
+<div class="bal" style="--c-s:1;--c-m:2;--c-l:2;max-width:1200px;margin:0 auto;display:grid;gap:24px">
+<div style="background:#ffffff;border:1px solid #d6d3cb;border-radius:12px;padding:32px">
+<h2 style="font-family:'Sora',sans-serif;font-weight:600;font-size:24px;margin:0 0 16px">Good fit if</h2>
+<ul style="list-style:none;padding:0;margin:0;display:grid;gap:14px;font-size:16px">
+<li style="display:flex;gap:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f4bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:3px"><path d="M4 12l5 5L20 6"/></svg><span>Two or more of your tools hold the same customer or case record, and someone copies between them.</span></li>
+<li style="display:flex;gap:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f4bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:3px"><path d="M4 12l5 5L20 6"/></svg><span>Your systems expose APIs, or your vendors offer webhooks.</span></li>
+<li style="display:flex;gap:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f4bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:3px"><path d="M4 12l5 5L20 6"/></svg><span>You can name the step that must not run twice, such as payments or filings.</span></li>
+</ul>
+</div>
+<div style="background:#ffffff;border:1px solid #d6d3cb;border-radius:12px;padding:32px">
+<h2 style="font-family:'Sora',sans-serif;font-weight:600;font-size:24px;margin:0 0 16px">Not a fit if</h2>
+<ul style="list-style:none;padding:0;margin:0;display:grid;gap:14px;font-size:16px">
+<li style="display:flex;gap:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4d5680" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;margin-top:3px"><path d="M5 12h14"/></svg><span>The work is a report someone runs once a quarter. A spreadsheet may do.</span></li>
+<li style="display:flex;gap:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4d5680" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;margin-top:3px"><path d="M5 12h14"/></svg><span>A system has no API and no export. The teardown will say so; we do not build screen-scrapers.</span></li>
+<li style="display:flex;gap:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4d5680" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;margin-top:3px"><path d="M5 12h14"/></svg><span>You want an automation to write to your record of record with no approval. We build the approval step by default.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section style="padding:clamp(56px,7vw,96px) clamp(20px,4vw,32px);background:#ffffff">
+<div style="max-width:1200px;margin:0 auto">
+<h2 style="font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(28px,3.5vw,40px);line-height:1.1;margin:0 0 16px">Map the connections first, then run one flow in a Pilot.</h2>
+<ol class="bal" style="--c-s:2;--c-m:4;--c-l:4;list-style:none;padding:0;margin:40px 0 0;display:grid;gap:0;border-top:2px solid #0e1530">
+<li style="padding:22px 20px 0 0"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4d5680">Teardown</div><h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;margin:8px 0">$499</h3><p style="margin:0;font-size:16px;color:#4d5680">We map the workflow and rank the first three flows by value and risk, with a recommended first step and a 90-day roadmap. $499, 48 hours after the call and access, credited 100% to a Pilot or Build.</p></li>
+<li style="padding:22px 20px 0 0"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4d5680">Pilot</div><h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;margin:8px 0">One flow</h3><p style="margin:0;font-size:16px;color:#4d5680">One flow used by your team on real work, with logs, retries and a handover document.</p></li>
+<li style="padding:22px 20px 0 0"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4d5680">Build</div><h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;margin:8px 0">Integrations</h3><p style="margin:0;font-size:16px;color:#4d5680">The integrations, sign-in, tests, monitoring and runbook. Quoted after the teardown.</p></li>
+<li style="padding:22px 0 0 0"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4d5680">Run</div><h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;margin:8px 0">Ongoing</h3><p style="margin:0;font-size:16px;color:#4d5680">Monitoring, alerts, vendor API changes and a monthly report.</p></li>
+</ol>
+</div>
+</section>
+
+<section style="padding:clamp(56px,7vw,96px) clamp(20px,4vw,32px)">
+<div style="max-width:1200px;margin:0 auto">
+<h2 style="font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(28px,3.5vw,40px);line-height:1.1;margin:0 0 40px">What you keep, and what the integrations depend on.</h2>
+<div class="bal" style="--c-s:2;--c-m:2;--c-l:4;display:grid;gap:24px">
+<div style="background:#ffffff;border:1px solid #d6d3cb;border-radius:12px;padding:28px">
+<span style="display:flex;width:44px;height:44px;border-radius:12px;background:#f5f3ee;align-items:center;justify-content:center;margin-bottom:18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span>
+<h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;margin:0 0 8px">Integration code</h3>
+<p style="margin:0;font-size:16px;color:#4d5680">In your repository, in your accounts.</p>
+</div>
+<div style="background:#ffffff;border:1px solid #d6d3cb;border-radius:12px;padding:28px">
+<span style="display:flex;width:44px;height:44px;border-radius:12px;background:#f5f3ee;align-items:center;justify-content:center;margin-bottom:18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span>
+<h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;margin:0 0 8px">Vendor accounts</h3>
+<p style="margin:0;font-size:16px;color:#4d5680">Your CRM, payments, mail and accounting accounts stay in your name.</p>
+</div>
+<div style="background:#ffffff;border:1px solid #d6d3cb;border-radius:12px;padding:28px">
+<span style="display:flex;width:44px;height:44px;border-radius:12px;background:#f5f3ee;align-items:center;justify-content:center;margin-bottom:18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+<h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;margin:0 0 8px">Run log and alerts</h3>
+<p style="margin:0;font-size:16px;color:#4d5680">Each run is logged, and alerts go where you choose, such as Slack.</p>
+</div>
+<div style="background:#ffffff;border:1px solid #d6d3cb;border-radius:12px;padding:28px">
+<span style="display:flex;width:44px;height:44px;border-radius:12px;background:#f5f3ee;align-items:center;justify-content:center;margin-bottom:18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></span>
+<h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;margin:0 0 8px">Runbook</h3>
+<p style="margin:0;font-size:16px;color:#4d5680">A runbook for each flow at handover.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding:clamp(56px,7vw,96px) clamp(20px,4vw,32px);background:#ffffff">
+<div style="max-width:880px;margin:0 auto">
+<h2 style="font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(28px,3.5vw,40px);line-height:1.1;margin:0 0 32px">Questions before you book</h2>
+<details style="border-bottom:1px solid #d6d3cb">
+<summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:22px 0;font-family:Sora,system-ui,sans-serif;font-weight:600;font-size:18px">Can you connect to a system that has no API?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 9l6 6 6-6"/></svg></summary>
+<p style="margin:0 0 22px;color:#4d5680;font-size:16px">Sometimes, through an export or a vendor integration. If there is no supported route, the teardown says so.</p>
+</details>
+<details style="border-bottom:1px solid #d6d3cb">
+<summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:22px 0;font-family:Sora,system-ui,sans-serif;font-weight:600;font-size:18px">What happens when a vendor changes its API?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 9l6 6 6-6"/></svg></summary>
+<p style="margin:0 0 22px;color:#4d5680;font-size:16px">Run covers monitoring and updates. We fix the connection and record the change.</p>
+</details>
+<details style="border-bottom:1px solid #d6d3cb">
+<summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:22px 0;font-family:Sora,system-ui,sans-serif;font-weight:600;font-size:18px">Do you use n8n?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 9l6 6 6-6"/></svg></summary>
+<p style="margin:0 0 22px;color:#4d5680;font-size:16px">Yes, where a workflow suits it. We have exported n8n workflows in our builds, and we write custom pipelines where a workflow tool is the wrong fit.</p>
+</details>
+</div>
+</section>
+
+<section style="background:#0e1530;color:#aeb6d3;padding:clamp(56px,7vw,96px) clamp(20px,4vw,32px)">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:1 1 380px">
+<h2 style="font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(28px,3.5vw,40px);line-height:1.1;color:#ffffff;margin:0 0 20px">Start with a 20-minute call. We will map your connections.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#" style="background:#2f4bff;color:#ffffff;border-radius:999px;padding:14px 26px;font-weight:500;text-decoration:none">Book a discovery call</a>
+<a href="index.html#teardown" style="border:2px solid #9fb0ff;color:#9fb0ff;border-radius:999px;padding:12px 24px;font-weight:500;text-decoration:none">See the $499 teardown</a>
+</div>
+</div>
+<div style="flex:1 1 320px;display:grid;gap:16px">
+<a href="ai-agents.html" style="display:block;background:rgba(255,255,255,0.06);border-radius:12px;padding:24px;color:#ffffff;text-decoration:none">
+<span style="font-family:'Sora',sans-serif;font-weight:600;font-size:18px">AI Agent Development</span>
+<span style="display:block;font-size:16px;color:#aeb6d3;margin-top:6px">An agent needs clean connections to read from and write to.</span>
+</a>
+<a href="custom-software.html" style="display:block;background:rgba(255,255,255,0.06);border-radius:12px;padding:24px;color:#ffffff;text-decoration:none">
+<span style="font-family:'Sora',sans-serif;font-weight:600;font-size:18px">Custom Software &amp; Web Apps</span>
+<span style="display:block;font-size:16px;color:#aeb6d3;margin-top:6px">Custom software gives a flow a home when no tool fits.</span>
+</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- 10. Footer -->
+<footer style="background:#0e1530;color:#aeb6d3;padding:56px 0 32px;font-size:16px">
+ <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,32px)">
+  <div class="bal" style="--c-s:2;--c-m:2;--c-l:4;display:grid;gap:32px">
+   <div>
+    <h3 style="font-family:Sora,sans-serif;font-weight:600;font-size:16px;color:#ffffff;margin:0 0 12px">Services</h3>
+    <ul style="list-style:none;margin:0;padding:0;display:grid;gap:4px">
+     <li><a href="ai-agents.html" style="color:#9fb0ff;display:inline-flex;min-height:44px;align-items:center">AI &amp; agent development</a></li>
+     <li><a href="workflow.html" style="color:#9fb0ff;display:inline-flex;min-height:44px;align-items:center">Workflow automation &amp; integrations</a></li>
+     <li><a href="custom-software.html" style="color:#9fb0ff;display:inline-flex;min-height:44px;align-items:center">Custom software &amp; web apps</a></li>
+     <li><a href="mobile.html" style="color:#9fb0ff;display:inline-flex;min-height:44px;align-items:center">Mobile app development</a></li>
+    </ul>
+   </div>
+   <div>
+    <h3 style="font-family:Sora,sans-serif;font-weight:600;font-size:16px;color:#ffffff;margin:0 0 12px">Work and Industries</h3>
+    <ul style="list-style:none;margin:0;padding:0;display:grid;gap:4px">
+     <li><a href="index.html#work" style="color:#9fb0ff;display:inline-flex;min-height:44px;align-items:center">Work</a></li>
+     <li><a href="#" style="color:#9fb0ff;display:inline-flex;min-height:44px;align-items:center">Industries</a></li>
+    </ul>
+   </div>
+   <div>
+    <h3 style="font-family:Sora,sans-serif;font-weight:600;font-size:16px;color:#ffffff;margin:0 0 12px">Company</h3>
+    <ul style="list-style:none;margin:0;padding:0;display:grid;gap:4px">
+     <li><a href="#" style="color:#9fb0ff;display:inline-flex;min-height:44px;align-items:center">About</a></li>
+     <li><a href="#" style="color:#9fb0ff;display:inline-flex;min-height:44px;align-items:center">Pricing</a></li>
+     <li><a href="index.html#trust" style="color:#9fb0ff;display:inline-flex;min-height:44px;align-items:center">Security</a></li>
+     <li><a href="#" style="color:#9fb0ff;display:inline-flex;min-height:44px;align-items:center">Blog</a></li>
+    </ul>
+   </div>
+   <div>
+    <h3 style="font-family:Sora,sans-serif;font-weight:600;font-size:16px;color:#ffffff;margin:0 0 12px">Contact</h3>
+    <ul style="list-style:none;margin:0;padding:0;display:grid;gap:4px">
+     <li><a href="#" style="color:#9fb0ff;display:inline-flex;min-height:44px;align-items:center">Book a discovery call</a></li>
+     <li><a href="index.html#teardown" style="color:#9fb0ff;display:inline-flex;min-height:44px;align-items:center">See the $499 teardown</a></li>
+     <li style="min-height:44px;display:flex;align-items:center">Contact: role mailbox to come</li>
+    </ul>
+   </div>
+  </div>
+  <p style="margin:40px 0 8px;color:#ffffff">TrustedTechLeader: AI agents and custom software, with human approval and code you own.</p>
+  <p style="margin:0;font-size:14px">Built and maintained by TrustedTechLeader.</p>
+ </div>
+</footer>
+
+</div>
+</body>
+</html>

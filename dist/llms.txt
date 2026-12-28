@@ -1,0 +1,124 @@
+# Trusted Tech Leader
+
+> Trusted Tech Leader builds AI agents, chat and voice assistants and process automation for US businesses, and helps them get named in AI answers and follow up every lead. A person on the client's team approves the work before it counts.
+
+- Also written: TrustedTechLeader, TTL
+- Founder: Abdul Rahman
+- Based in: Al-Kabir Phase 2, Lahore, Pakistan
+- Clients: small and mid-size businesses in the United States. We work remotely, on US Eastern hours.
+- Demo agent anyone can try: https://trustedtechleader.com/demo/
+- First step: a free 20-minute call, booked at https://trustedtechleader.com/book/
+- Free AI security audit: a 60-minute guided review by screen share, booked at https://trustedtechleader.com/book/security-audit/
+- Price: a written quote for one agreed job. Ongoing work is month to month, with 30 days’ notice.
+- We don’t guarantee rankings, leads or what an AI tool will say about a business.
+- Contact: hello@trustedtechleader.com
+
+## AI and automation
+
+- [AI Agents for Small Business, With Your Approval](https://trustedtechleader.com/services/ai-agents/): AI agents that take a routine job from start to finish, such as orders, invoices or replies, then stop and ask a person on your team to approve it.
+- [Hire AI Engineers for Your Software Team](https://trustedtechleader.com/services/ai-engineers/): Engineers who add AI features to the tools and code you already have, working in your codebase with your reviews and your rules. See what they build.
+- [Free AI Security Audit for Small Businesses](https://trustedtechleader.com/services/ai-security/): Get a free AI security audit. We go through your AI apps, agents and chat tools with you, map what they can reach and tell you what to fix first.
+- [AI Chat, Voice Receptionists and Workflows for Business](https://trustedtechleader.com/services/ai-systems/): AI chat and voice receptionists, lead qualification and internal AI workflows, built with guardrails, human handoff and logs. Scoped after a short call.
+- [Your First AI Project: Start With One Job](https://trustedtechleader.com/services/first-ai-project/): Not sure where AI fits? We pick one job with you, build it, and test it beside your team before you decide on anything bigger. See how the project runs.
+- [Business Process Automation With AI](https://trustedtechleader.com/services/process-automation/): Orders, invoices and paperwork that wait in someone’s inbox can move on their own. We connect the steps and stop only where a person should decide.
+- [Legacy System Modernization in Stages](https://trustedtechleader.com/services/system-modernization/): Replace aging business software piece by piece, move the data over and keep the business running the whole time. See how a staged replacement works.
+
+## Leads and follow-up
+
+- [Marketing Automation and Lead Follow-Up for Small Businesses](https://trustedtechleader.com/services/automation/): Instant lead replies, email and text follow-up, review requests and reminders, built in n8n, Make or Zapier. Quoted after a free call, for US small businesses.
+- [CRM Setup and Management for Small Businesses](https://trustedtechleader.com/services/crm-setup-and-management/): GoHighLevel or HubSpot set up around how you sell: pipelines, lead sources and routing, kept clean every month. Accounts stay in your name, so you keep control.
+- [Get Found in AI Answers: AEO for Small Business](https://trustedtechleader.com/services/get-found/): AEO (answer engine optimization) in plain words: be one of the names AI gives. We check what the tools say about you, fix what they read, then check again.
+
+## Industries
+
+- [AI Automation for 3D Printing Companies](https://trustedtechleader.com/industries/3d-additive-manufacturing/): We set up AI that checks uploads, asks about material and drafts the quote. Your engineers judge whether it will print.
+- [AI Automation for Chemical Manufacturers](https://trustedtechleader.com/industries/chemical-manufacturing/): We set up AI that finds the current document, routes sample requests and answers grade questions. Your chemists and regulatory team approve.
+- [AI Automation for Chiropractors](https://trustedtechleader.com/industries/chiropractic/): We set up AI that notices missed visits, rebooks them and handles the intake forms. You do the adjusting.
+- [AI Automation for Construction Companies](https://trustedtechleader.com/industries/construction/): We set up AI that drafts logs, RFIs and submittals and shows who’s holding things up. Your project manager reviews and sends.
+- [AI Automation for Criminal Defense Lawyers](https://trustedtechleader.com/industries/criminal-defense-law/): We set up AI that picks up, takes the facts you need and wakes you when it matters. It never discusses the case.
+- [AI Automation for Dental Practices](https://trustedtechleader.com/industries/dental/): We set up AI that refills cancellations, brings patients back for cleanings and answers the phone. Your team looks after the people in the chair.
+- [AI Automation for Fuel and Oilfield Service](https://trustedtechleader.com/industries/diesel-oil-gas/): We set up AI that takes the breakdown call, finds the nearest crew and writes the ticket. Your dispatcher sends the truck.
+- [AI Automation for Distributors](https://trustedtechleader.com/industries/distribution/): We set up AI that reads messy requests, finds the item and drafts the quote. Your counter team knows the customers.
+- [AI Automation for Electricians](https://trustedtechleader.com/industries/electricians/): We set up AI that turns your photos and notes into quotes, permit forms and follow-ups. You check it, sign it and do the wiring.
+- [AI Automation for Electronics Manufacturers](https://trustedtechleader.com/industries/electronics-manufacturing/): We set up AI that reads parts lists, finds what’s short or ending, and drafts the quote. Your engineers approve every swap.
+- [AI Automation for Solar and Battery Installers](https://trustedtechleader.com/industries/energy-renewables/): We set up AI that qualifies the roof, fills in permits and keeps the homeowner posted. Your crew designs and installs.
+- [AI Automation for Equipment Manufacturers](https://trustedtechleader.com/industries/equipment-manufacturing/): We set up AI that answers from your manuals, finds the spare part and drafts the service visit. Your technicians handle the hard ones.
+- [AI Automation for Family Lawyers](https://trustedtechleader.com/industries/family-law/): We set up AI that takes a private first inquiry, gathers papers and keeps dates in order. You do the listening and the law.
+- [AI Automation for Finance Teams](https://trustedtechleader.com/industries/financial-services/): Match payments, chase documents and close the month with fewer late nights. AI does the matching and your team looks only at the exceptions.
+- [AI Automation for Finishing and Plating Shops](https://trustedtechleader.com/industries/finishing-plating/): We set up AI that reads the finish on the print, drafts the quote and writes the cert. Your quality lead signs it.
+- [AI Automation for Foundation Repair Companies](https://trustedtechleader.com/industries/foundation-repair/): We set up AI that replies to worried homeowners, books the inspection and drafts a report they can follow. Your inspector decides what’s wrong.
+- [AI Automation for Healthcare Practices](https://trustedtechleader.com/industries/healthcare/): AI that gets tomorrow’s visits ready tonight: forms, reminders and insurance details, checked by your front desk.
+- [AI Automation for HVAC Companies](https://trustedtechleader.com/industries/hvac/): We set up AI that answers in the rush, books the visit and fills the slow weeks with tune-ups. Your techs do the fixing.
+- [AI Automation for Industrial Suppliers](https://trustedtechleader.com/industries/industrial/): We set up AI that sorts requests, drafts the simple quotes and flags the big ones. Your sales team works on orders worth winning.
+- [AI Automation for Insurance Agencies](https://trustedtechleader.com/industries/insurance/): Answer quote requests first. AI reads the request, gathers what’s missing and drafts the reply, and a licensed agent on your team checks and sends it.
+- [AI Automation for CNC Job Shops](https://trustedtechleader.com/industries/job-shops/): We set up AI that reads the RFQ, tracks the traveler and updates the buyer. You cut metal and set prices.
+- [AI Automation for Law Firms](https://trustedtechleader.com/industries/law-firms/): We set up AI that handles intake, first reads and time entries across the firm. Your lawyers do the lawyering.
+- [AI Automation for Logistics Companies](https://trustedtechleader.com/industries/logistics/): Know a shipment is late before your customer does. AI watches the loads, drafts the update and flags the exceptions for your dispatcher.
+- [AI Automation for Manufacturers](https://trustedtechleader.com/industries/manufacturing/): Quote it today, not Friday. AI reads the drawing and the request, finds similar past jobs and drafts the quote. Your estimator sets the price.
+- [AI Automation for Forklift and Racking Dealers](https://trustedtechleader.com/industries/materials-handling/): We set up AI that tracks service hours, answers rental calls and finds parts. Your techs keep the machines safe.
+- [AI Automation for Med Spas](https://trustedtechleader.com/industries/med-spas/): We set up AI that answers questions, books consults and remembers who’s due. Your providers do the treatments.
+- [AI Automation for Medical Practices](https://trustedtechleader.com/industries/medical-practices/): We set up AI that sorts messages, books visits and prepares refill requests. Your clinicians read, decide and care.
+- [AI Automation for OEM Parts Teams](https://trustedtechleader.com/industries/oem/): We set up AI that turns a model or serial number into the current part, price request and manual. Your parts desk confirms.
+- [AI Automation for Orthodontists](https://trustedtechleader.com/industries/orthodontists/): We set up AI that answers families, books consults and keeps two years of visits on track. You plan the smile.
+- [AI Automation for Packaging Companies](https://trustedtechleader.com/industries/packaging/): We set up AI that collects the full spec, drafts the quote and tracks proofs. Your designers make it stand up.
+- [AI Automation for Personal Injury Lawyers](https://trustedtechleader.com/industries/personal-injury-law/): We set up AI that answers new callers, chases medical records and keeps the timeline straight. You judge the case and argue it.
+- [AI Automation for Plastic Surgeons](https://trustedtechleader.com/industries/plastic-surgery/): We set up AI that handles the long wait between curious and certain. Every medical question goes to you or your nurse.
+- [AI Automation for Plumbers](https://trustedtechleader.com/industries/plumbing/): We set up AI that answers day and night, works out what’s urgent and books the rest. Your plumber only wakes for real emergencies.
+- [AI Automation for Professional Services Firms](https://trustedtechleader.com/industries/professional-services/): Start at the second draft. AI prepares proposals, engagement letters and notes from your own files, and a professional edits and signs off.
+- [AI Automation for Real Estate Agents](https://trustedtechleader.com/industries/real-estate/): Buyers write at night. An assistant answers the easy questions, offers a showing time and hands you the conversation in the morning, with notes.
+- [AI Automation for Remodelers](https://trustedtechleader.com/industries/remodeling/): We set up AI that tracks choices, drafts change orders and sends the Friday update. You design, build and approve.
+- [AI Automation for Roofers](https://trustedtechleader.com/industries/roofing/): We set up AI that picks up, books inspections and chases estimates. Your people climb the roof and set the price.
+- [AI Automation for Software Companies](https://trustedtechleader.com/industries/software/): We build AI into your support, onboarding and release work, using the tools you already have. Your engineers own the code.
+- [AI Automation for Tube and Pipe Fabricators](https://trustedtechleader.com/industries/tube-pipe-fabrication/): We set up AI that reads isometrics and bend tables, lists the material and drafts the quote. Your bender knows what the tube will do.
+- [AI Automation for Welding and Fabrication Shops](https://trustedtechleader.com/industries/welding-fabrication/): We set up AI that reads the print, tracks heat numbers and watches certificate dates. Your welders weld. Your inspector signs.
+
+## Case studies
+
+- [Aghaz: halal investing app](https://trustedtechleader.com/case-studies/aghaz-halal-investing-mobile-app/): Customers choose what they’re saving for. The app builds a halal portfolio for each goal and tells them whether it’s on track.
+- [AI social carousel pipeline](https://trustedtechleader.com/case-studies/ai-social-carousel-content-pipeline/): Give it a topic. It does the research, the writing and the slides, then stops and waits for a person.
+- [AI textbook study reader](https://trustedtechleader.com/case-studies/ai-textbook-study-reader/): A pipeline that takes scanned pages apart, and a reader that puts them back together with questions, a glossary and search.
+- [MCP server for AI video workflows](https://trustedtechleader.com/case-studies/ai-video-content-workflow-mcp-server/): We gave the AI assistant tools that work on the team’s own Google Sheet, Docs and Drive, so its work lands where people already look.
+- [Awarded Attorneys: legal SEO](https://trustedtechleader.com/case-studies/awarded-attorneys-civil-litigation-seo/): One page for each kind of case, one for each attorney, and the same clear next step on all of them.
+- [Cafe ordering and loyalty app](https://trustedtechleader.com/case-studies/cafe-ordering-loyalty-mobile-app-and-admin/): A phone app for customers and a screen for staff, with the cafe’s own server deciding every price in between.
+- [California Civil Attorneys SEO](https://trustedtechleader.com/case-studies/california-civil-attorneys-service-page-seo/): Six pages for six legal problems, all laid out the same way, so a worried reader always knows where to look.
+- [California Probate Attorneys SEO](https://trustedtechleader.com/case-studies/california-probate-attorneys-niche-seo/): A site about one subject, for people in the middle of a family dispute over a will, a trust or an estate.
+- [Innercise: breathwork studio app](https://trustedtechleader.com/case-studies/innercise-breathwork-studio-booking-app/): The studio’s timetable, bookings and memberships, on the phone its members already carry.
+- [Legal Cali: law firm SEO](https://trustedtechleader.com/case-studies/legal-cali-multi-practice-law-firm-seo/): A site for a firm that does many kinds of work, arranged so each visitor only has to read about their own.
+- [Local-first outreach CRM](https://trustedtechleader.com/case-studies/local-first-outreach-crm/): A small CRM that lives in one file on your computer, with a door an AI assistant can use.
+- [Membership sales CRM and billing](https://trustedtechleader.com/case-studies/membership-sales-crm-and-billing/): One record follows a household from the first form to the signed contract, the monthly bill and the salesperson’s commission.
+- [Short-video publisher dashboard](https://trustedtechleader.com/case-studies/multi-platform-short-video-publisher/): Put a video and its caption in a folder. The tool sends it to four networks and remembers which ones worked.
+- [Multi-tenant pharmacy ERP and POS](https://trustedtechleader.com/case-studies/multi-tenant-pharmacy-erp-pos/): A till, a stockroom and a set of accounts that share one record, so a sale at the counter is in the books the moment it’s made.
+- [Phone Parts NZ: WooCommerce store](https://trustedtechleader.com/case-studies/phone-parts-nz-woocommerce-store/): Thousands of parts, sorted by the phone they fit, with separate ways in for shoppers, repair shops and wholesale buyers.
+- [Programmatic SEO page generator](https://trustedtechleader.com/case-studies/programmatic-seo-page-generation-saas/): Upload the rows, choose a template, check the pages and publish them to the client’s site. Undo it if it was a mistake.
+- [Property direct mail platform](https://trustedtechleader.com/case-studies/property-direct-mail-and-tax-payment-platform/): A land investor’s whole process, from the first offer letter to the tax check, in one system their team can share.
+- [Water-plant monitoring system](https://trustedtechleader.com/case-studies/ro-plant-monitoring-system/): Operators type in the day’s meter readings. The sums, the monthly sheet and the list of who hasn’t reported are done for them.
+- [Open-source screen recorder platform](https://trustedtechleader.com/case-studies/self-hosted-screen-recorder-extension/): A Chrome extension, a library and an editor, with one difference: you say where the files are kept.
+- [Send it: shipping comparison SEO](https://trustedtechleader.com/case-studies/sendit-shipping-comparison-wordpress-seo/): Tell it what you’re sending and where. It hands you to an app that shows what each courier would charge.
+- [Spa Fleet: WooCommerce and SEO](https://trustedtechleader.com/case-studies/spa-fleet-rental-wordpress-woocommerce-seo/): Choose your nights, enter your address, see the full price with delivery and pay. The sauna is delivered to you.
+- [Supplier catalog sync platform](https://trustedtechleader.com/case-studies/supplier-catalog-sync-platform/): Give it a supplier’s manual. AI writes the first draft of the connection, and a person tests it with real products before it counts.
+- [Trading Card TV live auction app](https://trustedtechleader.com/case-studies/trading-card-tv-live-auction-marketplace-app/): A host opens packs on camera while people bid, chat and buy. The same app has a marketplace and a way to swap cards.
+- [Travel membership CRM platform](https://trustedtechleader.com/case-studies/travel-membership-crm-tour-manifest-payments/): The day’s tours, the payments and the membership dues, on screens the whole office works from.
+- [Wade Litigation: location-page SEO](https://trustedtechleader.com/case-studies/wade-litigation-location-pages-seo/): A large firm’s website organized the way people look for a lawyer: by city first, then by problem.
+- [Wellness platform with AI coach](https://trustedtechleader.com/case-studies/wellness-training-platform-apps-cms-ai/): Phone apps, a website, a content office and an AI coach, all running from one set of accounts.
+
+
+## Blog
+
+- [GoHighLevel Missed Call Text Back: Setup and Common Problems](https://trustedtechleader.com/blog/gohighlevel-missed-call-text-back/): Turn it on, get your number approved for texting, write a text people answer, and fix the usual reasons nothing sends. With messages you can copy.
+- [Google Business Profile Checklist for Local Businesses](https://trustedtechleader.com/blog/google-business-profile-checklist/): Your name, address, category, photos and reviews: what to fix first, what Google doesn’t allow, and a review request you can copy.
+- [How Our Month-to-Month Plans Work](https://trustedtechleader.com/blog/how-a-month-to-month-marketing-plan-works/): What happens in the first week, what an ordinary month looks like, who pays whom and how you stop. Plus when a monthly plan is the wrong choice.
+- [8 Questions to Ask Before You Hire a Marketing Agency](https://trustedtechleader.com/blog/questions-before-hiring-a-marketing-partner/): Who owns the accounts, what’s left out of the price and how you leave. Eight questions for any agency, and our own answers to them.
+- [SEO, GEO and AEO: What Matters and What to Ignore](https://trustedtechleader.com/blog/seo-geo-aeo-small-business/): What the letters mean, what Google says you don’t need to buy, and five things a small business can do this week to be described correctly by AI.
+
+## Company
+
+- [AI Automation for US Small Businesses](https://trustedtechleader.com/): We build AI agents, chat and voice assistants and process automation for US businesses. Your people approve the work before it counts. Free 20-minute call.
+- [About Us: AI With People in Charge](https://trustedtechleader.com/about/): We build AI that does the repetitive part of a job and leaves the decision to a person. See how we split the work, what we say no to and what we’ve built.
+- [Blog: AI, Calls and Hiring Help](https://trustedtechleader.com/blog/): Plain guides for small businesses: missed calls, AI search, your Google profile, and what to ask before you hire an agency. With texts you can copy.
+- [Book a Free 20-Minute Call](https://trustedtechleader.com/book/): Pick a time for a free 20-minute call. Tell us the job that eats your team’s week, and leave with a clear first step. No pitch deck.
+- [Case Studies: AI, Business Systems and Apps](https://trustedtechleader.com/case-studies/): Real builds by TrustedTechLeader in CRM, automation, data and web, described from the code or live site. No marketing claims or invented numbers.
+- [Contact Us About AI Automation](https://trustedtechleader.com/contact/): Tell us about a job that wastes your team’s time. Book a free 20-minute call or send an email. See what to write, and what we’ll ask you back.
+- [AI Automation by Industry](https://trustedtechleader.com/industries/): See which jobs AI can take in your line of work, and which should stay with your people, for clinics, law firms, contractors, manufacturers, logistics and more.
+- [Privacy Policy](https://trustedtechleader.com/privacy/): How we collect, use and share information from site visitors, people who email us or use our contact form, anyone who books a call, and your cookie choices.
+- [AI Automation Services for Small Business](https://trustedtechleader.com/services/): AI agents, assistants and process automation, plus help to get named in AI answers, CRM setup and lead follow-up. See what each service includes.
+- [Terms of Service](https://trustedtechleader.com/terms/): Terms for our marketing and business-systems services and this website: scope, fees, cancellation, your responsibilities, account ownership and liability.
