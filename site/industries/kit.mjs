@@ -56,7 +56,7 @@ const S = { agents: 'ai-agents', voice: 'ai-systems', process: 'process-automati
 
 function hero(p) {
   const h = p.hero;
-  return `<section class="n-hero m-${h.mode ?? 'split'} t-${h.tone ?? 'light'}${h.cls ? ' ' + h.cls : ''}"><div class="wrap">${crumb([['Home', '/'], ['Industries', '/industries/'], [p.nav]])}<div class="n-hg"><div class="n-ht"><p class="n-who">${p.who}</p><h1>${p.h1}</h1><p class="lead">${p.lead}</p>${cta(lnk('#jobs', 'What we take on'))}</div><div class="n-art">${h.art}</div></div></div></section>`;
+  return `<section class="n-hero m-${h.mode ?? 'split'} t-${h.tone ?? 'light'}${h.cls ? ' ' + h.cls : ''}"><div class="wrap">${crumb([['Home', '/'], ['Industries', '/industries/'], [p.nav]])}<div class="n-hg"><div class="n-ht"><p class="n-who">${p.eyebrow ?? p.who}</p><h1>${p.h1}</h1><p class="lead">${p.lead}</p>${cta(lnk('#jobs', 'What we take on'))}</div><div class="n-art">${h.art}</div></div></div></section>`;
 }
 function jobs(p) {
   const j = p.jobs, look = j.look ?? 'tiles';

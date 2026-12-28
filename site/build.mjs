@@ -13,6 +13,7 @@ import { workHub, casePage } from './templates/work.mjs';
 import { blogHub, post } from './templates/blog.mjs';
 import { legal, privacyChoices } from './templates/legal.mjs';
 import { bookPage, managePage } from './templates/book.mjs';
+import { checkAllUsed } from './texts.mjs';
 import { forService } from './templates/related.mjs';
 import { checkUpdates, updatesHub, updatePage, urlOf } from './templates/updates.mjs';
 import { readSource, loadData } from './build/data.mjs';
@@ -181,6 +182,8 @@ page({
   description: 'This page isn’t here. Find our services, industries or book a call.',
   type: 'utility', robots: 'noindex, follow', body: hub.notFound(),
 });
+
+checkAllUsed();
 
 /* ---------- sitemap, robots, feeds, llms.txt ---------- */
 writeSitemap(OUT, cfg, pages);
