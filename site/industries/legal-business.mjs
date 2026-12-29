@@ -114,6 +114,8 @@ export default {
     order: ['jobs', 'scene', 'more', 'proof', 'keep', 'found'],
     found: { q: 'Which insurance agents near me work with restaurants?', h: 'Be known for what you know', p: 'We make your lines, states and carriers clear, so AI assistants match you to the right buyer.' },
     faqs: [['Can AI decide a claim?', 'No. It gathers facts and prepares the file. People make the decision.'], ['Will it talk to our clients?', 'Only where you allow it. It says it’s an assistant, and never recommends cover.']],
+    tools: { q: 'Will it work with the software we have?', a: 'Often, yes. On the first call we check your agency records and carrier forms, and tell you what connects before you pay for anything.' },
+    cost: { q: 'What does it cost?', a: 'The first call is free. Before we start, you get the price in writing for one agreed job, such as filling in carrier applications.' },
     book: ['What slows down your quotes?', 'Walk us through the last one that took too long.', 'Example: filling in applications from email requests'],
   },
   'real-estate': {

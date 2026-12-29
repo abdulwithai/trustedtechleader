@@ -128,6 +128,8 @@ export default {
     more: () => wide('The parts and the paperwork leave together', 'No more trucks waiting for a certificate.', `<div class="n-cells c5">${[['Material certificate', 'Attached', 'on'], ['Inspection report', 'Filled in from readings', 'on'], ['Packing list', 'Matches the order', 'on'], ['Label format', 'Asked the customer', 'on'], ['Inspection signature', 'Waiting for quality', 'you']].map(([a, b, c]) => `<div class="n-cell ${c}"><b>${a}</b><small>${b}</small></div>`).join('')}</div><p class="n-key"><span>Example shipment</span></p>`, 'panel'),
     keep: { look: 'over', h: 'Your people run the floor', list: ['AI doesn’t run machines', 'The estimator sets the final price', 'Quality signs every shipment'] },
     found: { q: 'Who can machine and weld a small assembly near me?', h: 'Being cited by AI answers', p: 'We write your processes, materials and certifications in plain text and tie them to your company name. Nobody can promise a citation.' },
+    tools: { q: 'Will it work with the software we have?', a: 'Often, yes. On the first call we look at where your drawings and estimates are kept, and tell you what connects before you pay for anything.' },
+    cost: { q: 'What does it cost?', a: 'The first call is free. Before we start, you get the price in writing for one agreed job, such as drafting quotes from drawings.' },
     faqs: [DRAW, ['Does AI run the machines?', 'No. It works on quotes, paperwork and notes. Your operators run the machines.'], ['Our system is very old. Is that a problem?', 'Usually not. We can work beside it, or replace it in stages.']], book: ['How long does a quote take you?', 'Bring a recent one, and we’ll walk through it together.', 'Example: drafting quotes from customer drawings'],
   },
   oem: {
