@@ -3,5 +3,11 @@
     "title": "HVAC Answering Service & AI Receptionist | TrustedTechLeader",
     "eyebrow": "AI Answering Service for HVAC Contractors",
     "lead": "We set up an HVAC answering service run by AI. It picks up in the rush, books the visit and fills the slow weeks with tune-ups. Your techs do the fixing."
+  },
+  "/industries/materials-handling/": {
+    "title": "CRM and AI for Forklift and Racking Dealers | TrustedTechLeader",
+    "description": "CRM setup for forklift, racking and conveyor dealers: separate pipelines for rentals, equipment sales and parts quotes, with service and return reminders.",
+    "eyebrow": "CRM for forklift, racking and conveyor dealers",
+    "lead": "We set up your CRM with separate pipelines for rentals, equipment sales and parts quotes, plus reminders before a rental is due back or a service comes due. AI answers rental calls and finds parts. Your techs keep the machines safe."
   }
 }
