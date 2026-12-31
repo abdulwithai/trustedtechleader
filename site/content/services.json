@@ -856,60 +856,9 @@
    "HubSpot",
    "Speech-to-text and text-to-speech"
   ],
-  "technical": {
-   "heading": "How we keep AI systems within limits",
-   "intro": "The controls we build in before launch, so you can see and change what the assistant does.",
-   "items": [
-    {
-     "label": "Models and tools",
-     "detail": "OpenAI or Anthropic models through their APIs, with n8n or code for the workflow and your CRM as the system of record."
-    },
-    {
-     "label": "Guardrails",
-     "detail": "Scope limits so the assistant answers only what you allow. It never invents prices, availability or medical or legal advice."
-    },
-    {
-     "label": "Human handoff",
-     "detail": "A handoff to a person by call, text or email, with the conversation summary attached, during the hours you set."
-    },
-    {
-     "label": "Data privacy",
-     "detail": "Customer data goes only to providers you agree to. Retention settings are reviewed with you, and access is limited to accounts you own."
-    },
-    {
-     "label": "Logging",
-     "detail": "Every conversation and automated action is logged, so you can see what was said and what was done."
-    },
-    {
-     "label": "Evaluation",
-     "detail": "A test set of real questions run before launch and after every change, with a pass or fail record."
-    },
-    {
-     "label": "Call recording",
-     "detail": "Voice receptionists follow your state’s recording consent rules, and the disclosure line is set before launch."
-    }
-   ]
-  },
   "industryNote": "Healthcare and legal intake need tighter scope and stricter data handling, so we set those limits more carefully.",
   "planIds": [],
-  "faqs": [
-   {
-    "q": "Will an AI receptionist replace my staff?",
-    "a": "No. It handles first contact and routine questions, then hands over to a person when it should. You decide what it can and cannot do."
-   },
-   {
-    "q": "Which AI models do you use?",
-    "a": "We build on OpenAI or Anthropic models through their APIs, and choose per job based on accuracy, cost and where the data is processed."
-   },
-   {
-    "q": "What happens if the AI gets something wrong?",
-    "a": "Every conversation is logged, scope limits stop it from answering outside what you allowed, and a handoff to a person is built in. We review the logs with you during the first weeks."
-   },
-   {
-    "q": "Is my customer data safe?",
-    "a": "We send data only to providers you agree to, review their retention settings with you and keep access limited to accounts you own. We cannot promise zero risk, so we design to keep the data to the minimum needed."
-   }
-  ]
+  "faqs": []
  },
  {
   "slug": "crm-setup-and-management",
