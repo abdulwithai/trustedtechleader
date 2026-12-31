@@ -79,6 +79,6 @@ export function render(p, { photo, related = '', proof = '' }) {
   const part = { jobs: () => jobs(p), keep: () => keep(p, photo), found: () => found(p), proof: () => proof, scene: () => p.scene(), more: () => (p.more ? p.more() : '') };
   const order = p.order ?? ['jobs', 'scene', 'keep', 'more', 'proof', 'found'];
   for (const k of ['jobs', 'scene', 'keep', 'found']) if (!order.includes(k)) throw new Error(`${p.nav}: ${k} is missing from order`);
-  const list = [hero(p), ...order.map((k) => part[k]()), faq(p.who.length < 40 ? `Questions from ${p.who.slice(4)}` : 'Good questions', [...p.faqs.map(([q, a]) => ({ q, a })), TOOLS, COST]), related, book(...p.book)];
+  const list = [hero(p), ...order.map((k) => part[k]()), faq(p.who.length < 40 ? `Questions from ${p.who.slice(4)}` : 'Good questions', [...p.faqs.map(([q, a]) => ({ q, a })), p.tools ?? TOOLS, p.cost ?? COST]), related, book(...p.book)];
   return `<div class="n f-${p.face ?? 'sans'}" style="${style(p.colors)}">${list.filter(Boolean).join('\n\n')}</div>`;
 }

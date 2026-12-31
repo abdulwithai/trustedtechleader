@@ -113,7 +113,9 @@ export default {
     keep: { look: 'over', h: 'A license isn’t something you hand to software', list: ['Recommending cover', 'Deciding a claim', 'Signing anything'] },
     order: ['jobs', 'scene', 'more', 'proof', 'keep', 'found'],
     found: { q: 'Which insurance agents near me work with restaurants?', h: 'Be known for what you know', p: 'We make your lines, states and carriers clear, so AI assistants match you to the right buyer.' },
-    faqs: [['Can AI decide a claim?', 'No. It gathers facts and prepares the file. People make the decision.'], ['Will it talk to our clients?', 'Only where you allow it. It says it’s an assistant, and never recommends cover.']],
+    faqs: [['Can AI decide a claim?', 'No. It gathers facts and prepares the file. People make the decision.'], ['Will it talk to our clients?', 'Only where you allow it. It says it’s an assistant, and never recommends cover.'], ['Who checks AI work before a client sees it, with E&amp;O risk in mind?', 'AI prepares drafts and comparisons. A licensed agent on your team checks and approves them before they reach a client. That check does not remove errors-and-omissions risk, and we do not promise it meets your carrier’s rules.']],
+    tools: { q: 'Will it work with the software we have?', a: 'Often, yes. On the first call we check your agency records and carrier forms, and tell you what connects before you pay for anything.' },
+    cost: { q: 'What does it cost?', a: 'The first call is free. Before we start, you get the price in writing for one agreed job, such as filling in carrier applications.' },
     book: ['What slows down your quotes?', 'Walk us through the last one that took too long.', 'Example: filling in applications from email requests'],
   },
   'real-estate': {

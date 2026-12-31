@@ -66,7 +66,9 @@ export default {
     scene: () => wide('Work for all twelve months', 'When it’s mild, AI goes looking for the visits.', bars(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((m, i) => { const c = [190, 170, 90, 60, 80, 170, 220, 210, 100, 60, 100, 180][i], f = [0, 0, 70, 100, 80, 0, 0, 0, 70, 100, 60, 0][i]; return `<div>${f ? `<i class="ai" style="height:${f}px"></i>` : ''}<i style="height:${c}px"></i><b>${m}</b></div>`; }).join(''), 'Calls peak in winter and summer. Tune-ups booked by AI fill spring and autumn.') + '<p class="n-key"><span><i style="background:var(--ink)"></i>Calls that come to you</span><span><i class="ai"></i>Tune-ups AI books</span><span>Example year</span></p>'),
     keep: { look: 'flip', h: 'Your techs still call it', list: ['The diagnosis', 'Anything involving gas or refrigerant', 'Which jobs jump the line'] },
     found: { q: 'My AC is blowing warm air. Who can come today?', h: 'Have the facts ready before they ask', p: 'Your hours, service area and brands, stated plainly wherever AI assistants look.' },
-    faqs: [['What if someone smells gas?', 'It tells them to leave the house and call the gas company or 911, then alerts you. You approve that wording before it goes live.'], ['Does it work with our dispatch software?', 'We check on the first call. If there’s no clean connection, we tell you.']],
+    faqs: [['What if someone smells gas?', 'It tells them to leave the house and call the gas company or 911, then alerts you. You approve that wording before it goes live.']],
+    tools: { q: 'Will it work with our booking and dispatch software?', a: 'Often, yes. On the first call we check how you book and dispatch. If there is no clean connection, we tell you before you pay for anything.' },
+    cost: { q: 'What does it cost?', a: 'The first call is free. Before we start, you get the price in writing for one agreed job, such as answering and booking calls.' },
     book: ['What does your phone do in July?', 'Walk us through your busiest day last summer.', 'Example: booking no-cooling calls after 5 PM'],
   },
   plumbing: {
