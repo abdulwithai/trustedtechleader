@@ -832,6 +832,7 @@ a:hover>.arw,button:hover>.arw,.card:hover .arw,.mi:hover .arw,.mp:hover .arw{tr
 .h-way .l{display:flex;flex-direction:column;gap:20px;align-items:flex-start;position:sticky;top:128px}
 .h-who{display:grid;grid-template-columns:148px minmax(0,1fr);gap:22px;align-items:start;margin-top:20px;width:100%}
 .h-who .slot{padding:10px;font-size:14px;background:var(--panel)}
+.h-who>div:only-child{grid-column:1/-1}
 .h-who blockquote{font-weight:500;font-size:19px;line-height:1.45;letter-spacing:-.012em;margin-bottom:12px}
 .h-steps li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 16px;padding:32px 0;border-top:1px solid rgba(14,21,48,.22)}
 .h-steps li:last-child{border-bottom:1px solid rgba(14,21,48,.22)}
