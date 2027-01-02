@@ -1,7 +1,6 @@
 [
  {
   "slug": "web-design-and-build",
-  "retired": "/services/",
   "footerLabel": "Website design",
   "navLabel": "Website design",
   "metaTitle": "Website Design for Small Businesses",
@@ -123,7 +122,6 @@
  },
  {
   "slug": "seo",
-  "retired": "/services/get-found/",
   "footerLabel": "SEO",
   "navLabel": "SEO",
   "metaTitle": "SEO for Small Businesses: Technical and Content Work",
@@ -483,7 +481,6 @@
  },
  {
   "slug": "google-business-profile",
-  "retired": "/services/get-found/",
   "footerLabel": "Google Business Profile",
   "navLabel": "Google Business Profile",
   "metaTitle": "Google Business Profile Setup and Management",
@@ -603,7 +600,6 @@
  },
  {
   "slug": "paid-ads",
-  "retired": "/services/",
   "footerLabel": "Paid ads",
   "navLabel": "Paid ads (Meta and Google)",
   "metaTitle": "Meta and Google Ads Management for Small Businesses",
@@ -664,10 +660,7 @@
    "Meta Ads",
    "Google Search Ads"
   ],
-  "planIds": [
-   "growth",
-   "full-stack"
-  ],
+  "planIds": [],
   "starterId": "ads-launch",
   "faqs": [
    {
@@ -694,7 +687,7 @@
  },
  {
   "slug": "social-media-content",
-  "retired": "/services/",
+  "retired": "/services/social-media/",
   "footerLabel": "Social media content",
   "navLabel": "Social media content",
   "metaTitle": "Social Media Content Management for Small Businesses",

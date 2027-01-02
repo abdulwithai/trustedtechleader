@@ -127,13 +127,13 @@
           close();
           if (b) b.focus();
         },
-        svcOpen: s.open === 'svc', solOpen: s.open === 'sol', indOpen: s.open === 'ind', mobOpen: mob, mobShut: !mob,
+        svcOpen: s.open === 'svc', mktOpen: s.open === 'mkt', indOpen: s.open === 'ind', mobOpen: mob, mobShut: !mob,
         mobLabel: mob ? 'Close menu' : 'Open menu',
-        svcClick: click('svc'), solClick: click('sol'), indClick: click('ind'),
-        svcOver: over('svc'), solOver: over('sol'), indOver: over('ind'),
+        svcClick: click('svc'), mktClick: click('mkt'), indClick: click('ind'),
+        svcOver: over('svc'), mktOver: over('mkt'), indOver: over('ind'),
         mobTap: function () { self.set({ open: mob ? '' : 'mob', sub: '' }); },
-        msOpen: s.sub === 'ms', moOpen: s.sub === 'mo', miOpen: s.sub === 'mi',
-        msTap: tap('ms'), moTap: tap('mo'), miTap: tap('mi')
+        msOpen: s.sub === 'ms', mmOpen: s.sub === 'mm', miOpen: s.sub === 'mi',
+        msTap: tap('ms'), mmTap: tap('mm'), miTap: tap('mi')
       };
     }
   }
@@ -165,6 +165,28 @@
 
   var pageClass = Page;
 
+  /* The small service pictures. On a page each plays once when it comes into view, and again when its card is
+     pointed at. In the menus they stand still until their tile is pointed at or reached with the keyboard. */
+  function scenes() {
+    function replay(el) {
+      if (el.getAnimations && el.getAnimations({ subtree: true }).some(function (a) { return a.playState === 'running'; })) return;
+      el.classList.remove('on', 'wait');
+      void el.offsetWidth;
+      el.classList.add('on');
+    }
+    document.querySelectorAll('.card, .mt').forEach(function (box) {
+      var el = box.querySelector('.sn');
+      if (!el) return;
+      box.addEventListener('mouseenter', function () { replay(el); });
+      if (box.classList.contains('mt')) box.addEventListener('focus', function () { replay(el); });
+    });
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (seen) {
+      seen.forEach(function (x) { if (x.isIntersecting) { x.target.classList.remove('wait'); io.unobserve(x.target); } });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('main .sn, main .sq').forEach(function (el) { el.classList.add('wait'); io.observe(el); });
+  }
+
   window.ui = { View: View, Page: Page, page: function (C) { pageClass = C; } };
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -173,5 +195,6 @@
     var main = document.getElementById('main');
     if (main) window.ui.current = new pageClass(main).mount();
     document.querySelectorAll('[data-book-form]').forEach(bookForm);
+    scenes();
   });
 })();

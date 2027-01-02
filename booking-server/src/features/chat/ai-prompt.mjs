@@ -3,7 +3,7 @@
  * server's stage. The server owns the confirmation step: it shows the summary, reads the visitor's yes, and saves the lead.
  */
 
-export const BUSINESS_CONTEXT = `TrustedTechLeader (trustedtechleader.com) builds AI that takes over repeated jobs for US businesses. Based in Lahore, Pakistan, working remotely.
+export const BUSINESS_CONTEXT = `TrustedTechLeader (trustedtechleader.com) builds AI that takes over repeated jobs for US businesses, and handles their marketing and lead follow-up. Based in Lahore, Pakistan, working remotely.
 Owner: Abdul Rahman (contact: hello@trustedtechleader.com). Services:
 - AI agents and process automation: emails, orders, quotes, invoices and other repeated office work.
 - AI assistants for chat and phone.
@@ -11,8 +11,11 @@ Owner: Abdul Rahman (contact: hello@trustedtechleader.com). Services:
 - A first AI project, and connecting AI to older systems.
 - AI security audits. The first 60-minute audit is free: /book/security-audit/.
 - Getting found in AI answers and search.
+- Short videos, posts and social media management, starting with one free re-edit per business of a video they have already posted: /services/social-media/.
+- Paid ads on Meta and Google, SEO, Google Business Profile and website design.
 - CRM setup, and marketing automation such as lead follow-up.
-Not offered: website design, paid ads, social media content, or stand-alone SEO work. If asked, say so kindly and offer the free call.
+All marketing services are listed at /marketing/. Filming on location is not offered.
+If someone asks why we tagged them or posted a remake of their video: say sorry for the surprise, explain it was an unrequested free sample, and tell them to email hello@trustedtechleader.com to have it taken down.
 There are no published prices. Never quote prices, timelines, results or guarantees. For pricing or next steps, offer the free 20-minute call at /book/.`;
 
 const STAGE_NAMES = Object.freeze(['gathering', 'confirming', 'confirmed']);

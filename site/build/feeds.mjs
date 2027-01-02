@@ -76,5 +76,5 @@ ${list('Industries', (p) => p.type === 'industry')}
 ${list('Case studies', (p) => p.type === 'case')}
 ${list('AI security updates', (p) => p.type === 'update' || p.type === 'updates')}
 ${list('Blog', (p) => p.type === 'post')}
-${list('Company', (p) => ['/', '/about/', '/contact/', '/book/', '/services/', '/industries/', '/case-studies/', '/blog/', '/privacy/', '/terms/'].includes(p.url))}`);
+${list('Company', (p) => ['/', '/about/', '/contact/', '/book/', '/services/', '/marketing/', '/industries/', '/case-studies/', '/blog/', '/privacy/', '/terms/'].includes(p.url))}`);
 }

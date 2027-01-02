@@ -1,6 +1,7 @@
 // Builds the website: node site/build.mjs            -> dist/          (what goes live)
 //                     node site/build.mjs --preview  -> dist-preview/  (also shows the placeholders still to fill)
 // The steps live in site/build/: data, pictures, placeholders, document, page, feeds.
+import { menuTiles } from './templates/scenes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -45,7 +46,8 @@ const v = (u) => (stamps[u] ??= `${u}?v=${createHash('sha256').update(fs.readFil
 
 const pictures = createPictures(images, OUT);
 const { todos, publicise } = createPlaceholders(PREVIEW);
-const { header, footer } = loadParts(read, cfg);
+const parts = loadParts(read, cfg);
+const footer = parts.footer, header = parts.header.replace(/<!-- scenes: (\w+) -->/g, (m, k) => menuTiles(k));
 if (!cfg.city) todos.push({ url: 'every page', label: 'Address: add it to site/site.config.json (or leave it out)' });
 if (!cfg.founder.name) todos.push({ url: 'every page', label: 'Founder name: add it to site/site.config.json, so search engines know who runs the business' });
 
@@ -92,6 +94,13 @@ page({
   description: 'AI agents, assistants and process automation, plus help to get named in AI answers, CRM setup and lead follow-up. See what each service includes.',
   type: 'collection',
   body: hub.servicesHub(ctx), modified: '2027-01-02',
+});
+page({
+  url: '/marketing/',
+  title: 'Marketing Services for Small Business | TrustedTechLeader',
+  description: 'Social media and video, paid ads, SEO, AI search visibility, Google profile, websites, CRM setup and automatic follow-up for US small businesses. Start with one.',
+  type: 'collection', css: ['social-media'],
+  body: hub.marketingHub(), modified: '2027-01-03',
 });
 page({
   url: '/industries/',

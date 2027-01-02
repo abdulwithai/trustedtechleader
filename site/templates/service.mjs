@@ -18,9 +18,9 @@ const PIC = {
   automation: () => `<div class="x-box x-lift"><p class="x-h">What happens after a form is sent${ex}</p><ol class="x-p x-time t-flow"><li><span>9:14 PM</span>${dot()}<div>A customer asks for a quote</div></li><li><span>9:14 PM</span>${dot('ok')}<div>They get a text: “Got it. Can we call at 8:30?”</div></li><li><span>8:00 AM</span>${dot('ok')}<div>Your team sees it at the top of the list</div></li><li><span>Two days later</span>${dot('ok')}<div>No reply yet, so a polite nudge goes out</div></li></ol></div>`,
 };
 const STAGES = [
-  ['Get named', ['get-found']],
-  ['Answer every lead', ['ai-systems', 'automation']],
-  ['Keep track of them', ['crm-setup-and-management']],
+  ['Get noticed', ['social-media', 'paid-ads']],
+  ['Get found', ['get-found', 'seo', 'google-business-profile']],
+  ['Win the lead', ['web-design-and-build', 'ai-systems', 'automation', 'crm-setup-and-management']],
 ];
 export { STAGES };
 
@@ -28,9 +28,9 @@ export function servicePage(s, { services, plans, cases }) {
   const i = Object.keys(PIC).indexOf(s.slug);
   const hero = [
     // three openings, so neighbours differ
-    () => `<section class="hero inner"><div class="wrap">${cr}<div class="x-2 x-sp x-mid"><div class="x-tx t-h1">${h}</div>${PIC[s.slug]()}</div></div></section>`,
-    () => `<section class="x-dkh"><div class="wrap">${cr}<div class="x-2 x-sp x-mid t-dkh"><div class="x-tx t-h1">${h}</div>${PIC[s.slug]()}</div></div></section>`,
-    () => `<section class="hero inner"><div class="wrap">${cr}<div class="hero-h"><div class="hero-l"><h1>${esc(s.h1)}</h1></div><div class="hero-t"><p class="lead">${esc(s.lead)}</p>${go}</div></div><div class="t-stage"><div>${PIC[s.slug]()}</div></div></div></section>`,
+    () => `<section class="hero inner"><div class="wrap">${cr}<div class="x-2 x-sp x-mid"><div class="x-tx t-h1">${h}</div><div class="sq on">${PIC[s.slug]()}</div></div></div></section>`,
+    () => `<section class="x-dkh"><div class="wrap">${cr}<div class="x-2 x-sp x-mid t-dkh"><div class="x-tx t-h1">${h}</div><div class="sq on">${PIC[s.slug]()}</div></div></div></section>`,
+    () => `<section class="hero inner"><div class="wrap">${cr}<div class="hero-h"><div class="hero-l"><h1>${esc(s.h1)}</h1></div><div class="hero-t"><p class="lead">${esc(s.lead)}</p>${go}</div></div><div class="t-stage"><div><div class="sq on">${PIC[s.slug]()}</div></div></div></div></section>`,
   ][i % 3];
   const cr = crumb([['Home', '/'], ['Services', '/services/'], [s.navLabel]]);
   const go = cta(lnk('#get', 'See what’s included'));

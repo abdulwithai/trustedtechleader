@@ -66,6 +66,37 @@
     "trade:financial-services"
    ]
   ],
+  "seo": [
+   "Read before you buy SEO",
+   [
+    "post:seo-geo-aeo-small-business",
+    "trade:law-firms",
+    "trade:roofing"
+   ]
+  ],
+  "google-business-profile": [
+   "Things you can check yourself",
+   [
+    "post:google-business-profile-checklist",
+    "trade:plumbing",
+    "trade:dental"
+   ]
+  ],
+  "paid-ads": [
+   "Before you spend on ads",
+   [
+    "post:questions-before-hiring-a-marketing-partner",
+    "post:how-a-month-to-month-marketing-plan-works"
+   ]
+  ],
+  "social-media": [
+   "Tools we’ve built for this",
+   [
+    "case:multi-platform-short-video-publisher",
+    "case:ai-social-carousel-content-pipeline",
+    "case:ai-video-content-workflow-mcp-server"
+   ]
+  ],
   "get-found": [
    "Things you can check yourself",
    [
@@ -132,6 +163,7 @@
    "service:first-ai-project"
   ],
   "ai-social-carousel-content-pipeline": [
+   "service:social-media",
    "service:ai-agents",
    "service:first-ai-project"
   ],
@@ -160,6 +192,7 @@
    "trade:financial-services"
   ],
   "multi-platform-short-video-publisher": [
+   "service:social-media",
    "service:process-automation",
    "service:ai-engineers"
   ],
