@@ -3,19 +3,28 @@
     "title": "AI Visibility, Lead Follow-Up and Automation Services | TrustedTechLeader",
     "description": "See what each service includes: getting found in AI answers, chat and voice answering, CRM and lead follow-up, AI agents and process automation."
   },
+  "/industries/manufacturing/": {
+    "title": "RFQ Triage and Quoting Automation for Manufacturers | TrustedTechLeader",
+    "description": "AI reads each RFQ and drawing, checks material and finish, and lists what is missing. Data goes only to providers you agree to. You set the price."
+  },
   "/industries/hvac/": {
     "title": "HVAC Answering Service & AI Receptionist | TrustedTechLeader",
     "eyebrow": "AI Answering Service for HVAC Contractors",
     "lead": "We set up an HVAC answering service run by AI. It picks up in the rush, books the visit and fills the slow weeks with tune-ups. Your techs do the fixing."
   },
-  "/industries/industrial/": {
-    "description": "AI for industrial suppliers: sorts quote requests, drafts simple quotes from your price list and stock, and attaches certificates and test reports.",
-    "lead": "We set up AI for industrial suppliers that sorts quote requests, orders and complaints, drafts simple quotes from your price list and stock, and attaches certificates and test reports. Special prices, material suitability and unhappy customers stay with your team, so sales can work on the orders worth winning."
+  "/industries/chemical-manufacturing/": {
+    "description": "AI for chemical manufacturers: current SDS revisions, certificates of analysis matched to shipped lots, and sample requests. Your regulatory team stays in charge.",
+    "eyebrow": "SDS and CoA paperwork for chemical manufacturers",
+    "lead": "Which safety data sheet was asked for, for which plant, and is it the current revision? AI we set up checks that before anything goes out, ties each certificate of analysis to its shipped lot, and asks sample requesters about use, amount and shipping limits. Safety sheet wording and compliance calls stay with your chemists and regulatory team."
   },
   "/industries/materials-handling/": {
     "title": "CRM and AI for Forklift and Racking Dealers | TrustedTechLeader",
     "description": "CRM setup for forklift, racking and conveyor dealers: separate pipelines for rentals, equipment sales and parts quotes, with service and return reminders.",
     "eyebrow": "CRM for forklift, racking and conveyor dealers",
-    "lead": "We set up your CRM with separate pipelines for rentals, equipment sales and parts quotes, plus reminders before a rental is due back or a service comes due. AI answers rental calls and finds parts. Your techs keep the machines safe."
+    "lead": "We set up your CRM with separate pipelines for rentals, equipment sales and parts quotes. AI asks rental callers for capacity, height, floor and dates, finds parts from a serial number or photo, and watches machine hours to book service before a breakdown. Customers are reminded before rentals are due back. Your techs keep machines safe."
+  },
+  "/industries/industrial/": {
+    "description": "AI for industrial suppliers: sorts quote requests, drafts simple quotes from your price list and stock, and attaches certificates and test reports.",
+    "lead": "We set up AI for industrial suppliers that sorts quote requests, orders and complaints, drafts simple quotes from your price list and stock, and attaches certificates and test reports. Special prices, material suitability and unhappy customers stay with your team, so sales can work on the orders worth winning."
   }
 }
