@@ -22,5 +22,9 @@
     "description": "CRM setup for forklift, racking and conveyor dealers: separate pipelines for rentals, equipment sales and parts quotes, with service and return reminders.",
     "eyebrow": "CRM for forklift, racking and conveyor dealers",
     "lead": "We set up your CRM with separate pipelines for rentals, equipment sales and parts quotes. AI asks rental callers for capacity, height, floor and dates, finds parts from a serial number or photo, and watches machine hours to book service before a breakdown. Customers are reminded before rentals are due back. Your techs keep machines safe."
+  },
+  "/industries/industrial/": {
+    "description": "AI for industrial suppliers: sorts quote requests, drafts simple quotes from your price list and stock, and attaches certificates and test reports.",
+    "lead": "We set up AI for industrial suppliers that sorts quote requests, orders and complaints, drafts simple quotes from your price list and stock, and attaches certificates and test reports. Special prices, material suitability and unhappy customers stay with your team, so sales can work on the orders worth winning."
   }
 }
