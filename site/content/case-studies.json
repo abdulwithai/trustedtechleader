@@ -77,7 +77,7 @@
         "PostgreSQL",
         "Celery"
       ],
-      "maturity": "Phased MVP; POS and aging reports",
+      "maturity": "Accounting, inventory and point of sale complete",
       "industry": "health",
       "headline": "A pharmacy till that keeps selling when the internet drops",
       "facts": [
@@ -151,7 +151,7 @@
         "MySQL",
         "Stripe"
       ],
-      "maturity": "Established app migrating from legacy code",
+      "maturity": "Established app, moving from an older version",
       "industry": "property",
       "headline": "Offer letters, closings and tax checks in one place",
       "facts": [
@@ -189,7 +189,7 @@
         "MySQL",
         "Stripe"
       ],
-      "maturity": "Substantial app; limited automated tests",
+      "maturity": "Substantial application",
       "industry": "travel",
       "headline": "From first lead to signed contract to commission",
       "facts": [
@@ -264,7 +264,7 @@
         "MongoDB",
         "Stripe"
       ],
-      "maturity": "Code-complete; live payments await keys; known gaps listed",
+      "maturity": "Built; card payments not switched on yet",
       "industry": "retail",
       "headline": "A cafe’s own app to order, pay and earn stars",
       "facts": [
@@ -302,7 +302,7 @@
         "Anthropic",
         "Stripe"
       ],
-      "maturity": "Production-style platform; web app partly incomplete",
+      "maturity": "Web app still being finished",
       "industry": "health",
       "headline": "Apps, checkout and an AI coach on one platform",
       "facts": [
@@ -340,7 +340,7 @@
         "BullMQ",
         "PostgreSQL"
       ],
-      "maturity": "In active development; deployable, with an automated test suite",
+      "maturity": "In active development",
       "industry": "operations",
       "headline": "Messy supplier catalogs, turned into one clean format",
       "facts": [
@@ -377,7 +377,7 @@
         "Gemini",
         "Zod"
       ],
-      "maturity": "In active development; tested ingestion pipeline",
+      "maturity": "In active development",
       "industry": "education",
       "headline": "A scanned textbook that became a study app",
       "facts": [
@@ -414,7 +414,7 @@
         "PostgreSQL",
         "Anthropic"
       ],
-      "maturity": "Working prototype; one real publish path",
+      "maturity": "Working prototype",
       "industry": "media",
       "headline": "One topic in, a branded carousel out",
       "facts": [
@@ -489,7 +489,7 @@
         "Stripe",
         "WordPress"
       ],
-      "maturity": "Active development, CI regression tested",
+      "maturity": "In active development",
       "industry": "media",
       "headline": "A spreadsheet in, checked web pages out",
       "facts": [
@@ -526,7 +526,7 @@
         "FastAPI",
         "PostgreSQL"
       ],
-      "maturity": "MIT-licensed open-core repository; tiered plans defined in code",
+      "maturity": "Open-source core with tiered plans",
       "industry": "media",
       "headline": "Screen recordings, kept in your own storage",
       "facts": [
@@ -726,7 +726,7 @@
         "OAuth 2.0 PKCE",
         "pytest"
       ],
-      "maturity": "Working local tool; unit-tested adapters",
+      "maturity": "Working local tool",
       "industry": "media",
       "headline": "One video, posted to four networks",
       "facts": [
@@ -763,7 +763,7 @@
         "SQLite",
         "Drizzle ORM"
       ],
-      "maturity": "Working single-user tool; no automated tests",
+      "maturity": "Working single-user tool",
       "industry": "media",
       "headline": "A private CRM your AI assistant can use",
       "facts": [
