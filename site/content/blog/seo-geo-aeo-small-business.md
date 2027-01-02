@@ -96,3 +96,5 @@ Nobody can promise you a place in an AI’s answer. The same question gets diffe
 Be careful with anyone who guarantees a ranking, sends a “score” without explaining it, or can’t say which pages they’d change. Ask what they’d do in the first week. If the answer is a list of facts to correct and pages to improve, that’s a good sign.
 
 You should also know that we sell a service in this area, called [Get Found](/services/get-found/). It’s the list above, done for you and checked over time. If you’ve got an afternoon, start on your own. You may not need us.
+
+Questions about your own website? [Book a free 20-minute call](/book/).

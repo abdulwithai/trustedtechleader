@@ -55,3 +55,5 @@ If we change our fee, you get at least 30 days’ notice before it takes effect,
 - You need a certain number of leads by a certain date. We don’t promise that, and you should be wary of people who do.
 
 Not sure which one you are? [Our questions to ask any agency](/blog/questions-before-hiring-a-marketing-partner/) are a good place to start, whoever you end up talking to.
+
+Still unsure? [Bring your questions to a free 20-minute call](/book/).

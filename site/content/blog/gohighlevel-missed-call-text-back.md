@@ -76,3 +76,5 @@ A quick text buys you a few minutes, not a customer. If they reply “burst pipe
 So before you switch it on, decide who gets the replies, on which phone, and who covers when that person is off. If you can’t name someone, sort that out first.
 
 We set this up for businesses as part of a [CRM project](/services/crm-setup-and-management/). You don’t need us for it, though. The steps above are the same ones we’d follow.
+
+Want to talk it through? [Book a free 20-minute call](/book/).

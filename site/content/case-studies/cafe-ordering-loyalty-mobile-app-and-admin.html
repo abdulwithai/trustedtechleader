@@ -7,7 +7,7 @@
 <p class="lead">A phone app for customers and a screen for staff, with the cafe’s own server deciding every price in between.</p>
 <dl class="cs-meta"><div><dt>Sector</dt><dd>Cafe and food service</dd></div>
 <div><dt>Category</dt><dd>Business systems</dd></div>
-<div><dt>Maturity</dt><dd>Code-complete on a feature branch; live card payments await payment-provider keys; a legacy unpaid order endpoint remains; see known gaps</dd></div>
+<div><dt>Maturity</dt><dd>Built, not yet live; card payments still need to be switched on</dd></div>
 </dl>
 </section>
 <section class="container cs-glance" aria-labelledby="glance-title"><h2 id="glance-title" class="cs-glance__title">At a glance</h2>
@@ -168,7 +168,7 @@
 </div>
 </li>
 <li><div><h3>Known gaps</h3>
-<p>An older order endpoint still creates an unpaid order with no payment step; it is kept for other callers and the security tests use it. A fully discounted order under $0.50 cannot go through card checkout, so a cart holding only a free reward is blocked. Apple Pay and Google Pay are accepted but their merchant IDs are placeholders. If a coupon or reward claim fails after payment, the order is still created and only flagged. Deferred per the launch checklist: redemption expiry enforcement, saved payment methods, a remote kill-switch for mobile checkout and richer reward analytics. Tax is one fixed rate and currency is US dollars.</p>
+<p>A fully discounted order under $0.50 cannot go through card checkout, so a cart holding only a free reward is blocked. Apple Pay and Google Pay are accepted but their merchant IDs are placeholders. If a coupon or reward claim fails after payment, the order is still created and only flagged. Deferred per the launch checklist: redemption expiry enforcement, saved payment methods, a remote kill-switch for mobile checkout and richer reward analytics. Tax is one fixed rate and currency is US dollars.</p>
 </div>
 </li>
 <li><div><h3>Scripts and tests</h3>
