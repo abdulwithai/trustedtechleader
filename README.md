@@ -23,6 +23,8 @@ You need Node 22 or newer. The site itself installs nothing.
 ## Everyday commands
 
 ```bash
+node site/dev.mjs               # work on the site: http://localhost:9100, rebuilds after every save
+
 node site/build.mjs             # build the site into dist/
 node site/check.mjs             # check links, titles, old addresses and search data
 node site/serve.mjs             # open http://localhost:9100

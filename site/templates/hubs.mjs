@@ -1,7 +1,6 @@
 // The services and industries index pages, and the small utility pages.
 import { esc } from '../lib.mjs';
 import { ic, dot, crumb, hdg, sec, lnk, pic, faq, next, book, ARW } from './parts.mjs';
-import { STAGES } from './service.mjs';
 
 const head = (cr, h, tag, lead, extra = '') => `<section class="hero inner"><div class="wrap">${crumb(cr)}<div class="hero-h" style="margin-bottom:0"><div class="hero-l"><h1>${h}</h1>${tag ? `<p class="tag">${tag}</p>` : ''}</div><div class="hero-t"><p class="lead">${lead}</p>${extra}</div></div></div></section>`;
 
@@ -15,15 +14,28 @@ export const AI = [
 ];
 const aiCards = (list) => `<div class="x-3 rv">${list.map(([href, t, d, k, alt]) => `<article class="card"><div class="vis"><img class="ph" src="@img/${k}" alt="${alt}"></div><div class="bd"><h3>${t}</h3><p class="sm">${d}</p>${lnk(href, 'See ' + (/^AI/.test(t) ? t : t[0].toLowerCase() + t.slice(1)))}</div></article>`).join('')}</div>`;
 
+// The Services page lists the same services as STAGES, in the order a buyer meets them.
+const FOLLOW_UP = [
+  ['Answer every lead', ['ai-systems']],
+  ['Follow up and keep track', ['automation', 'crm-setup-and-management']],
+];
+const VISIBILITY = [
+  ['Check who gets named', 'We ask ChatGPT, Gemini, Perplexity and Google AI what your buyers ask, and write down the answers.'],
+  ['Fix what they read', 'Clear service pages, and the same facts on your site, your Google profile and the main directories.'],
+  ['Check again', 'The same questions, asked again. You see what changed, good or bad.'],
+];
+
 export function servicesHub({ services, plans }) {
+  const rows = (stages) => stages.map(([t, list]) => `<div class="x-57 t-list rv"><h3 class="t-h">${t}</h3><ul class="t-rows">${list.map((k) => `<li><a href="/services/${k}/"><h4>${esc(services[k].navLabel)}</h4><p class="sm">${esc(services[k].summary)}</p>${ic('arrow', 20, 'arw')}</a></li>`).join('')}</ul></div>`).join('');
   const tier = (p, k) => `<div class="x-mc"><p class="x-k">${p.flag ? esc(p.flag) : k}</p><h3>${esc(p.name)}</h3><p class="sm">${esc(p.bestFor ?? p.summary)}</p><p class="sm"><b>${esc(p.includesHeading)}</b></p><ul class="x-li">${p.includes.map((x) => `<li>${ic('check')}<span>${esc(x)}</span></li>`).join('')}</ul>${p.note ? `<p class="xs">${esc(p.note)}</p>` : ''}</div>`;
   return [
-    head([['Home', '/'], ['Services']], 'AI for the busywork. Follow-up for the leads.', 'Start with whichever hurts more', 'Some businesses are buried in admin. Others lose leads because nobody replies in time. We fix both, and you can start with one job.', `<div class="cta"><a class="btn btn-p" href="#book">Book a call${ARW}</a>${lnk('#found', 'Leads and follow-up')}</div>`),
-    sec(hdg('Hand off the busywork', 'AI prepares the work. A person on your team approves it.') + aiCards(AI) + `<a class="x-next rv" style="margin-top:40px" href="/services/ai-security/"><b>Already running AI? Have us check what it can reach</b>${ic('arrow', 28, 'arw')}</a>`, 'id="ai"'),
-    sec(hdg('Leads and follow-up', 'Be named when buyers ask AI. Then answer, follow up and keep track.') + STAGES.map(([t, list]) => `<div class="x-57 t-list rv"><h3 class="t-h">${t}</h3><ul class="t-rows">${list.map((k) => `<li><a href="/services/${k}/"><h4>${esc(services[k].navLabel)}</h4><p class="sm">${esc(services[k].summary)}</p>${ic('arrow', 20, 'arw')}</a></li>`).join('')}</ul></div>`).join(''), 'id="found"'),
+    head([['Home', '/'], ['Services']], 'Get found. Get answered. Get the work done.', 'AI visibility and automation for US small businesses', 'We get you found by AI, then make sure the lead is not lost. After that, AI can take on the routine work. Start with whichever hurts more.', `<div class="cta"><a class="btn btn-p" href="#book">Book a call${ARW}</a>${lnk('#ai', 'Just here for automation?')}</div>`),
+    sec(hdg('AI Search Visibility', 'When buyers ask AI who to call, be one of the names it can give. Also called AEO or GEO.') + `<div class="x-3 rv">${VISIBILITY.map(([t, d]) => `<div class="x-mc"><h3>${t}</h3><p class="sm">${d}</p></div>`).join('')}</div><p class="t-tools">${lnk('/services/get-found/', 'See how Get Found works')}</p><p class="xs">No one can guarantee what an AI tool will say, and we don’t.</p>`, 'id="found"'),
+    sec(hdg('AI Marketing and Lead Follow-Up', 'Being named only helps if someone answers. We don’t run ads or social media accounts.') + rows(FOLLOW_UP), 'id="follow-up"'),
+    sec(hdg('AI Automation', 'AI prepares the work. A person on your team approves it.') + aiCards(AI) + `<a class="x-next rv" style="margin-top:40px" href="/services/ai-security/"><b>Already running AI? Have us check what it can reach</b>${ic('arrow', 28, 'arw')}</a>`, 'id="ai"'),
     sec(`<div class="x-57 x-sp"><div class="x-tx"><h2>A small first project</h2><p class="lead">Your leads in one place, with instant replies and follow-up. You get the price in writing after a free 20-minute call.</p></div><div class="rv">${tier(plans.starters.find((p) => p.id === 'crm-automation'), 'One project')}</div></div>`, 'id="plans"'),
     faq('Before you ask', plans.faqs.filter((x) => /CRM|start|contract|based|pay/.test(x.q))),
-    book('Not sure which one you need?', 'Tell us what’s slowing you down. We’ll tell you where we’d start.'),
+    book('Not sure which one you need?', 'Tell us what’s slowing you down. We’ll tell you where we’d start.', 'Example: ChatGPT names our competitors, or we retype every order | What would you like help with?'),
   ].join('\n\n');
 }
 
