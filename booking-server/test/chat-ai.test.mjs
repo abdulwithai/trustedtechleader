@@ -167,7 +167,7 @@ describe('Gemini client (ai.mjs)', () => {
   test('the system prompt carries the business rules and the captured details, and nothing secret', () => {
     const prompt = buildSystemPrompt({ known: { name: 'Ana', email: 'ana@example.com' } });
     assert.match(prompt, /AI security audits/);
-    assert.match(prompt, /Not offered: website design/);
+    assert.match(prompt, /Paid ads on Meta and Google, SEO, Google Business Profile and website design/);
     assert.match(prompt, /\/book\//);
     assert.match(prompt, /"name":"Ana"/);
     assert.ok(!prompt.includes(KEY));

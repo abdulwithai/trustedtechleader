@@ -14,7 +14,7 @@ export function graph(p, { cfg, posts, cases }) {
       logo: { '@type': 'ImageObject', '@id': U + '/#logo', url: U + '/assets/brand/logo-512.png', width: 512, height: 512 },
       areaServed: { '@type': 'Country', name: 'United States' }, sameAs: cfg.sameAs,
       contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: cfg.email, url: U + '/contact/', areaServed: 'US', availableLanguage: 'en' },
-      knowsAbout: ['AI agents', 'AI chat and voice assistants', 'Business process automation', 'Legacy system modernization', 'Answer engine optimization', 'CRM setup', 'Marketing automation'],
+      knowsAbout: ['AI agents', 'AI chat and voice assistants', 'Business process automation', 'Legacy system modernization', 'Answer engine optimization', 'CRM setup', 'Marketing automation', 'Social media management', 'Short-form video editing', 'Search engine optimization', 'Google Business Profile', 'Paid advertising', 'Website design'],
     },
     { '@type': 'WebSite', ...site, url: U + '/', name: cfg.legalName, alternateName: cfg.name, inLanguage: 'en-US', publisher: org },
   ];

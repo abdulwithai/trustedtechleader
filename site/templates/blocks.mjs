@@ -46,13 +46,22 @@ export const blocks = {
     { q: 'Can you guarantee ChatGPT will name my business?', a: 'No, and nobody can. The AI companies decide what their tools say, and the same question can get different answers on different days. We fix what those tools read about you, ask the same questions again and show you what changed.' },
     { q: 'Do I need both services?', a: 'No. Start with the one that hurts more. If buyers can’t find you, start with visibility. If leads go unanswered or paperwork piles up, start with automation.' },
     { q: 'What does it cost?', a: 'The first call is free and takes 20 minutes. After that you get a written price for one agreed job. Anything ongoing runs month to month, with 30 days’ notice.' },
-    { q: 'Do you do marketing?', a: 'Three parts of it: getting your business named in AI answers, CRM setup, and automatic follow-up. We don’t run ads or social media accounts.' },
+    { q: 'Do you do marketing?', a: 'Yes. Social media and video, paid ads, SEO, getting your business named in AI answers, your Google profile, websites, CRM setup and automatic follow-up. You can start with one.' },
     { q: 'Who owns the accounts and the software?', a: 'You do. Everything runs in accounts you own, and software fees are paid by you directly.' },
     { q: 'Where are you based?', a: 'We’re based in Lahore, Pakistan, and work remotely with small businesses across the United States. We keep US Eastern mornings and early afternoons open for calls.' },
   ]),
 
+  'social-questions': () => faq('Questions about social media and video', [
+    { q: 'Is the video remake really free?', a: 'Yes, one per business. It’s how we show our work. You can post it whether or not you hire us.' },
+    { q: 'Who films the videos?', a: 'You don’t need a film crew. Send short phone clips, or we can work with stock footage. We don’t come out to film.' },
+    { q: 'Do you post for us?', a: 'Yes, on the monthly plan. We schedule and post to Instagram, Facebook and TikTok, and you approve everything before it goes out.' },
+    { q: 'What does it cost?', a: 'The remake and the first call are free. After that you get a written price. Monthly work has no long-term contract, only 30 days’ notice.' },
+    { q: 'Will this bring us more sales?', a: 'We can’t promise views, leads or sales. We make videos with a clear next step, and we can set up AI so the people who do get in touch hear back.' },
+    { q: 'Do you run paid ads?', a: 'Yes, on Meta and Google, as a separate service. You pay the ad spend straight to the platform.' },
+  ]),
+
   'about-facts': (d) => sec(`<div class="x-57"><h2 class="rv">The plain facts</h2><div class="t-spec rv"><dl>${[
-    ['What we do', 'AI agents, assistants and process automation, plus AI search, CRM setup and lead follow-up for small businesses.'],
+    ['What we do', 'AI agents, assistants and process automation, plus <a href="/marketing/">marketing</a> for small businesses: social media, ads, search, websites, CRM setup and lead follow-up.'],
     ['Who we work with', 'Small and mid-size businesses across the United States.'],
     ['Who runs it', '<a href="https://www.linkedin.com/in/abdulwithai/" target="_blank" rel="noopener">Abdul Rahman</a>, the founder. The first call is with Abdul.'],
     ['Where we are', 'Lahore, Pakistan. We work remotely and keep US Eastern mornings and early afternoons open for calls.'],

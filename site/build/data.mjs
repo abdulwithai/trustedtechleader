@@ -32,5 +32,6 @@ export function loadData(read, preview) {
   data.retired = Object.fromEntries(Object.values(data.services).filter((s) => s.retired).map((s) => [`/services/${s.slug}/`, s.retired]));
   for (const s of Object.values(data.services)) if (s.retired) delete data.services[s.slug];
   data.services['get-found'] = { slug: 'get-found', navLabel: 'Get Found in AI answers', summary: 'Be one of the businesses ChatGPT, Gemini, Perplexity and Google AI name. Also called AEO.' };
+  data.services['social-media'] = { slug: 'social-media', navLabel: 'Social media management', summary: 'Short videos, posts and social media management. Starts with a free remake of one video.' };
   return { data, live };
 }
