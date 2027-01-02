@@ -8,6 +8,11 @@
     "eyebrow": "AI Answering Service for HVAC Contractors",
     "lead": "We set up an HVAC answering service run by AI. It picks up in the rush, books the visit and fills the slow weeks with tune-ups. Your techs do the fixing."
   },
+  "/industries/chemical-manufacturing/": {
+    "description": "AI for chemical manufacturers: current SDS revisions, certificates of analysis matched to shipped lots, and sample requests. Your regulatory team stays in charge.",
+    "eyebrow": "SDS and CoA paperwork for chemical manufacturers",
+    "lead": "Which safety data sheet was asked for, for which plant, and is it the current revision? AI we set up checks that before anything goes out, ties each certificate of analysis to its shipped lot, and asks sample requesters about use, amount and shipping limits. Safety sheet wording and compliance calls stay with your chemists and regulatory team."
+  },
   "/industries/materials-handling/": {
     "title": "CRM and AI for Forklift and Racking Dealers | TrustedTechLeader",
     "description": "CRM setup for forklift, racking and conveyor dealers: separate pipelines for rentals, equipment sales and parts quotes, with service and return reminders.",
