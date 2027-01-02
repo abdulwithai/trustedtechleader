@@ -91,7 +91,7 @@ page({
   title: 'AI Automation Services for Small Business | TrustedTechLeader',
   description: 'AI agents, assistants and process automation, plus help to get named in AI answers, CRM setup and lead follow-up. See what each service includes.',
   type: 'collection',
-  body: hub.servicesHub(ctx), modified: cfg.updated,
+  body: hub.servicesHub(ctx), modified: '2027-01-02',
 });
 page({
   url: '/industries/',
@@ -171,6 +171,11 @@ page({
   url: '/book/security-audit/', title: 'Book a Free AI Security Audit | TrustedTechLeader',
   description: 'Pick a time for a free 60-minute AI security audit. You share your screen, we go through your AI tools with you, and you get a written list of what to fix first.',
   type: 'book', body: bookPage(cfg, 'audit'), css: ['booking'], js: ['api', 'booking'], modified: cfg.updated,
+});
+page({
+  url: '/book/visibility-check/', title: 'Book a Free AI Visibility Check | TrustedTechLeader',
+  description: 'Pick a time for your free AI visibility check: 10 questions your buyers ask, four AI tools and a short written report to keep.',
+  type: 'book', robots: 'noindex, follow', body: bookPage(cfg, 'visibility'), css: ['booking'], js: ['api', 'booking'], modified: '2027-01-02',
 });
 page({ url: '/book/manage/', type: 'utility', robots: 'noindex, follow', body: managePage(cfg), css: ['booking'], js: ['api', 'booking', 'manage'] });
 page({
