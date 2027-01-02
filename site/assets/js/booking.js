@@ -38,6 +38,8 @@
   var callType = 'intro';
   function setCallType(type) { callType = CALL_TYPES[type] ? type : 'intro'; }
   setCallType(typeEl ? typeEl.getAttribute('data-call-type') : 'intro');
+  /* /book/visibility-check/ is an intro call. Its own question, and a label so the owner's email says a report is due. */
+  var isCheck = !!typeEl && typeEl.hasAttribute('data-check');
   function minutesFor(config) {
     var t = CALL_TYPES[callType];
     return config && typeof config[t.setting] === 'number' ? config[t.setting] : t.minutes;
@@ -1211,7 +1213,7 @@
     else if (!isValidEmail(email)) errors.email = 'Enter a valid email address, like name@company.com.';
     if (values.company.trim().length > 150) errors.company = 'Keep the company name under 150 characters.';
     if (values.website.trim().length > 200) errors.website = 'Keep the website under 200 characters.';
-    if (!need) errors.need = callType === 'audit' ? 'Tell us briefly what you would like checked.' : 'Tell us briefly what you need help with.';
+    if (!need) errors.need = isCheck ? 'Tell us one question your buyers ask.' : callType === 'audit' ? 'Tell us briefly what you would like checked.' : 'Tell us briefly what you need help with.';
     else if (need.length > 1000) errors.need = 'Keep this under 1000 characters.';
     return errors;
   }
@@ -1537,7 +1539,7 @@
       email: v.email.trim(),
       company: v.company.trim() || undefined,
       website: v.website.trim() || undefined,
-      need: v.need.trim(),
+      need: ((isCheck ? '[AI visibility check] ' : '') + v.need.trim()).slice(0, 1000),
       timezone: prefs.zone,
       hp: state.honeypot,
       turnstileToken: token || undefined,
@@ -1613,9 +1615,9 @@
     row2.appendChild(field('website', 'Website', { optional: true, inputmode: 'url', autocomplete: 'url', max: 200, placeholder: 'yourcompany.com' }));
     form.appendChild(row2);
 
-    form.appendChild(field('need', callType === 'audit' ? 'What would you like checked?' : 'What do you need help with?', {
+    form.appendChild(field('need', isCheck ? 'What’s one question your buyers ask?' : callType === 'audit' ? 'What would you like checked?' : 'What do you need help with?', {
       required: true, textarea: true, max: 1000,
-      placeholder: callType === 'audit'
+      placeholder: isCheck ? 'e.g. Who’s the best roofer in my town?' : callType === 'audit'
         ? 'e.g. A booking app we built with an AI tool, and ChatGPT. Please don’t include passwords.'
         : 'e.g. We get leads from Facebook ads but struggle to follow up quickly.'
     }));
