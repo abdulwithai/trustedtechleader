@@ -8,6 +8,10 @@
     "eyebrow": "AI Answering Service for HVAC Contractors",
     "lead": "We set up an HVAC answering service run by AI. It picks up in the rush, books the visit and fills the slow weeks with tune-ups. Your techs do the fixing."
   },
+  "/industries/industrial/": {
+    "description": "AI for industrial suppliers: sorts quote requests, drafts simple quotes from your price list and stock, and attaches certificates and test reports.",
+    "lead": "We set up AI for industrial suppliers that sorts quote requests, orders and complaints, drafts simple quotes from your price list and stock, and attaches certificates and test reports. Special prices, material suitability and unhappy customers stay with your team, so sales can work on the orders worth winning."
+  },
   "/industries/materials-handling/": {
     "title": "CRM and AI for Forklift and Racking Dealers | TrustedTechLeader",
     "description": "CRM setup for forklift, racking and conveyor dealers: separate pipelines for rentals, equipment sales and parts quotes, with service and return reminders.",
